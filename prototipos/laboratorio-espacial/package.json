@@ -1,0 +1,11 @@
+{
+  "name": "computo-laboratorio-espacial",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "binary": "Luminary099",
+  "sha256": "1f5326e038de5b741b2f27b01ec949dbd688cf1906994e997402587c8628f40e",
+  "totalEvents": 18058,
+  "finalCycles": 733866,
+  "sample": {
+    "phase": "post-V35-100ms",
+    "program": "  ",
+    "verb": "88",
+    "noun": "88",
+    "r1": "88888",
+    "r2": "8888 ",
+    "r3": "     ",
+    "channel11": "20175",
+    "channel163": "00000",
+    "relay12": "60674",
+    "cycles": 324266
+  },
+  "assertions": [
+    "rope SHA-256 exacto",
+    "PC inicial 04000",
+    "PRO activo bajo canal 032 bit 14",
+    "V35E ejecutado por Luminary099: todos los dígitos a 8",
+    "sin eventos perdidos",
+    "reset determinista",
+    "instancias WASM aisladas",
+    "avance fraccional acumulado"
+  ]
+}

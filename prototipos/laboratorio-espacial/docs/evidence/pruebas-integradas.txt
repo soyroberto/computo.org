@@ -1,0 +1,302 @@
+
+> computo-laboratorio-espacial@0.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: Luminary099 conserva identidad, hash y reset físico de la CPU real
+ok 1 - Luminary099 conserva identidad, hash y reset físico de la CPU real
+  ---
+  duration_ms: 59.309922
+  type: 'test'
+  ...
+# Subtest: V35E en la CPU real llena los campos y tres registros del decoder usado por la UI
+ok 2 - V35E en la CPU real llena los campos y tres registros del decoder usado por la UI
+  ---
+  duration_ms: 40.507599
+  type: 'test'
+  ...
+# Subtest: V37E00E produce P00 desde la CPU real después de probar lámparas
+ok 3 - V37E00E produce P00 desde la CPU real después de probar lámparas
+  ---
+  duration_ms: 88.400326
+  type: 'test'
+  ...
+# Subtest: PRO se pulsa durante 100 ms de CPU y preserva los otros bits de 032
+ok 4 - PRO se pulsa durante 100 ms de CPU y preserva los otros bits de 032
+  ---
+  duration_ms: 23.388157
+  type: 'test'
+  ...
+# Subtest: los seis latches de signo corresponden a las filas históricas y + tiene prioridad
+ok 5 - los seis latches de signo corresponden a las filas históricas y + tiene prioridad
+  ---
+  duration_ms: 0.414889
+  type: 'test'
+  ...
+# Subtest: 0163 conserva fase flash, lámparas y EL OFF sin borrar cifras multiplexadas
+ok 6 - 0163 conserva fase flash, lámparas y EL OFF sin borrar cifras multiplexadas
+  ---
+  duration_ms: 0.217648
+  type: 'test'
+  ...
+# Subtest: la pausa conserva el estado de vuelo
+ok 7 - la pausa conserva el estado de vuelo
+  ---
+  duration_ms: 2.582896
+  type: 'test'
+  ...
+# Subtest: sin motor la gravedad incrementa la velocidad de caída
+ok 8 - sin motor la gravedad incrementa la velocidad de caída
+  ---
+  duration_ms: 0.545358
+  type: 'test'
+  ...
+# Subtest: la asistencia permite completar un aterrizaje docente
+ok 9 - la asistencia permite completar un aterrizaje docente
+  ---
+  duration_ms: 6.748868
+  type: 'test'
+  ...
+# Subtest: un descenso sin freno termina en impacto
+ok 10 - un descenso sin freno termina en impacto
+  ---
+  duration_ms: 1.16941
+  type: 'test'
+  ...
+# Subtest: decodifica dos cifras del programa desde canal 010
+ok 11 - decodifica dos cifras del programa desde canal 010
+  ---
+  duration_ms: 0.437559
+  type: 'test'
+  ...
+# Subtest: no mezcla el relé de registro con el identificador de canal
+ok 12 - no mezcla el relé de registro con el identificador de canal
+  ---
+  duration_ms: 0.230612
+  type: 'test'
+  ...
+# Subtest: códigos físicos del teclado y prueba docente
+ok 13 - códigos físicos del teclado y prueba docente
+  ---
+  duration_ms: 0.832534
+  type: 'test'
+  ...
+# Subtest: el tutorial exige la acción correspondiente
+ok 14 - el tutorial exige la acción correspondiente
+  ---
+  duration_ms: 0.222078
+  type: 'test'
+  ...
+# Subtest: el temporizador de V35 no borra P00 cuando se introduce una nueva orden
+ok 15 - el temporizador de V35 no borra P00 cuando se introduce una nueva orden
+  ---
+  duration_ms: 0.942901
+  type: 'test'
+  ...
+# Subtest: el paso de descenso asistido no acepta el mero inicio del vuelo
+ok 16 - el paso de descenso asistido no acepta el mero inicio del vuelo
+  ---
+  duration_ms: 0.821958
+  type: 'test'
+  ...
+# Subtest: estado inicial explícitamente educativo, pausado, tres canales y margen en metros
+ok 17 - estado inicial explícitamente educativo, pausado, tres canales y margen en metros
+  ---
+  duration_ms: 2.400145
+  type: 'test'
+  ...
+# Subtest: votación unánime y media de la pareja coincidente
+ok 18 - votación unánime y media de la pareja coincidente
+  ---
+  duration_ms: 1.960042
+  type: 'test'
+  ...
+# Subtest: sin pareja coincidente no hay resultado ni mayoría
+ok 19 - sin pareja coincidente no hay resultado ni mayoría
+  ---
+  duration_ms: 0.250238
+  type: 'test'
+  ...
+# Subtest: una cadena de coincidencias ambiguas no se resuelve escogiendo un canal arbitrario
+ok 20 - una cadena de coincidencias ambiguas no se resuelve escogiendo un canal arbitrario
+  ---
+  duration_ms: 0.237274
+  type: 'test'
+  ...
+# Subtest: un sesgo del canal 1 se excluye y auto sigue con los otros dos
+ok 21 - un sesgo del canal 1 se excluye y auto sigue con los otros dos
+  ---
+  duration_ms: 1.739137
+  type: 'test'
+  ...
+# Subtest: un sesgo del canal 2 se excluye y auto sigue con los otros dos
+ok 22 - un sesgo del canal 2 se excluye y auto sigue con los otros dos
+  ---
+  duration_ms: 1.820589
+  type: 'test'
+  ...
+# Subtest: un sesgo del canal 3 se excluye y auto sigue con los otros dos
+ok 23 - un sesgo del canal 3 se excluye y auto sigue con los otros dos
+  ---
+  duration_ms: 0.715638
+  type: 'test'
+  ...
+# Subtest: dos sesgos distintos (0,1) bloquean auto y solicitan supervisión manual
+ok 24 - dos sesgos distintos (0,1) bloquean auto y solicitan supervisión manual
+  ---
+  duration_ms: 0.579179
+  type: 'test'
+  ...
+# Subtest: dos sesgos distintos (0,2) bloquean auto y solicitan supervisión manual
+ok 25 - dos sesgos distintos (0,2) bloquean auto y solicitan supervisión manual
+  ---
+  duration_ms: 0.814631
+  type: 'test'
+  ...
+# Subtest: dos sesgos distintos (1,2) bloquean auto y solicitan supervisión manual
+ok 26 - dos sesgos distintos (1,2) bloquean auto y solicitan supervisión manual
+  ---
+  duration_ms: 1.155051
+  type: 'test'
+  ...
+# Subtest: tres fallos distintos tampoco fabrican una mayoría
+ok 27 - tres fallos distintos tampoco fabrican una mayoría
+  ---
+  duration_ms: 0.411099
+  type: 'test'
+  ...
+# Subtest: manual permite approach y brake incluso sin mayoría
+ok 28 - manual permite approach y brake incluso sin mayoría
+  ---
+  duration_ms: 1.559692
+  type: 'test'
+  ...
+# Subtest: volver a auto con dos fallos pausa un movimiento manual
+ok 29 - volver a auto con dos fallos pausa un movimiento manual
+  ---
+  duration_ms: 0.265401
+  type: 'test'
+  ...
+# Subtest: reparar un canal recupera mayoría, pero exige reanudar explícitamente
+ok 30 - reparar un canal recupera mayoría, pero exige reanudar explícitamente
+  ---
+  duration_ms: 0.210747
+  type: 'test'
+  ...
+# Subtest: un sesgo común conserva unanimidad y altera un resultado equivocado
+ok 31 - un sesgo común conserva unanimidad y altera un resultado equivocado
+  ---
+  duration_ms: 0.728626
+  type: 'test'
+  ...
+# Subtest: hold pausa el escenario y no borra su velocidad
+ok 32 - hold pausa el escenario y no borra su velocidad
+  ---
+  duration_ms: 0.57501
+  type: 'test'
+  ...
+# Subtest: frenado tiene solución cinemática y no invierte el signo
+ok 33 - frenado tiene solución cinemática y no invierte el signo
+  ---
+  duration_ms: 0.855755
+  type: 'test'
+  ...
+# Subtest: brake también detiene una separación en modo manual
+ok 34 - brake también detiene una separación en modo manual
+  ---
+  duration_ms: 0.950819
+  type: 'test'
+  ...
+# Subtest: brake en reposo queda pausado
+ok 35 - brake en reposo queda pausado
+  ---
+  duration_ms: 0.288342
+  type: 'test'
+  ...
+# Subtest: aproximación automática nominal llega a acoplado sin teleportar
+ok 36 - aproximación automática nominal llega a acoplado sin teleportar
+  ---
+  duration_ms: 46.115273
+  type: 'test'
+  ...
+# Subtest: contacto rápido aborta y guarda velocidad de impacto, sin distancia negativa
+ok 37 - contacto rápido aborta y guarda velocidad de impacto, sin distancia negativa
+  ---
+  duration_ms: 0.348863
+  type: 'test'
+  ...
+# Subtest: contacto lento bajo frenado se resuelve dentro del subpaso
+ok 38 - contacto lento bajo frenado se resuelve dentro del subpaso
+  ---
+  duration_ms: 0.227846
+  type: 'test'
+  ...
+# Subtest: margen negativo indica distancia insuficiente para frenar a aceleración máxima
+ok 39 - margen negativo indica distancia insuficiente para frenar a aceleración máxima
+  ---
+  duration_ms: 0.181152
+  type: 'test'
+  ...
+# Subtest: límite superior de velocidad aborta y mantiene valores acotados
+ok 40 - límite superior de velocidad aborta y mantiene valores acotados
+  ---
+  duration_ms: 0.199999
+  type: 'test'
+  ...
+# Subtest: salir del rango de distancia aborta y no rebasa el límite
+ok 41 - salir del rango de distancia aborta y no rebasa el límite
+  ---
+  duration_ms: 0.173537
+  type: 'test'
+  ...
+# Subtest: acoplado y abortado son terminales, salvo reset
+ok 42 - acoplado y abortado son terminales, salvo reset
+  ---
+  duration_ms: 0.350643
+  type: 'test'
+  ...
+# Subtest: reset elimina fallos y sesgo común y vuelve al escenario estándar
+ok 43 - reset elimina fallos y sesgo común y vuelve al escenario estándar
+  ---
+  duration_ms: 0.257171
+  type: 'test'
+  ...
+# Subtest: dt cero no avanza; dt inválido se rechaza incluso en pausa
+ok 44 - dt cero no avanza; dt inválido se rechaza incluso en pausa
+  ---
+  duration_ms: 0.527298
+  type: 'test'
+  ...
+# Subtest: opciones, modos, índices, banderas y comandos inválidos se rechazan
+ok 45 - opciones, modos, índices, banderas y comandos inválidos se rechazan
+  ---
+  duration_ms: 0.815116
+  type: 'test'
+  ...
+# Subtest: operaciones públicas son puras incluso con estado congelado en profundidad
+ok 46 - operaciones públicas son puras incluso con estado congelado en profundidad
+  ---
+  duration_ms: 0.663313
+  type: 'test'
+  ...
+# Subtest: subpasos constantes producen el mismo vuelo para particiones regulares del tiempo
+ok 47 - subpasos constantes producen el mismo vuelo para particiones regulares del tiempo
+  ---
+  duration_ms: 2.301553
+  type: 'test'
+  ...
+# Subtest: todas las combinaciones de fallos y modos mantienen invariantes durante 60 s
+ok 48 - todas las combinaciones de fallos y modos mantienen invariantes durante 60 s
+  ---
+  duration_ms: 38.038843
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.285449
