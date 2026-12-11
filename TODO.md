@@ -9,4 +9,4 @@
 - [x] Diseño adaptable a móvil y escritorio, HTML semántico, navegación por teclado y lectura sin JavaScript; fondo crema, colores pastel, contornos oscuros y Roberto con gorra verde y R roja sobre nube blanca.
 - [x] Archivos HTML y hojas CSS modulares descargables, recursos locales e instrucciones de uso; sin CMS, base de datos, cuentas, frameworks ni servicios externos necesarios para leer.
 - [x] Comprobación de la implementación por un agente de solo lectura, diagnóstico HTML/CSS y comprobación de rutas, enlaces e integridad de los capítulos.
-- [ ] Entrega ZIP y capítulo Markdown, vista previa y checkpoint guardado sin publicación.
+- [x] Entrega ZIP y capítulo Markdown, vista previa y checkpoint guardado sin publicación.
