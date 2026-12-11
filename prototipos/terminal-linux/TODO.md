@@ -1,16 +1,28 @@
 # Resultados del módulo Linux
 
-- [x] La página `/linux/` presenta una terminal verde de 80×24 inspirada en VT100, accesible por teclado, con estados visibles de descarga, arranque, listo y error, y controles de reinicio.
-- [x] La computadora v86 arranca Linux real con BusyBox y admite comandos de shell, archivos, tuberías y señales; las respuestas provienen del invitado y no de una simulación textual.
-- [x] El tutorial en español guía por identidad del sistema, directorios, lectura, escritura, búsqueda, tuberías y procesos, distingue terminal y Linux y explica que recargar elimina cambios.
-- [x] No existe red del invitado, backend de shell ni almacenamiento de estado entre visitas; cada visitante tiene una máquina independiente.
-- [x] Se incluyen versiones fijadas, procedencia y SHA de la imagen, avisos de licencia y acceso a fuentes de los componentes distribuidos.
-- [x] Las pruebas persistentes de lógica y comandos reales pasan; la URL pública funciona por HTTPS y el laboratorio espacial anterior sigue intacto con sus dominios.
+## Versión 0.2.0: navegación y herramientas
 
-## Evidencia reunida
+- [x] La navegación de `https://lab.computo.org/` muestra un acceso visible a Linux, conserva los tres controles espaciales y permite activación nativa del enlace por Enter sin enviarlo al DSKY. Implementación y captura de escritorio/móvil comprobadas en Preview; la verificación pública queda abajo.
+- [x] Linux incorpora `banner` y el mayor conjunto práctico de utilidades BusyBox compatibles con el invitado mínimo: 208 applets, el ejecutable BusyBox y banner independiente original. El catálogo contiene 210 nombres reales, búsqueda, categorías, ayuda y ejemplos en español.
+- [x] Se conserva pantalla verde 80×24, tutorial de siete ejercicios, UTF-8, Ctrl+C y reinicio sin persistencia. La prueba v86 real ejecutó banner, cp/mv, awk, sort/uniq, find, tar/gzip, sha256sum y vi, contrastó los 208 applets y comprobó que un nuevo arranque elimina archivos.
+- [x] La imagen conserva fuentes, receta, configuración, hashes y licencias. Linux mide 2.105.856 bytes y tiene SHA-256 `517161781d90c9929e592ab7da0479cdd063b42349590b1be71923148306dbc8`. QEMU probó los modos sin NIC y con NE2K en una red aislada; no se usó NAT o relay exterior.
+- [x] El ensamblado mantiene los otros 138 archivos espaciales byte a byte, reemplazando sólo HTML y CSS de navegación. El portal original y su build permanecen sin cambios.
 
-36 pruebas unitarias y de integración de componentes aprobadas. La prueba v86 real comprueba kernel y BusyBox, UTF-8, directorio inicial, creación/lectura/búsqueda de archivos, tuberías, procesos, geometría 80×24, Ctrl+C y que una segunda máquina no conserve el archivo de la primera. El mismo Web Worker de producción pasó su prueba de descarga SHA, arranque y serie bidireccional. El paquete de fuentes Linux completo pasó sus checksums; siete fragmentos reproducen el SHA oficial. El staging conserva los 140 archivos espaciales de la entrega anterior byte a byte.
+## Acceso web educativo confirmado por el usuario
 
-Publicación confirmada en `https://lab.computo.org/linux/`, Worker `computo-laboratorio`, versión `2c854d2e-f6fd-435c-ad3b-52783e8191bc`, deployment `f533eae4-a384-42a4-bbcd-0997162481ab`. 234 archivos, sin script servidor, cambios de DNS, bindings o facturación; dominio personalizado y workers.dev conservados.
+- [x] El acceso está apagado por defecto y sólo se activa al elegir la casilla antes del arranque; con ella apagada no se crea NIC ni adaptador. La elección no se guarda entre visitas. Cambiar modo descarta la sesión y vuelve a la selección.
+- [x] El mismo Worker de navegador de producción arrancó Linux con NE2K y descargó un documento GNU real mediante wget, v86 fetch y el módulo de pasarela local, con salida externa HTTPS.
+- [x] La pasarela permite sólo GET, valida nombres exactos y redirecciones, excluye credenciales, puertos no estándar y destinos privados, limita 1 MiB y 15 segundos, y entrega HTML como descarga binaria con nosniff y CSP sandbox. Sus 78 pruebas pasaron.
+- [x] El transporte admite 60 solicitudes por máquina y dos transferencias completas simultáneas; pruebas de cuerpos pendientes, errores y límite de bytes cubren la liberación del turno.
+- [x] La interfaz explica que no hay Internet general, SSH, conexiones entrantes o red local; muestra destinos permitidos, ejemplo wget, cuotas y borrado de archivos descargados.
+- [x] Publicar y comprobar por HTTPS la navegación, el catálogo de 210 herramientas, el arranque offline y el acceso educativo en Cloudflare real; conservar workers.dev, dominio, DNS, fuentes completas y sin contratar servicios de pago. Versión `ec59b010-de4c-46cb-9b2a-8fd8b063d7e9`, deployment `c2060bbe-04ad-4022-999c-47420324cb30`: 262 archivos. Verificados 24 hashes públicos, siete partes de fuentes, workers.dev, 404 y rechazo de destinos privados/no permitidos, credenciales y POST. El mismo Worker de navegador descargó GNU mediante la pasarela Cloudflare publicada. 125 pruebas de lógica, terminal, transporte y pasarela aprobaron. Credenciales temporales eliminadas.
 
-En el navegador público arrancó Linux 6.8.12, ejecutó `uname -a`, `pwd`, creación y lectura del archivo del tutorial y comandos pegados al teclado de xterm. Reiniciar descartó el archivo y restableció el tutorial al paso 1, sin marcas. La pantalla midió 24 filas y su altura coincide con la del contenedor, sin recorte. El kernel final mide 1.229.312 bytes y tiene SHA-256 `5ddc3454992346e86e43de672a6ffb6f50fcc5cd7afa7d1909f03d29e7bafb60`.
+## Historial: versión 0.1.0
+
+La primera versión se publicó en `https://lab.computo.org/linux/`, Worker `computo-laboratorio`, versión `2c854d2e-f6fd-435c-ad3b-52783e8191bc`, deployment `f533eae4-a384-42a4-bbcd-0997162481ab`: 234 archivos, kernel sin red, sin script servidor y sin cambios de DNS, bindings o facturación. Conservó los 140 archivos espaciales originales byte a byte.
+
+36 pruebas de componentes, arranque v86 real y prueba del Worker de producción verificaron comandos básicos, UTF-8, archivos, tuberías, procesos, Ctrl+C, geometría 80×24 y descarte de archivos. El navegador público confirmó arranque, tutorial, comandos pegados y reinicio. El kernel anterior medía 1.229.312 bytes, SHA-256 `5ddc3454992346e86e43de672a6ffb6f50fcc5cd7afa7d1909f03d29e7bafb60`. Estas evidencias corresponden a 0.1.0, no describen las capacidades de 0.2.0.
+
+## Comprobación del navegador público
+
+El enlace de la raíz navegó a Linux mediante Enter nativo, sin activar ENTR del DSKY. El catálogo filtró `banner` como uno de 210 nombres y mostró `banner --help`. Arrancó con la casilla apagada; xterm mostró 24 filas y tanto la pantalla como el contenedor midieron 456 px. El pegado real ejecutó `banner COMPUTO`, imprimió siete filas ASCII y confirmó 208 applets. Cambiar de modo descartó `/tmp/browser-proof`; al activar la casilla y arrancar otra máquina, `wget` descargó GNU mediante Cloudflare y mostró `<!DOCTYPE html>` y el marcador `WEB_REAL`. Evidencia en `evidence/browser-expanded.json`.

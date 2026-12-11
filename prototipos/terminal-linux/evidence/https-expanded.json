@@ -1,0 +1,230 @@
+{
+  "url": "https://lab.computo.org/linux/",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1580,
+      "sha256": "f82f7682a2f7160054f699cf45ef6be109edbd1fd88c60197bc783c9dba6054d"
+    },
+    {
+      "path": "/src/styles.css",
+      "status": 200,
+      "bytes": 19429,
+      "sha256": "02c9ef6e2cf3d71290acdd6904b433db82f661641a6ff713a7cb898654d4c435"
+    },
+    {
+      "path": "/linux/",
+      "status": 200,
+      "bytes": 9302,
+      "sha256": "de6058db821987269709c702d8e506206d7aa4e13db4d95f494cdf5bad1acee2"
+    },
+    {
+      "path": "/linux/src/app.js",
+      "status": 200,
+      "bytes": 9711,
+      "sha256": "09b1e721f54125e68862f6ed6dbe2e49fe20749a67cbb6dae77c1a84f0b1f9c7"
+    },
+    {
+      "path": "/linux/src/linux-worker.js",
+      "status": 200,
+      "bytes": 4708,
+      "sha256": "782b1f66b5350a1dfada14bfa958b5bb911ba68170ad0060fc3167c556fbddc5"
+    },
+    {
+      "path": "/linux/src/machine.js",
+      "status": 200,
+      "bytes": 1868,
+      "sha256": "27a0f6b022b934ed929c12afc4a409dc3939c00f118320a97541419cef13c105"
+    },
+    {
+      "path": "/linux/src/educational-network.js",
+      "status": 200,
+      "bytes": 2412,
+      "sha256": "7a89fc521d04a33622be65a3c9d5a3eac35fd78330a26222c64aa4e3bb101a11"
+    },
+    {
+      "path": "/linux/src/command-catalog.js",
+      "status": 200,
+      "bytes": 4601,
+      "sha256": "09238510cf2fc0f777878020db02684896b584a3d3b617e0599704f0024d40c2"
+    },
+    {
+      "path": "/linux/vendor/assets.json",
+      "status": 200,
+      "bytes": 868,
+      "sha256": "656535bf549c798988291970e4f95c27d0ab5373df561e7ec74df592f881ef12"
+    },
+    {
+      "path": "/linux/vendor/linux/commands.json",
+      "status": 200,
+      "bytes": 2343,
+      "sha256": "5d76fad9acfa9f455c15981650e301a6a01cf0ae1eeff885f467767bae115eb4"
+    },
+    {
+      "path": "/linux/vendor/linux/applets.txt",
+      "status": 200,
+      "bytes": 1275,
+      "sha256": "15b7ee905054eb9b9c7e437c8ad4243e89b12a59e2e144fba436d100f16c130c"
+    },
+    {
+      "path": "/linux/vendor/linux/linux-6.8.12-i486-bzImage.bin",
+      "status": 200,
+      "bytes": 2105856,
+      "sha256": "517161781d90c9929e592ab7da0479cdd063b42349590b1be71923148306dbc8"
+    },
+    {
+      "path": "/linux/vendor/linux/banner",
+      "status": 200,
+      "bytes": 310,
+      "sha256": "eced4c0213cc4f04a7a65374a295e4cde337b1c7c494742184eadcd6b228d79f"
+    },
+    {
+      "path": "/linux/vendor/linux/banner.awk",
+      "status": 200,
+      "bytes": 3181,
+      "sha256": "7d1129057cd610541dc7ae95c15ded7abe44e1d84894001605309ff9d99c7a92"
+    },
+    {
+      "path": "/linux/vendor/linux/build.sh",
+      "status": 200,
+      "bytes": 6866,
+      "sha256": "b64c75ea4358f2053b5d222998fe0621a0147a6669779fd40e2cb51184efe8b6"
+    },
+    {
+      "path": "/linux/vendor/linux/config-linux.txt",
+      "status": 200,
+      "bytes": 52657,
+      "sha256": "1783e778791261f0e266478d5548df694af2a72f5f68d256bf836b2deca7ec5d"
+    },
+    {
+      "path": "/linux/vendor/linux/config-busybox.txt",
+      "status": 200,
+      "bytes": 33297,
+      "sha256": "ea9a35da0f912fff11ead305f08fa46d2ad91ca3cd92c379e86477106e87ee5c"
+    },
+    {
+      "path": "/linux/vendor/sources/",
+      "status": 200,
+      "bytes": 9587,
+      "sha256": "4af40a13c1db43babe9039f0336c8672b051bdfae3a1dc1e136b7458e9af03d3"
+    },
+    {
+      "path": "/linux/README.md",
+      "status": 200,
+      "bytes": 7349,
+      "sha256": "239225823fd62c0bc1e22e2ef5a67a414d6516038df528a8a457ee50c9f381df"
+    },
+    {
+      "path": "/linux/NOTICE.md",
+      "status": 200,
+      "bytes": 6105,
+      "sha256": "cd622600b78341f3db806d8ea940b0eaace4d442008b6c8bcfe9c1fd236d7cf3"
+    },
+    {
+      "path": "/linux/cloudflare/gateway.js",
+      "status": 200,
+      "bytes": 8252,
+      "sha256": "d95fbe9d11e3e1bb4ad8bdd26e271dac833c10144b1490260d71c610edd40807"
+    },
+    {
+      "path": "/vendor/agc/Luminary099.bin",
+      "status": 200,
+      "bytes": 73728,
+      "sha256": "1f5326e038de5b741b2f27b01ec949dbd688cf1906994e997402587c8628f40e"
+    },
+    {
+      "path": "/vendor/agc/virtual-agc.wasm",
+      "status": 200,
+      "bytes": 33955,
+      "sha256": "db4601b35cb8d1764617ba832e362f644876ef44b338ce50fc121ec4139469dd"
+    },
+    {
+      "path": "/src/app.js",
+      "status": 200,
+      "bytes": 37214,
+      "sha256": "8b0ecd6ef8c1813f47924aa5c50bec2898fb53c3205e2402405e9d5db98c9f7a"
+    }
+  ],
+  "sourceParts": [
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-00",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "9ef3dea9968c791dec89ca803054677e"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-01",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "f54ecdb51bd03584b0ae50db0c98154f"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-02",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "0164217b9b826a581a4be705bd948862"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-03",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "61193f8ad5f0dcfcfb40b172d0485e92"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-04",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "8d3dca48e132869ad5d8714ffd61069a"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-05",
+      "status": 200,
+      "bytes": 20971520,
+      "assetHash": "5de6fd47d49589eb2be42958a42a6a09"
+    },
+    {
+      "path": "/linux/vendor/linux/sources/linux-6.8.12.tar.xz.part-06",
+      "status": 200,
+      "bytes": 16765436,
+      "assetHash": "d262bba7f7483a55acbc4657baf1afb4"
+    }
+  ],
+  "commands": 210,
+  "workersDev": 200,
+  "spatialFilesUnchanged": 138,
+  "educationalGateway": {
+    "status": 200,
+    "bytes": 32200,
+    "sha256": "4223640e8d21e03aff2229e2b16bd028762e22d124785a3576ddc5033c51d81d",
+    "blocked": [
+      {
+        "target": "http://127.0.0.1/",
+        "status": 403
+      },
+      {
+        "target": "http://localhost/",
+        "status": 403
+      },
+      {
+        "target": "https://example.com/",
+        "status": 403
+      },
+      {
+        "target": "http://www.gnu.org.evil.example/",
+        "status": 403
+      },
+      {
+        "target": "https://user:password@www.gnu.org/",
+        "status": 403
+      },
+      {
+        "target": "http://www.gnu.org:8080/",
+        "status": 403
+      }
+    ],
+    "withoutMarker": 403,
+    "post": 405,
+    "htmlExecutionBlocked": true
+  }
+}

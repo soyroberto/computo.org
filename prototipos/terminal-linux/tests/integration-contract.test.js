@@ -22,7 +22,7 @@ test('la descarga se verifica antes de crear la CPU', () => {
   assert.match(worker, /await verifyBytes\(bytes, asset\.sha256\)/);
   assert.ok(worker.indexOf('await Promise.all') < worker.indexOf('new V86'));
 });
-test('los fuentes propios no guardan estado, ni crean acceso remoto del invitado', () => {
+test('los fuentes propios no guardan estado, ni crean un relay remoto general', () => {
   for (const source of [app, worker, read('src/machine.js'), read('src/tutorial.js')]) {
     assert.doesNotMatch(source, /\b(?:localStorage|sessionStorage|indexedDB)\b\s*\./);
     assert.doesNotMatch(source, /navigator\.serviceWorker/);
@@ -35,10 +35,13 @@ test('reiniciar y salir destruyen la máquina anterior', () => {
   assert.match(app, /addEventListener\('pagehide',[\s\S]*?worker\?\.terminate\(\)/);
   assert.match(app, /if \(event\.persisted\)/);
 });
-test('la página tiene arranque explícito y avisa de la ausencia de red y persistencia', () => {
+test('la página tiene arranque explícito, red educativa optativa y ausencia de persistencia', () => {
   assert.match(page, /id="start"/);
-  assert.match(page, /Sin Internet en Linux/);
-  assert.match(page, /Sin guardado entre visitas/);
+  assert.match(page, /id="educational-web"/);
+  assert.match(app, /\$\('educational-web'\)\.checked = false/);
+  assert.match(page, /Sin guardado entre visitas/i);
+  assert.match(page, /RED DESACTIVADA/);
+  assert.match(page, /No ofrece SSH, Internet general/);
   assert.match(page, /NO ES HARDWARE DEC ORIGINAL/);
   assert.doesNotMatch(page, /https:\/\/.*\.(?:css|js)["']/);
 });

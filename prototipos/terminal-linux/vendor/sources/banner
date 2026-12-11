@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Original 5x7 ASCII banner utility for this RAM-only Linux package.
+if [ "$#" -eq 0 ] || [ "$1" = --help ] || [ "$1" = -h ]; then
+    printf 'Usage: banner TEXT...\nPrint text as seven-row ASCII block letters.\n'
+    exit 0
+fi
+exec awk -v text="$*" -f /etc/banner.awk

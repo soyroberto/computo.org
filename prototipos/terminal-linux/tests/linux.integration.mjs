@@ -40,7 +40,7 @@ await booted;
 clearTimeout(timeout);
 console.log('PASS Linux alcanzó la shell real');
 const devices = emulator.v86.cpu.devices;
-assert.ok(!devices.ne2k && !devices.virtio_net && !emulator.network_adapter);
+assert.ok(!devices.net && !devices.ne2k && !devices.virtio_net && !emulator.network_adapter);
 console.log('PASS no se creó tarjeta ni adaptador de red');
 
 async function command(cmd) {
@@ -66,6 +66,21 @@ try {
   await check('directorio de trabajo', 'pwd', /[\r\n]\/root[\r\n]/);
   await check('BusyBox real', 'busybox | head -1', /BusyBox v1\.36\.1/);
   await check('serie conserva UTF-8', "printf 'cómputo\\n'", /[\r\n]cómputo[\r\n]/);
+  await check('banner produce letras ASCII', 'banner COMPUTO', /[\r\n][ #]{10,}[\r\n]/);
+  await check('copiar y mover archivos', "printf 'copia real\\n' >/tmp/original; cp /tmp/original /tmp/copia; mv /tmp/copia /tmp/movido; cat /tmp/movido", /[\r\n]copia real[\r\n]/);
+  await check('awk procesa texto', "printf '7 8\\n' | awk '{print $1+$2}'", /[\r\n]15[\r\n]/);
+  await check('sort y uniq cooperan', "printf 'Linux\\nApolo\\nLinux\\n' | sort | uniq -c", /[\r\n]\s*2 Linux[\r\n]/);
+  await check('find encuentra archivos reales', 'find /tmp -name movido', /[\r\n]\/tmp\/movido[\r\n]/);
+  await check('tar y gzip conservan el archivo', 'tar -czf /tmp/prueba.tgz -C /tmp movido; tar -xOzf /tmp/prueba.tgz movido', /[\r\n]copia real[\r\n]/);
+  await check('sha256sum calcula una suma real', "printf abc | sha256sum", /ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad/);
+  await check('vi está instalado', 'vi --help', /BusyBox[^]*Usage: vi/);
+  const listed = await command("printf 'LIST_%s\\n' BEGIN; busybox --list; printf 'LIST_%s\\n' END");
+  const section = listed.split('LIST_BEGIN')[1].split('LIST_END')[0];
+  const actual = section.split(/[\r\n]+/).map(name => name.trim()).filter(Boolean).sort();
+  const expected = (await fs.readFile(path.join(root, 'vendor/linux/applets.txt'), 'utf8')).split(/\r?\n/).map(name => name.trim()).filter(Boolean).sort();
+  assert.deepEqual(actual, expected, 'el catálogo corresponde a los applets reales');
+  checks.push({ name: 'lista completa de applets reales', commands: actual });
+  console.log('PASS lista completa de ' + actual.length + ' applets');
   await check('crear y leer archivos', "mkdir -p /tmp/mi-lab; printf 'hola desde la terminal\\n' > /tmp/mi-lab/notas.txt; cat /tmp/mi-lab/notas.txt", /[\r\n]hola desde la terminal[\r\n]/);
   await check('búsqueda', 'grep hola /tmp/mi-lab/notas.txt', /[\r\n]hola desde la terminal[\r\n]/);
   await check('tubería', 'cat /tmp/mi-lab/notas.txt | wc -l', /[\r\n]\s*1[\r\n]/);

@@ -24,8 +24,8 @@
     "id": "kernel",
     "path": "vendor/linux/linux-6.8.12-i486-bzImage.bin",
     "label": "Linux mínimo",
-    "size": 1229312,
-    "sha256": "5ddc3454992346e86e43de672a6ffb6f50fcc5cd7afa7d1909f03d29e7bafb60",
+    "size": 2105856,
+    "sha256": "517161781d90c9929e592ab7da0479cdd063b42349590b1be71923148306dbc8",
     "version": "Linux 6.8.12 · BusyBox 1.36.1 · musl 1.2.5"
   }
 ]

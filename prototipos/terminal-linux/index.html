@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17231c">
   <title>Terminal Linux — laboratorio de computo.org</title>
-  <meta name="description" content="Arranca Linux real en tu navegador y aprende a usar una terminal de estilo VT100, sin red ni archivos persistentes.">
+  <meta name="description" content="Arranca Linux real en tu navegador, explora sus comandos y aprende con una terminal verde. Acceso web educativo opcional, sin archivos persistentes.">
   <link rel="stylesheet" href="./vendor/xterm/xterm.css">
   <link rel="stylesheet" href="./src/styles.css">
 </head>
@@ -31,9 +31,10 @@
               <span class="cover-mark">[ LINUX REAL ]</span>
               <h2 id="boot-title">La sesión empieza aquí.</h2>
               <p id="boot-description">Arranca una computadora x86 emulada. Su Linux y sus archivos viven en la memoria de esta pestaña.</p>
+              <label class="web-opt-in"><input type="checkbox" id="educational-web"> Activar acceso web educativo</label>
               <button class="boot-button" id="start">Arrancar Linux <span>↗</span></button>
               <div class="download" id="download" hidden><progress id="download-progress" max="100" value="0"></progress><span id="download-label">Preparando archivos…</span></div>
-              <small>Sin Internet en Linux · Sin guardado entre visitas</small>
+              <small>Sólo sitios permitidos si lo eliges · Sin guardado entre visitas</small>
             </div>
           </div>
           <div class="chassis-bottom"><span>TERMINAL DE ESTILO VT100</span><span>NO ES HARDWARE DEC ORIGINAL</span></div>
@@ -43,6 +44,7 @@
           <div class="session-controls"><button id="focus-terminal" disabled>Escribir</button><button id="restart" disabled>Reiniciar Linux</button></div>
         </div>
         <p class="session-note" id="session-note">La descarga inicial puede tardar. El emulador corre en tu equipo, no en un servidor de comandos.</p>
+        <p class="network-session"><span id="network-status">RED DESACTIVADA</span><button id="choose-network" disabled>Cambiar modo y reiniciar</button></p>
         <div class="facts"><span><b>01</b> Linux auténtico</span><span><b>02</b> Sesión aislada</span><span><b>03</b> Todo en memoria</span></div>
       </section>
       <aside class="tutorial" aria-labelledby="tutorial-heading">
@@ -52,9 +54,29 @@
         <p class="guide-note">El progreso es una marca manual de práctica, no una evaluación. También se borra al reiniciar.</p>
       </aside>
     </div>
+    <section class="command-library" aria-labelledby="commands-heading">
+      <div class="library-heading"><div><p class="eyebrow">MÁS HERRAMIENTAS · LA MISMA CONSOLA</p><h2 id="commands-heading">¿Qué quieres probar?</h2></div><p>BusyBox reúne muchas utilidades en un solo programa. Son versiones compactas: sus opciones pueden diferir de las de GNU o Ubuntu.</p></div>
+      <div class="command-examples">
+        <article><h3>Letras a lo grande</h3><pre><code>banner COMPUTO</code></pre><p>Un clásico de terminal: letras dibujadas con caracteres.</p></article>
+        <article><h3>Ordenar y contar</h3><pre><code>printf 'Linux\nApolo\nLinux\n' | sort | uniq -c</code></pre><p>Una tubería conecta tres herramientas reales.</p></article>
+        <article><h3>Editar un archivo</h3><pre><code>vi /tmp/notas.txt</code></pre><p>Pulsa <kbd>i</kbd> para escribir; <kbd>Esc</kbd> y <code>:wq</code> para guardar y salir. <code>:q!</code> sale sin guardar.</p></article>
+      </div>
+      <details class="catalog" open>
+        <summary>Explorar los comandos instalados</summary>
+        <div class="catalog-toolbar"><label for="command-search">Buscar un comando<input id="command-search" type="search" placeholder="banner, awk, tar…" maxlength="60" autocomplete="off" spellcheck="false"></label><p id="command-count" role="status" aria-live="polite">Cargando el catálogo…</p></div>
+        <p class="catalog-hint">Haz clic en un nombre para ver cómo pedir su ayuda. Para listar todos desde Linux escribe <code>busybox --list</code>; para aprender sobre la shell, <code>help</code>.</p>
+        <p id="command-help" class="command-help" aria-live="polite">Ejemplo de ayuda: <code>banner --help</code></p>
+        <div id="command-groups"></div>
+        <p class="catalog-footnote">La lista corresponde a esta imagen, no a un Linux de escritorio. Algunas herramientas requieren archivos, usuarios o permisos adecuados. Todo se ejecuta dentro de la máquina de esta pestaña.</p>
+      </details>
+    </section>
+    <section class="educational-web-info" aria-labelledby="web-heading">
+      <div><p class="eyebrow">UNA VENTANA A DOCUMENTACIÓN REAL</p><h2 id="web-heading">Web educativa, si tú la eliges.</h2></div>
+      <div><p>Activa la casilla antes de arrancar para usar <code>wget</code> con estos sitios: <a href="https://www.gnu.org/">GNU</a>, <a href="https://docs.python.org/">documentación de Python</a>, <a href="https://www.kernel.org/">kernel.org</a> y <a href="https://busybox.net/">BusyBox</a>. Sin activar la casilla, Linux no tiene tarjeta de red.</p><pre><code>wget -qO- http://www.gnu.org/ | head -20</code></pre><p class="web-detail">Escribe <code>http://</code> en este adaptador de lectura: la pasarela convierte la salida a <strong>HTTPS</strong>. El tramo HTTP vive dentro del emulador; no es una conexión TLS ejecutada por Linux. No uses contraseñas ni datos personales. No ofrece SSH, Internet general, acceso a tu red local ni conexiones entrantes.</p><p class="web-detail">Límites: 1 MiB por descarga, 15 segundos, 60 solicitudes por sesión y dos simultáneas. Sólo GET; los sitios pueden rechazar una descarga. La pasarela está sujeta a las cuotas de Cloudflare: si se agotan, el modo web deja de responder, sin contratar servicios adicionales. Los archivos descargados también desaparecen al reiniciar o recargar.</p></div>
+    </section>
     <section class="how-it-works" aria-labelledby="how-heading">
       <div><p class="eyebrow">DE LAS TECLAS AL SISTEMA</p><h2 id="how-heading">La terminal no es Linux.</h2></div>
-      <div class="explanation"><p>La terminal interpreta caracteres y secuencias de control. El emulador <strong>v86</strong> ejecuta una computadora x86; dentro, el kernel de Linux y la shell de BusyBox procesan tus órdenes. Un puerto serie emulado une los dos lados.</p><div class="pipeline"><span>Tu teclado</span><i>→</i><span>Terminal</span><i>↔</i><span>Puerto serie</span><i>↔</i><span>Linux</span></div><p class="small">Es una interfaz inspirada en VT100, no una réplica de su electrónica. Esta imagen es un Linux reducido: no es Ubuntu de escritorio, no tiene red y no instala paquetes por Internet. Reiniciar o recargar elimina los archivos de práctica.</p></div>
+      <div class="explanation"><p>La terminal interpreta caracteres y secuencias de control. El emulador <strong>v86</strong> ejecuta una computadora x86; dentro, el kernel de Linux y la shell de BusyBox procesan tus órdenes. Un puerto serie emulado une los dos lados.</p><div class="pipeline"><span>Tu teclado</span><i>→</i><span>Terminal</span><i>↔</i><span>Puerto serie</span><i>↔</i><span>Linux</span></div><p class="small">Es una interfaz inspirada en VT100, no una réplica de su electrónica. Esta imagen es un Linux reducido: no es Ubuntu de escritorio ni tiene un gestor de paquetes. El acceso web es educativo, limitado y opcional. Reiniciar o recargar elimina los archivos de práctica.</p></div>
     </section>
     <section class="sources"><h2>Fuentes, versión y licencias</h2><p>v86 0.5.494 · xterm.js 6.0.0 · <span id="kernel-version">Imagen Linux verificada al arrancar</span></p><div><a href="./README.md">Guía técnica</a><a href="./NOTICE.md">Licencias</a><a href="./vendor/sources/">Descargar fuentes</a><a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86</a><a href="https://github.com/xtermjs/xterm.js/" target="_blank" rel="noopener">xterm.js</a></div></section>
   </main>

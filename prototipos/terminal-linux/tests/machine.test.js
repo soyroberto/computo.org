@@ -26,6 +26,14 @@ test('no se configura red, proxy, modem ni disco persistente', () => {
   for (const key of ['network_relay_url', 'modem', 'hda', 'hdb', 'initial_state']) assert.equal(options[key], undefined);
   assert.equal(options.net_device.relay_url, undefined);
 });
+test('el acceso educativo es explícito, usa fetch y no un relay externo', () => {
+  const options = buildOptions({ ...resources, webEnabled: true, webProxy: 'https://lab.computo.org/linux/api/web?url=' });
+  assert.equal(options.net_device.type, 'ne2k');
+  assert.equal(options.net_device.relay_url, 'fetch');
+  assert.equal(options.net_device.cors_proxy, 'https://lab.computo.org/linux/api/web?url=');
+  assert.equal(options.hda, undefined);
+  assert.throws(() => buildOptions({ ...resources, webEnabled: true }), /pasarela/);
+});
 test('cada arranque recibe su configuración y filesystem nuevos', () => {
   const a = buildOptions(resources), b = buildOptions(resources);
   assert.notEqual(a, b); assert.notEqual(a.filesystem, b.filesystem);

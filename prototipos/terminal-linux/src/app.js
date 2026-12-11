@@ -3,6 +3,7 @@ import { Terminal } from '../vendor/xterm/xterm.mjs';
 import { MACHINE, encodeInput } from './machine.js';
 import { replaceTerminal } from './terminal-session.js';
 import { lessons, createTutorialState, nextLesson, previousLesson, markPracticed } from './tutorial.js';
+import { mountCatalog } from './command-catalog.js';
 
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -11,6 +12,7 @@ let terminal;
 let ready = false;
 let state = createTutorialState();
 let current = 'idle';
+let webEnabled = false;
 
 const TERMINAL_OPTIONS = {
   cols: MACHINE.cols, rows: MACHINE.rows,
@@ -57,6 +59,8 @@ function setStatus(kind, message) {
   document.querySelectorAll('[data-input]').forEach(el => { el.disabled = !ready; });
   $('focus-terminal').disabled = !ready;
   $('restart').disabled = kind === 'idle';
+  $('choose-network').disabled = kind === 'idle' || kind === 'loading' || kind === 'booting';
+  $('educational-web').disabled = kind === 'loading' || kind === 'booting';
   $('boot-cover').hidden = ready;
   $('start').hidden = kind === 'loading' || kind === 'booting';
   $('download').hidden = kind !== 'loading';
@@ -68,11 +72,13 @@ function boot() {
   worker?.terminate();
   createTerminal();
   state = createTutorialState();
+  webEnabled = $('educational-web').checked;
+  $('network-status').textContent = webEnabled ? 'WEB EDUCATIVA ACTIVADA · SÓLO GET' : 'RED DESACTIVADA';
   setStatus('loading', 'DESCARGANDO MÁQUINA…');
   $('boot-title').textContent = 'Preparando la computadora.';
   $('boot-description').textContent = 'Verificamos el núcleo de Linux, la BIOS y el emulador antes del arranque.';
   $('download-progress').value = 0;
-  $('session-note').textContent = 'Los archivos del sistema se descargan desde este sitio. Linux no tiene acceso a Internet.';
+  $('session-note').textContent = webEnabled ? 'Acceso de lectura a sitios educativos mediante la pasarela HTTPS del laboratorio.' : 'Los archivos del sistema se descargan desde este sitio. Linux no tiene acceso a Internet.';
   const machineWorker = new Worker(new URL('./linux-worker.js', import.meta.url), { type: 'module', name: 'computo-linux' });
   worker = machineWorker;
   machineWorker.onmessage = ({ data }) => {
@@ -97,7 +103,7 @@ function boot() {
   machineWorker.onerror = event => {
     if (worker === machineWorker) showError(event.message || 'No se pudo iniciar el emulador.');
   };
-  machineWorker.postMessage({ type: 'boot' });
+  machineWorker.postMessage({ type: 'boot', webEnabled });
 }
 
 function showError(message) {
@@ -137,12 +143,23 @@ $('restart').onclick = () => {
   current = 'idle';
   boot();
 };
+$('choose-network').onclick = () => {
+  worker?.terminate(); worker = undefined;
+  createTerminal(); state = createTutorialState();
+  setStatus('idle', 'ELIGE EL MODO DE RED');
+  $('boot-title').textContent = 'La sesión anterior se descartó.';
+  $('boot-description').textContent = 'Elige acceso web educativo o deja la red apagada y arranca una nueva máquina.';
+  $('session-note').textContent = 'Se borraron los archivos de la sesión. El modo nuevo se aplicará al arrancar.';
+  $('network-status').textContent = 'SESIÓN DETENIDA · ELIGE UN MODO';
+};
 $('focus-terminal').onclick = () => terminal.focus();
 const auxiliary = { esc: '\x1b', tab: '\t', ctrlc: '\x03', ctrll: '\x0c' };
 document.querySelectorAll('[data-input]').forEach(button => button.onclick = () => { send(auxiliary[button.dataset.input]); terminal.focus(); });
 window.addEventListener('pagehide', () => { worker?.terminate(); worker = undefined; });
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
+    $('educational-web').checked = false;
+    $('network-status').textContent = 'RED DESACTIVADA';
     createTerminal(); state = createTutorialState(); setStatus('idle', 'SESIÓN FINALIZADA');
     $('boot-title').textContent = 'La sesión empieza de nuevo.';
     $('boot-description').textContent = 'La sesión anterior se descartó al salir. Arranca Linux para comenzar desde cero.';
@@ -152,4 +169,6 @@ fetch(new URL('../vendor/assets.json', import.meta.url)).then(response => respon
   const kernel = assets.find(asset => asset.id === 'kernel');
   if (kernel.version) $('kernel-version').textContent = kernel.version;
 }).catch(() => {});
+$('educational-web').checked = false;
 setStatus('idle', 'LISTO PARA ARRANCAR');
+mountCatalog(document);

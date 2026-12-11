@@ -1,0 +1,45 @@
+{
+  "active": {
+    "annotations": {
+      "workers/message": "Automatic deployment on upload.",
+      "workers/triggered_by": "upload"
+    },
+    "author_email": "roberto@rober.to",
+    "created_on": "2026-12-11T07:23:22.735748Z",
+    "id": "c2060bbe-04ad-4022-999c-47420324cb30",
+    "source": "api",
+    "strategy": "percentage",
+    "versions": [
+      {
+        "percentage": 100,
+        "version_id": "ec59b010-de4c-46cb-9b2a-8fd8b063d7e9"
+      }
+    ]
+  },
+  "assetBindingOnly": true,
+  "billingChanges": 0,
+  "bytes": 178177633,
+  "dnsChanges": 0,
+  "domain": [
+    {
+      "cert_id": "1c3aeb4b-606d-4b22-bd37-b15e424527c8",
+      "enabled": true,
+      "environment": "production",
+      "hostname": "lab.computo.org",
+      "id": "c1126f00499da648a6f8fe2b298c84ec9bdebfcd",
+      "previews_enabled": false,
+      "service": "computo-laboratorio",
+      "zone_id": "fc934263a911f3133d30b0f476243aa8",
+      "zone_name": "computo.org"
+    }
+  ],
+  "files": 262,
+  "scriptUploaded": true,
+  "subdomain": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "success": true,
+  "url": "https://lab.computo.org/linux/",
+  "worker": "computo-laboratorio"
+}

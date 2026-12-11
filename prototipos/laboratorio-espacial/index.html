@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#086a62">
   <title>Laboratorio espacial — computo.org</title>
-  <meta name="description" content="Aprende a operar el DSKY de Apollo 11 y explora un modelo educativo del panel Neptun de Soyuz-T.">
+  <meta name="description" content="Aprende a operar el DSKY de Apollo 11, explora el panel educativo Neptun de Soyuz-T y accede a una terminal Linux real.">
   <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="wordmark" href="./" aria-label="Laboratorio de computo.org">cómputo<span>.org</span><i>laboratorio</i></a><nav aria-label="Secciones"><button data-section="workbench" class="nav-active">Simulador</button><button data-section="architecture">Cómo funciona</button><button data-section="sources">Fuentes y fidelidad</button></nav><span class="prototype-badge"><i></i> PROTOTIPO 01</span></header>
+  <header class="topbar"><a class="wordmark" href="https://lab.computo.org/" aria-label="Laboratorio de computo.org">cómputo<span>.org</span><i>laboratorio</i></a><nav aria-label="Secciones y laboratorios"><button data-section="workbench" class="nav-active">Simulador</button><button data-section="architecture">Cómo funciona</button><button data-section="sources">Fuentes y fidelidad</button><a class="linux-access" href="https://lab.computo.org/linux/">Terminal Linux <span aria-hidden="true">↗</span></a></nav><span class="prototype-badge"><i></i> PROTOTIPO 01</span></header>
   <main id="app"></main>
-  <footer class="site-footer"><span>Una ventana al interior de la computación.</span><span>computo.org · Laboratorio independiente · No publicado</span></footer>
+  <footer class="site-footer"><span>Una ventana al interior de la computación.</span><span>computo.org · Laboratorio independiente</span></footer>
+  <script>
+    // Preserve native link activation; the DSKY also listens for document Enter.
+    document.querySelectorAll('.topbar a').forEach(link => {
+      link.addEventListener('keydown', event => {
+        if (event.key === 'Enter') event.stopPropagation();
+      });
+    });
+  </script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>

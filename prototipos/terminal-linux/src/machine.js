@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-export const MACHINE = Object.freeze({ cols: 80, rows: 24, memory: 64 * 1024 * 1024, version: '0.1.0' });
+export const MACHINE = Object.freeze({ cols: 80, rows: 24, memory: 64 * 1024 * 1024, version: '0.2.0' });
 
-export function buildOptions({ kernel, bios, vga, wasmFn }) {
+export function buildOptions({ kernel, bios, vga, wasmFn, webEnabled = false, webProxy }) {
+  if (webEnabled && !webProxy) throw new Error('El acceso educativo necesita la pasarela del laboratorio.');
   return {
     wasm_fn: wasmFn,
     memory_size: MACHINE.memory,
@@ -16,8 +17,8 @@ export function buildOptions({ kernel, bios, vga, wasmFn }) {
     disable_mouse: true,
     disable_speaker: true,
     // v86's device factory creates only "ne2k" or "virtio" network devices.
-    // "none" takes neither branch. There is no relay, fetch network or modem.
-    net_device: { type: 'none' },
+    // "none" takes neither branch. The opt-in backend is HTTP-only, not a relay.
+    net_device: webEnabled ? { type: 'ne2k', relay_url: 'fetch', cors_proxy: webProxy } : { type: 'none' },
   };
 }
 

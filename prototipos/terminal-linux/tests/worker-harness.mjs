@@ -4,10 +4,13 @@ import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createHash, webcrypto } from 'node:crypto';
+import { handleGateway } from '../cloudflare/gateway.js';
 globalThis.self = globalThis;
 Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true });
 globalThis.addEventListener = () => {};
 globalThis.postMessage = value => parentPort.postMessage(value);
+globalThis.location = { origin: 'https://lab.computo.org' };
+const networkFetch = globalThis.fetch;
 const root = new URL('../', import.meta.url);
 const entries = [
   { id: 'wasm', path: 'vendor/v86/v86.wasm', label: 'Emulador WASM' },
@@ -23,8 +26,11 @@ for (const entry of entries) {
   entry.sha256 = createHash('sha256').update(bytes).digest('hex');
   contents.set(url, bytes);
 }
-globalThis.fetch = async url => {
+globalThis.fetch = async (url, options) => {
   const key = String(url);
+  if (workerData.webEnabled && key.startsWith('https://lab.computo.org/linux/api/web?')) {
+    return workerData.localGateway ? handleGateway(new Request(url, options), { fetcher: networkFetch }) : networkFetch(url, options);
+  }
   if (key.endsWith('/vendor/assets.json')) return new Response(JSON.stringify(entries));
   const bytes = contents.get(key);
   return bytes ? new Response(bytes) : new Response('Unknown fixture path', { status: 404 });

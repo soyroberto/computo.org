@@ -1,8 +1,8 @@
 {
   "image": "linux-6.8.12-i486-bzImage.bin",
-  "bytes": 1229312,
-  "mib": 1.172,
-  "sha256": "5ddc3454992346e86e43de672a6ffb6f50fcc5cd7afa7d1909f03d29e7bafb60",
+  "bytes": 2105856,
+  "mib": 2.008,
+  "sha256": "517161781d90c9929e592ab7da0479cdd063b42349590b1be71923148306dbc8",
   "linux": "6.8.12",
   "busybox": "1.36.1",
   "musl": "1.2.5",
@@ -13,7 +13,7 @@
   "console": "ttyS0,115200",
   "prompt": "# ",
   "initial_cwd": "/root",
-  "network": false,
+  "network": true,
   "persistence": false,
   "external_disks": false,
   "external_initramfs": false,
@@ -42,8 +42,44 @@
   ],
   "linux_source_parts": 7,
   "linux_source_parts_combined_sha256": "19b31956d229b5b9ca5671fa1c74320179682a3d8d00fc86794114b21da86039",
-  "config_linux_sha256": "1432215164490daab43dc4f77b341ea197ac60726f396dfad64fb7e58096f917",
-  "config_busybox_sha256": "270f8fdad74c76176e553f17f643e9ff271585fcfaf67ce28e9e8cc3a50b0969",
+  "config_linux_sha256": "1783e778791261f0e266478d5548df694af2a72f5f68d256bf836b2deca7ec5d",
+  "config_busybox_sha256": "ea9a35da0f912fff11ead305f08fa46d2ad91ca3cd92c379e86477106e87ee5c",
   "sources_original_unmodified": true,
-  "unknown_buildroot_image_reused": false
+  "unknown_buildroot_image_reused": false,
+  "applet_count": 208,
+  "command_count": 210,
+  "applet_catalog": "applets.txt",
+  "command_catalog": "commands.json",
+  "extra_commands": [
+    "banner"
+  ],
+  "banner_implementation": "Original MIT-licensed /usr/bin/banner + /etc/banner.awk; not an upstream BusyBox applet",
+  "source_date_epoch": 1716508800,
+  "network_optional": true,
+  "ipv4": true,
+  "ipv6": false,
+  "network_driver": "NE2K PCI + 8390, built in",
+  "network_adapter": "v86 fetch educational allowlist gateway, supplied by browser integration",
+  "offline_mode": "No NIC attached; no eth0; full local command set available",
+  "network_static_address": "192.168.86.100/24",
+  "network_gateway": "192.168.86.1",
+  "network_dns": "192.168.86.1",
+  "network_clients": [
+    "ifconfig",
+    "route",
+    "wget",
+    "nslookup"
+  ],
+  "guest_web_protocol": "HTTP; educational browser gateway translates to external HTTPS",
+  "web_gateway_verified": false,
+  "not_included": [
+    "Network servers, NAT or external relay",
+    "Block devices, disks and persistence",
+    "USB/audio/graphics hardware",
+    "Kernel module utilities",
+    "Login/password/user-management suite",
+    "System V IPC and inotify utilities",
+    "Compilers, Python, Bash, GNU coreutils, package installation"
+  ],
+  "qemu_ne2k_driver_verified": true
 }

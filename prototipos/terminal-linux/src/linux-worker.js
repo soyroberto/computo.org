@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import { V86 } from '../vendor/v86/libv86.mjs';
 import { buildOptions, hasShellPrompt, verifyBytes, encodeInput, progressPercent } from './machine.js';
+import { makeEducationalFetch } from './educational-network.js';
 
 let emulator;
 let pending = [];
@@ -49,7 +50,7 @@ async function loadAsset(asset, index, loaded, total) {
   return bytes.buffer;
 }
 
-async function boot() {
+async function boot(webEnabled = false) {
   if (emulator) return;
   postMessage({ type: 'loading' });
   const response = await fetch(new URL('../vendor/assets.json', import.meta.url), { cache: 'no-cache' });
@@ -61,6 +62,7 @@ async function boot() {
   const byName = Object.fromEntries(assets.map((asset, i) => [asset.id, resources[i]]));
   postMessage({ type: 'booting' });
   emulator = new V86(buildOptions({
+    webEnabled, webProxy: webEnabled ? new URL('/linux/api/web?url=', self.location.origin).href : undefined,
     kernel: byName.kernel, bios: byName.bios, vga: byName.vga,
     wasmFn: async imports => {
       const { instance } = await WebAssembly.instantiate(byName.wasm, imports);
@@ -69,7 +71,12 @@ async function boot() {
   }));
   emulator.add_listener('emulator-ready', () => {
     const devices = emulator.v86.cpu.devices;
-    if (devices.ne2k || devices.virtio_net || emulator.network_adapter) fail(new Error('La configuración no cumple el aislamiento de red.'));
+    if (!webEnabled && (devices.net || devices.ne2k || devices.virtio_net || emulator.network_adapter)) fail(new Error('La configuración no cumple el aislamiento de red.'));
+    if (webEnabled) {
+      if (!devices.net || !emulator.network_adapter) return fail(new Error('No se pudo crear el adaptador web educativo.'));
+      const proxy = new URL('/linux/api/web?url=', self.location.origin).href;
+      emulator.network_adapter.fetch = makeEducationalFetch(proxy);
+    }
   });
   emulator.add_listener('serial0-output-byte', byte => {
     pending.push(byte);
@@ -83,13 +90,13 @@ async function boot() {
       ready = true;
       clearTimeout(loadTimer);
       flush();
-      postMessage({ type: 'ready' });
+      postMessage({ type: 'ready', webEnabled });
     }
   });
   loadTimer = setTimeout(() => fail(new Error('Linux no alcanzó la consola en 90 segundos. Reinicia y prueba en un navegador de escritorio.')), 90_000);
 }
 
 self.onmessage = event => {
-  if (event.data.type === 'boot') boot().catch(fail);
+  if (event.data.type === 'boot') boot(event.data.webEnabled === true).catch(fail);
   if (event.data.type === 'input' && ready && !failed) emulator.serial_send_bytes(0, event.data.bytes);
 };

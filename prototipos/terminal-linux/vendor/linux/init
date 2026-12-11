@@ -1,5 +1,5 @@
 #!/bin/sh
-# Init de PID 1. Todo el sistema de archivos es RAM; no se abre ninguna red ni disco.
+# Init de PID 1. Archivos exclusivamente en RAM; red educativa opcional sin discos.
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root USER=root LOGNAME=root TERM=xterm PS1='# '
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
@@ -8,6 +8,12 @@ mkdir -p /dev/pts /dev/shm
 mount -t devpts devpts /dev/pts
 mount -t tmpfs -o mode=1777 tmpfs /tmp
 mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+if [ -d /sys/class/net/eth0 ]; then
+    ifconfig eth0 192.168.86.100 netmask 255.255.255.0 up
+    route add default gw 192.168.86.1
+    printf 'nameserver 192.168.86.1\n' > /etc/resolv.conf
+    printf 'Red web educativa disponible\n' > /dev/ttyS0
+fi
 cd /root
 # PID 1 supervisa una sesión independiente: ash recibe SIGINT y tiene job control.
 # No getty, login, servicios, almacenamiento persistente ni cliente DHCP.

@@ -1,0 +1,764 @@
+
+> computo-terminal-linux@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: el catálogo usa nombres reales, elimina duplicados y admite applets de shell
+ok 1 - el catálogo usa nombres reales, elimina duplicados y admite applets de shell
+  ---
+  duration_ms: 2.808773
+  type: 'test'
+  ...
+# Subtest: el filtrado no inventa comandos y no distingue mayúsculas
+ok 2 - el filtrado no inventa comandos y no distingue mayúsculas
+  ---
+  duration_ms: 0.704741
+  type: 'test'
+  ...
+# Subtest: las categorías conservan cada comando una sola vez, incluidos los no clasificados
+ok 3 - las categorías conservan cada comando una sola vez, incluidos los no clasificados
+  ---
+  duration_ms: 1.664036
+  type: 'test'
+  ...
+# Subtest: la ayuda se pide a la versión compacta instalada, no a una página GNU
+ok 4 - la ayuda se pide a la versión compacta instalada, no a una página GNU
+  ---
+  duration_ms: 0.224482
+  type: 'test'
+  ...
+# Subtest: el transporte sólo llama a la pasarela y omite credenciales y encabezados del invitado
+ok 5 - el transporte sólo llama a la pasarela y omite credenciales y encabezados del invitado
+  ---
+  duration_ms: 70.238652
+  type: 'test'
+  ...
+# Subtest: rechaza destinos fuera de la pasarela, URL inválida y operaciones de escritura
+ok 6 - rechaza destinos fuera de la pasarela, URL inválida y operaciones de escritura
+  ---
+  duration_ms: 0.857101
+  type: 'test'
+  ...
+# Subtest: la cuota de solicitudes es por máquina nueva, no almacenamiento persistente
+ok 7 - la cuota de solicitudes es por máquina nueva, no almacenamiento persistente
+  ---
+  duration_ms: 2.588401
+  type: 'test'
+  ...
+# Subtest: limita la concurrencia y libera el turno aunque falle la red externa
+ok 8 - limita la concurrencia y libera el turno aunque falle la red externa
+  ---
+  duration_ms: 2.957933
+  type: 'test'
+  ...
+# Subtest: mantiene el turno hasta terminar el cuerpo aunque los encabezados ya hayan llegado
+ok 9 - mantiene el turno hasta terminar el cuerpo aunque los encabezados ya hayan llegado
+  ---
+  duration_ms: 10.314394
+  type: 'test'
+  ...
+# Subtest: limita también los bytes reales recibidos en el navegador
+ok 10 - limita también los bytes reales recibidos en el navegador
+  ---
+  duration_ms: 1.047392
+  type: 'test'
+  ...
+# Subtest: allowlist exacta y límites de producción congelados
+ok 11 - allowlist exacta y límites de producción congelados
+  ---
+  duration_ms: 12.98204
+  type: 'test'
+  ...
+# Subtest: rechaza POST sin conexión externa
+ok 12 - rechaza POST sin conexión externa
+  ---
+  duration_ms: 4.563992
+  type: 'test'
+  ...
+# Subtest: rechaza PUT sin conexión externa
+ok 13 - rechaza PUT sin conexión externa
+  ---
+  duration_ms: 1.017018
+  type: 'test'
+  ...
+# Subtest: rechaza DELETE sin conexión externa
+ok 14 - rechaza DELETE sin conexión externa
+  ---
+  duration_ms: 0.817585
+  type: 'test'
+  ...
+# Subtest: rechaza PATCH sin conexión externa
+ok 15 - rechaza PATCH sin conexión externa
+  ---
+  duration_ms: 0.890824
+  type: 'test'
+  ...
+# Subtest: rechaza HEAD sin conexión externa
+ok 16 - rechaza HEAD sin conexión externa
+  ---
+  duration_ms: 0.930388
+  type: 'test'
+  ...
+# Subtest: rechaza OPTIONS sin conexión externa
+ok 17 - rechaza OPTIONS sin conexión externa
+  ---
+  duration_ms: 0.801093
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://127.0.0.1/
+ok 18 - bloquea destino no autorizado: http://127.0.0.1/
+  ---
+  duration_ms: 1.625332
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://2130706433/
+ok 19 - bloquea destino no autorizado: http://2130706433/
+  ---
+  duration_ms: 1.479266
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://0x7f000001/
+ok 20 - bloquea destino no autorizado: http://0x7f000001/
+  ---
+  duration_ms: 2.821475
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://[::1]/
+ok 21 - bloquea destino no autorizado: http://[::1]/
+  ---
+  duration_ms: 0.754628
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://169.254.169.254/
+ok 22 - bloquea destino no autorizado: http://169.254.169.254/
+  ---
+  duration_ms: 0.463127
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://localhost/
+ok 23 - bloquea destino no autorizado: http://localhost/
+  ---
+  duration_ms: 0.589156
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://evil.example/
+ok 24 - bloquea destino no autorizado: https://evil.example/
+  ---
+  duration_ms: 0.422799
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://gnu.org/
+ok 25 - bloquea destino no autorizado: https://gnu.org/
+  ---
+  duration_ms: 0.440005
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://python.org/
+ok 26 - bloquea destino no autorizado: https://python.org/
+  ---
+  duration_ms: 0.405536
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://sub.www.gnu.org/
+ok 27 - bloquea destino no autorizado: https://sub.www.gnu.org/
+  ---
+  duration_ms: 1.832297
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://www.gnu.org.evil.example/
+ok 28 - bloquea destino no autorizado: https://www.gnu.org.evil.example/
+  ---
+  duration_ms: 0.327341
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://www.gnu.org./
+ok 29 - bloquea destino no autorizado: https://www.gnu.org./
+  ---
+  duration_ms: 0.284182
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://user:password@www.gnu.org/
+ok 30 - bloquea destino no autorizado: https://user:password@www.gnu.org/
+  ---
+  duration_ms: 0.315879
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://user@www.gnu.org/
+ok 31 - bloquea destino no autorizado: https://user@www.gnu.org/
+  ---
+  duration_ms: 0.290763
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://www.gnu.org:444/
+ok 32 - bloquea destino no autorizado: https://www.gnu.org:444/
+  ---
+  duration_ms: 0.285298
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://www.gnu.org:8080/
+ok 33 - bloquea destino no autorizado: http://www.gnu.org:8080/
+  ---
+  duration_ms: 0.296728
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: http://www.gnu.org:443/
+ok 34 - bloquea destino no autorizado: http://www.gnu.org:443/
+  ---
+  duration_ms: 0.356797
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://www.gnu.org:80/
+ok 35 - bloquea destino no autorizado: https://www.gnu.org:80/
+  ---
+  duration_ms: 0.358183
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: ftp://www.gnu.org/
+ok 36 - bloquea destino no autorizado: ftp://www.gnu.org/
+  ---
+  duration_ms: 0.308388
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: ssh://www.gnu.org/
+ok 37 - bloquea destino no autorizado: ssh://www.gnu.org/
+  ---
+  duration_ms: 0.296605
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: file:///etc/passwd
+ok 38 - bloquea destino no autorizado: file:///etc/passwd
+  ---
+  duration_ms: 0.555171
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: data:text/html,hello
+ok 39 - bloquea destino no autorizado: data:text/html,hello
+  ---
+  duration_ms: 0.374381
+  type: 'test'
+  ...
+# Subtest: bloquea destino no autorizado: https://www.gnu.org@evil.example/
+ok 40 - bloquea destino no autorizado: https://www.gnu.org@evil.example/
+  ---
+  duration_ms: 0.340002
+  type: 'test'
+  ...
+# Subtest: requiere una URL absoluta única y no vacía
+ok 41 - requiere una URL absoluta única y no vacía
+  ---
+  duration_ms: 1.145074
+  type: 'test'
+  ...
+# Subtest: el marcador es obligatorio y exacto, pero no se considera autenticación
+ok 42 - el marcador es obligatorio y exacto, pero no se considera autenticación
+  ---
+  duration_ms: 1.234394
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Origin":"https://evil.example"}
+ok 43 - rechaza contexto de navegador ajeno: {"Origin":"https://evil.example"}
+  ---
+  duration_ms: 0.4147
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Origin":"null"}
+ok 44 - rechaza contexto de navegador ajeno: {"Origin":"null"}
+  ---
+  duration_ms: 0.351046
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Origin":"http://lab.computo.org"}
+ok 45 - rechaza contexto de navegador ajeno: {"Origin":"http://lab.computo.org"}
+  ---
+  duration_ms: 0.45246
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Origin":"https://lab.computo.org:444"}
+ok 46 - rechaza contexto de navegador ajeno: {"Origin":"https://lab.computo.org:444"}
+  ---
+  duration_ms: 0.372436
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Origin":"https://lab.computo.org/path"}
+ok 47 - rechaza contexto de navegador ajeno: {"Origin":"https://lab.computo.org/path"}
+  ---
+  duration_ms: 0.329803
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Referer":"https://evil.example/linux/"}
+ok 48 - rechaza contexto de navegador ajeno: {"Referer":"https://evil.example/linux/"}
+  ---
+  duration_ms: 0.352539
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Referer":"http://lab.computo.org/linux/"}
+ok 49 - rechaza contexto de navegador ajeno: {"Referer":"http://lab.computo.org/linux/"}
+  ---
+  duration_ms: 0.33402
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Referer":"not-a-url"}
+ok 50 - rechaza contexto de navegador ajeno: {"Referer":"not-a-url"}
+  ---
+  duration_ms: 0.32707
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Sec-Fetch-Site":"cross-site"}
+ok 51 - rechaza contexto de navegador ajeno: {"Sec-Fetch-Site":"cross-site"}
+  ---
+  duration_ms: 0.33731
+  type: 'test'
+  ...
+# Subtest: rechaza contexto de navegador ajeno: {"Sec-Fetch-Site":"CROSS-SITE","Origin":"https://lab.computo.org"}
+ok 52 - rechaza contexto de navegador ajeno: {"Sec-Fetch-Site":"CROSS-SITE","Origin":"https://lab.computo.org"}
+  ---
+  duration_ms: 0.340814
+  type: 'test'
+  ...
+# Subtest: fuerza HTTPS, conserva sólo la ruta y elimina TODOS los headers del visitante
+ok 53 - fuerza HTTPS, conserva sólo la ruta y elimina TODOS los headers del visitante
+  ---
+  duration_ms: 64.56989
+  type: 'test'
+  ...
+# Subtest: los cuatro hosts exactos funcionan sin Origin/Referer (curl con marcador)
+ok 54 - los cuatro hosts exactos funcionan sin Origin/Referer (curl con marcador)
+  ---
+  duration_ms: 19.445603
+  type: 'test'
+  ...
+# Subtest: HTTPS:443 y hostname normalizado apuntan al host exacto permitido
+ok 55 - HTTPS:443 y hostname normalizado apuntan al host exacto permitido
+  ---
+  duration_ms: 4.134038
+  type: 'test'
+  ...
+# Subtest: 404 externo conserva estado y bytes, pero nunca HTML ejecutable
+ok 56 - 404 externo conserva estado y bytes, pero nunca HTML ejecutable
+  ---
+  duration_ms: 4.678657
+  type: 'test'
+  ...
+# Subtest: 204 externo conserva estado sin construir un cuerpo prohibido
+ok 57 - 204 externo conserva estado sin construir un cuerpo prohibido
+  ---
+  duration_ms: 2.922701
+  type: 'test'
+  ...
+# Subtest: redirección 301 a otro host permitido se revalida y fuerza HTTPS
+ok 58 - redirección 301 a otro host permitido se revalida y fuerza HTTPS
+  ---
+  duration_ms: 10.596608
+  type: 'test'
+  ...
+# Subtest: redirección 302 a otro host permitido se revalida y fuerza HTTPS
+ok 59 - redirección 302 a otro host permitido se revalida y fuerza HTTPS
+  ---
+  duration_ms: 4.989736
+  type: 'test'
+  ...
+# Subtest: redirección 303 a otro host permitido se revalida y fuerza HTTPS
+ok 60 - redirección 303 a otro host permitido se revalida y fuerza HTTPS
+  ---
+  duration_ms: 4.887206
+  type: 'test'
+  ...
+# Subtest: redirección 307 a otro host permitido se revalida y fuerza HTTPS
+ok 61 - redirección 307 a otro host permitido se revalida y fuerza HTTPS
+  ---
+  duration_ms: 4.303538
+  type: 'test'
+  ...
+# Subtest: redirección 308 a otro host permitido se revalida y fuerza HTTPS
+ok 62 - redirección 308 a otro host permitido se revalida y fuerza HTTPS
+  ---
+  duration_ms: 4.052513
+  type: 'test'
+  ...
+# Subtest: redirecciones relativas y protocol-relative permitidas
+ok 63 - redirecciones relativas y protocol-relative permitidas
+  ---
+  duration_ms: 10.774944
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: https://evil.example/
+ok 64 - redirección bloqueada antes de conectar: https://evil.example/
+  ---
+  duration_ms: 2.49877
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: //127.0.0.1/private
+ok 65 - redirección bloqueada antes de conectar: //127.0.0.1/private
+  ---
+  duration_ms: 2.192622
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: http://localhost/
+ok 66 - redirección bloqueada antes de conectar: http://localhost/
+  ---
+  duration_ms: 1.852006
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: https://user:secret@www.gnu.org/
+ok 67 - redirección bloqueada antes de conectar: https://user:secret@www.gnu.org/
+  ---
+  duration_ms: 1.954134
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: https://www.gnu.org:444/
+ok 68 - redirección bloqueada antes de conectar: https://www.gnu.org:444/
+  ---
+  duration_ms: 2.077038
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: http://docs.python.org:443/
+ok 69 - redirección bloqueada antes de conectar: http://docs.python.org:443/
+  ---
+  duration_ms: 2.073551
+  type: 'test'
+  ...
+# Subtest: redirección bloqueada antes de conectar: ssh://busybox.net/
+ok 70 - redirección bloqueada antes de conectar: ssh://busybox.net/
+  ---
+  duration_ms: 2.048049
+  type: 'test'
+  ...
+# Subtest: cancela el cuerpo anterior incluso si la redirección está prohibida
+ok 71 - cancela el cuerpo anterior incluso si la redirección está prohibida
+  ---
+  duration_ms: 2.070071
+  type: 'test'
+  ...
+# Subtest: permite exactamente tres redirecciones; limita bucles a cuatro fetches
+ok 72 - permite exactamente tres redirecciones; limita bucles a cuatro fetches
+  ---
+  duration_ms: 11.515895
+  type: 'test'
+  ...
+# Subtest: redirección sin Location devuelve 502, sin relay de encabezados
+ok 73 - redirección sin Location devuelve 502, sin relay de encabezados
+  ---
+  duration_ms: 0.762677
+  type: 'test'
+  ...
+# Subtest: acepta exactamente 1 MiB sin Content-Length y conserva los bytes
+ok 74 - acepta exactamente 1 MiB sin Content-Length y conserva los bytes
+  ---
+  duration_ms: 23.968422
+  type: 'test'
+  ...
+# Subtest: devuelve 413 por exceso de bytes: /chunked-over-limit
+ok 75 - devuelve 413 por exceso de bytes: /chunked-over-limit
+  ---
+  duration_ms: 7.04014
+  type: 'test'
+  ...
+# Subtest: devuelve 413 por exceso de bytes: /declared-over-limit
+ok 76 - devuelve 413 por exceso de bytes: /declared-over-limit
+  ---
+  duration_ms: 9.107627
+  type: 'test'
+  ...
+# Subtest: no confía en Content-Length falso y cancela al superar el límite real
+ok 77 - no confía en Content-Length falso y cancela al superar el límite real
+  ---
+  duration_ms: 1.47916
+  type: 'test'
+  ...
+# Subtest: Content-Length excesivo cancela sin esperar un cuerpo que nunca termina
+ok 78 - Content-Length excesivo cancela sin esperar un cuerpo que nunca termina
+  ---
+  duration_ms: 0.739917
+  type: 'test'
+  ...
+# Subtest: plazo total incluye /slow-headers: 504 y abort del fetch externo
+ok 79 - plazo total incluye /slow-headers: 504 y abort del fetch externo
+  ---
+  duration_ms: 32.723231
+  type: 'test'
+  ...
+# Subtest: plazo total incluye /slow-body: 504 y abort del fetch externo
+ok 80 - plazo total incluye /slow-body: 504 y abort del fetch externo
+  ---
+  duration_ms: 31.220038
+  type: 'test'
+  ...
+# Subtest: redirecciones comparten un único plazo, sin reiniciarlo en cada salto
+ok 81 - redirecciones comparten un único plazo, sin reiniciarlo en cada salto
+  ---
+  duration_ms: 51.796085
+  type: 'test'
+  ...
+# Subtest: el plazo también termina un fetcher que ignora AbortSignal
+ok 82 - el plazo también termina un fetcher que ignora AbortSignal
+  ---
+  duration_ms: 21.597929
+  type: 'test'
+  ...
+# Subtest: el plazo cancela un ReadableStream sin bytes ni final
+ok 83 - el plazo cancela un ReadableStream sin bytes ni final
+  ---
+  duration_ms: 20.71445
+  type: 'test'
+  ...
+# Subtest: errores de red y lectura devuelven 502 sin datos internos ni stack
+ok 84 - errores de red y lectura devuelven 502 sin datos internos ni stack
+  ---
+  duration_ms: 2.098002
+  type: 'test'
+  ...
+# Subtest: Worker sirve raíz mediante ASSETS sin interceptar ni alterar el recurso
+ok 85 - Worker sirve raíz mediante ASSETS sin interceptar ni alterar el recurso
+  ---
+  duration_ms: 0.548599
+  type: 'test'
+  ...
+# Subtest: Worker devuelve 404 si no existe ASSETS
+ok 86 - Worker devuelve 404 si no existe ASSETS
+  ---
+  duration_ms: 0.254102
+  type: 'test'
+  ...
+# Subtest: Worker no deja que rutas API desconocidas usen fallback de SPA/ASSETS
+ok 87 - Worker no deja que rutas API desconocidas usen fallback de SPA/ASSETS
+  ---
+  duration_ms: 0.499336
+  type: 'test'
+  ...
+# Subtest: Worker atiende la pasarela antes de ASSETS
+ok 88 - Worker atiende la pasarela antes de ASSETS
+  ---
+  duration_ms: 0.395024
+  type: 'test'
+  ...
+# Subtest: la CPU corre en un Web Worker distinto de la interfaz
+ok 89 - la CPU corre en un Web Worker distinto de la interfaz
+  ---
+  duration_ms: 1.453519
+  type: 'test'
+  ...
+# Subtest: la pantalla recibe los bytes reales y el teclado vuelve al puerto serie
+ok 90 - la pantalla recibe los bytes reales y el teclado vuelve al puerto serie
+  ---
+  duration_ms: 0.283773
+  type: 'test'
+  ...
+# Subtest: la descarga se verifica antes de crear la CPU
+ok 91 - la descarga se verifica antes de crear la CPU
+  ---
+  duration_ms: 0.277798
+  type: 'test'
+  ...
+# Subtest: los fuentes propios no guardan estado, ni crean un relay remoto general
+ok 92 - los fuentes propios no guardan estado, ni crean un relay remoto general
+  ---
+  duration_ms: 0.797409
+  type: 'test'
+  ...
+# Subtest: reiniciar y salir destruyen la máquina anterior
+ok 93 - reiniciar y salir destruyen la máquina anterior
+  ---
+  duration_ms: 0.530039
+  type: 'test'
+  ...
+# Subtest: la página tiene arranque explícito, red educativa optativa y ausencia de persistencia
+ok 94 - la página tiene arranque explícito, red educativa optativa y ausencia de persistencia
+  ---
+  duration_ms: 0.392817
+  type: 'test'
+  ...
+# Subtest: el tutorial ejecuta comandos en Linux y etiqueta su progreso como manual
+ok 95 - el tutorial ejecuta comandos en Linux y etiqueta su progreso como manual
+  ---
+  duration_ms: 0.368169
+  type: 'test'
+  ...
+# Subtest: el enlace de retorno apunta al laboratorio existente, no al portal principal
+ok 96 - el enlace de retorno apunta al laboratorio existente, no al portal principal
+  ---
+  duration_ms: 0.202148
+  type: 'test'
+  ...
+# Subtest: el instrumento conserva 80 columnas y 24 filas
+ok 97 - el instrumento conserva 80 columnas y 24 filas
+  ---
+  duration_ms: 2.102629
+  type: 'test'
+  ...
+# Subtest: el kernel, BIOS y WASM son los bytes reales entregados
+ok 98 - el kernel, BIOS y WASM son los bytes reales entregados
+  ---
+  duration_ms: 0.55179
+  type: 'test'
+  ...
+# Subtest: la entrada usa la consola serie, no el teclado global
+ok 99 - la entrada usa la consola serie, no el teclado global
+  ---
+  duration_ms: 0.321375
+  type: 'test'
+  ...
+# Subtest: no se configura red, proxy, modem ni disco persistente
+ok 100 - no se configura red, proxy, modem ni disco persistente
+  ---
+  duration_ms: 0.243715
+  type: 'test'
+  ...
+# Subtest: el acceso educativo es explícito, usa fetch y no un relay externo
+ok 101 - el acceso educativo es explícito, usa fetch y no un relay externo
+  ---
+  duration_ms: 0.828046
+  type: 'test'
+  ...
+# Subtest: cada arranque recibe su configuración y filesystem nuevos
+ok 102 - cada arranque recibe su configuración y filesystem nuevos
+  ---
+  duration_ms: 0.269446
+  type: 'test'
+  ...
+# Subtest: detecta los prompts de root, shell y Buildroot
+ok 103 - detecta los prompts de root, shell y Buildroot
+  ---
+  duration_ms: 0.615798
+  type: 'test'
+  ...
+# Subtest: no confunde mensajes del kernel o una línea incompleta con prompt
+ok 104 - no confunde mensajes del kernel o una línea incompleta con prompt
+  ---
+  duration_ms: 0.240662
+  type: 'test'
+  ...
+# Subtest: el prompt admite secuencias de color sin depender de ellas
+ok 105 - el prompt admite secuencias de color sin depender de ellas
+  ---
+  duration_ms: 0.823936
+  type: 'test'
+  ...
+# Subtest: teclas y UTF-8 se transmiten como bytes
+ok 106 - teclas y UTF-8 se transmiten como bytes
+  ---
+  duration_ms: 2.478823
+  type: 'test'
+  ...
+# Subtest: la verificación SHA comprueba datos descargados
+ok 107 - la verificación SHA comprueba datos descargados
+  ---
+  duration_ms: 17.172784
+  type: 'test'
+  ...
+# Subtest: rechaza bytes distintos aunque el tamaño sea igual
+ok 108 - rechaza bytes distintos aunque el tamaño sea igual
+  ---
+  duration_ms: 3.645042
+  type: 'test'
+  ...
+# Subtest: el progreso no sale del intervalo 0 a 100
+ok 109 - el progreso no sale del intervalo 0 a 100
+  ---
+  duration_ms: 0.297672
+  type: 'test'
+  ...
+# Subtest: una salida pendiente de la sesión anterior no aparece en la nueva
+ok 110 - una salida pendiente de la sesión anterior no aparece en la nueva
+  ---
+  duration_ms: 17.235413
+  type: 'test'
+  ...
+# Subtest: el decodificador UTF-8 incompleto tampoco cruza sesiones
+ok 111 - el decodificador UTF-8 incompleto tampoco cruza sesiones
+  ---
+  duration_ms: 7.510487
+  type: 'test'
+  ...
+# Subtest: cada terminal nueva comienza con geometría 80×24 y buffer vacío
+ok 112 - cada terminal nueva comienza con geometría 80×24 y buffer vacío
+  ---
+  duration_ms: 1.844178
+  type: 'test'
+  ...
+# Subtest: hay siete lecciones con los campos requeridos
+ok 113 - hay siete lecciones con los campos requeridos
+  ---
+  duration_ms: 1.58361
+  type: 'test'
+  ...
+# Subtest: el estado inicial comienza en la primera lección sin marcas
+ok 114 - el estado inicial comienza en la primera lección sin marcas
+  ---
+  duration_ms: 2.791592
+  type: 'test'
+  ...
+# Subtest: avanzar crea un nuevo estado sin mutar el original
+ok 115 - avanzar crea un nuevo estado sin mutar el original
+  ---
+  duration_ms: 0.344162
+  type: 'test'
+  ...
+# Subtest: avanzar se detiene en la última lección
+ok 116 - avanzar se detiene en la última lección
+  ---
+  duration_ms: 0.216638
+  type: 'test'
+  ...
+# Subtest: retroceder desde la primera lección no baja de cero
+ok 117 - retroceder desde la primera lección no baja de cero
+  ---
+  duration_ms: 0.231021
+  type: 'test'
+  ...
+# Subtest: retroceder desde otra lección crea un nuevo estado
+ok 118 - retroceder desde otra lección crea un nuevo estado
+  ---
+  duration_ms: 0.212421
+  type: 'test'
+  ...
+# Subtest: marcar practicado añade el id de la lección actual sin modificar el original
+ok 119 - marcar practicado añade el id de la lección actual sin modificar el original
+  ---
+  duration_ms: 0.258902
+  type: 'test'
+  ...
+# Subtest: marcar la misma lección más de una vez no duplica el id
+ok 120 - marcar la misma lección más de una vez no duplica el id
+  ---
+  duration_ms: 0.200606
+  type: 'test'
+  ...
+# Subtest: marcar una lección distinta conserva las marcas previas
+ok 121 - marcar una lección distinta conserva las marcas previas
+  ---
+  duration_ms: 0.972915
+  type: 'test'
+  ...
+# Subtest: los comandos no requieren red ni instalación de paquetes
+ok 122 - los comandos no requieren red ni instalación de paquetes
+  ---
+  duration_ms: 1.183105
+  type: 'test'
+  ...
+# Subtest: las lecciones de escritura usan el mismo directorio temporal
+ok 123 - las lecciones de escritura usan el mismo directorio temporal
+  ---
+  duration_ms: 0.407496
+  type: 'test'
+  ...
+# Subtest: ps es la única lección de procesos y explica Ctrl+C sin iniciar bucles
+ok 124 - ps es la única lección de procesos y explica Ctrl+C sin iniciar bucles
+  ---
+  duration_ms: 0.310758
+  type: 'test'
+  ...
+# Subtest: el estado del tutorial es independiente del DOM y almacenamiento del navegador
+ok 125 - el estado del tutorial es independiente del DOM y almacenamiento del navegador
+  ---
+  duration_ms: 0.231087
+  type: 'test'
+  ...
+1..125
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 603.207104

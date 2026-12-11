@@ -1,0 +1,38 @@
+{
+  "url": "https://lab.computo.org/linux/",
+  "verifiedAt": "2026-12-11T07:27:24Z",
+  "rootLinkNativeEnter": true,
+  "defaultNetworkOff": true,
+  "catalog": {
+    "installedNames": 210,
+    "search": "banner",
+    "count": "1 de 210 comandos",
+    "help": "Escribe en Linux: banner --help"
+  },
+  "offline": {
+    "state": "ready",
+    "network": "RED DESACTIVADA",
+    "rows": 24,
+    "screenHeight": 456,
+    "containerHeight": 456,
+    "busyboxAppletCount": 208,
+    "bannerCOMPUTO": "Real seven-row ASCII output observed via xterm paste",
+    "marker": "OFF_OK"
+  },
+  "educational": {
+    "selectionExplicit": true,
+    "state": "ready",
+    "network": "WEB EDUCATIVA ACTIVADA · SÓLO GET",
+    "oldFileDiscarded": "RESET_OK",
+    "command": "wget -qO /tmp/gnu.html http://www.gnu.org/ && head -2 /tmp/gnu.html",
+    "documentFirstLine": "<!DOCTYPE html>",
+    "completionMarker": "WEB_REAL",
+    "gateway": "Cloudflare production",
+    "outboundTransport": "HTTPS"
+  },
+  "consoleEvidence": [
+    "/home/ubuntu/console_outputs/exec_result_2026-12-11_07-26-38_100.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-12-11_07-27-04_915.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-12-11_07-27-21_578.txt"
+  ]
+}
