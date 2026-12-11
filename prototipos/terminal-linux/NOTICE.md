@@ -1,10 +1,12 @@
-# Licencias y procedencia · Terminal Linux 0.2.0
+# Licencias y procedencia · Terminal Linux 0.3.0
 
 Cada componente conserva su licencia. La integración no convierte el kernel, BusyBox, BIOS, v86 o xterm en software de otra licencia. Las fuentes correspondientes se ofrecen desde el mismo sitio en `vendor/sources/index.html`; sólo se descargan si el visitante las solicita, no durante el arranque.
 
 ## Integración propia
 
 HTML, CSS, módulos propios de JavaScript, pasarela educativa de Cloudflare, pruebas y scripts de ensamblado son GPL-2.0-or-later. El texto completo está en `LICENSE`. El init y los scripts de construcción de la imagen mínima son código original de este laboratorio y se distribuyen bajo esa misma licencia; los archivos fuente incluidos corresponden a la imagen construida para esta entrega.
+
+El visor y las utilidades originales `verimagen` y `grafica` se distribuyen bajo GPL-2.0-or-later. Sus fuentes completas están en `src/graphics.js`; se instalan en la RAM del invitado durante el arranque, sin modificar el binario del kernel ni BusyBox. `src/graphics-examples.js` conserva los ejemplos propios. No se incorpora una biblioteca externa de gráficos ni material de terceros al visor.
 
 ## Linux mínimo propio
 
@@ -19,7 +21,7 @@ El hash original se encuentra en `vendor/linux/SHA256SUMS.sources` y se contrast
 
 La shell y las utilidades son **BusyBox 1.36.1**, GPLv2. Su fuente oficial sin parches está en `vendor/sources/busybox-1.36.1.tar.bz2` y procede de https://busybox.net/downloads/busybox-1.36.1.tar.bz2 . Se incluye la configuración efectiva `config-busybox.txt`, los textos de licencia y el script de compilación e instalación. Las rutinas incorporadas conservan los avisos que contiene el árbol fuente de BusyBox.
 
-BusyBox 1.36.1 no incluye `banner`. Esta imagen añade una utilidad independiente original en shell y awk, con su propio alfabeto bitmap de 5×7 y licencia MIT. Las fuentes `vendor/linux/banner` y `vendor/linux/banner.awk` y su licencia acompañan el binario de Linux; no se ha parcheado BusyBox. El catálogo contiene 208 applets de BusyBox, el ejecutable `busybox` y `banner`: 210 nombres, sin sumar los builtins adicionales de la shell.
+BusyBox 1.36.1 no incluye `banner`. Esta imagen añade una utilidad independiente original en shell y awk, con su propio alfabeto bitmap de 5×7 y licencia MIT. Las fuentes `vendor/linux/banner` y `vendor/linux/banner.awk` y su licencia acompañan el binario de Linux; no se ha parcheado BusyBox. El catálogo contiene 208 applets de BusyBox, el ejecutable `busybox`, `banner` y las utilidades gráficas instaladas al arrancar: 212 nombres, sin sumar los builtins adicionales de la shell.
 
 La biblioteca C es **musl 1.2.5**, enlazada estáticamente. Fuente oficial sin parches: https://musl.libc.org/releases/musl-1.2.5.tar.gz ; copia en `vendor/sources/musl-1.2.5.tar.gz`. Su licencia es MIT, con las atribuciones completas de `COPYRIGHT` conservadas en `vendor/linux/licenses/`. Se conserva además el aviso de las rutinas de runtime GCC y su excepción de biblioteca, y las versiones del toolchain utilizado.
 

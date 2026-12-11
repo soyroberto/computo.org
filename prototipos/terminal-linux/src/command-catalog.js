@@ -6,6 +6,7 @@ const categories = [
   ['Procesos y sistema', 'df dmesg free fuser hostname id iostat kill killall killall5 logname lsof nice nproc pidof pmap printenv ps pstree renice setsid sleep sync time timeout top tty uptime users watch who whoami'],
   ['Shell y herramientas', '[ [[ ash bash bc beep cal clear date dc echo env expr factor false getopt hd help hush microcom reset script scriptreplay seq sh shuf stty test true ts unshare usleep which yes'],
   ['Jugar con caracteres', 'banner'],
+  ['Imágenes y gráficos', 'grafica verimagen'],
 ];
 const byCommand = new Map(categories.flatMap(([label, names]) => names.split(' ').map(name => [name, label])));
 
@@ -27,6 +28,7 @@ export function groupCommands(commands, query = '') {
 export function helpCommand(name) {
   if (name === 'banner') return 'banner --help';
   if (name === 'busybox') return 'busybox --help';
+  if (name === 'verimagen' || name === 'grafica') return `${name} --help`;
   return `busybox ${name} --help`;
 }
 

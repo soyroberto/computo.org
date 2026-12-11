@@ -17,7 +17,7 @@ args = parser.parse_args()
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if urlsplit(self.path).path == '/linux/api/web':
+        if urlsplit(self.path).path in ('/linux/api/web', '/linux/api/sites'):
             # Only Preview: reconstruct browser origin from its Referer. Target
             # allowlist and byte/time limits remain in the production JS module.
             ref = urlsplit(self.headers.get('Referer', ''))

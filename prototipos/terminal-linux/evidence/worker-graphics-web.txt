@@ -1,0 +1,4 @@
+PASS producción: descarga SHA + Web Worker + arranque + serie ida/vuelta
+PASS producción: utilidad gráfica image → archivo real → serie OSC 1777
+PASS producción: utilidad gráfica plot → archivo real → serie OSC 1777
+PASS producción: Linux wget → v86 fetch → Cloudflare publicado → HTTPS GNU real

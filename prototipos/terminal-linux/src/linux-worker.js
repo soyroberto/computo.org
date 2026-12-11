@@ -2,6 +2,7 @@
 import { V86 } from '../vendor/v86/libv86.mjs';
 import { buildOptions, hasShellPrompt, verifyBytes, encodeInput, progressPercent } from './machine.js';
 import { makeEducationalFetch } from './educational-network.js';
+import { startupCommands } from './linux-startup.js';
 
 let emulator;
 let pending = [];
@@ -81,11 +82,12 @@ async function boot(webEnabled = false) {
   emulator.add_listener('serial0-output-byte', byte => {
     pending.push(byte);
     if (!flushTimer) flushTimer = setTimeout(flush, 16);
+    if (ready) return;
     tail = (tail + String.fromCharCode(byte)).slice(-1500);
     if (!configured && hasShellPrompt(tail)) {
       configured = true;
       // These commands are executed by BusyBox inside Linux, not simulated by JS.
-      emulator.serial_send_bytes(0, encodeInput("export TERM=vt100; stty cols 80 rows 24; PS1='linux@computo:\\w # '; printf '\\033[2J\\033[H'; uname -sr; printf '\\nTu Linux vive en esta pestana. Escribe un comando.\\n'\n"));
+      emulator.serial_send_bytes(0, encodeInput(startupCommands()));
     } else if (configured && !ready && /(?:^|[\r\n])linux@computo:[^\r\n]{0,100}# $/.test(tail)) {
       ready = true;
       clearTimeout(loadTimer);

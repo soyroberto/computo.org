@@ -1,0 +1,20 @@
+{
+  "url": "https://lab.computo.org/linux/",
+  "defaultOff": true,
+  "catalog": "212 comandos instalados",
+  "sites": {
+    "source": "server",
+    "hosts": ["www.gnu.org", "docs.python.org", "www.kernel.org", "busybox.net"]
+  },
+  "image": {"width": 128, "height": 80, "pixel": [38, 98, 73, 255]},
+  "plot": {"width": 800, "height": 440, "label": "Gráfica de líneas, 21 puntos. Eje x: 0 a 20. Eje y: 0 a 400."},
+  "rows": 24,
+  "export": "PNG exportado por solicitud. No hay guardado automático.",
+  "clear": {"empty": true, "exportDisabled": true},
+  "reset": {"canvasEmpty": true, "disabled": true, "filesDiscarded": true},
+  "final": {"state": "idle", "off": true, "canvasEmpty": true},
+  "consoleEvidence": [
+    "/home/ubuntu/console_outputs/exec_result_2026-12-11_07-44-23_794.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-12-11_07-45-00_884.txt"
+  ]
+}

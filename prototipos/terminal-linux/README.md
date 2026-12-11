@@ -1,4 +1,4 @@
-# Terminal Linux de computo.org · 0.2.0
+# Terminal Linux de computo.org · 0.3.0
 
 Esta página incorpora un Linux mínimo real al laboratorio en https://lab.computo.org/linux/ . La apariencia se inspira en una terminal VT100 verde de 80 columnas y 24 filas; no emula la electrónica DEC ni pretende conformidad exhaustiva con todas sus secuencias. La raíz https://lab.computo.org/ muestra un acceso visible a la terminal, sin alterar los motores espaciales.
 
@@ -10,6 +10,12 @@ El catálogo bajo la pantalla enumera las herramientas de esta imagen, ofrece b�
 
 El navegador necesita WebAssembly, módulos ES y Web Workers. En teléfonos se mantienen 80×24 con desplazamiento horizontal; se recomienda un teclado físico. La CPU emulada dispone de 64 MiB; el navegador utiliza memoria adicional para WASM, pantalla y compilación JIT. El arranque es explícito, nunca automático al abrir la página.
 
+## Imágenes y gráficos sencillos
+
+El panel adjunto muestra imágenes raster y gráficas de líneas sin alterar las filas de la consola. `verimagen /tmp/imagen.png` envía un archivo real de Linux; `grafica /tmp/datos.csv` envía pares numéricos `x,y`, con cabecera opcional. Se aceptan PNG, JPEG, GIF y WebP de hasta 128 KiB, 2048 píxeles por lado y 4 millones de píxeles; la gráfica admite hasta 500 puntos. Los botones crean ejemplos reales en `/tmp` y funcionan con la red apagada. No se ejecuta HTML ni SVG, ni se abre una URL desde el visor.
+
+Las dos utilidades originales se instalan en RAM durante el arranque. El catálogo ofrece 212 nombres: los 210 anteriores más estas utilidades independientes, no applets adicionales de BusyBox. Los archivos viajan por el puerto serie mediante la extensión privada OSC 1777; xterm la interpreta y el navegador dibuja en canvas. No es hardware VT100, SIXEL, X11 ni un escritorio Linux. Borrar el visor no borra el archivo del invitado; reiniciar descarta ambos. La exportación PNG es una descarga manual, no guardado automático de la sesión. Consulta [la guía de gráficos](./GRAFICOS.md).
+
 ## Acceso web educativo opcional
 
 La casilla **Activar acceso web educativo** está desactivada al entrar y no se guarda entre visitas. Sin activarla, v86 no crea NIC ni adaptador de red. Con ella activada, Linux utiliza una tarjeta NE2000 emulada, dirección y ruta internas y el backend fetch de v86. El acceso sirve para descargar documentación real con `wget`, no para proporcionar Internet general. **Cambiar modo y reiniciar** descarta la sesión y vuelve a mostrar la elección.
@@ -19,6 +25,8 @@ Los destinos permitidos son los nombres exactos https://www.gnu.org/ , https://d
 La ruta `/linux/api/web` permite sólo GET, exige un marcador del cliente y rechaza solicitudes de otros orígenes cuando el navegador los declara. Ese marcador no es una credencial ni un mecanismo de autenticación. El destino y cada redireccionamiento se contrastan con una lista exacta; no se reenvían cookies, autorización o encabezados del invitado. Cada descarga se limita a 1 MiB y 15 segundos. El transporte del navegador admite 60 solicitudes por máquina y dos simultáneas. La respuesta se devuelve como descarga binaria con `nosniff` y CSP restrictiva para que HTML externo no se ejecute bajo el origen del laboratorio. Los sitios de origen pueden rechazar solicitudes.
 
 No se contratan servidores o servicios de pago, ni se modifican suscripciones. La pasarela usa el Worker Cloudflare existente y está sujeta a las cuotas del plan vigente. Si se agotan, el acceso educativo puede dejar de responder; no se amplía capacidad automáticamente. No se registran destinos ni contenido en código propio, pero Cloudflare y los sitios de origen procesan las solicitudes según sus políticas de servicio.
+
+`educationalHosts` en `cloudflare/gateway.js` es la única lista de autorización del servidor. El endpoint GET `/linux/api/sites` publica esos nombres y sus límites sin conectar con sitios externos; la interfaz los refleja. Sólo el administrador modifica el código y publica el mismo Worker conservando ASSETS y rutas. No se aceptan hosts elegidos por visitantes. La [guía de lista blanca](./LISTA-BLANCA.md) explica la ampliación y comprobación de redirecciones, sin cambios de DNS ni nuevos servicios.
 
 ## Sesiones efímeras
 

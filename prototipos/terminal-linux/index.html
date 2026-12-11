@@ -54,6 +54,38 @@
         <p class="guide-note">El progreso es una marca manual de práctica, no una evaluación. También se borra al reiniciar.</p>
       </aside>
     </div>
+    <section class="graphics-panel" aria-labelledby="graphics-heading">
+      <div class="graphics-heading">
+        <div><p class="eyebrow">ARCHIVOS DE LINUX · SALIDA VISUAL</p><h2 id="graphics-heading">Imágenes y datos, junto a la consola.</h2></div>
+        <p>Un visor adjunto a la terminal: recibe archivos del Linux de esta pestaña. No es una función del VT100 original ni un escritorio X11.</p>
+      </div>
+      <div class="graphics-body">
+        <div class="graphics-examples">
+          <article>
+            <h3>Ver una imagen</h3>
+            <pre><code>verimagen /tmp/imagen.png</code></pre>
+            <p>PNG, JPEG, GIF o WebP de hasta 128 KiB y 2048 píxeles por lado. El ejemplo crea un PNG dentro de Linux a partir de base64.</p>
+            <button type="button" id="graphics-run-image" disabled>Probar imagen en Linux</button>
+          </article>
+          <article>
+            <h3>Dibujar dos columnas</h3>
+            <pre><code>grafica /tmp/datos.csv</code></pre>
+            <p>CSV con columnas <code>x,y</code>, hasta 500 puntos. El ejemplo genera los datos con <code>awk</code> dentro de Linux.</p>
+            <button type="button" id="graphics-run-plot" disabled>Dibujar datos en Linux</button>
+          </article>
+          <p class="graphics-note">Las dos pruebas funcionan con la red apagada. No hace falta descargar imágenes ni subir archivos desde tu equipo.</p>
+        </div>
+        <div class="graphics-viewer">
+          <div id="graphics-output" class="graphics-output" aria-label="Visor de imágenes y gráficos de Linux"><p class="graphics-placeholder">Arranca Linux y prueba una imagen o un gráfico.</p></div>
+          <p id="graphics-status" role="status" aria-live="polite">Visor vacío · esperando a Linux.</p>
+          <div class="graphics-actions" aria-label="Controles del visor">
+            <button type="button" id="graphics-clear" disabled>Limpiar visor</button>
+            <button type="button" id="graphics-export" disabled>Exportar PNG</button>
+          </div>
+          <p class="graphics-note">Reiniciar o recargar borra el visor y los archivos de Linux. La exportación es manual: guarda una copia en tu equipo sólo cuando la eliges.</p>
+        </div>
+      </div>
+    </section>
     <section class="command-library" aria-labelledby="commands-heading">
       <div class="library-heading"><div><p class="eyebrow">MÁS HERRAMIENTAS · LA MISMA CONSOLA</p><h2 id="commands-heading">¿Qué quieres probar?</h2></div><p>BusyBox reúne muchas utilidades en un solo programa. Son versiones compactas: sus opciones pueden diferir de las de GNU o Ubuntu.</p></div>
       <div class="command-examples">
@@ -72,7 +104,17 @@
     </section>
     <section class="educational-web-info" aria-labelledby="web-heading">
       <div><p class="eyebrow">UNA VENTANA A DOCUMENTACIÓN REAL</p><h2 id="web-heading">Web educativa, si tú la eliges.</h2></div>
-      <div><p>Activa la casilla antes de arrancar para usar <code>wget</code> con estos sitios: <a href="https://www.gnu.org/">GNU</a>, <a href="https://docs.python.org/">documentación de Python</a>, <a href="https://www.kernel.org/">kernel.org</a> y <a href="https://busybox.net/">BusyBox</a>. Sin activar la casilla, Linux no tiene tarjeta de red.</p><pre><code>wget -qO- http://www.gnu.org/ | head -20</code></pre><p class="web-detail">Escribe <code>http://</code> en este adaptador de lectura: la pasarela convierte la salida a <strong>HTTPS</strong>. El tramo HTTP vive dentro del emulador; no es una conexión TLS ejecutada por Linux. No uses contraseñas ni datos personales. No ofrece SSH, Internet general, acceso a tu red local ni conexiones entrantes.</p><p class="web-detail">Límites: 1 MiB por descarga, 15 segundos, 60 solicitudes por sesión y dos simultáneas. Sólo GET; los sitios pueden rechazar una descarga. La pasarela está sujeta a las cuotas de Cloudflare: si se agotan, el modo web deja de responder, sin contratar servicios adicionales. Los archivos descargados también desaparecen al reiniciar o recargar.</p></div>
+      <div>
+        <p>Activa la casilla antes de arrancar para usar <code>wget</code> con estos sitios: <span id="educational-hosts"><a href="https://www.gnu.org/">GNU</a>, <a href="https://docs.python.org/">documentación de Python</a>, <a href="https://www.kernel.org/">kernel.org</a> y <a href="https://busybox.net/">BusyBox</a></span>. Sin activar la casilla, Linux no tiene tarjeta de red.</p>
+        <pre><code>wget -qO- http://www.gnu.org/ | head -20</code></pre>
+        <p class="web-detail">Escribe <code>http://</code> en este adaptador de lectura: la pasarela convierte la salida a <strong>HTTPS</strong>. El tramo HTTP vive dentro del emulador; no es una conexión TLS ejecutada por Linux. No uses contraseñas ni datos personales. No ofrece SSH, Internet general, acceso a tu red local ni conexiones entrantes.</p>
+        <p class="web-detail">Límites: 1 MiB por descarga, 15 segundos, 60 solicitudes por sesión y dos simultáneas. Sólo GET; los sitios pueden rechazar una descarga. La pasarela está sujeta a las cuotas de Cloudflare: si se agotan, el modo web deja de responder, sin contratar servicios adicionales. Los archivos descargados también desaparecen al reiniciar o recargar.</p>
+      </div>
+      <details class="web-administration">
+        <summary>Administración: ampliar destinos y entender el visor</summary>
+        <p>La lista blanca se modifica en el código del Worker, con nombres de host exactos. El visitante no puede añadir sitios. La página consulta <code>/linux/api/sites</code> para mostrar la lista del servidor. Consulta <a href="./LISTA-BLANCA.md">cómo ampliar la lista blanca</a> sin duplicarla en el HTML.</p>
+        <p>El visor recibe bytes de archivos de Linux por una secuencia propia <code>OSC 1777</code>, sin solicitudes web directas. Consulta <a href="./GRAFICOS.md">comandos, formatos y límites del visor</a>. Su uso no requiere activar la web educativa.</p>
+      </details>
     </section>
     <section class="how-it-works" aria-labelledby="how-heading">
       <div><p class="eyebrow">DE LAS TECLAS AL SISTEMA</p><h2 id="how-heading">La terminal no es Linux.</h2></div>

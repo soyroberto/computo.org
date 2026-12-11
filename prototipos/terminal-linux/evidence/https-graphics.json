@@ -1,0 +1,158 @@
+{
+  "hashes": [
+    {
+      "path": "/index.html",
+      "sha256": "f82f7682a2f7160054f699cf45ef6be109edbd1fd88c60197bc783c9dba6054d",
+      "status": 200
+    },
+    {
+      "path": "/linux/GRAFICOS.md",
+      "sha256": "a059116a3560c5ce1ca948a56772ffa1bc11397b5d0860ee3700a345efd2c6e5",
+      "status": 200
+    },
+    {
+      "path": "/linux/LISTA-BLANCA.md",
+      "sha256": "186cea3b5a85eb430208df274828adfb7e14f6a34d594fd2f2e212a42a1d451a",
+      "status": 200
+    },
+    {
+      "path": "/linux/NOTICE.md",
+      "sha256": "7cfc96ce8706afc291502cf53faaa0a88f24753fffdc3e62a3505dd990d9554e",
+      "status": 200
+    },
+    {
+      "path": "/linux/README.md",
+      "sha256": "83d320f9758d5882980de137027c1e4d824ce15a3b33a43f66a0e0adc48eba22",
+      "status": 200
+    },
+    {
+      "path": "/linux/cloudflare/gateway.js",
+      "sha256": "296771452f2362026583caee56902e83fce8a32fb1cdb85268eac3682b9ca882",
+      "status": 200
+    },
+    {
+      "path": "/linux/dev-gateway.mjs",
+      "sha256": "705c084449c5359dbfb92025d8dd8014ba4f96143f8b4474a5e2b96a10fea879",
+      "status": 200
+    },
+    {
+      "path": "/linux/dev-server.py",
+      "sha256": "5955ff3e78c5fe13c6c23c8baeb68e1ef330b10e8779a65728d650cd37e29997",
+      "status": 200
+    },
+    {
+      "path": "/linux/index.html",
+      "sha256": "e75bcf053fe86f5e8c32451f81a181919cd55a3803a9300079c937c6cd418f5a",
+      "status": 200
+    },
+    {
+      "path": "/linux/package.json",
+      "sha256": "44ce1ba60723ceddbaf3874282032745352b036f0e15962b55341954059843f5",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/app.js",
+      "sha256": "021dc2cd8438637865cfe6b1ad21bdd96688cc07c6d286a10e1202730a07788e",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/command-catalog.js",
+      "sha256": "ecb0ddbce74e6d919661db88a4e65905d42b0faacc9426f09bbf343306977f95",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/educational-sites.js",
+      "sha256": "44b218c20bae735af964ea6b686e2081312d3f8be411e320c1f246495e25b860",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/graphics-examples.js",
+      "sha256": "29ea575ae994077a2969b94ad3ad5322d22eb555527dd3b9997d25b6c225b5b1",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/graphics.js",
+      "sha256": "854fb43e0d39c7f1af71ad194705007eea5393bdfa922271d0ef262ee4abe3f1",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/linux-startup.js",
+      "sha256": "e46b17b11cc102119cae5e5be7bbb64d18caf33b6a1865702682caf330ba4abd",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/linux-worker.js",
+      "sha256": "9e3ae9a7d4417ddf286a14a810684d68577f7054db324620394ac0d0924279cb",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/machine.js",
+      "sha256": "466b3d3268824b599712a94fd272eb9706d19aedfde2e76ac3aa3c0e5184b686",
+      "status": 200
+    },
+    {
+      "path": "/linux/src/styles.css",
+      "sha256": "2c745c75e8162981419951198130a00747f467c40db23d1caa7c24470e3cd28f",
+      "status": 200
+    },
+    {
+      "path": "/linux/tests/educational-sites.test.js",
+      "sha256": "2f66885f08719a87e3aef213660e4f71ea00706d5164a295857da35c269bbd56",
+      "status": 200
+    },
+    {
+      "path": "/linux/tests/graphics-catalog.test.js",
+      "sha256": "49a45fb88ef9241b57e704081a6b787099dd426159b5533f75285020e8559901",
+      "status": 200
+    },
+    {
+      "path": "/linux/tests/graphics.test.js",
+      "sha256": "abbdb4d3cf756c1ff90da89d36b0fd0d0e944eb6e7f2d60c1c8a6bb8d74c2260",
+      "status": 200
+    },
+    {
+      "path": "/linux/tests/linux-startup.test.js",
+      "sha256": "1abe067e8476885a16a8c281bc4ba16fd621a0b57814c9c65ab7bd6455187530",
+      "status": 200
+    },
+    {
+      "path": "/linux/tests/linux.worker.mjs",
+      "sha256": "6fb3c7df9e85b46c16dbc8f2bda20f0ca573a57fd9ac89e8033df31e84e8285c",
+      "status": 200
+    },
+    {
+      "path": "/linux/vendor/linux/commands.json",
+      "sha256": "cd8e00b13aba68f31e0f3f7b2fd375b2130bc882c0cada6a94a70437b2df0b21",
+      "status": 200
+    },
+    {
+      "path": "/linux/vendor/linux/linux-6.8.12-i486-bzImage.bin",
+      "sha256": "517161781d90c9929e592ab7da0479cdd063b42349590b1be71923148306dbc8",
+      "status": 200
+    },
+    {
+      "path": "/src/styles.css",
+      "sha256": "02c9ef6e2cf3d71290acdd6904b433db82f661641a6ff713a7cb898654d4c435",
+      "status": 200
+    }
+  ],
+  "count": 27,
+  "sites": {
+    "hosts": [
+      "www.gnu.org",
+      "docs.python.org",
+      "www.kernel.org",
+      "busybox.net"
+    ],
+    "limits": {
+      "timeoutMs": 15000,
+      "maxResponseBytes": 1048576,
+      "maxRedirects": 3
+    }
+  },
+  "deniedDestinations": 3,
+  "postSites": 405,
+  "unknownAPI": 404,
+  "workersDev": true,
+  "unchangedSourceParts": true
+}

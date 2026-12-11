@@ -2,6 +2,7 @@
 import { Worker } from 'node:worker_threads';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { IMAGE_EXAMPLE, PLOT_EXAMPLE } from '../src/graphics-examples.js';
 const kernel = process.env.LINUX_IMAGE || fileURLToPath(new URL('../vendor/linux/bzImage', import.meta.url));
 const webEnabled = process.env.LINUX_WEB === '1';
 const localGateway = process.env.LINUX_GATEWAY_LOCAL === '1';
@@ -37,6 +38,27 @@ try {
     await new Promise(resolve => setTimeout(resolve, 30));
   }
   console.log('PASS producción: descarga SHA + Web Worker + arranque + serie ida/vuelta');
+  for (const [kind, command] of [['image', IMAGE_EXAMPLE], ['plot', PLOT_EXAMPLE]]) {
+    const before = output.length;
+    worker.postMessage({ type: 'input', bytes: new TextEncoder().encode(command + "; printf '\\nGRAPHICS_%s\\n' OK\r") });
+    const end = Date.now() + 15_000;
+    while (!output.slice(before).includes('GRAPHICS_OK')) {
+      if (Date.now() > end) throw new Error('No llegó el gráfico real: ' + output.slice(-2500));
+      await new Promise(resolve => setTimeout(resolve, 30));
+    }
+    const match = output.slice(before).match(new RegExp('\\x1b\\]1777;computo;' + kind + ';([A-Za-z0-9+/=]+)\\x07'));
+    assert.ok(match, 'Linux debe emitir el archivo por OSC 1777: ' + output.slice(before));
+    const decoded = Buffer.from(match[1], 'base64');
+    if (kind === 'image') {
+      assert.equal(decoded.subarray(1, 4).toString(), 'PNG');
+      assert.equal(decoded.readUInt32BE(16), 128);
+      assert.equal(decoded.readUInt32BE(20), 80);
+    } else {
+      assert.match(decoded.toString(), /^x,y\n0,0\n/);
+      assert.match(decoded.toString(), /20,400\n$/);
+    }
+    console.log('PASS producción: utilidad gráfica ' + kind + ' → archivo real → serie OSC 1777');
+  }
   if (webEnabled) {
     const before = output.length;
     worker.postMessage({ type: 'input', bytes: new TextEncoder().encode("wget -qO /tmp/gnu.html http://www.gnu.org/; test -s /tmp/gnu.html && printf '\\nWEB_%s\\n' REAL; grep -i -m1 '<!doctype' /tmp/gnu.html\r") });

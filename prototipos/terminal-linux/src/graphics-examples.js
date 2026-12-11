@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Samples are created by real BusyBox inside the ephemeral Linux guest.
+export const IMAGE_EXAMPLE = "printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAIAAAABQCAIAAABeYuqzAAABIklEQVR4nO3doU1EQRRAUYZeQIJCbAnUgNsCMJQBFaCpYBWOIraIbWDFCgQd/OQlJJeQc/Sb5CU3Y8bMut0/Xk28vT+N5l92r6P549fnaP7ueT+a/2v7X4+m+XUCxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgNg6fH+MDnjf3zbd3w2ICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFi6+bhfnTA+/626f5uQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEFuX82l0wPv+tun+bkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRBb/g/Y5v+Af06AmAAxAWICxASICRATICZATICYADEBYgLEBIgJEPsBvmk87vPtGFkAAAAASUVORK5CYII=' | base64 -d > /tmp/imagen.png; verimagen /tmp/imagen.png";
+export const PLOT_EXAMPLE = "awk 'BEGIN { print \"x,y\"; for (x=0;x<=20;x++) print x \",\" x*x }' > /tmp/datos.csv; grafica /tmp/datos.csv";

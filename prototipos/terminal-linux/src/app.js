@@ -4,6 +4,9 @@ import { MACHINE, encodeInput } from './machine.js';
 import { replaceTerminal } from './terminal-session.js';
 import { lessons, createTutorialState, nextLesson, previousLesson, markPracticed } from './tutorial.js';
 import { mountCatalog } from './command-catalog.js';
+import { mountGraphics } from './graphics.js';
+import { IMAGE_EXAMPLE, PLOT_EXAMPLE } from './graphics-examples.js';
+import { mountEducationalSites } from './educational-sites.js';
 
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -13,6 +16,7 @@ let ready = false;
 let state = createTutorialState();
 let current = 'idle';
 let webEnabled = false;
+const graphics = mountGraphics(document);
 
 const TERMINAL_OPTIONS = {
   cols: MACHINE.cols, rows: MACHINE.rows,
@@ -36,6 +40,7 @@ function createTerminal() {
   terminal = replaceTerminal(terminal, Terminal, TERMINAL_OPTIONS);
   $('terminal').replaceChildren();
   terminal.open($('terminal'));
+  terminal.parser.registerOscHandler(1777, data => graphics.handleOSC(data));
   terminal.onData(send);
   terminal.onBinary(data => {
     if (ready) worker.postMessage({ type: 'input', bytes: Uint8Array.from(data, c => c.charCodeAt(0) & 255) });
@@ -53,6 +58,7 @@ function send(text) {
 function setStatus(kind, message) {
   current = kind;
   ready = kind === 'ready';
+  graphics.setReady(ready);
   $('status-label').textContent = message;
   $('status-led').className = kind;
   $('terminal').dataset.state = kind;
@@ -70,6 +76,7 @@ function setStatus(kind, message) {
 function boot() {
   if (current === 'loading' || current === 'booting') return;
   worker?.terminate();
+  graphics.clear();
   createTerminal();
   state = createTutorialState();
   webEnabled = $('educational-web').checked;
@@ -145,6 +152,7 @@ $('restart').onclick = () => {
 };
 $('choose-network').onclick = () => {
   worker?.terminate(); worker = undefined;
+  graphics.clear();
   createTerminal(); state = createTutorialState();
   setStatus('idle', 'ELIGE EL MODO DE RED');
   $('boot-title').textContent = 'La sesión anterior se descartó.';
@@ -155,7 +163,14 @@ $('choose-network').onclick = () => {
 $('focus-terminal').onclick = () => terminal.focus();
 const auxiliary = { esc: '\x1b', tab: '\t', ctrlc: '\x03', ctrll: '\x0c' };
 document.querySelectorAll('[data-input]').forEach(button => button.onclick = () => { send(auxiliary[button.dataset.input]); terminal.focus(); });
-window.addEventListener('pagehide', () => { worker?.terminate(); worker = undefined; });
+function runGraphicExample(command) {
+  if (!ready) return;
+  send('\x15' + command + '\r');
+  terminal.focus();
+}
+$('graphics-run-image').onclick = () => runGraphicExample(IMAGE_EXAMPLE);
+$('graphics-run-plot').onclick = () => runGraphicExample(PLOT_EXAMPLE);
+window.addEventListener('pagehide', () => { worker?.terminate(); worker = undefined; graphics.clear(); });
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     $('educational-web').checked = false;
@@ -172,3 +187,4 @@ fetch(new URL('../vendor/assets.json', import.meta.url)).then(response => respon
 $('educational-web').checked = false;
 setStatus('idle', 'LISTO PARA ARRANCAR');
 mountCatalog(document);
+mountEducationalSites(document);

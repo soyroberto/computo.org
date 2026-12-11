@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-export const MACHINE = Object.freeze({ cols: 80, rows: 24, memory: 64 * 1024 * 1024, version: '0.2.0' });
+export const MACHINE = Object.freeze({ cols: 80, rows: 24, memory: 64 * 1024 * 1024, version: '0.3.0' });
 
 export function buildOptions({ kernel, bios, vga, wasmFn, webEnabled = false, webProxy }) {
   if (webEnabled && !webProxy) throw new Error('El acceso educativo necesita la pasarela del laboratorio.');

@@ -249,6 +249,17 @@ export default {
   async fetch(request, env = {}) {
     const pathname = new URL(request.url).pathname;
     if (pathname === "/linux/api/web") return handleGateway(request);
+    if (pathname === "/linux/api/sites") {
+      if (request.method !== "GET") return reply("Sólo se permite GET.\n", 405, { Allow: "GET" });
+      return new Response(JSON.stringify({ hosts: educationalHosts, limits }), {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "X-Content-Type-Options": "nosniff",
+          "Cache-Control": "no-store",
+          "Content-Security-Policy": "default-src 'none'; sandbox",
+        },
+      });
+    }
     // Unknown API routes must not fall through to an asset/SPA index.
     if (pathname === "/linux/api" || pathname.startsWith("/linux/api/")) {
       return reply("No encontrado.\n", 404);
