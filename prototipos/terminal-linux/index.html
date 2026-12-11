@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231c">
+  <title>Terminal Linux — laboratorio de computo.org</title>
+  <meta name="description" content="Arranca Linux real en tu navegador y aprende a usar una terminal de estilo VT100, sin red ni archivos persistentes.">
+  <link rel="stylesheet" href="./vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="../">cómputo<span>.org</span><small>laboratorio</small></a>
+    <a class="backlink" href="../">← Laboratorio espacial</a>
+    <span class="edition">EXPERIMENTO 02</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">LEER · ESCRIBIR · ENTENDER</p><h1>Linux, al otro lado<br>de una terminal.</h1></div>
+      <p class="intro-copy">Una pantalla. Un teclado. Una computadora emulada dentro de tu navegador. Los comandos y sus respuestas son reales.</p>
+    </section>
+    <div class="workbench">
+      <section class="instrument" aria-label="Terminal Linux">
+        <div class="instrument-meta"><span><i id="status-led"></i><strong id="status-label" role="status">LISTO PARA ARRANCAR</strong></span><span>80 COL × 24 FIL · SERIE</span></div>
+        <div class="chassis">
+          <div class="chassis-top"><span class="plate-name">cómputo <b>VT / LINUX</b></span><span class="machine-label">EMULACIÓN X86 · 64 MiB</span></div>
+          <div class="screen-shell">
+            <div class="screen-scroll"><div id="terminal" aria-label="Consola serie de Linux, 80 columnas por 24 filas"></div></div>
+            <div class="boot-cover" id="boot-cover">
+              <span class="cover-mark">[ LINUX REAL ]</span>
+              <h2 id="boot-title">La sesión empieza aquí.</h2>
+              <p id="boot-description">Arranca una computadora x86 emulada. Su Linux y sus archivos viven en la memoria de esta pestaña.</p>
+              <button class="boot-button" id="start">Arrancar Linux <span>↗</span></button>
+              <div class="download" id="download" hidden><progress id="download-progress" max="100" value="0"></progress><span id="download-label">Preparando archivos…</span></div>
+              <small>Sin Internet en Linux · Sin guardado entre visitas</small>
+            </div>
+          </div>
+          <div class="chassis-bottom"><span>TERMINAL DE ESTILO VT100</span><span>NO ES HARDWARE DEC ORIGINAL</span></div>
+        </div>
+        <div class="controls-bar">
+          <div class="key-controls" aria-label="Teclas auxiliares"><button data-input="esc" disabled>Esc</button><button data-input="tab" disabled>Tab</button><button data-input="ctrlc" disabled>Ctrl + C</button><button data-input="ctrll" disabled>Ctrl + L</button></div>
+          <div class="session-controls"><button id="focus-terminal" disabled>Escribir</button><button id="restart" disabled>Reiniciar Linux</button></div>
+        </div>
+        <p class="session-note" id="session-note">La descarga inicial puede tardar. El emulador corre en tu equipo, no en un servidor de comandos.</p>
+        <div class="facts"><span><b>01</b> Linux auténtico</span><span><b>02</b> Sesión aislada</span><span><b>03</b> Todo en memoria</span></div>
+      </section>
+      <aside class="tutorial" aria-labelledby="tutorial-heading">
+        <div class="tutorial-top"><p class="eyebrow">TU GUÍA DE OPERACIONES</p><h2 id="tutorial-heading">Aprende con la consola.</h2><p>No necesitas experiencia previa. Lee, prueba un comando y observa qué devuelve Linux.</p></div>
+        <nav class="lesson-dots" id="lesson-dots" aria-label="Lecciones"></nav>
+        <section id="lesson-content" aria-live="polite"></section>
+        <p class="guide-note">El progreso es una marca manual de práctica, no una evaluación. También se borra al reiniciar.</p>
+      </aside>
+    </div>
+    <section class="how-it-works" aria-labelledby="how-heading">
+      <div><p class="eyebrow">DE LAS TECLAS AL SISTEMA</p><h2 id="how-heading">La terminal no es Linux.</h2></div>
+      <div class="explanation"><p>La terminal interpreta caracteres y secuencias de control. El emulador <strong>v86</strong> ejecuta una computadora x86; dentro, el kernel de Linux y la shell de BusyBox procesan tus órdenes. Un puerto serie emulado une los dos lados.</p><div class="pipeline"><span>Tu teclado</span><i>→</i><span>Terminal</span><i>↔</i><span>Puerto serie</span><i>↔</i><span>Linux</span></div><p class="small">Es una interfaz inspirada en VT100, no una réplica de su electrónica. Esta imagen es un Linux reducido: no es Ubuntu de escritorio, no tiene red y no instala paquetes por Internet. Reiniciar o recargar elimina los archivos de práctica.</p></div>
+    </section>
+    <section class="sources"><h2>Fuentes, versión y licencias</h2><p>v86 0.5.494 · xterm.js 6.0.0 · <span id="kernel-version">Imagen Linux verificada al arrancar</span></p><div><a href="./README.md">Guía técnica</a><a href="./NOTICE.md">Licencias</a><a href="./vendor/sources/">Descargar fuentes</a><a href="https://github.com/copy/v86" target="_blank" rel="noopener">v86</a><a href="https://github.com/xtermjs/xterm.js/" target="_blank" rel="noopener">xterm.js</a></div></section>
+  </main>
+  <footer><span>computo.org · Laboratorio independiente</span><span>Sin cuentas · Sin telemetría personal · Sin persistencia</span></footer>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "kernel": "/home/ubuntu/computo/prototipos/terminal-linux/vendor/linux/bzImage",
+  "networkDevices": false,
+  "checks": [
+    {
+      "name": "kernel Linux",
+      "command": "uname -sr",
+      "output": "uname -sr; printf '\\nFIN_%s\\n' Cookat9jj\r\nLinux 6.8.12\r\n\r\nFIN_Cookat9jj"
+    },
+    {
+      "name": "arquitectura x86",
+      "command": "uname -m",
+      "output": "uname -m; printf '\\nFIN_%s\\n' C1wrwj2or\r\n# uname -m; printf '\\nFIN_%s\\n' C1wrwj2or\r\ni686\r\n\r\nFIN_C1wrwj2or"
+    },
+    {
+      "name": "directorio de trabajo",
+      "command": "pwd",
+      "output": "pwd; printf '\\nFIN_%s\\n' Ctggxequb\r\n# pwd; printf '\\nFIN_%s\\n' Ctggxequb\r\n/root\r\n\r\nFIN_Ctggxequb"
+    },
+    {
+      "name": "BusyBox real",
+      "command": "busybox | head -1",
+      "output": "busybox | head -1; printf '\\nFIN_%s\\n' C6de9i4yl\r\nBusyBox v1.36.1 (2024-05-24 00:00:00 UTC) multi-call binary.\r\n\r\nFIN_C6de9i4yl"
+    },
+    {
+      "name": "serie conserva UTF-8",
+      "command": "printf 'cómputo\\n'",
+      "output": "printf 'cómputo\\n'; printf '\\nFIN_%s\\n' Cvrr6hd7s\r\n# printf 'cómputo\\n'; printf '\\nFIN_%s\\n' Cvrr6hd7s\r\ncómputo\r\n\r\nFIN_Cvrr6hd7s"
+    },
+    {
+      "name": "crear y leer archivos",
+      "command": "mkdir -p /tmp/mi-lab; printf 'hola desde la terminal\\n' > /tmp/mi-lab/notas.txt; cat /tmp/mi-lab/notas.txt",
+      "output": "mkdir -p /tmp/mi-lab; printf 'hola desde la terminal\\n' > /tmp/mi-lab/notas.txt; cat /tmp/mi-lab/notas.txt; printf '\\nFIN_%s\\n' Cqtz5vv22\r\n# mkdir -p /tmp/mi-lab; printf 'hola desde la terminal\\n' > /tmp/mi-lab/notas.tx\r\r\nt; cat /tmp/mi-lab/notas.txt; printf '\\nFIN_%s\\n' Cqtz5vv22\r\nhola desde la terminal\r\n\r\nFIN_Cqtz5vv22"
+    },
+    {
+      "name": "búsqueda",
+      "command": "grep hola /tmp/mi-lab/notas.txt",
+      "output": "# grep hola /tmp/mi-lab/notas.txt; printf '\\nFIN_%s\\n' C9zm02m9i\r\nhola desde la terminal\r\n\r\nFIN_C9zm02m9i"
+    },
+    {
+      "name": "tubería",
+      "command": "cat /tmp/mi-lab/notas.txt | wc -l",
+      "output": "# cat /tmp/mi-lab/notas.txt | wc -l; printf '\\nFIN_%s\\n' Cqyh2tp8t\r\n1\r\n\r\nFIN_Cqyh2tp8t"
+    },
+    {
+      "name": "procesos",
+      "command": "ps",
+      "output": "# ps; printf '\\nFIN_%s\\n' C0vcktmtv\r\n  PID USER       VSZ STAT COMMAND\r\n    1 root       440 S    {init} /bin/sh /init\r\n    2 root         0 SW   [kthreadd]\r\n    3 root         0 SW   [pool_workqueue_]\r\n    4 root         0 IW<  [kworker/R-rcu_g]\r\n    5 root         0 IW<  [kworker/R-rcu_p]\r\n    6 root         0 IW<  [kworker/R-slub_]\r\n    7 root         0 IW   [kworker/0:0-rcu]\r\n    8 root         0 IW<  [kworker/0:0H-ev]\r\n    9 root         0 IW   [kworker/0:1-eve]\r\n   10 root         0 IW   [kworker/u2:0-ev]\r\n   11 root         0 IW<  [kworker/R-mm_pe]\r\n   12 root         0 SW   [ksoftirqd/0]\r\n   13 root         0 IW   [rcu_preempt]\r\n   14 root         0 SW   [kdevtmpfs]\r\n   15 root         0 SW   [oom_reaper]\r\n   16 root         0 IW<  [kworker/R-write]\r\n   17 root         0 SW   [kcompactd0]\r\n   18 root         0 SW   [kswapd0]\r\n   19 root         0 IW   [kworker/u2:1-ev]\r\n   20 root         0 IW   [kworker/u2:2]\r\n   28 root       440 S    /bin/sh\r\n   29 root         0 IW<  [kworker/0:1H]\r\n   50 root       440 R    ps\r\n\r\nFIN_C0vcktmtv"
+    },
+    {
+      "name": "geometría serie",
+      "command": "stty cols 80 rows 24; stty size",
+      "output": "stty cols 80 rows 24; stty size; printf '\\nFIN_%s\\n' Cr0ooaoss\r\n# stty cols 80 rows 24; stty size; printf '\\nFIN_%s\\n' Cr0ooaoss\r\n24 80\r\n\r\nFIN_Cr0ooaoss"
+    },
+    {
+      "name": "información proc",
+      "command": "cat /proc/version",
+      "output": "# cat /proc/version; printf '\\nFIN_%s\\n' Clke5y8b5\r\nLinux version 6.8.12 (linux-minimal@reproducible) (i686-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 PREEMPT_DYNAMIC 2024-05-24 00:00:00 UTC\r\n\r\nFIN_Clke5y8b5"
+    },
+    {
+      "name": "Ctrl+C recupera la shell",
+      "command": "printf 'INTERRUMPIDO\\n'",
+      "output": "printf 'INTERRUMPIDO\\n'; printf '\\nFIN_%s\\n' C6dvnwu6i\r\nINTERRUMPIDO\r\n\r\nFIN_C6dvnwu6i"
+    },
+    {
+      "name": "nuevo arranque elimina archivos anteriores",
+      "command": "if test -e /tmp/mi-lab/notas.txt; then printf 'PERSISTED\\n'; else printf 'RESET_OK\\n'; fi",
+      "output": "if test -e /tmp/mi-lab/notas.txt; then printf 'PERSISTED\\n'; else printf 'RESE\r\r\nT_OK\\n'; fi; printf '\\nFIN_%s\\n' Ccnr5dhty\r\nRESET_OK\r\n\r\nFIN_Ccnr5dhty"
+    }
+  ],
+  "date": "2026-12-11T06:46:12.570Z"
+}

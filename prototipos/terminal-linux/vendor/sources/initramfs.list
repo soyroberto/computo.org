@@ -1,0 +1,51 @@
+dir /bin 755 0 0
+slink /bin/ash busybox 777 0 0
+file /bin/busybox /home/ubuntu/linux-minimal-build/rootfs/bin/busybox 755 0 0
+slink /bin/cat busybox 777 0 0
+slink /bin/chmod busybox 777 0 0
+slink /bin/cttyhack busybox 777 0 0
+slink /bin/dmesg busybox 777 0 0
+slink /bin/echo busybox 777 0 0
+slink /bin/false busybox 777 0 0
+slink /bin/grep busybox 777 0 0
+slink /bin/kill busybox 777 0 0
+slink /bin/ls busybox 777 0 0
+slink /bin/mkdir busybox 777 0 0
+slink /bin/mknod busybox 777 0 0
+slink /bin/mount busybox 777 0 0
+slink /bin/ps busybox 777 0 0
+slink /bin/pwd busybox 777 0 0
+slink /bin/rm busybox 777 0 0
+slink /bin/sed busybox 777 0 0
+slink /bin/sh busybox 777 0 0
+slink /bin/sleep busybox 777 0 0
+slink /bin/stty busybox 777 0 0
+slink /bin/true busybox 777 0 0
+slink /bin/umount busybox 777 0 0
+slink /bin/uname busybox 777 0 0
+dir /dev 755 0 0
+dir /etc 755 0 0
+file /etc/group /home/ubuntu/linux-minimal-build/rootfs/etc/group 644 0 0
+file /etc/passwd /home/ubuntu/linux-minimal-build/rootfs/etc/passwd 644 0 0
+file /init /home/ubuntu/linux-minimal-build/rootfs/init 755 0 0
+dir /proc 755 0 0
+dir /root 755 0 0
+dir /sys 755 0 0
+dir /tmp 755 0 0
+dir /usr 755 0 0
+dir /usr/bin 755 0 0
+slink /usr/bin/[ ../../bin/busybox 777 0 0
+slink /usr/bin/[[ ../../bin/busybox 777 0 0
+slink /usr/bin/clear ../../bin/busybox 777 0 0
+slink /usr/bin/env ../../bin/busybox 777 0 0
+slink /usr/bin/free ../../bin/busybox 777 0 0
+slink /usr/bin/head ../../bin/busybox 777 0 0
+slink /usr/bin/printf ../../bin/busybox 777 0 0
+slink /usr/bin/setsid ../../bin/busybox 777 0 0
+slink /usr/bin/tail ../../bin/busybox 777 0 0
+slink /usr/bin/test ../../bin/busybox 777 0 0
+slink /usr/bin/uptime ../../bin/busybox 777 0 0
+slink /usr/bin/wc ../../bin/busybox 777 0 0
+nod /dev/console 600 0 0 c 5 1
+nod /dev/ttyS0 600 0 0 c 4 64
+nod /dev/null 666 0 0 c 1 3

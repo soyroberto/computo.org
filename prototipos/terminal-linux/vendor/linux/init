@@ -1,0 +1,17 @@
+#!/bin/sh
+# Init de PID 1. Todo el sistema de archivos es RAM; no se abre ninguna red ni disco.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root USER=root LOGNAME=root TERM=xterm PS1='# '
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+cd /root
+# PID 1 supervisa una sesión independiente: ash recibe SIGINT y tiene job control.
+# No getty, login, servicios, almacenamiento persistente ni cliente DHCP.
+while :; do
+    /bin/busybox setsid /bin/busybox cttyhack /bin/sh -c 'stty sane cols 80 rows 24; exec /bin/sh' </dev/ttyS0 >/dev/ttyS0 2>&1
+    sleep 1
+done

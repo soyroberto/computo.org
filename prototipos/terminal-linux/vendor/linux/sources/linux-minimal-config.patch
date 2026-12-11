@@ -1,0 +1,13 @@
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1473,8 +1473,8 @@
+ 
+ menuconfig EXPERT
+ 	bool "Configure standard kernel features (expert users)"
+-	# Unhide debug options, to make the on-by-default options visible
+-	select DEBUG_KERNEL
++	# Minimal v86 build: expert trimming does not require kernel debugging.
++	# Keep DEBUG_KERNEL independently configurable; no runtime code changes.
+ 	help
+ 	  This option allows certain base kernel options and settings
+ 	  to be disabled or tweaked. This is for specialized
