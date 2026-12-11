@@ -1,0 +1,28 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "computo.org"
+    },
+    {
+      "path": "/historia/temas/index.html",
+      "title": "temas"
+    },
+    {
+      "path": "/historia/por-anos/index.html",
+      "title": "cronologia"
+    },
+    {
+      "path": "/historia/articulos/origenes-computacion-mecanica.html",
+      "title": "mecanica"
+    },
+    {
+      "path": "/historia/articulos/era-electromecanica-valvulas.html",
+      "title": "valvulas"
+    },
+    {
+      "path": "/plantillas/articulo.html",
+      "title": "plantilla"
+    }
+  ]
+}

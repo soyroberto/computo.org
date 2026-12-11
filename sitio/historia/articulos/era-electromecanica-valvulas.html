@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contactos eléctricos, válvulas y memorias. Las distintas rutas que llevaron del tratamiento de datos a las primeras computadoras electrónicas.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>De los relés a las válvulas: la era electromecánica y las primeras computadoras electrónicas · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="../../index.html#capitulos" class="nav-section-active">Capítulos</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="../temas/index.html">Historia por temas</a></li><li aria-current="page">De los relés a las primeras computadoras de válvulas</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 02 · Evolución de las computadoras</p><h1>De los relés a las válvulas: la era electromecánica y las primeras computadoras electrónicas</h1><p class="article-deck">Contactos eléctricos, válvulas y memorias. Las distintas rutas que llevaron del tratamiento de datos a las primeras computadoras electrónicas.</p><div class="article-meta"><span>1888–1951 · tabulación, relés y electrónica</span><span>7.584 palabras · lectura completa</span><span>Manus AI · 11 dic 2026</span></div><div class="button-row"><a class="text-link" href="../../descargas/era-electromecanica-valvulas.md" download>Descargar el texto Markdown</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#1-cuando-una-perforacion-cerraba-un-circuito">1. Cuando una perforación cerraba un circuito</a></li><li><a href="#2-la-oficina-como-problema-de-calculo">2. La oficina como problema de cálculo</a></li><li><a href="#3-un-rele-mueve-contactos-una-valvula-controla-electrones">3. Un relé mueve contactos; una válvula controla electrones</a></li><li><a href="#4-digital-binario-y-electronico-son-preguntas-distintas">4. Digital, binario y electrónico son preguntas distintas</a></li><li><a href="#5-datos-e-instrucciones-el-contenido-y-la-tarea">5. Datos e instrucciones: el contenido y la tarea</a></li><li><a href="#6-la-z3-secuencias-de-calculo-mediante-reles">6. La Z3: secuencias de cálculo mediante relés</a></li><li><a href="#7-harvard-mark-i-automatizar-un-trabajo-largo">7. Harvard Mark I: automatizar un trabajo largo</a></li><li><a href="#8-el-abc-electronica-para-un-problema-especifico">8. El ABC: electrónica para un problema específico</a></li><li><a href="#9-colossus-contar-condiciones-en-mensajes-cifrados">9. Colossus: contar condiciones en mensajes cifrados</a></li><li><a href="#10-eniac-electronica-decimal-y-programacion-fisica">10. ENIAC: electrónica decimal y programación física</a></li><li><a href="#11-guardar-el-procedimiento-dentro-de-la-maquina">11. Guardar el procedimiento dentro de la máquina</a></li><li><a href="#12-manchester-baby-probar-que-la-memoria-podia-hacerlo">12. Manchester Baby: probar que la memoria podía hacerlo</a></li><li><a href="#13-edsac-de-la-prueba-al-servicio-cientifico">13. EDSAC: de la prueba al servicio científico</a></li><li><a href="#14-univac-i-volver-al-censo-con-electronica">14. UNIVAC I: volver al censo con electrónica</a></li><li><a href="#15-cronologia-que-ocurrio-en-cada-fecha">15. Cronología: qué ocurrió en cada fecha</a></li><li><a href="#16-comparar-maquinas-sin-borrar-sus-diferencias">16. Comparar máquinas sin borrar sus diferencias</a></li><li><a href="#glosario">Glosario</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#respuestas">Respuestas</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<details class="editorial-note"><summary>Ficha editorial y estado del contenido</summary><p><strong>Capítulo 2 de computo.org</strong><br/>
+<strong>Autor:</strong> Manus AI<br/>
+<strong>Fecha:</strong> 11 de diciembre de 2026<br/>
+<strong>Estado:</strong> borrador editorial original para revisión; no es una página publicada<br/>
+<strong>URL propuesta:</strong> https://computo.org/historia/articulos/era-electromecanica-valvulas</p></details>
+<p>Los engranajes podían calcular, pero automatizar un trabajo completo exigía algo más: representar los datos, decidir qué operación seguía y conservar los resultados. La electricidad permitió separar esas tareas de nuevas maneras. Primero accionó mecanismos y detectó perforaciones. Después, los circuitos electrónicos realizaron operaciones sin mover contactos mecánicos.</p>
+<p>El cambio no ocurrió de una vez. Las tarjetas de una oficina censal, los relés de un calculador y las válvulas de una máquina científica respondían a necesidades distintas. Algunas máquinas contaban registros. Otras seguían instrucciones desde una cinta. Otras guardaban esas instrucciones en su propia memoria. Durante años convivieron soluciones que hoy solemos reunir bajo la palabra «computadora».</p>
+<p>Para continuar la historia del cálculo mecánico conviene seguir esas diferencias. Veremos qué se construyó, qué trabajo podía hacer y cuánto dependía de las personas que lo preparaban. La pregunta útil no será quién ganó una carrera única, sino qué parte del trabajo logró automatizar cada sistema.</p>
+<h2 id="1-cuando-una-perforacion-cerraba-un-circuito">1. Cuando una perforación cerraba un circuito</h2>
+<p>Una rueda dentada transmite movimiento a otra. Un contacto eléctrico permite que una posición física active un circuito situado en otra parte de la máquina. Esa separación abrió una posibilidad práctica: registrar información en un soporte y hacer que una máquina la detectara repetidamente.</p>
+<p>El sistema de Herman Hollerith convirtió esa posibilidad en una herramienta para el censo estadounidense de 1890. Cada tarjeta representaba a una persona. La posición de sus perforaciones codificaba respuestas del formulario censal. El conjunto incluía dispositivos para perforar, tabular y clasificar las tarjetas. Era un sistema especializado de procesamiento de datos, no una computadora que ejecutara programas generales. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>La tarjeta no contenía una frase que la máquina comprendiera. Un agujero en una posición convenida significaba un atributo determinado. El significado procedía del diseño del formulario y de la correspondencia entre posiciones y respuestas. La máquina detectaba una señal física; las personas habían establecido qué representaba.</p>
+<p>El lector tampoco fotografiaba ni examinaba ópticamente el papel. Una persona colocaba la tarjeta entre placas y cerraba una palanca. Las clavijas atravesaban las perforaciones y tocaban mercurio en cavidades inferiores. Así cerraban circuitos que activaban los contadores correspondientes. Una campana indicaba que había terminado el ciclo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El mecanismo combina lo eléctrico con lo mecánico. La perforación permite el paso de una clavija; el contacto hace circular corriente; el contador registra el caso. Todavía hay desplazamientos, manipulación de papel y lectura humana de resultados. La electricidad enlaza esas acciones, pero no convierte por sí sola el sistema en una computadora electrónica.</p>
+<h2 id="2-la-oficina-como-problema-de-calculo">2. La oficina como problema de cálculo</h2>
+<p>Antes del recuento había que preparar las tarjetas. Empleados trasladaban las respuestas de los formularios mediante una perforadora y un pantógrafo. Después alimentaban el tabulador, manejaban los resultados y separaban las tarjetas en los cajones indicados por el clasificador. El procesamiento dependía de toda esa cadena de trabajo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Clasificar era tan importante como sumar. Una colección ordenada por un atributo podía volver a tabularse para obtener otro recuento. El papel perforado conservaba los registros y permitía reagruparlos. Los mismos datos podían participar en preguntas diferentes sin volver a copiar cada respuesta desde el formulario original. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>Imaginemos, como ejemplo didáctico, un archivo ficticio de habitantes de varios barrios. Un primer recuento pregunta cuántas tarjetas pertenecen a cada barrio. Otro exige separar antes las tarjetas según una categoría de edad. Son operaciones distintas sobre el mismo conjunto. El ejemplo no reproduce una configuración histórica concreta de Hollerith: muestra por qué contar y clasificar forman parte del procesamiento de datos.</p>
+<p>El censo planteaba un problema de volumen y repetición. Tras el de 1880, la Oficina del Censo buscó un método más eficiente. En 1888 comparó sistemas y adjudicó a Hollerith el contrato para tabular el censo de 1890. El uso de ese año fue, por tanto, el resultado de desarrollo y selección previos. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>La máquina aceleraba tareas concretas, pero una tasa de lectura de tarjetas no describía todo el servicio. También había que recoger información, perforarla, organizarla y transcribir resultados. Confundir la rapidez del lector con la rapidez de toda la institución deja fuera buena parte del trabajo.</p>
+<p>Esta perspectiva seguirá siendo útil cuando aparezcan máquinas electrónicas. Una operación aritmética veloz no resuelve por sí sola la entrada de datos ni la preparación de un problema. Tampoco garantiza que el resultado llegue a quien lo necesita. En el procesamiento administrativo, el archivo y el procedimiento importan tanto como el dispositivo de cálculo.</p>
+<p>Versiones modificadas de la tecnología de tabulación continuaron en la Oficina del Censo hasta su sustitución por computadoras durante la década de 1950. La historia de la oficina no terminó cuando apareció una técnica nueva: los soportes existentes condicionaron cómo se adoptó. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<h2 id="3-un-rele-mueve-contactos-una-valvula-controla-electrones">3. Un relé mueve contactos; una válvula controla electrones</h2>
+<p>Un <strong>relé electromagnético</strong> es un interruptor accionado mediante electricidad. La corriente que atraviesa una bobina produce un campo magnético. Ese campo atrae una pieza móvil y cambia el estado de los contactos. Al abrirlos o cerrarlos, el relé controla otro circuito.</p>
+<p>Podemos usar esos estados para representar información. Un contacto cerrado puede corresponder al valor uno y uno abierto al cero, según la convención del diseño. Varios relés conectados permiten combinar condiciones y organizar operaciones. Pero cada cambio exige una acción mecánica: alguna pieza tiene que desplazarse.</p>
+<p>La <strong>válvula de vacío</strong>, también llamada tubo de vacío o válvula termoiónica, funciona de otra manera. Dentro de un recipiente evacuado, un cátodo calentado emite electrones. Un electrodo de control modifica el paso de esa corriente hacia otro electrodo. La señal eléctrica controla el flujo electrónico sin abrir ni cerrar contactos móviles.</p>
+<p>En una explicación simplificada, un circuito puede distinguir entre conducción y bloqueo. Esos estados sirven para representar condiciones lógicas. La válvula no necesita golpear una pieza contra otra para cambiar de estado; el cambio depende de las condiciones eléctricas del circuito. Por eso ofrece una vía para conmutar sin esperar el movimiento de un mecanismo.</p>
+<p>La válvula no es por naturaleza un cero o un uno. El circuito debe producir estados suficientemente distinguibles y reconocerlos de forma consistente. Tampoco todo circuito de válvulas es una computadora. La forma de conectar sus componentes determina qué señales combina, qué información conserva y qué operaciones ejecuta.</p>
+<p>Eliminar contactos móviles del cálculo no elimina las necesidades materiales. Los relés requieren alimentación y sus piezas pueden desgastarse. Las válvulas necesitan energía para su funcionamiento, incluido el calentamiento del cátodo. El calor, las conexiones y el estado de los componentes forman parte del problema de ingeniería.</p>
+<p>Una máquina de válvulas exige mantener condiciones adecuadas de operación. Un fallo puede alterar una señal o impedir que una unidad responda. El mantenimiento incluye localizar averías, revisar circuitos y sustituir componentes cuando corresponde. La velocidad de una operación solo resulta útil si la máquina puede completar trabajos correctos.</p>
+<p>Estas son explicaciones de funcionamiento, no instrucciones de montaje. Las fuentes de alimentación y los circuitos de estos equipos pueden implicar tensiones peligrosas. Para comprender su papel histórico basta distinguir movimiento de contactos, control electrónico y necesidades de alimentación; no hace falta intervenir en equipos de alta tensión.</p>
+<p>También hay que mirar dónde ocurre el cálculo. Una computadora electrónica puede usar lectores mecánicos de tarjetas. El ABC incorporó tambores giratorios y otros mecanismos auxiliares, aunque su lógica aritmética era electrónica. Clasificar una máquina exige distinguir sus circuitos de cálculo de sus dispositivos de transporte o entrada. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h2 id="4-digital-binario-y-electronico-son-preguntas-distintas">4. Digital, binario y electrónico son preguntas distintas</h2>
+<p><strong>Digital</strong> describe una representación mediante valores discretos. <strong>Binario</strong> indica que se trabaja con dos símbolos o estados básicos. <strong>Electrónico</strong> se refiere al soporte físico de los circuitos. Estas palabras responden a preguntas diferentes y no deben usarse como sinónimos.</p>
+<p>Un sistema digital puede representar números decimales. La Harvard Mark I era electromecánica y decimal. ENIAC era electrónica y también decimal. La Z3, en cambio, usaba relés y aritmética binaria. Las combinaciones históricas muestran por qué «digital» no equivale automáticamente a «binario» ni a «electrónico». <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>En decimal, las posiciones representan potencias de diez. En binario, representan potencias de dos. El número binario <code>1001</code> vale nueve en decimal: hay una unidad en la posición que vale ocho y otra en la de las unidades. Los ceros indican que las posiciones intermedias no aportan cantidad.</p>
+<p>Un bit es una unidad de información binaria. Su soporte puede ser un contacto, una condición eléctrica o una carga almacenada. El símbolo que escribimos en el papel y el estado físico de la máquina son cosas distintas. El diseño establece cómo corresponde uno con otro.</p>
+<h3 id="una-suma-binaria-con-el-acarreo-a-la-vista">Una suma binaria, con el acarreo a la vista</h3>
+<p>La suma elemental de dos bits se resume así:</p>
+<div aria-label="Tabla: Una suma binaria, con el acarreo a la vista" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Primer bit</th>
+<th scope="col">Segundo bit</th>
+<th scope="col">Bit que se escribe</th>
+<th scope="col">Acarreo a la siguiente posición</th>
+<th scope="col">Resultado completo en binario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>La última fila suele causar confusión. Uno más uno sigue siendo dos. En binario, dos se escribe <code>10</code>: se deja un cero en la posición actual y se lleva una unidad a la siguiente. El acarreo cambia de posición, no desaparece.</p>
+<p>Probemos una suma original para este capítulo: <code>1101 + 1011</code>. Los operandos corresponden a trece y once en decimal. Trabajamos desde la derecha y tenemos en cuenta el acarreo que deja cada columna.</p>
+<div aria-label="Tabla: Una suma binaria, con el acarreo a la vista" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Posición, desde la derecha</th>
+<th scope="col">Bit de <code>1101</code></th>
+<th scope="col">Bit de <code>1011</code></th>
+<th scope="col">Acarreo que llega</th>
+<th scope="col">Total de la columna, en decimal</th>
+<th scope="col">Bit escrito</th>
+<th scope="col">Acarreo que sale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unidades</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Segunda</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tercera</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Cuarta</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>En la última columna, el total es tres: uno queda en esa posición y otro pasa a la siguiente. Al conservar el acarreo final obtenemos <code>11000</code>. La comprobación decimal es <code>13 + 11 = 24</code>. Tanto esta suma como las filas elementales se han verificado con Python.</p>
+<p>La tabla no describe el circuito exacto de ninguna máquina histórica. Explica la operación que un diseño binario debe realizar. También muestra por qué sumar exige algo más que comparar parejas aisladas: una posición puede depender del acarreo producido por la anterior.</p>
+<h2 id="5-datos-e-instrucciones-el-contenido-y-la-tarea">5. Datos e instrucciones: el contenido y la tarea</h2>
+<p>Un dato puede ser una respuesta censal, un coeficiente de una ecuación o una secuencia de caracteres cifrados. Una instrucción indica una acción dentro del procedimiento: sumar, guardar un resultado o continuar con otra operación. Para automatizar un trabajo necesitamos saber tanto con qué información operar como qué hacer con ella.</p>
+<p>El soporte no decide por sí solo esa diferencia. Una tarjeta perforada puede transportar datos. Una cinta perforada puede transportar instrucciones o datos, según el sistema. Ver papel con agujeros no basta para afirmar que estamos ante un programa.</p>
+<p>En Hollerith, las tarjetas censales representaban registros de personas. En la Z3, la cinta externa proporcionaba el programa. En la Harvard Mark I, una cinta establecía la secuencia de control, mientras los números podían entrar por varios medios. Cada soporte desempeñaba una función dentro de una organización concreta. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>La memoria de datos tampoco implica memoria de instrucciones. Un contador que retiene un resultado intermedio conserva información útil, pero no tiene por qué indicar la próxima operación. El ABC almacenaba datos de trabajo sin guardar un programa. ENIAC original retenía números en acumuladores, aunque su procedimiento se preparaba mediante conexiones y conmutadores. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Podemos distinguir tres formas de organizar el control. En la <strong>configuración cableada</strong>, conexiones y ajustes físicos establecen relaciones entre operaciones. Con <strong>programa externo</strong>, la máquina lee órdenes desde un soporte como una cinta. Con <strong>programa almacenado</strong>, las instrucciones están codificadas en una memoria interna desde la cual se recuperan para ejecutarlas.</p>
+<p>Estas formas no se corresponden con tres generaciones limpias. Una máquina puede combinar ajustes manuales con una secuencia externa. Otra puede cargar desde cinta un programa que luego ejecuta desde memoria. El control, la entrada y el almacenamiento deben describirse por separado.</p>
+<h2 id="6-la-z3-secuencias-de-calculo-mediante-reles">6. La Z3: secuencias de cálculo mediante relés</h2>
+<p>La Z3 de Konrad Zuse fue presentada en Berlín el 12 de mayo de 1941. Era una computadora electromecánica binaria que utilizaba miles de relés. Su objetivo práctico era automatizar cálculos técnicos; está documentada su aplicación a cálculos aerodinámicos. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>El problema al que respondía era distinto del censo. Aquí interesaba encadenar operaciones numéricas para resolver trabajos técnicos. Una persona podía introducir los datos mediante teclado y preparar un programa en cinta perforada. La máquina seguía esa secuencia externa, en lugar de requerir que alguien ordenara manualmente cada operación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La Z3 utilizaba aritmética de punto flotante. En términos generales, esa representación separa una parte significativa del número y una escala. Para el lector principiante importa distinguirla del simple recuento de tarjetas: la máquina estaba organizada para manipular cantidades durante un cálculo técnico. El Computer History Museum documenta palabras de veintidós bits. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Su condición binaria no la hacía electrónica. Los relés seguían conmutando mediante movimiento físico. Su condición programable tampoco la convertía en una máquina de programa almacenado: las órdenes procedían de la cinta, que era un soporte externo. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>El avance que nos interesa es la separación entre problema y secuencia automática. Una vez preparado el procedimiento en el formato que aceptaba la máquina, el cálculo no consistía en pedir a una persona cada paso aritmético. Preparar correctamente esa secuencia seguía siendo trabajo humano.</p>
+<p>El original fue destruido durante un bombardeo de Berlín a fines de 1943. La máquina que aparece en la historia museística posterior es una reconstrucción, no el aparato intacto de 1941. Esta diferencia importa cuando una fotografía de exposición parece ofrecer una presencia directa del pasado. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<h2 id="7-harvard-mark-i-automatizar-un-trabajo-largo">7. Harvard Mark I: automatizar un trabajo largo</h2>
+<p>La Harvard Mark I, construida por IBM como <em>Automatic Sequence Controlled Calculator</em> o ASCC, siguió otra línea electromecánica. Howard Aiken dirigió el proyecto en colaboración con ingenieros de IBM. Harvard identifica entre sus responsables de diseño y construcción a Clair Lake, Benjamin Durfee y Frank Hamilton. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El proyecto recibió aprobación formal en 1939. La máquina llegó a Harvard a comienzos de febrero de 1944 y quedó operativa el 15 de marzo. Su presentación oficial se celebró el 7 de agosto. La ceremonia y el comienzo de funcionamiento son hitos diferentes. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>La Mark I trabajaba con números decimales. Realizaba operaciones aritméticas, utilizaba tablas y podía encadenar cálculos de funciones. La secuencia se especificaba mediante cinta perforada. Contadores de almacenamiento retenían resultados intermedios y otros dispositivos permitían fijar constantes. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Pensemos en el trabajo que había alrededor. Había que transformar un problema matemático en una secuencia, preparar la cinta e introducir los valores necesarios. Después se alimentaban lectores y se recogían impresiones o tarjetas de salida. El automatismo de las operaciones no sustituía la preparación ni la interpretación. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La Marina utilizó la máquina para cálculos de guerra, incluidos problemas de radar y óptica. Los operadores trabajaban en turnos continuos y realizaban las tareas físicas de preparación y recuperación de resultados. La computación era una actividad organizada, con responsabilidades distintas, no una conversación directa entre una persona y una pantalla. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Grace Murray Hopper se incorporó al equipo en 1944 como una de sus primeras cuatro personas dedicadas a la codificación. Su trabajo incluyó programar y formar a otras personas. También reunió conocimiento operativo en el manual publicado en 1946. La programación requería comprender la máquina lo suficiente para convertir un procedimiento matemático en acciones ejecutables. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Atribuir todo el sistema a Aiken dejaría fuera la ingeniería de IBM. Atribuir toda su programación a Hopper borraría al resto del equipo. La máquina funcionaba mediante una colaboración que reunía diseño, matemáticas y operación cotidiana. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>El nombre merece atención: <strong>Harvard Mark I</strong> no es <strong>Manchester Mark 1</strong>. La primera es la máquina electromecánica decimal que acabamos de describir. La segunda aparecerá en la evolución del prototipo electrónico de Manchester. Compartir una expresión tan general como «Mark» no implica compartir diseño ni institución. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a></p>
+<h2 id="8-el-abc-electronica-para-un-problema-especifico">8. El ABC: electrónica para un problema específico</h2>
+<p>El Atanasoff–Berry Computer, o ABC, nació del trabajo de John Vincent Atanasoff y Clifford Berry en Iowa State College. Atanasoff buscaba aliviar el cálculo repetitivo necesario para resolver sistemas de ecuaciones lineales. Berry colaboró en el diseño y la construcción del equipo. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El proyecto reunió conceptos desarrollados desde 1937 y trabajo de construcción durante los años siguientes. Su lógica binaria funcionaba en el verano de 1940. La integración del prototipo y de su almacenamiento avanzó gradualmente, hasta alrededor de 1942, mientras la guerra interrumpía el proyecto. No hay una sola fecha que describa todas esas etapas. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Una ecuación lineal relaciona cantidades sin elevar las incógnitas a potencias superiores. Resolver varias a la vez puede exigir muchas operaciones repetidas sobre sus coeficientes. El ABC se diseñó para ayudar en ese procedimiento, no para recibir cualquier clase de programa. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>La lógica de cálculo utilizaba válvulas y representación binaria. Su memoria de trabajo guardaba cargas en condensadores dispuestos sobre tambores giratorios. Esas cargas tenían que regenerarse para conservar la información. Los mecanismos hacían girar y sincronizaban el soporte; la lógica aritmética era electrónica. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Esta combinación resulta útil para abandonar una imagen demasiado simple de la evolución. Lo electrónico no sustituyó todos los elementos mecánicos del aparato. Sustituyó el modo de realizar determinadas operaciones lógicas y aritméticas.</p>
+<p>El almacenamiento era de datos, principalmente coeficientes y resultados intermedios. El operador introducía información, seleccionaba coeficientes y accionaba controles. La secuencia completa del procedimiento no avanzaba como un programa automático almacenado. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El equipo también recurría a tarjetas para conservar y recuperar resultados intermedios. Ese mecanismo presentó problemas de fiabilidad. Por ello, su contribución debe describirse mediante lo que demostró en cálculo electrónico y memoria, sin convertir su capacidad prevista en una garantía de resolución fiable de cualquier sistema dentro de ella. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El ABC permite separar dos logros que suelen confundirse: realizar operaciones por medios electrónicos y automatizar un procedimiento completo. Se puede avanzar mucho en el primero mientras varias decisiones del segundo siguen en manos de una persona.</p>
+<h2 id="9-colossus-contar-condiciones-en-mensajes-cifrados">9. Colossus: contar condiciones en mensajes cifrados</h2>
+<p>Colossus fue una familia de máquinas electrónicas construidas para un trabajo de criptoanálisis durante la Segunda Guerra Mundial. Procesaba información relacionada con Lorenz, el sistema de cifrado de comunicaciones de teleimpresora que los británicos conocían como Tunny. Su tarea consistía en acelerar análisis estadísticos útiles para encontrar ajustes de sus ruedas. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Aquí hay una distinción que conviene fijar desde el principio. <strong>Colossus se relaciona con Lorenz/Tunny. La Bombe se relaciona con Enigma.</strong> Eran problemas y máquinas diferentes. Usar los nombres como equivalentes mezcla dos líneas de trabajo. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>El texto cifrado entraba mediante cinta de papel. Los caracteres se representaban mediante cinco canales, que proporcionaban flujos de señales binarias. Colossus combinaba condiciones lógicas y acumulaba conteos. Esos resultados orientaban el análisis posterior; no entregaba automáticamente la lectura completa de cualquier mensaje. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Podemos imaginar, sin reproducir una prueba criptográfica histórica, una máquina que cuente cuántas veces se cumple cierta relación entre dos flujos. Cambiar la relación examinada produce otro conteo. El interés está en reconocer patrones estadísticos, no en sumar cantidades comerciales ni calcular trayectorias.</p>
+<p>Tommy Flowers y su equipo del General Post Office diseñaron y construyeron la máquina. Una de sus soluciones fue simular electrónicamente las ruedas que antes exigían sincronizar dos cintas físicas. Eliminar esa dependencia resolvía un problema concreto de funcionamiento. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 21" class="citation" href="#fuente-21">[21]</a></p>
+<p>La primera Colossus se construía y probaba en diciembre de 1943. Llegó a Bletchley Park el 18 de enero de 1944 y estaba operativa a comienzos de febrero. Construcción, traslado y servicio describen momentos distintos de su incorporación al trabajo. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Su configuración permitía elegir condiciones lógicas y parámetros mediante conexiones, interruptores y selectores. Sin embargo, la secuencia básica estaba fijada en el diseño. Por eso se habla de programabilidad limitada; el término no describe lo mismo que cargar una secuencia arbitraria de instrucciones en memoria. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Las Wrens, integrantes del servicio naval femenino británico, operaban las máquinas. Bletchley Park documenta su funcionamiento continuo y la participación de unas doscientas cincuenta mujeres en las diez Colossus. Preparar cintas y ejecutar corridas formaba parte del trabajo de inteligencia, junto con el análisis matemático y la ingeniería. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>La guerra concentró recursos en tareas urgentes, pero no convirtió esos proyectos en esfuerzos idénticos. El cifrado, la balística y el cálculo técnico exigían tratamientos distintos. El propósito ayuda a entender por qué algunas máquinas eran especializadas y otras admitían una variedad mayor de problemas.</p>
+<h2 id="10-eniac-electronica-decimal-y-programacion-fisica">10. ENIAC: electrónica decimal y programación física</h2>
+<p>ENIAC se desarrolló en la Universidad de Pensilvania bajo contrato del Ejército estadounidense. El proyecto comenzó en 1943 para reducir el trabajo de cálculo de tablas balísticas. Esas tablas exigían resolver trayectorias bajo distintas condiciones de armas, proyectiles y entorno. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>La construcción comenzó en junio de 1944 y el ensamblaje final se completó en el otoño de 1945. En diciembre realizó un problema de prueba para el proyecto de la bomba de hidrógeno. La presentación pública y dedicación formal se celebraron el 15 de febrero de 1946. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<p>La máquina estaba concebida para problemas científicos y de ingeniería variados, aunque su encargo inicial fuera balístico. Esa capacidad de reconfiguración permite describirla como de propósito general. No significa que cambiar de problema fuera tan sencillo como abrir un archivo en una computadora actual. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Su aritmética era decimal. Los acumuladores sumaban o restaban y conservaban resultados; otras unidades realizaban operaciones como multiplicación o división. La presencia de válvulas no imponía una representación binaria. ENIAC es un ejemplo especialmente claro de electrónica digital decimal. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>En su configuración original, el programa se preparaba mediante cables y conmutadores. Las señales de control activaban unidades según la organización establecida. Había que planificar cómo pasarían los números y qué operaciones se ejecutarían. Los acumuladores guardaban datos, pero no una secuencia general de instrucciones como la que encontraremos en una memoria de programa almacenado. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Programar así exigía entender tanto el problema como los recursos de la máquina. Una ecuación no indicaba directamente qué cable conectar. Había que descomponer el cálculo, asignar tareas a las unidades y comprobar que las señales produjeran la secuencia deseada. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>J. Presper Eckert y John Mauchly fueron sus diseñadores principales, dentro de un equipo técnico más amplio. El grupo inicial de programadoras estuvo formado por Kathleen McNulty, Jean Jennings Bartik, Betty Snyder Holberton, Marlyn Wescoff Meltzer, Frances Bilas Spence y Ruth Lichterman Teitelbaum. Habían trabajado realizando cálculos balísticos como «computadoras» humanas. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>Su labor incluía traducir procedimientos, configurar conexiones e interruptores, hacer pruebas y operar el equipo. Bartik y Holberton prepararon el cálculo de trayectoria utilizado en la demostración de prensa de 1946. Esa programación era una parte intelectual del proyecto, además de un trabajo material. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h3 id="la-eniac-original-y-su-modo-posterior">La ENIAC original y su modo posterior</h3>
+<p>ENIAC cambió durante su vida operativa. En 1948 se adaptó para ejecutar un modo de programa fijo almacenado internamente mediante un código de conversión. Esa modificación fue posterior a la máquina presentada en 1946. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Conviene conservar las dos descripciones. La original dependía de conexiones y ajustes físicos para organizar la ejecución. La modificación permitió otra forma de secuenciación interna, pero no debe equipararse automáticamente con una memoria general y flexible de instrucciones. El nombre de una máquina puede abarcar configuraciones históricas diferentes. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Si una tabla solo dice «ENIAC: programa almacenado», oculta el funcionamiento original. Si solo dice «ENIAC: cableado», omite una transformación posterior. Para comparar equipos necesitamos indicar qué versión o momento estamos describiendo.</p>
+<h2 id="11-guardar-el-procedimiento-dentro-de-la-maquina">11. Guardar el procedimiento dentro de la máquina</h2>
+<p>Una secuencia de instrucciones también puede codificarse como información. Si una memoria conserva esa codificación, la unidad de control puede recuperar una instrucción, interpretarla y ejecutar la acción correspondiente. Después recupera la siguiente. Esa es la idea básica de programa almacenado.</p>
+<p>El cambio afecta al trabajo de preparación. La secuencia deja de depender exclusivamente de tender conexiones o de leer cada orden directamente desde un soporte externo. El programa puede cargarse en memoria y ejecutarse desde allí. Una cinta todavía puede servir para introducirlo, como ocurrió en EDSAC. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>Compartir memoria no vuelve idénticos los datos y las instrucciones en su función. Un patrón puede representar una cantidad o una orden, según cómo se utilice. La máquina necesita reglas para interpretar las instrucciones y localizar los datos con los que operarán.</p>
+<p>No hace falta atribuir toda esta transformación a una sola persona para comprenderla. Hacerla funcionar exigió resolver almacenamiento, control y carga de información. Las pruebas de Manchester y el servicio de Cambridge permiten observar dos usos diferentes de esas soluciones. <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a> <a aria-label="Fuente 19" class="citation" href="#fuente-19">[19]</a></p>
+<h3 id="un-programa-ficticio-sin-maquina-historica-detras">Un programa ficticio, sin máquina histórica detrás</h3>
+<p>Imaginemos una computadora didáctica inventada para este capítulo. Tiene una memoria que conserva órdenes y datos, además de un registro temporal llamado acumulador. Sus instrucciones son palabras en español para facilitar la lectura. No corresponden al repertorio de ninguna máquina histórica.</p>
+<div aria-label="Tabla: Un programa ficticio, sin máquina histórica detrás" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Lugar de memoria</th>
+<th scope="col">Contenido ficticio</th>
+<th scope="col">Cómo se interpreta en este ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio</td>
+<td>CARGA A</td>
+<td>Copiar el valor de A al acumulador</td>
+</tr>
+<tr>
+<td>Siguiente</td>
+<td>SUMA B</td>
+<td>Añadir el valor de B al acumulador</td>
+</tr>
+<tr>
+<td>Después</td>
+<td>GUARDA R</td>
+<td>Copiar el acumulador a R</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>DETENTE</td>
+<td>Terminar la ejecución</td>
+</tr>
+<tr>
+<td>A</td>
+<td>6</td>
+<td>Dato de entrada</td>
+</tr>
+<tr>
+<td>B</td>
+<td>9</td>
+<td>Dato de entrada</td>
+</tr>
+<tr>
+<td>R</td>
+<td>0</td>
+<td>Lugar reservado para el resultado</td>
+</tr>
+</tbody>
+</table></div>
+<p>La unidad de control comienza en «Inicio». Tras la primera orden, el acumulador contiene seis. Después de la suma contiene quince. La tercera orden deja quince en R y la última detiene la ejecución. La operación <code>6 + 9 = 15</code> se ha comprobado con Python.</p>
+<p>Los nombres de los lugares son etiquetas explicativas. La tabla no presupone una codificación concreta ni reproduce direcciones de una computadora del periodo. Su finalidad es mostrar que el procedimiento y sus operandos pueden conservarse como contenidos diferenciados de una memoria.</p>
+<p>Podríamos cambiar los datos sin cambiar las órdenes. También podríamos cargar otro procedimiento en los lugares que contienen instrucciones. Esta separación ayuda a entender por qué disponer de memoria de trabajo para números no era todavía lo mismo que disponer de programa almacenado.</p>
+<h2 id="12-manchester-baby-probar-que-la-memoria-podia-hacerlo">12. Manchester Baby: probar que la memoria podía hacerlo</h2>
+<p>El Small-Scale Experimental Machine de la Universidad de Manchester recibió el apodo de Baby. Frederic Williams, Tom Kilburn y Geoff Tootill lo construyeron para probar una memoria electrónica basada en un tubo de rayos catódicos. Los tres tenían experiencia previa en diseño de radar. <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a> <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p>Su objetivo inmediato era experimental. Había que demostrar que la memoria podía retener información y permitir la ejecución de instrucciones almacenadas. No era todavía un servicio de cálculo universitario organizado para atender una cola de usuarios. <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p>La memoria representaba bits mediante patrones de cargas y puntos asociados al tubo de rayos catódicos. Guardaba datos e instrucciones. Las válvulas realizaban la lógica de la máquina, mientras el dispositivo de almacenamiento conservaba los patrones necesarios para trabajar. <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p>El 21 de junio de 1948, Baby ejecutó su primer programa, escrito por Kilburn. Fue una demostración exitosa de computación electrónica con programa guardado en memoria. El problema matemático servía para comprobar el funcionamiento del conjunto; el interés estaba en validar la máquina y su almacenamiento. <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a> <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p>El tamaño experimental de la tarea no disminuye la dificultad de lo demostrado. Conservar bits útiles exige más que producir una señal momentánea. La máquina debe recuperar la información correcta cuando la necesita y mantenerla disponible mientras sigue ejecutando el procedimiento.</p>
+<p>Baby fue mejorado hacia el <strong>Manchester Mark 1</strong>. Después, Ferranti adoptó ese desarrollo para su <strong>Ferranti Mark 1</strong>, comercializado desde 1951. Son nombres de etapas y equipos relacionados, no tres maneras intercambiables de nombrar al mismo prototipo. <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a> <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p>Tampoco debe mezclarse esta línea con la Harvard Mark I. En Harvard vimos control desde cinta y cálculo electromecánico decimal. En Manchester estamos ante una máquina electrónica binaria de experimentación con programa almacenado. La semejanza entre los nombres desaparece cuando describimos soporte, representación y control.</p>
+<h2 id="13-edsac-de-la-prueba-al-servicio-cientifico">13. EDSAC: de la prueba al servicio científico</h2>
+<p>EDSAC se desarrolló en el Mathematical Laboratory de Cambridge bajo la dirección de Maurice Wilkes. Bill Renwick dirigió su construcción y David Wheeler contribuyó a características que facilitaron su uso. La meta era ofrecer cálculo general a investigadores, no limitarse a demostrar un componente de memoria. <a aria-label="Fuente 19" class="citation" href="#fuente-19">[19]</a> <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a></p>
+<p>Su primer programa exitoso se ejecutó el 6 de mayo de 1949. La comunidad universitaria empezó a utilizarla para investigación después de ese comienzo. El Museo Nacional de Computación distingue ese hito de la entrada en servicio cotidiano que fecha en 1951. <a aria-label="Fuente 19" class="citation" href="#fuente-19">[19]</a> <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a></p>
+<p>La máquina utilizaba válvulas y representación binaria. Su memoria principal empleaba líneas de retardo acústicas: pulsos ultrasónicos recorrían tubos con mercurio y se recirculaban para conservar la información. Datos e instrucciones ocupaban ese almacenamiento. <a aria-label="Fuente 22" class="citation" href="#fuente-22">[22]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>El nombre «memoria» puede hacernos pensar en una caja donde cada dato permanece quieto. Aquí la información se conservaba mediante señales que circulaban. Para disponer de un contenido había que recuperarlo en el momento adecuado de ese recorrido. Era otra solución física al problema de retener bits utilizables. <a aria-label="Fuente 22" class="citation" href="#fuente-22">[22]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>Los programas llegaban en cinta perforada. Un sistema de órdenes iniciales cargaba y traducía las instrucciones para dejarlas en memoria. La cinta era el medio de entrada del programa; la ejecución utilizaba después el contenido almacenado. La salida se imprimía por teleimpresor. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>Esta diferencia merece una pausa. En la Z3 la cinta era el soporte externo del programa que dirigía el cálculo. En EDSAC, una cinta podía traer instrucciones destinadas a la memoria. Dos máquinas con lector de papel pueden tener organizaciones de control muy distintas. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>El servicio requería operadores que recibieran cintas y organizaran trabajos. Los ingenieros mantenían el equipo y atendían problemas durante el día. También había rutinas de biblioteca que podían incorporarse a los programas. La utilidad práctica dependía de ese conocimiento compartido y de los procedimientos de uso. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p>Cambridge documenta aplicaciones de investigación, entre ellas cálculos para un artículo de genética de R. A. Fisher. La computadora empezaba a funcionar como un recurso para preguntas científicas formuladas fuera del equipo que la había construido. <a aria-label="Fuente 19" class="citation" href="#fuente-19">[19]</a></p>
+<h2 id="14-univac-i-volver-al-censo-con-electronica">14. UNIVAC I: volver al censo con electrónica</h2>
+<p>La ruta llega de nuevo a la administración con UNIVAC I. Eckert y Mauchly impulsaron un proyecto civil que interesó a la Oficina del Censo. En 1946 recibieron un contrato de estudio para especificar una computadora destinada a esa institución. La construcción comenzó en 1948. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a></p>
+<p>La primera máquina fue entregada en 1951 y se dedicó en una ceremonia el 14 de junio. El contrato de estudio, el comienzo de construcción y la dedicación no son distintas fechas de un mismo acto: describen cómo el proyecto pasó de propuesta a equipo disponible. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a> <a aria-label="Fuente 25" class="citation" href="#fuente-25">[25]</a></p>
+<p>UNIVAC I procesó parte de los datos del censo de población de 1950. Más adelante tabuló la totalidad del censo económico de 1954 y participó en encuestas económicas mensuales. Su trabajo combinaba tratamiento de registros, tabulación y procedimientos estadísticos. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a></p>
+<p>El equipo empleaba válvulas y otros circuitos electrónicos. Tenía memoria central de líneas de retardo acústicas y utilizaba cinta magnética para almacenamiento externo y entrada o salida. La salida también podía imprimirse. La memoria central y el archivo en cinta cumplían funciones distintas. <a aria-label="Fuente 25" class="citation" href="#fuente-25">[25]</a></p>
+<p>El Smithsonian la caracteriza como la primera computadora estadounidense diseñada desde el comienzo para uso comercial y administrativo. Esa formulación sitúa un propósito y un ámbito nacional; no necesita convertirse en una prioridad mundial para explicar su papel. <a aria-label="Fuente 26" class="citation" href="#fuente-26">[26]</a></p>
+<p>La adopción encontró un problema muy concreto: las organizaciones tenían archivos en tarjetas perforadas. UNIVAC inicialmente no podía leerlas ni perforarlas directamente. Hicieron falta convertidores entre tarjetas y cinta para integrar esa información en el nuevo sistema. <a aria-label="Fuente 26" class="citation" href="#fuente-26">[26]</a></p>
+<p>Un archivo heredado no cambia de soporte solo porque haya llegado una máquina más rápida. Hay que convertir registros, organizar movimientos y comprobar resultados. El problema recuerda al trabajo de Hollerith, aunque el circuito de cálculo y el soporte externo sean diferentes.</p>
+<p>El Smithsonian también destaca la contribución de las personas usuarias al desarrollo de lenguajes de programación. La historia administrativa incluye equipos técnicos, operadores y usuarios que adaptaron procedimientos. La computadora se incorporaba a una organización con obligaciones y registros previos. <a aria-label="Fuente 25" class="citation" href="#fuente-25">[25]</a></p>
+<p>La continuidad con el censo de 1890 está en la necesidad de transformar muchos registros en resultados útiles. La diferencia no se reduce a sustituir un contador por una válvula. Cambiaron las posibilidades de cálculo, los medios de almacenamiento y la preparación del trabajo, mientras seguía siendo necesario gestionar toda la cadena de información.</p>
+<h2 id="15-cronologia-que-ocurrio-en-cada-fecha">15. Cronología: qué ocurrió en cada fecha</h2>
+<p>Una fecha aislada puede designar una idea, una prueba, una entrega o una presentación. Esta cronología mantiene la naturaleza del hito para evitar que «construida», «operativa» y «anunciada» parezcan equivalentes.</p>
+<div aria-label="Tabla: 15. Cronología: qué ocurrió en cada fecha" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Máquina o proyecto</th>
+<th scope="col">Naturaleza del hito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1888</td>
+<td>Sistema Hollerith</td>
+<td>Concurso y adjudicación del trabajo de tabulación del censo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr>
+<td>1890</td>
+<td>Sistema Hollerith</td>
+<td>Uso para tabular datos censales. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr>
+<td>1937</td>
+<td>ABC</td>
+<td>Desarrollo de conceptos básicos por Atanasoff. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></td>
+</tr>
+<tr>
+<td>Marzo de 1939</td>
+<td>ABC</td>
+<td>Financiación institucional e incorporación de Berry. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></td>
+</tr>
+<tr>
+<td>1939</td>
+<td>Harvard Mark I</td>
+<td>Aprobación formal del proyecto por IBM. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr>
+<td>Verano de 1940</td>
+<td>ABC</td>
+<td>Funcionamiento de la lógica binaria; integración aún en desarrollo. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr>
+<td>12 de mayo de 1941</td>
+<td>Z3</td>
+<td>Presentación en Berlín. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr>
+<td>Hacia 1942</td>
+<td>ABC</td>
+<td>Culminación gradual del prototipo, con interrupciones del proyecto durante la guerra. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr>
+<td>1943</td>
+<td>ENIAC</td>
+<td>Comienzo del proyecto contratado por el Ejército. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>Diciembre de 1943</td>
+<td>Colossus</td>
+<td>Construcción y pruebas del primer equipo. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr>
+<td>18 de enero de 1944</td>
+<td>Colossus</td>
+<td>Llegada a Bletchley Park. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></td>
+</tr>
+<tr>
+<td>Comienzos de febrero de 1944</td>
+<td>Colossus</td>
+<td>Funcionamiento operativo. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr>
+<td>15 de marzo de 1944</td>
+<td>Harvard Mark I</td>
+<td>Máquina en condición operativa. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr>
+<td>Junio de 1944</td>
+<td>ENIAC</td>
+<td>Comienzo de la construcción. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>7 de agosto de 1944</td>
+<td>Harvard Mark I</td>
+<td>Presentación oficial y entrega de IBM a Harvard. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr>
+<td>Otoño de 1945</td>
+<td>ENIAC</td>
+<td>Ensamblaje final. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>Diciembre de 1945</td>
+<td>ENIAC</td>
+<td>Resolución de un problema de prueba. <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></td>
+</tr>
+<tr>
+<td>15 de febrero de 1946</td>
+<td>ENIAC</td>
+<td>Presentación pública y dedicación. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>1946</td>
+<td>UNIVAC</td>
+<td>Contrato de estudio para especificar una computadora civil. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a></td>
+</tr>
+<tr>
+<td>1947</td>
+<td>EDSAC</td>
+<td>Diseño del equipo según TNMOC. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a></td>
+</tr>
+<tr>
+<td>1948</td>
+<td>ENIAC</td>
+<td>Adaptación al modo de programa fijo almacenado internamente. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>21 de junio de 1948</td>
+<td>Manchester Baby</td>
+<td>Primera ejecución exitosa de su programa almacenado. <a aria-label="Fuente 17" class="citation" href="#fuente-17">[17]</a></td>
+</tr>
+<tr>
+<td>1948</td>
+<td>UNIVAC I</td>
+<td>Comienzo de construcción. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a></td>
+</tr>
+<tr>
+<td>6 de mayo de 1949</td>
+<td>EDSAC</td>
+<td>Primer programa exitoso. <a aria-label="Fuente 19" class="citation" href="#fuente-19">[19]</a> <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a></td>
+</tr>
+<tr>
+<td>Comienzos de 1951</td>
+<td>UNIVAC I</td>
+<td>Entrega al Census Bureau según el Smithsonian. <a aria-label="Fuente 25" class="citation" href="#fuente-25">[25]</a></td>
+</tr>
+<tr>
+<td>14 de junio de 1951</td>
+<td>UNIVAC I</td>
+<td>Ceremonia de dedicación. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a></td>
+</tr>
+<tr>
+<td>1951</td>
+<td>EDSAC</td>
+<td>Servicio cotidiano según TNMOC. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="16-comparar-maquinas-sin-borrar-sus-diferencias">16. Comparar máquinas sin borrar sus diferencias</h2>
+<p>La tabla separa el soporte que realiza el cálculo, la representación y el modo de control. «Memoria» tampoco significa lo mismo en todas las filas: puede conservar datos de trabajo, instrucciones o ambos. Para UNIVAC I se mantiene sin detallar la codificación y el control que las fuentes citadas no describen.</p>
+<div aria-label="Tabla: 16. Comparar máquinas sin borrar sus diferencias" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Máquina</th>
+<th scope="col">Soporte de cálculo</th>
+<th scope="col">Representación</th>
+<th scope="col">Control y memoria</th>
+<th scope="col">Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hollerith, 1890</td>
+<td>Electromecánico; contactos y contadores</td>
+<td>Atributos codificados por posiciones perforadas</td>
+<td>Configuración del sistema y acciones humanas; registros en tarjetas</td>
+<td>Tabulación y clasificación censal. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr>
+<td>Z3</td>
+<td>Relés electromecánicos</td>
+<td>Binaria, punto flotante</td>
+<td>Programa externo en cinta; datos por teclado</td>
+<td>Cálculo técnico, con aplicación aerodinámica. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr>
+<td>Harvard Mark I</td>
+<td>Electromecánico</td>
+<td>Decimal</td>
+<td>Secuencia en cinta; contadores para resultados y registros de constantes</td>
+<td>Cálculos científicos y militares repetitivos. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr>
+<td>ABC</td>
+<td>Lógica electrónica de válvulas; mecanismos auxiliares</td>
+<td>Binaria</td>
+<td>Operador ordena pasos; memoria de datos en condensadores, sin programa almacenado</td>
+<td>Sistemas de ecuaciones lineales. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr>
+<td>Colossus</td>
+<td>Electrónica de válvulas</td>
+<td>Flujos binarios de caracteres y conteos</td>
+<td>Secuencia básica fija; parámetros configurables; cinta de datos</td>
+<td>Análisis estadístico de Lorenz/Tunny. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></td>
+</tr>
+<tr>
+<td>ENIAC original</td>
+<td>Electrónica de válvulas</td>
+<td>Decimal</td>
+<td>Conexiones y conmutadores; acumuladores para datos</td>
+<td>Balística y otros cálculos científicos generales. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr>
+<td>Manchester Baby</td>
+<td>Electrónica de válvulas</td>
+<td>Binaria</td>
+<td>Datos e instrucciones en memoria CRT</td>
+<td>Prueba de memoria y programa almacenado. <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></td>
+</tr>
+<tr>
+<td>EDSAC</td>
+<td>Electrónica de válvulas</td>
+<td>Binaria; enteros y punto fijo</td>
+<td>Programa almacenado en líneas de retardo; carga desde cinta</td>
+<td>Servicio de cálculo científico general. <a aria-label="Fuente 20" class="citation" href="#fuente-20">[20]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></td>
+</tr>
+<tr>
+<td>UNIVAC I</td>
+<td>Válvulas y otros circuitos electrónicos</td>
+<td>Codificación no detallada en las fuentes citadas</td>
+<td>Memoria central acústica y cinta externa; control no detallado aquí</td>
+<td>Datos censales, económicos y administrativos. <a aria-label="Fuente 24" class="citation" href="#fuente-24">[24]</a> <a aria-label="Fuente 25" class="citation" href="#fuente-25">[25]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos filas pueden compartir válvulas y diferir en casi todo lo demás. Colossus y EDSAC no hacían el mismo trabajo ni aceptaban los procedimientos del mismo modo. Z3 y ENIAC podían automatizar cálculos, pero una era electromecánica binaria y la otra electrónica decimal.</p>
+<p>Por eso la pregunta «¿cuál fue la primera computadora?» necesita un criterio. Podemos preguntar por cálculo electrónico, secuencia automática o programa almacenado. También por un prototipo experimental, un servicio práctico o un producto comercial. Cada pregunta selecciona una propiedad distinta; un único nombre no responde bien a todas.</p>
+<h2 id="glosario">Glosario</h2>
+<p><strong>Acumulador.</strong> Registro o unidad que retiene un resultado de trabajo y puede intervenir en operaciones aritméticas. En ENIAC, los acumuladores también efectuaban sumas y restas. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p><strong>Acarreo.</strong> Valor que pasa a una posición superior cuando el resultado de una columna supera lo que esa posición puede representar con un solo dígito.</p>
+<p><strong>Binario.</strong> Sistema de representación con dos símbolos básicos. Para escribir números se emplean habitualmente cero y uno.</p>
+<p><strong>Bit.</strong> Unidad de información binaria. El estado físico que lo representa depende del dispositivo.</p>
+<p><strong>Cinta perforada.</strong> Soporte de papel con perforaciones codificadas. Puede transportar datos o instrucciones según el sistema.</p>
+<p><strong>Condensador.</strong> Componente capaz de conservar carga eléctrica. El ABC utilizaba condensadores para almacenar bits y regeneraba esas cargas durante el funcionamiento. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p><strong>Decimal.</strong> Sistema de representación numérica en base diez. Una máquina decimal puede ser mecánica, electromecánica o electrónica.</p>
+<p><strong>Digital.</strong> Que representa información mediante valores discretos. No implica por sí solo una base numérica ni un soporte físico específico.</p>
+<p><strong>Electromecánico.</strong> Que combina fenómenos eléctricos con acciones mecánicas. En un relé, un electroimán mueve contactos.</p>
+<p><strong>Línea de retardo.</strong> Dispositivo que conserva información mediante señales que recorren un medio y se recirculan. EDSAC utilizaba líneas acústicas con mercurio. <a aria-label="Fuente 22" class="citation" href="#fuente-22">[22]</a></p>
+<p><strong>Memoria de datos.</strong> Almacenamiento de cantidades o información sobre las que trabaja un procedimiento. Tenerla no implica conservar instrucciones ejecutables.</p>
+<p><strong>Programa almacenado.</strong> Procedimiento cuyas instrucciones codificadas se conservan en memoria interna y se recuperan para ejecutarse.</p>
+<p><strong>Programa externo.</strong> Secuencia de instrucciones conservada fuera de la memoria interna de trabajo, como la cinta que dirigía la Z3. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p><strong>Propósito general.</strong> Capacidad de realizar clases diversas de problemas mediante procedimientos diferentes, dentro de los recursos y posibilidades de la máquina.</p>
+<p><strong>Relé.</strong> Interruptor cuyos contactos se accionan mediante un electroimán. Su conmutación incluye movimiento mecánico.</p>
+<p><strong>Válvula de vacío.</strong> Dispositivo que permite controlar un flujo de electrones en un recipiente evacuado. En los circuitos aquí tratados realiza funciones electrónicas sin conmutar contactos móviles.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<h3 id="1-sumar-con-acarreo">1. Sumar con acarreo</h3>
+<p>Suma <code>101 + 11</code> en binario. Alinea los números por la derecha y escribe los acarreos. Comprueba el resultado en decimal.</p>
+<h3 id="2-clasificar-sin-usar-sinonimos">2. Clasificar sin usar sinónimos</h3>
+<p>Una máquina trabaja con números decimales y realiza las operaciones mediante válvulas. ¿Puede ser digital? ¿Tiene que ser binaria? Indica un caso del capítulo que corresponda a esa combinación.</p>
+<h3 id="3-seguir-el-recorrido-de-un-programa">3. Seguir el recorrido de un programa</h3>
+<p>Una cinta introduce instrucciones en la memoria y después la máquina las ejecuta desde esa memoria. ¿Es el mismo caso que leer una secuencia directamente de una cinta externa? Explica qué función cumple el papel en cada situación.</p>
+<h3 id="4-reconocer-el-trabajo-humano">4. Reconocer el trabajo humano</h3>
+<p>Una descripción afirma: «Las primeras computadoras eliminaron la necesidad de preparar los cálculos». Refútala con dos tareas documentadas. Utiliza máquinas diferentes y distingue preparación intelectual de manejo físico del equipo.</p>
+<h3 id="5-corregir-nombres-y-sistemas">5. Corregir nombres y sistemas</h3>
+<p>Corrige estas frases: «Colossus descifraba Enigma como la Bombe» y «Manchester Baby era otro nombre de la Harvard Mark I». Explica la diferencia de propósito o diseño en cada caso.</p>
+<h3 id="6-distinguir-un-hito-de-otro">6. Distinguir un hito de otro</h3>
+<p>Una ficha fecha ENIAC en 1946 y otra menciona su adaptación de 1948. ¿Se contradicen necesariamente? Identifica qué ocurrió en cada fecha y describe el control original sin atribuirle la modificación posterior.</p>
+<h2 id="respuestas">Respuestas</h2>
+<p><strong>1.</strong> Al alinear los operandos tenemos <code>101 + 011</code>. En unidades, uno más uno deja cero y acarreo. En la posición siguiente, el uno del segundo operando y ese acarreo vuelven a producir cero y acarreo. En la última, uno más el acarreo deja cero y un acarreo final. El resultado es <code>1000</code>. En decimal, <code>5 + 3 = 8</code>. La suma está verificada con Python.</p>
+<p><strong>2.</strong> Sí, puede ser digital porque opera con valores discretos. No tiene que ser binaria: decimal indica una base diferente. ENIAC corresponde a esa combinación de electrónica y representación decimal. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p><strong>3.</strong> Son organizaciones distintas. En la primera, la cinta transporta un programa que se carga en memoria, como en EDSAC. En la segunda, la cinta sigue siendo el soporte externo desde el que llegan las instrucciones, como en la Z3. La presencia del lector no determina dónde reside el programa durante el cálculo. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 23" class="citation" href="#fuente-23">[23]</a></p>
+<p><strong>4.</strong> En ENIAC, las programadoras traducían problemas a operaciones y preparaban la secuencia: era trabajo intelectual de programación. En la Harvard Mark I, los operadores perforaban y alimentaban cintas, ajustaban dispositivos y recogían resultados: era manejo material necesario para el servicio. Ambas clases de tarea podían requerir conocimiento de la máquina. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p><strong>5.</strong> Colossus contribuía al análisis de Lorenz/Tunny; la Bombe ayudaba a atacar Enigma. Baby era un prototipo electrónico binario de Manchester para probar memoria y programa almacenado. Harvard Mark I era un calculador electromecánico decimal dirigido mediante cinta. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 18" class="citation" href="#fuente-18">[18]</a></p>
+<p><strong>6.</strong> No se contradicen. En febrero de 1946 se presentó públicamente ENIAC; su programa original se organizaba mediante conexiones y conmutadores. En 1948 se adaptó a un modo de programa fijo almacenado internamente. Son hitos de configuraciones distintas de la misma máquina. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html">U.S. Census Bureau: The Hollerith Machine</a><span class="source-url">https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html</span></li><li id="fuente-2" value="2"><a href="https://americanhistory.si.edu/collections/object/nmah_694410">Smithsonian National Museum of American History: Hollerith Tabulating Machine</a><span class="source-url">https://americanhistory.si.edu/collections/object/nmah_694410</span></li><li id="fuente-3" value="3"><a href="https://www.fau.eu/2026/05/news/how-the-first-computer-made-history-85-years-of-the-zuse-z3/">Friedrich-Alexander-Universität Erlangen-Nürnberg: How the first computer made history: 85 years of the Zuse Z3</a><span class="source-url">https://www.fau.eu/2026/05/news/how-the-first-computer-made-history-85-years-of-the-zuse-z3/</span></li><li id="fuente-4" value="4"><a href="https://www.computerhistory.org/timeline/1941/">Computer History Museum: Timeline of Computer History: 1941</a><span class="source-url">https://www.computerhistory.org/timeline/1941/</span></li><li id="fuente-5" value="5"><a href="https://chsi.emuseum.com/objects/23490/ibm-automatic-sequence-controlled-calculator-ascc-harvard">Harvard Collection of Historical Scientific Instruments: IBM Automatic Sequence Controlled Calculator ASCC: Harvard Mark I</a><span class="source-url">https://chsi.emuseum.com/objects/23490/ibm-automatic-sequence-controlled-calculator-ascc-harvard</span></li><li id="fuente-6" value="6"><a href="https://chsi.harvard.edu/harvard-ibm-mark-1-crew">Harvard Collection of Historical Scientific Instruments: Harvard IBM Mark I - Crew</a><span class="source-url">https://chsi.harvard.edu/harvard-ibm-mark-1-crew</span></li><li id="fuente-7" value="7"><a href="https://chsi.harvard.edu/harvard-ibm-mark-1-manual">Harvard Collection of Historical Scientific Instruments: Harvard IBM Mark I - Manual</a><span class="source-url">https://chsi.harvard.edu/harvard-ibm-mark-1-manual</span></li><li id="fuente-8" value="8"><a href="https://findingaids.lib.iastate.edu/spcl/arch/rgrp/13-20-51.html">Iowa State University Special Collections and University Archives: John Vincent Atanasoff Papers, RS 13/20/51</a><span class="source-url">https://findingaids.lib.iastate.edu/spcl/arch/rgrp/13-20-51.html</span></li><li id="fuente-9" value="9"><a href="http://www.johngustafson.net/pubs/pub57/ABCPaper.htm">John Gustafson: Reconstruction of the Atanasoff-Berry Computer</a><span class="source-url">http://www.johngustafson.net/pubs/pub57/ABCPaper.htm</span></li><li id="fuente-10" value="10"><a href="https://www.tnmoc.org/colossus">The National Museum of Computing: Colossus</a><span class="source-url">https://www.tnmoc.org/colossus</span></li><li id="fuente-11" value="11"><a href="https://www.bletchleypark.org.uk/our-story/75-years-since-colossus-arrived-at-bletchley/">Bletchley Park: 75 years since Colossus arrived at Bletchley</a><span class="source-url">https://www.bletchleypark.org.uk/our-story/75-years-since-colossus-arrived-at-bletchley/</span></li><li id="fuente-12" value="12"><a href="https://www.mediacoop.uni-siegen.de/wp-content/uploads/sites/13/WPS_10_Haigh.pdf">Thomas Haigh y Mark Priestley: Colossus: The Missing Manual</a><span class="source-url">https://www.mediacoop.uni-siegen.de/wp-content/uploads/sites/13/WPS_10_Haigh.pdf</span></li><li id="fuente-13" value="13"><a href="https://americanhistory.si.edu/comphist/pr4.pdf">U.S. War Department: Physical Aspects, Operation of ENIAC Are Described</a><span class="source-url">https://americanhistory.si.edu/comphist/pr4.pdf</span></li><li id="fuente-14" value="14"><a href="https://ftp.arl.army.mil/~mike/comphist/96summary/">William T. Moye, Army Research Laboratory: ENIAC: The Army-Sponsored Revolution</a><span class="source-url">https://ftp.arl.army.mil/~mike/comphist/96summary/</span></li><li id="fuente-15" value="15"><a href="https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers">Penn Today: On ENIAC’s anniversary, a nod to its female computers</a><span class="source-url">https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers</span></li><li id="fuente-16" value="16"><a href="https://ethw.org/ENIAC">IEEE Engineering and Technology History Wiki: ENIAC</a><span class="source-url">https://ethw.org/ENIAC</span></li><li id="fuente-17" value="17"><a href="https://www.manchester.ac.uk/about/news/how-a-70-year-old-baby-changed-the-face-of-modern-computing/">University of Manchester: How a 70-year-old Baby changed the face of modern computing</a><span class="source-url">https://www.manchester.ac.uk/about/news/how-a-70-year-old-baby-changed-the-face-of-modern-computing/</span></li><li id="fuente-18" value="18"><a href="https://collection.sciencemuseumgroup.org.uk/objects/co8418186/replica-of-the-baby-or-ssem-computer">Science Museum Group Collection: Replica of the Baby or SSEM computer</a><span class="source-url">https://collection.sciencemuseumgroup.org.uk/objects/co8418186/replica-of-the-baby-or-ssem-computer</span></li><li id="fuente-19" value="19"><a href="https://www.cl.cam.ac.uk/news/2019/05-03-70-years-first-computer/">University of Cambridge: 70 years since the first computer designed for practical everyday use</a><span class="source-url">https://www.cl.cam.ac.uk/news/2019/05-03-70-years-first-computer/</span></li><li id="fuente-20" value="20"><a href="https://www.tnmoc.org/edsac">The National Museum of Computing: EDSAC - Electronic Delay Storage Automatic Calculator</a><span class="source-url">https://www.tnmoc.org/edsac</span></li><li id="fuente-21" value="21"><a href="https://www.tnmoc.org/tunny-heath-robinson">The National Museum of Computing: Tunny and Heath Robinson</a><span class="source-url">https://www.tnmoc.org/tunny-heath-robinson</span></li><li id="fuente-22" value="22"><a href="https://www.tnmoc.org/notes-from-the-museum/2020/3/31/delay-line-storage-in-edsac-pick-your-poison">Peter Linington, The National Museum of Computing: Delay line storage in EDSAC - pick your poison</a><span class="source-url">https://www.tnmoc.org/notes-from-the-museum/2020/3/31/delay-line-storage-in-edsac-pick-your-poison</span></li><li id="fuente-23" value="23"><a href="https://www.cl.cam.ac.uk/events/EDSAC99/simulators/india/arch.html">University of Cambridge Computer Laboratory: EDSAC Architecture</a><span class="source-url">https://www.cl.cam.ac.uk/events/EDSAC99/simulators/india/arch.html</span></li><li id="fuente-24" value="24"><a href="https://www.census.gov/about/history/bureau-history/census-innovations/technology/univac-i.html">U.S. Census Bureau: UNIVAC I</a><span class="source-url">https://www.census.gov/about/history/bureau-history/census-innovations/technology/univac-i.html</span></li><li id="fuente-25" value="25"><a href="https://www.si.edu/object/univac-i-model%3Anmah_334370">Smithsonian National Museum of American History: UNIVAC I Model</a><span class="source-url">https://www.si.edu/object/univac-i-model%3Anmah_334370</span></li><li id="fuente-26" value="26"><a href="https://www.si.edu/object/univac-i-console%3Anmah_334763">Smithsonian National Museum of American History: UNIVAC I Console</a><span class="source-url">https://www.si.edu/object/univac-i-console%3Anmah_334763</span></li></ol><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="../../index.html#capitulos">Todos los capítulos</a><a href="origenes-computacion-mecanica.html">Anterior: los orígenes mecánicos <span aria-hidden="true">→</span></a></nav></article></div></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Maqueta estática · edición de trabajo</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="../../index.html#capitulos">Leer los capítulos</a></li></ul></div>
+        <div><h2>EL PROYECTO</h2><ul><li><a href="../../index.html#metodo">Fuentes y método</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 11 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

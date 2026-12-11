@@ -1,0 +1,29 @@
+/* 01 · Identidad y decisiones de diseño. Sin fuentes ni recursos remotos. */
+:root {
+  --paper: #fff8e9;
+  --paper-light: #fffdf7;
+  --ink: #192e38;
+  --muted: #4c5d63;
+  --teal: #086a62;
+  --teal-dark: #07554e;
+  --mint: #d6ecdc;
+  --violet: #ded0f1;
+  --blue: #d4e9f3;
+  --peach: #ffddbd;
+  --yellow: #f9edb8;
+  --rose: #f4d7de;
+  --line: 2px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --radius: 1rem;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: 'Trebuchet MS', Arial, sans-serif;
+  --font-reading: Charter, 'Bitstream Charter', Georgia, serif;
+  --font-mono: 'Courier New', monospace;
+  --max-width: 1240px;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+}

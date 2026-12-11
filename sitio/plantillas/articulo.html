@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estructura y uso de la plantilla editorial estática de computo.org.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Plantilla modular de artículo · computo.org</title>
+  <link rel="icon" type="image/webp" href="../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../historia/temas/index.html">Por temas</a>
+        <a href="../historia/por-anos/index.html">Por años</a>
+        <a href="../index.html#capitulos">Capítulos</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li aria-current="page">Plantilla de artículo</li></ol></nav><main id="contenido" class="page-main container"><header class="page-intro"><p class="eyebrow">Recurso para edición y desarrollo</p><h1>Una plantilla.<br><span class="highlight">Contenido con estructura.</span></h1><p>Este ejemplo documenta el módulo editorial. No es un capítulo histórico ni una página publicada del portal.</p></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En esta plantilla</summary><nav aria-label="Índice de la plantilla"><ol><li><a href="#estructura">Estructura semántica</a></li><li><a href="#reutilizacion">Cómo reutilizar</a></li><li><a href="#evidencia">Fuentes y evidencias</a></li><li><a href="#limites">Qué no implementa</a></li></ol></nav></details></aside><article class="article-prose"><h2 id="estructura">Estructura semántica</h2><p>Una cabecera presenta título, tema, periodo y estado editorial. Un índice enlaza a identificadores estables. El cuerpo conserva encabezados, tablas, ejemplos y fuentes en el HTML inicial.</p><pre><code>&lt;article class=&quot;article-prose&quot;&gt;
+  &lt;h2 id=&quot;pregunta&quot;&gt;Una pregunta concreta&lt;/h2&gt;
+  &lt;p&gt;Explicación original con su evidencia.&lt;/p&gt;
+&lt;/article&gt;</code></pre><h2 id="reutilizacion">Cómo reutilizar</h2><p>Edita el Markdown de <code>contenidos/</code> y regenera las páginas con <code>herramientas/generar.py</code>. La plantilla común está en <code>plantillas/base.html</code>; cabecera, pie y rutas se componen en <code>herramientas/componentes.py</code>. El navegador no ejecuta estos archivos Python.</p><p>También puedes editar directamente el HTML entregado. Una regeneración posterior sobrescribirá esas modificaciones: mantén una única fuente de verdad.</p><h2 id="evidencia">Fuentes y evidencias</h2><p>Las citas numéricas enlazan a una lista con títulos y URL completas. Cada figura incluye alternativa textual y pie. Las tablas tienen encabezados de columna y un contenedor desplazable por teclado.</p><p>Consulta una aplicación real de la plantilla en <a href="../historia/articulos/origenes-computacion-mecanica.html">el capítulo mecánico completo</a>.</p><h2 id="limites">Qué no implementa</h2><p>Los módulos del sitio estático son de presentación y composición. El CMS, las revisiones privadas, los permisos de publicación, la base de datos y la búsqueda de servidor de la arquitectura recomendada siguen siendo trabajo futuro.</p><aside class="template-note"><p>Los textos pendientes deben señalarse como tales. No añadas una búsqueda que no busque, un formulario sin destino ni enlaces a fichas inexistentes.</p></aside></article></div></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Maqueta estática · edición de trabajo</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../historia/temas/index.html">Explorar por temas</a></li><li><a href="../historia/por-anos/index.html">Explorar por años</a></li><li><a href="../index.html#capitulos">Leer los capítulos</a></li></ul></div>
+        <div><h2>EL PROYECTO</h2><ul><li><a href="../index.html#metodo">Fuentes y método</a></li><li><a href="../index.html#derechos">Derechos y reutilización</a></li><li><a href="articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 11 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* 02 · Base accesible. Los estados no dependen solo del color. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal-dark); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; box-shadow: 0 0 0 7px var(--yellow); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, h3, h4, p, figure, blockquote { margin-top: 0; }
+h1 { font-size: clamp(2.6rem, 6.3vw, 5.4rem); }
+h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); }
+h3 { font-size: 1.5rem; }
+p { margin-bottom: 1.2em; }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+summary { min-height: 44px; padding-block: .65rem; }
+code, pre { font-family: var(--font-mono); }
+code { overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 1.5rem; border: var(--line); border-radius: .75rem; background: var(--ink); color: var(--paper-light); line-height: 1.5; }
+hr { border: 0; border-top: var(--line); margin-block: 2rem; }
+::selection { background: var(--violet); color: var(--ink); }
+.skip-link { position: absolute; left: 1rem; top: -10rem; z-index: 20; padding: 1rem 1.5rem; border: var(--line); border-radius: .5rem; background: var(--yellow); color: var(--ink); font-weight: 700; }
+.skip-link:focus { top: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
