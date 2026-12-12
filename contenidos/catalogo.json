@@ -203,5 +203,36 @@
       "Aplicaciones de la computación"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "nube",
+    "file": "computacion-nube-historia-arquitectura.md",
+    "number": "16",
+    "label": "Computación en la nube: historia, servicios y arquitectura",
+    "period": "Tiempo compartido–2026 · ejemplos educativos",
+    "short_period": "Máquinas reales, recursos bajo demanda",
+    "summary": "Virtualización, IaaS, PaaS y SaaS; regiones, elasticidad, costes y responsabilidades. Ejemplos de un museo y una biblioteca sin contratar servicios.",
+    "themes": [
+      "Redes e Internet",
+      "Componentes y arquitectura",
+      "Aplicaciones de la computación"
+    ],
+    "date": "2026-12-12"
+  },
+  {
+    "key": "criptografia",
+    "file": "criptografia-historia-ia-poscuantica.md",
+    "number": "17",
+    "label": "Criptografía: historia, claves, IA y transición poscuántica",
+    "period": "De los cifrados clásicos–2026",
+    "short_period": "Secretos, integridad y autenticación",
+    "summary": "Del cifrado clásico a AES, firmas y TLS. Qué puede aportar la IA al criptoanálisis, por qué no equivale a Shor y cómo se prepara la transición poscuántica.",
+    "themes": [
+      "Redes e Internet",
+      "Software y programación",
+      "Inteligencia artificial y robótica",
+      "Computación y sociedad"
+    ],
+    "date": "2026-12-12"
   }
 ]

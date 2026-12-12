@@ -15,6 +15,7 @@ PAGES = {
     'lecturas': 'historia/articulos/index.html',
     'referencias': 'referencias/index.html',
     'laboratorios': 'laboratorios/index.html',
+    'juego_cripto': 'laboratorios/criptografia/index.html',
     'plantilla': 'plantillas/articulo.html',
 }
 PAGES.update({item['key']: 'historia/articulos/' + Path(item['file']).stem + '.html' for item in CATALOG})
@@ -69,11 +70,11 @@ def breadcrumbs(page, label, middle=None):
     return '<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol>' + ''.join(items) + '</ol></nav>'
 
 
-def save_page(key, title, description, main, active=None):
+def save_page(key, title, description, main, active=None, page_assets=''):
     page = PAGES[key]
     root = relative(page, '.')
     template = Template((ROOT / 'plantillas/base.html').read_text(encoding='utf-8'))
-    html = template.substitute(title=escape(title), description=escape(description, quote=True), root=root, header=header(page, active or key), main=main, footer=footer(page))
+    html = template.substitute(title=escape(title), description=escape(description, quote=True), root=root, header=header(page, active or key), main=main, footer=footer(page), page_assets=page_assets)
     output = SITE / page
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html, encoding='utf-8')

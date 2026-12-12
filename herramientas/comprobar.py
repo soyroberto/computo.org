@@ -42,9 +42,9 @@ class StaticSiteTests(unittest.TestCase):
         cls.catalog = [info for info in CHAPTERS if (ROOT / 'contenidos' / info['file']).is_file()]
 
     def test_pages_and_manifest(self):
-        self.assertEqual(len(self.pages), 7 + len(self.catalog))
+        self.assertEqual(len(self.pages), 8 + len(self.catalog))
         manifest = json.loads((SITE / 'manus-routes.json').read_text())
-        self.assertEqual(len(manifest['routes']), 7 + len(self.catalog))
+        self.assertEqual(len(manifest['routes']), 8 + len(self.catalog))
         self.assertEqual(len({item['path'] for item in manifest['routes']}), len(manifest['routes']))
         for item in manifest['routes']:
             path = item['path'].lstrip('/') or 'index.html'
@@ -63,11 +63,18 @@ class StaticSiteTests(unittest.TestCase):
                 self.assertIsNotNone(soup.find('a', attrs={'class': 'skip-link', 'href': '#contenido'}))
                 identities = [str(e['id']) for e in soup.find_all(id=True)]
                 self.assertEqual(len(identities), len(set(identities)))
-                self.assertIsNone(soup.find('script'))
+                if path == SITE / PAGES['juego_cripto']:
+                    scripts = soup.find_all('script')
+                    self.assertEqual(len(scripts), 1)
+                    self.assertEqual(scripts[0].get('type'), 'module')
+                    self.assertEqual(scripts[0].get('src'), '../../assets/js/cripto-juego.mjs')
+                    self.assertFalse(scripts[0].get_text(strip=True))
+                else:
+                    self.assertIsNone(soup.find('script'))
 
     def test_all_local_links_and_fragments(self):
         for path, soup in self.pages.items():
-            for tag, attribute in [('a', 'href'), ('img', 'src'), ('link', 'href')]:
+            for tag, attribute in [('a', 'href'), ('img', 'src'), ('link', 'href'), ('script', 'src')]:
                 for element in soup.find_all(tag, attrs={attribute: True}):
                     url = str(element[attribute])
                     parts = urlsplit(url)
@@ -290,6 +297,27 @@ class StaticSiteTests(unittest.TestCase):
                 self.assertFalse(str(style.get('href', '')).startswith(('http:', 'https:', '//')))
         for path in (SITE / 'assets/css').glob('*.css'):
             self.assertNotRegex(path.read_text(), r'https?://')
+
+    def test_crypto_game_is_optional_local_and_linked(self):
+        game = SITE / PAGES['juego_cripto']
+        for key in ('inicio', 'laboratorios', 'criptografia'):
+            links = self.pages[SITE / PAGES[key]].select('main a[href]')
+            self.assertTrue(any((SITE / PAGES[key]).parent.joinpath(str(a['href'])).resolve() == game for a in links), key)
+        soup = self.pages[game]
+        self.assertIsNotNone(soup.find('noscript'))
+        setup = soup.select_one('#setup-controls')
+        self.assertIsNotNone(setup)
+        if setup is not None:
+            self.assertTrue(setup.has_attr('disabled'))
+        self.assertIsNotNone(soup.select_one('[name="pace"][value="practice"][checked]'))
+        for identity in ('start-game', 'verify-answer', 'get-hint', 'reveal-answer', 'pause-game', 'reset-game', 'play-again'):
+            self.assertIsNotNone(soup.find('button', id=identity))
+        for filename in ('cripto-juego.mjs', 'cripto-motor.mjs'):
+            raw = (SITE / 'assets/js' / filename).read_text()
+            self.assertNotRegex(raw, r'\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB)\b')
+            self.assertNotIn('innerHTML', raw)
+        for target in re.findall(r"from ['\"]([^'\"]+)['\"]", (SITE / 'assets/js/cripto-juego.mjs').read_text()):
+            self.assertTrue((SITE / 'assets/js' / target).resolve().is_file())
 
     def test_draft_not_indexable(self):
         for soup in self.pages.values():

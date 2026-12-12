@@ -1,0 +1,317 @@
+[
+  {
+    "id": 1,
+    "url": "https://pages.cs.wisc.edu/~rist/642-spring-2014/shannon-secrecy.pdf",
+    "title": "Communication Theory of Secrecy Systems",
+    "institution": "Bell System Technical Journal / Bell Telephone Laboratories; copia alojada en University of Wisconsin–Madison",
+    "language": "en",
+    "published": "1949",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia universitaria abierta",
+    "supports": [
+      "Teoría probabilística de los sistemas de secreto de Claude Shannon",
+      "Secreto perfecto, redundancia del lenguaje y supuestos sobre conocimiento del sistema",
+      "Diferencia entre secreto teórico y dificultad práctica",
+      "Análisis de sustitución y condiciones del secreto de un solo uso"
+    ],
+    "rights": "Acceso público a copia académica de un artículo histórico; no se presume licencia de reutilización. Sólo síntesis original y referencia, sin copiar prosa, figuras ni código."
+  },
+  {
+    "id": 2,
+    "url": "https://ee.stanford.edu/~hellman/publications/24.pdf",
+    "title": "New Directions in Cryptography",
+    "institution": "Stanford University; IEEE Transactions on Information Theory",
+    "language": "en",
+    "published": "1976-11",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia del autor abierta",
+    "supports": [
+      "Aportes de Whitfield Diffie y Martin Hellman y reconocimiento de Ralph Merkle",
+      "Problemas de distribución pública de claves y firmas digitales",
+      "Acuerdo mediante exponenciación modular y necesidad de diferenciar privacidad de autenticación",
+      "Seguridad computacional frente a seguridad incondicional"
+    ],
+    "rights": "Copia pública alojada por el autor; derechos editoriales del original. Síntesis propia sin reproducir texto, ilustraciones o algoritmos del artículo."
+  },
+  {
+    "id": 3,
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+    "institution": "Massachusetts Institute of Technology; Communications of the ACM",
+    "language": "en",
+    "published": "1978",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia del autor abierta",
+    "supports": [
+      "Autoría de Ronald Rivest, Adi Shamir y Leonard Adleman",
+      "Construcción histórica RSA con módulo producto de primos y exponenciación modular",
+      "Relación entre factorización y recuperación de información privada",
+      "Distinción histórica entre privacidad, firma y distribución fiable de claves públicas"
+    ],
+    "rights": "El PDF indica condiciones de fair use docente o investigador y permisos adicionales para reproducción sustancial. Se utiliza sólo como fuente para síntesis propia; no se reproducen figuras, código ni pasajes."
+  },
+  {
+    "id": 4,
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+    "title": "Advanced Encryption Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2023-05-09",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 197 actualizado",
+    "supports": [
+      "Selección de Rijndael en 2000 y publicación original de AES el 26 de noviembre de 2001",
+      "Actualización editorial de 2023 sin cambios técnicos en el algoritmo",
+      "Bloques de 128 bits y claves de 128, 192 o 256 bits",
+      "Rondas y transformaciones internas de AES",
+      "Autoría de Joan Daemen y Vincent Rijmen y referencia al informe de evaluación cofirmado por Elaine Barker",
+      "Advertencias sobre ataques de implementación, temporización y caché"
+    ],
+    "rights": "Publicación oficial disponible gratuitamente. Se utiliza síntesis original; no se copian diagramas, pseudocódigo ni vectores de ejemplo del estándar."
+  },
+  {
+    "id": 5,
+    "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+    "title": "Secure Hash Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2015-08-04",
+    "accessed": "2026-12-12",
+    "source_type": "ficha institucional de FIPS 180-4 y estándar enlazado",
+    "supports": [
+      "Funciones hash y resúmenes para detectar modificaciones de mensajes",
+      "Contexto de SHA-256 en Secure Hash Standard",
+      "Diferencia entre detección de cambios y autenticación de procedencia"
+    ],
+    "rights": "Ficha y publicación oficiales de acceso gratuito. Explicación y ejemplos redactados y calculados de forma independiente."
+  },
+  {
+    "id": 6,
+    "url": "https://www.rfc-editor.org/rfc/rfc8446",
+    "title": "The Transport Layer Security Protocol Version 1.3",
+    "institution": "Internet Engineering Task Force / RFC Editor",
+    "language": "en",
+    "published": "2018-08",
+    "accessed": "2026-12-12",
+    "source_type": "especificación de protocolo, RFC 8446",
+    "supports": [
+      "TLS 1.3 y separación entre establecimiento, firma y cifrado autenticado",
+      "Certificate, CertificateVerify y Finished",
+      "Derivación de claves, direcciones independientes, AEAD y nonces por registro",
+      "Acuerdo efímero, modalidades PSK y actualización de claves",
+      "Necesidad de validar autenticación y límites de la protección del canal"
+    ],
+    "rights": "Documento público sujeto a las condiciones de IETF Trust indicadas por RFC Editor. Se presenta sólo síntesis propia, sin reutilizar código ni diagramas."
+  },
+  {
+    "id": 7,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+    "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode and GMAC",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2007-11",
+    "accessed": "2026-12-12",
+    "source_type": "recomendación institucional NIST SP 800-38D",
+    "supports": [
+      "Cifrado autenticado GCM, datos asociados y etiquetas de autenticación",
+      "Rechazo del mensaje cuando falla la autenticación",
+      "Unicidad de IV o nonce bajo una misma clave y coordinación de instancias",
+      "Consecuencias para confidencialidad y autenticación de repetir IV"
+    ],
+    "rights": "El documento indica que no está sujeto a copyright y agradece atribución. El capítulo conserva redacción original y no reproduce figuras ni algoritmos."
+  },
+  {
+    "id": 8,
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2025-07-31",
+    "accessed": "2026-12-12",
+    "source_type": "guía institucional NIST SP 800-63B-4, texto completo",
+    "supports": [
+      "Almacenamiento de contraseñas con sal, esquema adecuado y factor de coste",
+      "Diferencias entre adivinación conectada y fuera de línea",
+      "Limitación de intentos, gestores de contraseñas y listas de secretos comprometidos",
+      "Autenticación multifactor y amenazas a los extremos",
+      "Definición de sal como valor no secreto"
+    ],
+    "rights": "Guía oficial de acceso gratuito. Síntesis propia; no se reproducen tablas o bloques de texto del documento."
+  },
+  {
+    "id": 9,
+    "url": "https://arxiv.org/abs/quant-ph/9508027",
+    "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+    "institution": "AT&T Research; arXiv; publicación posterior en SIAM",
+    "language": "en",
+    "published": "1995-08-30",
+    "accessed": "2026-12-12",
+    "source_type": "artículo original de Peter W. Shor, prepublicación abierta ampliada",
+    "supports": [
+      "Algoritmos cuánticos eficientes para factorización y logaritmo discreto",
+      "Diferencia entre modelo cuántico y cómputo clásico",
+      "Condiciones de precisión, decoherencia y escalado",
+      "Versión ampliada del resultado presentado en 1994, corroborado también por el artículo de Grover"
+    ],
+    "rights": "Prepublicación de acceso público; no se presume licencia para reutilizar figuras o prosa. Sólo síntesis propia y atribución."
+  },
+  {
+    "id": 10,
+    "url": "https://arxiv.org/abs/quant-ph/9605043",
+    "title": "A fast quantum mechanical algorithm for database search",
+    "institution": "Bell Labs; arXiv; STOC 1996",
+    "language": "en",
+    "published": "1996-05-29",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original de Lov K. Grover, prepublicación abierta",
+    "supports": [
+      "Aceleración cuadrática de búsqueda no estructurada en el modelo cuántico",
+      "Diferencia entre número de consultas y coste físico completo",
+      "Referencia explícita al resultado de Shor de 1994"
+    ],
+    "rights": "Prepublicación de acceso público; derechos de los titulares correspondientes. Síntesis original sin reutilizar figuras o fórmulas desarrolladas del artículo."
+  },
+  {
+    "id": 11,
+    "url": "https://eprint.iacr.org/2019/037",
+    "title": "Improving Attacks on Round-Reduced Speck32/64 using Deep Learning",
+    "institution": "Bundesamt für Sicherheit in der Informationstechnik; IACR; CRYPTO 2019",
+    "language": "en",
+    "published": "2019-01-17",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original de Aron Gohr, ePrint y PDF abierto",
+    "supports": [
+      "Nombre correcto del autor: Aron Gohr",
+      "Distinguidores neuronales y combinación con criptoanálisis diferencial y búsqueda",
+      "Resultados con textos claros elegidos sobre Speck32/64 de rondas reducidas",
+      "Once de veintidós rondas en uno de los experimentos centrales",
+      "Ausencia de equivalencia entre estos resultados y ruptura de AES completo"
+    ],
+    "rights": "La ficha ePrint declara Creative Commons Attribution CC BY 4.0. Aun así, la exposición es original y no incorpora código ni figuras del artículo."
+  },
+  {
+    "id": 12,
+    "url": "https://arxiv.org/abs/1709.00440",
+    "title": "PassGAN: A Deep Learning Approach for Password Guessing",
+    "institution": "Autores Briland Hitaj, Paolo Gasti, Giuseppe Ateniese y Fernando Perez-Cruz; arXiv",
+    "language": "en",
+    "published": "2017-09-01",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, primera versión de 2017 y versión ampliada de 2019 abierta",
+    "supports": [
+      "Generación de candidatos a partir de regularidades de contraseñas humanas",
+      "GAN como mecanismo de modelado de distribuciones, no descifrado general de AES",
+      "Dependencia del conjunto de prueba y presupuesto de candidatos",
+      "Diferencias entre versiones del trabajo y correcciones de implementación"
+    ],
+    "rights": "arXiv muestra licencia de distribución no exclusiva de arXiv, no una licencia general de reutilización. Sólo se sintetizan hallazgos; no se reproducen datos de contraseñas, figuras ni programas."
+  },
+  {
+    "id": 13,
+    "url": "https://eprint.iacr.org/2018/053",
+    "title": "Study of Deep Learning Techniques for Side-Channel Analysis and Introduction to ASCAD Database",
+    "institution": "ANSSI y CEA LETI; IACR ePrint; Journal of Cryptographic Engineering",
+    "language": "en",
+    "published": "2018-01-15",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, ePrint y PDF abierto",
+    "supports": [
+      "Autores Ryad Benadjila, Emmanuel Prouff, Rémi Strullu, Eleonora Cagli y Cécile Dumas",
+      "Aprendizaje perfilado sobre mediciones electromagnéticas de una implementación enmascarada de AES",
+      "Dependencia de ruido, sincronización, parámetros y condiciones de medición",
+      "Objetivo experimental concreto en una variable sensible de la primera ronda",
+      "Diferencia entre atacar una implementación con fugas y el cifrador ideal"
+    ],
+    "rights": "La ficha ePrint declara Creative Commons Attribution CC BY 4.0. El capítulo no incorpora trazas, código, figuras ni pasajes del trabajo."
+  },
+  {
+    "id": 14,
+    "url": "https://csrc.nist.gov/pubs/fips/203/final",
+    "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 203, ficha y PDF enlazado abiertos",
+    "supports": [
+      "ML-KEM, derivación de CRYSTALS-Kyber y problema Module Learning With Errors",
+      "Generación, encapsulación y desencapsulación para obtener un secreto compartido",
+      "Diferencias entre KEM, cifrado simétrico y autenticación",
+      "Inicio del proceso público NIST en 2016",
+      "Condiciones de uso, aleatoriedad y seguridad del sistema completo",
+      "Estado final y aviso de posibles correcciones de 2025-11-17"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Síntesis propia sin reproducir pseudocódigo ni diagramas. Las condiciones de patentes de implementaciones son una cuestión separada y el estándar contiene información específica sobre ellas."
+  },
+  {
+    "id": 15,
+    "url": "https://csrc.nist.gov/pubs/fips/204/final",
+    "title": "Module-Lattice-Based Digital Signature Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 204, ficha abierta",
+    "supports": [
+      "ML-DSA como esquema de generación y verificación de firmas",
+      "Finalidad de integridad y autenticación de identidad del firmante",
+      "Estado final y aviso de cuestiones menores actualizado el 2026-07-31",
+      "Diferencia entre firma y confidencialidad"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Sólo síntesis original; no se reproducen diagramas ni código."
+  },
+  {
+    "id": 16,
+    "url": "https://csrc.nist.gov/pubs/fips/205/final",
+    "title": "Stateless Hash-Based Digital Signature Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 205, ficha abierta",
+    "supports": [
+      "SLH-DSA como firma sin estado basada en hashes y derivada de SPHINCS+",
+      "Firma como esquema completo distinto de publicar un hash",
+      "Estado final consultado el 12 de diciembre de 2026"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Síntesis original sin copiar figuras, tablas ni programas."
+  },
+  {
+    "id": 17,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "title": "Transition to Post-Quantum Cryptography Standards",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2026-10-27",
+    "accessed": "2026-12-12",
+    "source_type": "informe institucional final NIST IR 8547",
+    "supports": [
+      "Versión final de octubre de 2026 frente al borrador de noviembre de 2024",
+      "Autoría de Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson y David Cooper",
+      "Amenaza de Shor a RSA y logaritmos discretos sobre campos y curvas",
+      "Planificación diferenciada de algoritmos simétricos y de clave pública",
+      "Harvest now decrypt later y datos de larga confidencialidad",
+      "Inventario, protocolos, bibliotecas, firmas de código e infraestructura de confianza",
+      "Deprecación después de 2030 y desautorización después de 2035 bajo estándares NIST, con prioridades federales anteriores",
+      "Definición de algoritmo poscuántico y separación entre primitivas, protocolos y componentes"
+    ],
+    "rights": "Informe oficial de acceso gratuito. Sólo síntesis original; no se reproducen tablas, figuras ni pasajes."
+  },
+  {
+    "id": 18,
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "title": "Post-Quantum Cryptography PQC",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "página institucional de proyecto y estado de estandarización",
+    "supports": [
+      "Estado del proyecto en página actualizada el 2026-12-10",
+      "FIPS 203, FIPS 204 y FIPS 205 como base de despliegues poscuánticos",
+      "Falcon y HQC seleccionados con estandarización en desarrollo a la fecha de consulta",
+      "Necesidad de iniciar migración y no confundir selección con estándar final"
+    ],
+    "rights": "Página institucional de acceso público. Síntesis original; no se reutilizan ilustraciones, logos ni diseño."
+  }
+]

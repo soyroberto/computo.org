@@ -7,6 +7,7 @@ import re
 from herramientas.componentes import ROOT, SITE, PAGES, CATALOG, breadcrumbs, link, relative, save_page
 from herramientas.contenido import load_chapter, slug, toc
 from .bibliografia import collect_sources, metadata_for
+from .juego_criptografia import generate_game
 
 CHAPTERS = CATALOG
 TOPICS = [
@@ -55,16 +56,16 @@ def topic_cards(page, chapters):
     return '<div class="topic-grid">' + ''.join(cards) + '</div>'
 
 
-def lab_cards():
-    return '''<div class="chapter-grid lab-grid"><article class="note-panel"><p class="eyebrow">Laboratorio espacial</p><h3>El teclado del Apollo. Las decisiones de una nave.</h3><p>Prueba el DSKY con Virtual AGC y Luminary099. El vuelo docente y el panel Neptun son modelos educativos separados.</p><a class="button" href="https://lab.computo.org/">Abrir el laboratorio espacial <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-violet"><p class="eyebrow">Laboratorio Linux</p><h3>Una terminal verde. Un Linux real.</h3><p>Aprende con el tutorial, explora los comandos y prueba imágenes y gráficas CSV. La sesión vive en RAM y se descarta al reiniciar.</p><a class="button" href="https://lab.computo.org/linux/">Abrir el laboratorio Linux <span aria-hidden="true">↗</span></a></article></div>'''
+def lab_cards(page):
+    return f'''<div class="chapter-grid lab-grid"><article class="note-panel"><p class="eyebrow">Laboratorio espacial</p><h3>El teclado del Apollo. Las decisiones de una nave.</h3><p>Prueba el DSKY con Virtual AGC y Luminary099. El vuelo docente y el panel Neptun son modelos educativos separados.</p><a class="button" href="https://lab.computo.org/">Abrir el laboratorio espacial <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-violet"><p class="eyebrow">Laboratorio Linux</p><h3>Una terminal verde. Un Linux real.</h3><p>Aprende con el tutorial, explora los comandos y prueba imágenes y gráficas CSV. La sesión vive en RAM y se descarta al reiniciar.</p><a class="button" href="https://lab.computo.org/linux/">Abrir el laboratorio Linux <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-peach"><p class="eyebrow">Juego integrado · Respuesta inmediata</p><h3>Sala de claves. Descifra y comprueba.</h3><p>Tres misiones de César, sustitución y huellas SHA-256. Pistas, tutorial y práctica sin límite de tiempo; sin cuentas ni envío de mensajes.</p><a class="button" href="{link(page, 'juego_cripto')}">Jugar a Sala de claves <span aria-hidden="true">→</span></a></article></div>'''
 
 
 def home(chapters, sources):
     page = PAGES['inicio']
     hero = f'''<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Historia de la computación, en español</p><h1 id="hero-title">Antes de la pantalla,<br><span class="highlight">muchas ideas.</span></h1><p>Máquinas, personas y procedimientos. Un recorrido para entender cómo funciona el cómputo, de dónde viene y qué preguntas siguen abiertas.</p><div class="button-row"><a class="button" href="{link(page, 'lecturas')}">Explorar los capítulos <span aria-hidden="true">→</span></a><a class="text-link" href="{link(page, 'cronologia')}">Recorrer los años</a></div></div><figure class="hero-art"><img src="assets/img/roberto-guia.webp" alt="Roberto, nuestro guía, con gorra verde y una R roja en una nube blanca" width="640" height="640" fetchpriority="high"><figcaption class="hero-caption"><span>Roberto, tu guía</span><span>Una pregunta a la vez.</span></figcaption></figure></section>'''
     stats = f'<div class="fact-strip" aria-label="Estado de esta edición"><div><strong>{len(chapters):02d} capítulos</strong><span>Lecturas completas en español</span></div><div><strong>{len(sources)} fuentes únicas</strong><span>Referencias por artículo y en un índice general</span></div><div><strong>2 laboratorios</strong><span>Espacio y Linux, ya disponibles</span></div></div>'
-    labs = section('La historia también se puede explorar.', lab_cards(), 'laboratorios')
-    featured = [key for key in ('mecanica', 'valvulas', 'ia', 'cuantica') if key in chapters]
+    labs = section('La historia también se puede explorar.', lab_cards(page), 'laboratorios')
+    featured = [key for key in ('mecanica', 'valvulas', 'ia', 'cuantica', 'nube', 'criptografia') if key in chapters]
     readings = section('Del cálculo mecánico a los nuevos modelos.', f'<p><a class="text-link" href="{link(page, "lecturas")}">Ver las {len(chapters)} lecturas →</a></p>' + chapter_cards(page, chapters, featured), 'capitulos')
     themes_body = section('Elige una pregunta.', topic_cards(page, chapters))
     method = section('Las afirmaciones tienen una historia detrás.', f'<div class="split"><div><p>La redacción es original. Cada artículo enlaza sus afirmaciones con documentos institucionales, académicos y especializados. Las fuentes extranjeras se leen y se sintetizan en español; no se reproducen sus textos.</p><p>Una publicación, un prototipo y un producto comercial son acontecimientos distintos. Las explicaciones conservan esas diferencias y los aportes de personas y equipos.</p><a class="button button-secondary" href="{link(page, "referencias")}">Abrir el índice general de referencias</a></div><aside class="note-panel"><h3>Lee, compara y vuelve a preguntar.</h3><p>Los capítulos incluyen índices, cronologías, glosarios y actividades. Los temas reúnen artículos sin duplicarlos. Para encontrar una palabra, usa «Buscar en la página» del navegador.</p><p>Las tablas se pueden desplazar y las infografías abrir a tamaño completo. No hay cuentas ni búsqueda simulada.</p></aside></div>', 'metodo')
@@ -169,8 +170,13 @@ def articles(chapters):
         download = relative(page, 'descargas/' + info['file'])
         ref_name = Path(info['file']).stem + '-referencias.json'
         body = f'<header class="article-header"><p class="eyebrow">Capítulo {info["number"]} · {escape(" / ".join(info["themes"]))}</p><h1>{escape(chapter["title"])}</h1><p class="article-deck">{escape(info["summary"])}</p><div class="article-meta"><span>{escape(info["period"])}</span><span>{number(chapter["word_count"])} palabras · {len(chapter["refs"])} fuentes</span><span>Manus AI · {info["date"]}</span></div><div class="button-row"><a class="text-link" href="{download}" download>Descargar el texto Markdown</a><a class="text-link" href="{relative(page, "descargas/" + ref_name)}" download>Descargar sus referencias</a><a class="text-link" href="{link(page, "referencias")}">Índice general de fuentes</a><a class="text-link" href="{link(page, "cronologia")}">Situar en la cronología</a></div></header>'
+        if key == 'criptografia':
+            body += f'<aside class="note-panel tint-peach"><h2>Prueba los mecanismos con mensajes ficticios.</h2><p>Sala de claves responde al instante en tu navegador. Sus cifrados clásicos son ejercicios; no ejecuta una IA ni rompe criptografía moderna. La actividad es opcional y este capítulo sigue disponible sin JavaScript.</p><a class="button" href="{link(page, "juego_cripto")}">Abrir el juego de criptografía →</a></aside>'
         body += f'<div class="article-layout">{toc(chapter)}<article class="article-prose" aria-label="Texto completo del capítulo">{chapter["html"]}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div>'
         related = [other for other in available if other['key'] != key and set(other['themes']) & set(info['themes'])][:3]
+        connected = {'nube': ('redes', 'datos', 'memoria'), 'criptografia': ('ia', 'cuantica', 'redes')}
+        if key in connected:
+            related = [other for target in connected[key] for other in available if other['key'] == target]
         if related:
             links = ''.join(f'<li><a href="{link(page, other["key"])}">{escape(other["label"])}</a></li>' for other in related)
             body += section('Lecturas conectadas', '<ul>' + links + '</ul>')
@@ -195,13 +201,14 @@ def articles(chapters):
 
 def laboratories(chapters):
     page = PAGES['laboratorios']
-    body = intro('Laboratorios ya publicados', 'Prueba las ideas<br><span class="highlight">desde el navegador.</span>', 'Dos entornos educativos complementan la lectura. Abren aplicaciones separadas en lab.computo.org y no requieren instalar software.') + lab_cards()
+    body = intro('Dos laboratorios publicados y un juego integrado', 'Prueba las ideas<br><span class="highlight">desde el navegador.</span>', 'Espacio y Linux abren aplicaciones separadas en lab.computo.org. Sala de claves se encuentra dentro de esta edición del portal. No requieren instalar software.') + lab_cards(page)
     body += section('Espacio: emulación y modelos educativos', '<p>El DSKY utiliza Virtual AGC con Luminary099. El entorno de vuelo docente está separado: no se presenta como un alunizaje controlado íntegramente por ese software. Neptun es un panel educativo, no una emulación de la CPU Argon-16.</p><p>El tutorial distingue teclas, estados y prácticas para comprender la operación. Los motores existentes no se alteran con esta ampliación editorial.</p>')
     body += section('Linux: aprende sin guardar una sesión', '<p>El sistema Linux real se ejecuta por emulación v86. Ofrece terminal verde, tutorial y un catálogo amplio de comandos, incluido banner. El visor adjunto permite imágenes y gráficas CSV; no es un sistema gráfico histórico VT100.</p><p>La red está apagada por defecto. El acceso educativo opcional permite sólo cuatro hosts autorizados mediante una pasarela HTTPS; no es Internet general ni incluye SSH. Los archivos viven en RAM y se descartan al reiniciar. Las exportaciones se descargan manualmente.</p>')
-    connections = ''.join(f'<li><a href="{link(page, key)}">{escape(chapters[key]["title"])}</a></li>' for key in ('espacio', 'software') if key in chapters)
+    body += section('Sala de claves: criptografía clásica e integridad', '<p>Los controles actualizan el descifrado o la huella inmediatamente. Son tres misiones locales, no una sala multijugador. Hay práctica sin límite y contrarreloj opcional con pausa. SHA-256 utiliza Web Crypto en una conexión HTTPS o localhost; los cifrados clásicos no sirven para proteger secretos reales.</p><p>El juego no envía mensajes, no almacena puntuaciones y no ejecuta un modelo de IA. La lectura principal funciona sin JavaScript. Los laboratorios externos no se modifican.</p>')
+    connections = ''.join(f'<li><a href="{link(page, key)}">{escape(chapters[key]["title"])}</a></li>' for key in ('espacio', 'software', 'criptografia') if key in chapters)
     if connections:
         body += section('Lecturas para acompañar la práctica', '<ul>' + connections + '</ul>')
-    save_page('laboratorios', 'Laboratorios de cómputo espacial y Linux', 'Acceso a los laboratorios publicados de AGC, vuelo educativo, Neptun y Linux real emulado; tutoriales y límites.', breadcrumbs(page, 'Laboratorios') + '<main id="contenido" class="page-main container">' + body + '</main>')
+    save_page('laboratorios', 'Laboratorios y juego de criptografía', 'Acceso a los laboratorios espacial y Linux y al juego integrado Sala de claves; tutoriales y límites.', breadcrumbs(page, 'Laboratorios') + '<main id="contenido" class="page-main container">' + body + '</main>')
 
 
 def template_page():
@@ -239,7 +246,8 @@ def main():
     articles(chapters)
     laboratories(chapters)
     template_page()
-    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial'}
+    generate_game()
+    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía'}
     routes = [{'path': '/' if key == 'inicio' else '/' + PAGES[key], 'title': title} for key, title in base.items()]
     routes += [{'path': '/' + PAGES[key], 'title': chapter['title']} for key, chapter in chapters.items()]
     (SITE / 'manus-routes.json').write_text(json.dumps({'routes': routes}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

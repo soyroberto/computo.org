@@ -22,6 +22,234 @@
     ]
   },
   {
+    "id": 13,
+    "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+    "title": "Shared Responsibility Model",
+    "institution": "Amazon Web Services",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación primaria de responsabilidades de seguridad",
+    "supports": [
+      "Reparto de tareas entre proveedor y cliente según el servicio",
+      "Parches del sistema invitado y configuración de IaaS",
+      "Permisos, clasificación de datos y opciones de cifrado en servicios gestionados",
+      "Aplicación de IAM y responsabilidades que no desaparecen al delegar infraestructura"
+    ],
+    "rights": "Contenido de AWS sujeto a sus condiciones. Se sintetizan las responsabilidades; no se reproduce el diagrama corporativo.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Reparto de tareas entre proveedor y cliente según el servicio",
+          "Parches del sistema invitado y configuración de IaaS",
+          "Permisos, clasificación de datos y opciones de cifrado en servicios gestionados",
+          "Aplicación de IAM y responsabilidades que no desaparecen al delegar infraestructura"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "https://aws.amazon.com/blogs/aws/amazon_ec2_beta/",
+    "title": "Amazon EC2 Beta",
+    "institution": "Amazon Web Services, AWS News Blog; Jeff Barr",
+    "language": "en",
+    "published": "2006-08-25",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio original de beta de un servicio",
+    "supports": [
+      "Beta limitada de EC2 anunciada el 25 de agosto de 2006",
+      "Entornos virtuales de cómputo, hipervisor Xen e imágenes de máquina",
+      "Asignación de varias instancias y separación de capas de aplicación"
+    ],
+    "rights": "Contenido de AWS bajo sus condiciones de uso. Síntesis original; sin copiar prosa ni gráficos. El artículo indica actualización de enlaces en 2020.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Beta limitada de EC2 anunciada el 25 de agosto de 2006",
+          "Entornos virtuales de cómputo, hipervisor Xen e imágenes de máquina",
+          "Asignación de varias instancias y separación de capas de aplicación"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+    "title": "AWS Regions and Availability Zones",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria mantenida",
+    "supports": [
+      "Definición específica de regiones y zonas en AWS",
+      "Una zona puede contener uno o más centros de datos",
+      "Recursos regionales y zonales",
+      "Aislamiento geográfico y distribución de componentes",
+      "La replicación entre regiones no es automática para todos los recursos"
+    ],
+    "rights": "Documentación de AWS sujeta a sus condiciones de uso. Síntesis propia sin reproducir figuras. No se generaliza la nomenclatura de AWS a toda nube.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Definición específica de regiones y zonas en AWS",
+          "Una zona puede contener uno o más centros de datos",
+          "Recursos regionales y zonales",
+          "Aislamiento geográfico y distribución de componentes",
+          "La replicación entre regiones no es automática para todos los recursos"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "title": "What is Amazon CloudFront?",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria de distribución de contenidos",
+    "supports": [
+      "Origen de referencia, puntos de presencia y cachés de borde",
+      "Recorrido de aciertos y fallos de caché",
+      "Políticas de expiración y acceso a contenido público o privado",
+      "Contadores de solicitudes y transferencia de salida",
+      "Mecanismo que fundamenta el ejemplo original del museo"
+    ],
+    "rights": "Documentación de AWS bajo sus condiciones de uso. Síntesis propia sin copiar figuras, ejemplos gráficos ni recomendaciones de precios.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 16,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Origen de referencia, puntos de presencia y cachés de borde",
+          "Recorrido de aciertos y fallos de caché",
+          "Políticas de expiración y acceso a contenido público o privado",
+          "Contadores de solicitudes y transferencia de salida",
+          "Mecanismo que fundamenta el ejemplo original del museo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+    "title": "What is Amazon Elastic Block Store?",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria de almacenamiento por bloques",
+    "supports": [
+      "Volúmenes por bloques conectados a instancias y utilizados como discos",
+      "Separación entre volumen y entorno de ejecución",
+      "Instantáneas como copias de un momento y restauración de nuevos volúmenes",
+      "Mecanismo de almacenamiento por bloques frente a objetos"
+    ],
+    "rights": "Documentación de AWS bajo sus condiciones de uso. Sólo síntesis técnica propia; se omiten cifras comerciales de rendimiento, disponibilidad y precios.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 17,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Volúmenes por bloques conectados a instancias y utilizados como discos",
+          "Separación entre volumen y entorno de ejecución",
+          "Instantáneas como copias de un momento y restauración de nuevos volúmenes",
+          "Mecanismo de almacenamiento por bloques frente a objetos"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "url": "https://press.aboutamazon.com/2006/3/amazon-web-services-launches",
+    "title": "Amazon Web Services Launches",
+    "institution": "Amazon, US Press Center",
+    "language": "en",
+    "published": "2006-03-14",
+    "accessed": "2026-12-12",
+    "source_type": "Comunicado de prensa original de lanzamiento",
+    "supports": [
+      "Anuncio de Amazon S3 el 14 de marzo de 2006",
+      "Objetos identificados por claves e interfaz de servicios web",
+      "Permisos públicos y privados sobre objetos",
+      "Existencia de la plataforma AWS desde antes de 2006, recordada por el propio anuncio"
+    ],
+    "rights": "Copyright de Amazon y condiciones de uso del centro de prensa. Sólo síntesis factual original; no se copian imágenes ni se trasladan tarifas históricas a la actualidad.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Anuncio de Amazon S3 el 14 de marzo de 2006",
+          "Objetos identificados por claves e interfaz de servicios web",
+          "Permisos públicos y privados sobre objetos",
+          "Existencia de la plataforma AWS desde antes de 2006, recordada por el propio anuncio"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "url": "https://eprint.iacr.org/2018/053",
+    "title": "Study of Deep Learning Techniques for Side-Channel Analysis and Introduction to ASCAD Database",
+    "institution": "ANSSI y CEA LETI; IACR ePrint; Journal of Cryptographic Engineering",
+    "language": "en",
+    "published": "2018-01-15",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, ePrint y PDF abierto",
+    "supports": [
+      "Autores Ryad Benadjila, Emmanuel Prouff, Rémi Strullu, Eleonora Cagli y Cécile Dumas",
+      "Aprendizaje perfilado sobre mediciones electromagnéticas de una implementación enmascarada de AES",
+      "Dependencia de ruido, sincronización, parámetros y condiciones de medición",
+      "Objetivo experimental concreto en una variable sensible de la primera ronda",
+      "Diferencia entre atacar una implementación con fugas y el cifrador ideal"
+    ],
+    "rights": "La ficha ePrint declara Creative Commons Attribution CC BY 4.0. El capítulo no incorpora trazas, código, figuras ni pasajes del trabajo.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Autores Ryad Benadjila, Emmanuel Prouff, Rémi Strullu, Eleonora Cagli y Cécile Dumas",
+          "Aprendizaje perfilado sobre mediciones electromagnéticas de una implementación enmascarada de AES",
+          "Dependencia de ruido, sincronización, parámetros y condiciones de medición",
+          "Objetivo experimental concreto en una variable sensible de la primera ronda",
+          "Diferencia entre atacar una implementación con fugas y el cifrador ideal"
+        ]
+      }
+    ]
+  },
+  {
     "id": 14,
     "url": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
     "title": "Apple — Apple Launches iPad",
@@ -286,6 +514,70 @@
     ]
   },
   {
+    "id": 9,
+    "url": "https://arxiv.org/abs/quant-ph/9508027",
+    "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+    "institution": "AT&T Research; arXiv; publicación posterior en SIAM",
+    "language": "en",
+    "published": "1995-08-30",
+    "accessed": "2026-12-12",
+    "source_type": "artículo original de Peter W. Shor, prepublicación abierta ampliada",
+    "supports": [
+      "Algoritmos cuánticos eficientes para factorización y logaritmo discreto",
+      "Diferencia entre modelo cuántico y cómputo clásico",
+      "Condiciones de precisión, decoherencia y escalado",
+      "Versión ampliada del resultado presentado en 1994, corroborado también por el artículo de Grover"
+    ],
+    "rights": "Prepublicación de acceso público; no se presume licencia para reutilizar figuras o prosa. Sólo síntesis propia y atribución.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Algoritmos cuánticos eficientes para factorización y logaritmo discreto",
+          "Diferencia entre modelo cuántico y cómputo clásico",
+          "Condiciones de precisión, decoherencia y escalado",
+          "Versión ampliada del resultado presentado en 1994, corroborado también por el artículo de Grover"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://arxiv.org/abs/1709.00440",
+    "title": "PassGAN: A Deep Learning Approach for Password Guessing",
+    "institution": "Autores Briland Hitaj, Paolo Gasti, Giuseppe Ateniese y Fernando Perez-Cruz; arXiv",
+    "language": "en",
+    "published": "2017-09-01",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, primera versión de 2017 y versión ampliada de 2019 abierta",
+    "supports": [
+      "Generación de candidatos a partir de regularidades de contraseñas humanas",
+      "GAN como mecanismo de modelado de distribuciones, no descifrado general de AES",
+      "Dependencia del conjunto de prueba y presupuesto de candidatos",
+      "Diferencias entre versiones del trabajo y correcciones de implementación"
+    ],
+    "rights": "arXiv muestra licencia de distribución no exclusiva de arXiv, no una licencia general de reutilización. Sólo se sintetizan hallazgos; no se reproducen datos de contraseñas, figuras ni programas.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Generación de candidatos a partir de regularidades de contraseñas humanas",
+          "GAN como mecanismo de modelado de distribuciones, no descifrado general de AES",
+          "Dependencia del conjunto de prueba y presupuesto de candidatos",
+          "Diferencias entre versiones del trabajo y correcciones de implementación"
+        ]
+      }
+    ]
+  },
+  {
     "id": 15,
     "url": "https://www.bsc.es/discover-bsc/the-centre/history",
     "title": "Barcelona Supercomputing Center — History",
@@ -374,6 +666,68 @@
     ]
   },
   {
+    "id": 10,
+    "url": "https://arxiv.org/abs/quant-ph/9605043",
+    "title": "A fast quantum mechanical algorithm for database search",
+    "institution": "Bell Labs; arXiv; STOC 1996",
+    "language": "en",
+    "published": "1996-05-29",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original de Lov K. Grover, prepublicación abierta",
+    "supports": [
+      "Aceleración cuadrática de búsqueda no estructurada en el modelo cuántico",
+      "Diferencia entre número de consultas y coste físico completo",
+      "Referencia explícita al resultado de Shor de 1994"
+    ],
+    "rights": "Prepublicación de acceso público; derechos de los titulares correspondientes. Síntesis original sin reutilizar figuras o fórmulas desarrolladas del artículo.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Aceleración cuadrática de búsqueda no estructurada en el modelo cuántico",
+          "Diferencia entre número de consultas y coste físico completo",
+          "Referencia explícita al resultado de Shor de 1994"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "url": "https://pages.cs.wisc.edu/~rist/642-spring-2014/shannon-secrecy.pdf",
+    "title": "Communication Theory of Secrecy Systems",
+    "institution": "Bell System Technical Journal / Bell Telephone Laboratories; copia alojada en University of Wisconsin–Madison",
+    "language": "en",
+    "published": "1949",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia universitaria abierta",
+    "supports": [
+      "Teoría probabilística de los sistemas de secreto de Claude Shannon",
+      "Secreto perfecto, redundancia del lenguaje y supuestos sobre conocimiento del sistema",
+      "Diferencia entre secreto teórico y dificultad práctica",
+      "Análisis de sustitución y condiciones del secreto de un solo uso"
+    ],
+    "rights": "Acceso público a copia académica de un artículo histórico; no se presume licencia de reutilización. Sólo síntesis original y referencia, sin copiar prosa, figuras ni código.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Teoría probabilística de los sistemas de secreto de Claude Shannon",
+          "Secreto perfecto, redundancia del lenguaje y supuestos sobre conocimiento del sistema",
+          "Diferencia entre secreto teórico y dificultad práctica",
+          "Análisis de sustitución y condiciones del secreto de un solo uso"
+        ]
+      }
+    ]
+  },
+  {
     "id": 13,
     "url": "https://github.com/binji/wasm-clang",
     "title": "Ben Smith — wasm-clang, Clang and LLD in the browser",
@@ -436,6 +790,40 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Modelo de neuronas idealizadas de McCulloch y Pitts; lógica proposicional, umbrales, inhibición y distinción entre equivalencia formal y explicación fisiológica."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://eprint.iacr.org/2019/037",
+    "title": "Improving Attacks on Round-Reduced Speck32/64 using Deep Learning",
+    "institution": "Bundesamt für Sicherheit in der Informationstechnik; IACR; CRYPTO 2019",
+    "language": "en",
+    "published": "2019-01-17",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original de Aron Gohr, ePrint y PDF abierto",
+    "supports": [
+      "Nombre correcto del autor: Aron Gohr",
+      "Distinguidores neuronales y combinación con criptoanálisis diferencial y búsqueda",
+      "Resultados con textos claros elegidos sobre Speck32/64 de rondas reducidas",
+      "Once de veintidós rondas en uno de los experimentos centrales",
+      "Ausencia de equivalencia entre estos resultados y ruptura de AES completo"
+    ],
+    "rights": "La ficha ePrint declara Creative Commons Attribution CC BY 4.0. Aun así, la exposición es original y no incorpora código ni figuras del artículo.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Nombre correcto del autor: Aron Gohr",
+          "Distinguidores neuronales y combinación con criptoanálisis diferencial y búsqueda",
+          "Resultados con textos claros elegidos sobre Speck32/64 de rondas reducidas",
+          "Once de veintidós rondas en uno de los experimentos centrales",
+          "Ausencia de equivalencia entre estos resultados y ruptura de AES completo"
+        ]
       }
     ]
   },
@@ -1210,6 +1598,74 @@
     ]
   },
   {
+    "id": 9,
+    "url": "https://kubernetes.io/docs/concepts/overview/",
+    "title": "Overview",
+    "institution": "Comunidad de Kubernetes, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica oficial mantenida",
+    "supports": [
+      "Máquinas virtuales con sistema operativo propio y contenedores con sistema compartido",
+      "Estado deseado y controladores",
+      "Reemplazo de componentes, balanceo, escalado y despliegue de aplicaciones",
+      "Kubernetes no incorpora por sí solo todos los servicios de una aplicación o un PaaS completo",
+      "Portabilidad de contenedores y necesidad de servicios adicionales"
+    ],
+    "rights": "Documentación abierta del proyecto bajo sus condiciones. Síntesis propia sin copiar diagramas. La última modificación visible no se usa como fecha de publicación original.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Máquinas virtuales con sistema operativo propio y contenedores con sistema compartido",
+          "Estado deseado y controladores",
+          "Reemplazo de componentes, balanceo, escalado y despliegue de aplicaciones",
+          "Kubernetes no incorpora por sí solo todos los servicios de una aplicación o un PaaS completo",
+          "Portabilidad de contenedores y necesidad de servicios adicionales"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/",
+    "title": "10 Years of Kubernetes",
+    "institution": "Comunidad de Kubernetes, Kubernetes Blog",
+    "language": "en",
+    "published": "2024-06-06",
+    "accessed": "2026-12-12",
+    "source_type": "Retrospectiva histórica oficial del proyecto",
+    "supports": [
+      "Presentación de Docker en PyCon en marzo de 2013",
+      "Primer commit de Kubernetes el 6 de junio de 2014 y anuncio el día 10",
+      "Versión 1.0 el 21 de julio de 2015",
+      "Anuncio de donación a la recién formada CNCF junto con el lanzamiento 1.0",
+      "Colaboración comunitaria y evolución de interfaces extensibles"
+    ],
+    "rights": "Contenido abierto del proyecto bajo las condiciones publicadas por Kubernetes. Se realiza una síntesis propia; no se reproducen fotografías, figuras ni estadísticas de comunidad.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Presentación de Docker en PyCon en marzo de 2013",
+          "Primer commit de Kubernetes el 6 de junio de 2014 y anuncio el día 10",
+          "Versión 1.0 el 21 de julio de 2015",
+          "Anuncio de donación a la recién formada CNCF junto con el lanzamiento 1.0",
+          "Colaboración comunitaria y evolución de interfaces extensibles"
+        ]
+      }
+    ]
+  },
+  {
     "id": 14,
     "url": "https://www.redclara.net/es/somos/redclara-la-organizacion/historia-de-redclara",
     "title": "RedCLARA — Historia de RedCLARA",
@@ -1849,6 +2305,38 @@
   },
   {
     "id": 6,
+    "url": "https://cloudplatform.googleblog.com/2008/04/introducing-google-app-engine-our-new.html",
+    "title": "Introducing Google App Engine + our new blog",
+    "institution": "Google, Google Cloud Platform Blog; Paul McDonald",
+    "language": "en",
+    "published": "2008-04-07",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio original de vista previa de plataforma",
+    "supports": [
+      "Vista previa de Google App Engine del 7 de abril de 2008",
+      "Ejecución de aplicaciones, almacenamiento persistente y servicios integrados",
+      "Balanceo y escalado automático como rasgos del anuncio",
+      "Distinción entre vista previa y lanzamiento completo"
+    ],
+    "rights": "Contenido de Google sujeto a sus condiciones. Síntesis factual propia sin copiar material visual ni reproducir la prosa del anuncio.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Vista previa de Google App Engine del 7 de abril de 2008",
+          "Ejecución de aplicaciones, almacenamiento persistente y servicios integrados",
+          "Balanceo y escalado automático como rasgos del anuncio",
+          "Distinción entre vista previa y lanzamiento completo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
     "url": "https://chsi.harvard.edu/harvard-ibm-mark-1-crew",
     "title": "Harvard Collection of Historical Scientific Instruments: Harvard IBM Mark I - Crew",
     "institution": "Harvard Collection of Historical Scientific Instruments",
@@ -2108,6 +2596,38 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "CODASYL como organización de representantes empresariales y gubernamentales formada en 1959; antecedentes en FLOW-MATIC de Hopper; orientación a datos administrativos, sintaxis verbal y cálculo decimal. Se omiten estadísticas comerciales y novedades posteriores a 2025."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://www.ibm.com/support/pages/zvm/history/timeline.html",
+    "title": "z/VM History: Timeline",
+    "institution": "IBM",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Cronología histórica institucional con enlaces a documentos originales",
+    "supports": [
+      "CP-40 como proyecto experimental de tiempo compartido de 1964",
+      "CP-67 en 1967",
+      "Anuncio de VM/370 el 2 de agosto de 1972",
+      "Antecedentes de máquinas virtuales anteriores a los servicios modernos de nube"
+    ],
+    "rights": "Contenido institucional de IBM con derechos reservados según sus condiciones. Acceso público; síntesis histórica original sin copiar imágenes ni diseño.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "CP-40 como proyecto experimental de tiempo compartido de 1964",
+          "CP-67 en 1967",
+          "Anuncio de VM/370 el 2 de agosto de 1972",
+          "Antecedentes de máquinas virtuales anteriores a los servicios modernos de nube"
+        ]
       }
     ]
   },
@@ -2394,6 +2914,40 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Anuncio del NEC PC-9801 en octubre de 1982; orientación empresarial, procesamiento de japonés y gráficos en color; ecosistema de software, placas, editoriales, distribuidores y comercios; ampliación de la familia con portátiles."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+    "title": "Energy demand from AI",
+    "institution": "International Energy Agency, IEA, Agencia Internacional de la Energía",
+    "language": "en",
+    "published": "2025",
+    "accessed": "2026-12-12",
+    "source_type": "Capítulo de informe institucional, Energy and AI",
+    "supports": [
+      "Estimación para 2024 de 415 TWh de electricidad de centros de datos y alrededor del 1,5 por ciento mundial",
+      "Consumo de servidores, almacenamiento, red, refrigeración y equipos auxiliares",
+      "Diferencias entre instalaciones e incertidumbre de estimaciones y escenarios",
+      "Distinción entre centros de datos en conjunto y nube pública",
+      "Importancia de considerar energía y trabajo agregado"
+    ],
+    "rights": "La página atribuye el informe a IEA 2025 con licencia CC BY 4.0. Se sintetiza y atribuye el dato; no se reproducen gráficos ni se presentan escenarios como observaciones.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 15,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Estimación para 2024 de 415 TWh de electricidad de centros de datos y alrededor del 1,5 por ciento mundial",
+          "Consumo de servidores, almacenamiento, red, refrigeración y equipos auxiliares",
+          "Diferencias entre instalaciones e incertidumbre de estimaciones y escenarios",
+          "Distinción entre centros de datos en conjunto y nube pública",
+          "Importancia de considerar energía y trabajo agregado"
+        ]
       }
     ]
   },
@@ -2750,6 +3304,38 @@
     ]
   },
   {
+    "id": 3,
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+    "institution": "Massachusetts Institute of Technology; Communications of the ACM",
+    "language": "en",
+    "published": "1978",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia del autor abierta",
+    "supports": [
+      "Autoría de Ronald Rivest, Adi Shamir y Leonard Adleman",
+      "Construcción histórica RSA con módulo producto de primos y exponenciación modular",
+      "Relación entre factorización y recuperación de información privada",
+      "Distinción histórica entre privacidad, firma y distribución fiable de claves públicas"
+    ],
+    "rights": "El PDF indica condiciones de fair use docente o investigador y permisos adicionales para reproducción sustancial. Se utiliza sólo como fuente para síntesis propia; no se reproducen figuras, código ni pasajes.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Autoría de Ronald Rivest, Adi Shamir y Leonard Adleman",
+          "Construcción histórica RSA con módulo producto de primos y exponenciación modular",
+          "Relación entre factorización y recuperación de información privada",
+          "Distinción histórica entre privacidad, firma y distribución fiable de claves públicas"
+        ]
+      }
+    ]
+  },
+  {
     "id": 17,
     "url": "https://doi.org/10.1103/xk9x-3741",
     "title": "Li y colaboradores — Optimal Quantum Purity Amplification: A Top-Down Approach to Error Suppression via Symmetry and Reversibility",
@@ -2812,6 +3398,36 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Fin del soporte ordinario de Windows 10 el 14 de octubre de 2025; continuidad del funcionamiento del software, excepción de actualizaciones extendidas y requisitos de compatibilidad para migrar a Windows 11; diferencia entre vida física del equipo y mantenimiento del software."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "https://blogs.microsoft.com/blog/2010/02/01/windows-azure-general-availability/",
+    "title": "Windows Azure General Availability",
+    "institution": "Microsoft, The Official Microsoft Blog; Doug Hauger",
+    "language": "en",
+    "published": "2010-02-01",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio corporativo original de disponibilidad general",
+    "supports": [
+      "Disponibilidad general de Windows Azure y SQL Azure el 1 de febrero de 2010",
+      "Distinción respecto de las vistas previas anteriores",
+      "Oferta de ejecución y servicios de datos en la trayectoria de nube comercial"
+    ],
+    "rights": "Contenido de Microsoft sujeto a sus condiciones y derechos. Síntesis histórica original sin copiar prosa, imágenes ni testimonios promocionales.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Disponibilidad general de Windows Azure y SQL Azure el 1 de febrero de 2010",
+          "Distinción respecto de las vistas previas anteriores",
+          "Oferta de ejecución y servicios de datos en la trayectoria de nube comercial"
+        ]
       }
     ]
   },
@@ -3234,6 +3850,144 @@
     ]
   },
   {
+    "id": 4,
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+    "title": "Advanced Encryption Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2023-05-09",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 197 actualizado",
+    "supports": [
+      "Selección de Rijndael en 2000 y publicación original de AES el 26 de noviembre de 2001",
+      "Actualización editorial de 2023 sin cambios técnicos en el algoritmo",
+      "Bloques de 128 bits y claves de 128, 192 o 256 bits",
+      "Rondas y transformaciones internas de AES",
+      "Autoría de Joan Daemen y Vincent Rijmen y referencia al informe de evaluación cofirmado por Elaine Barker",
+      "Advertencias sobre ataques de implementación, temporización y caché"
+    ],
+    "rights": "Publicación oficial disponible gratuitamente. Se utiliza síntesis original; no se copian diagramas, pseudocódigo ni vectores de ejemplo del estándar.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Selección de Rijndael en 2000 y publicación original de AES el 26 de noviembre de 2001",
+          "Actualización editorial de 2023 sin cambios técnicos en el algoritmo",
+          "Bloques de 128 bits y claves de 128, 192 o 256 bits",
+          "Rondas y transformaciones internas de AES",
+          "Autoría de Joan Daemen y Vincent Rijmen y referencia al informe de evaluación cofirmado por Elaine Barker",
+          "Advertencias sobre ataques de implementación, temporización y caché"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2025-07-31",
+    "accessed": "2026-12-12",
+    "source_type": "guía institucional NIST SP 800-63B-4, texto completo",
+    "supports": [
+      "Almacenamiento de contraseñas con sal, esquema adecuado y factor de coste",
+      "Diferencias entre adivinación conectada y fuera de línea",
+      "Limitación de intentos, gestores de contraseñas y listas de secretos comprometidos",
+      "Autenticación multifactor y amenazas a los extremos",
+      "Definición de sal como valor no secreto"
+    ],
+    "rights": "Guía oficial de acceso gratuito. Síntesis propia; no se reproducen tablas o bloques de texto del documento.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Almacenamiento de contraseñas con sal, esquema adecuado y factor de coste",
+          "Diferencias entre adivinación conectada y fuera de línea",
+          "Limitación de intentos, gestores de contraseñas y listas de secretos comprometidos",
+          "Autenticación multifactor y amenazas a los extremos",
+          "Definición de sal como valor no secreto"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "url": "https://csrc.nist.gov/pubs/fips/204/final",
+    "title": "Module-Lattice-Based Digital Signature Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 204, ficha abierta",
+    "supports": [
+      "ML-DSA como esquema de generación y verificación de firmas",
+      "Finalidad de integridad y autenticación de identidad del firmante",
+      "Estado final y aviso de cuestiones menores actualizado el 2026-07-31",
+      "Diferencia entre firma y confidencialidad"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Sólo síntesis original; no se reproducen diagramas ni código.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 15,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "ML-DSA como esquema de generación y verificación de firmas",
+          "Finalidad de integridad y autenticación de identidad del firmante",
+          "Estado final y aviso de cuestiones menores actualizado el 2026-07-31",
+          "Diferencia entre firma y confidencialidad"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "https://csrc.nist.gov/pubs/fips/203/final",
+    "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 203, ficha y PDF enlazado abiertos",
+    "supports": [
+      "ML-KEM, derivación de CRYSTALS-Kyber y problema Module Learning With Errors",
+      "Generación, encapsulación y desencapsulación para obtener un secreto compartido",
+      "Diferencias entre KEM, cifrado simétrico y autenticación",
+      "Inicio del proceso público NIST en 2016",
+      "Condiciones de uso, aleatoriedad y seguridad del sistema completo",
+      "Estado final y aviso de posibles correcciones de 2025-11-17"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Síntesis propia sin reproducir pseudocódigo ni diagramas. Las condiciones de patentes de implementaciones son una cuestión separada y el estándar contiene información específica sobre ellas.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "ML-KEM, derivación de CRYSTALS-Kyber y problema Module Learning With Errors",
+          "Generación, encapsulación y desencapsulación para obtener un secreto compartido",
+          "Diferencias entre KEM, cifrado simétrico y autenticación",
+          "Inicio del proceso público NIST en 2016",
+          "Condiciones de uso, aleatoriedad y seguridad del sistema completo",
+          "Estado final y aviso de posibles correcciones de 2025-11-17"
+        ]
+      }
+    ]
+  },
+  {
     "id": 13,
     "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
     "title": "NIST — Releases First 3 Finalized Post-Quantum Encryption Standards",
@@ -3252,6 +4006,276 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Publicación de FIPS 203 ML-KEM, FIPS 204 ML-DSA y FIPS 205 SLH-DSA; encapsulación de claves y firmas; estándares poscuánticos implementables en sistemas clásicos. Se omiten predicciones temporales de terceros y planes futuros de la nota."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "title": "Post-Quantum Cryptography PQC",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "página institucional de proyecto y estado de estandarización",
+    "supports": [
+      "Estado del proyecto en página actualizada el 2026-12-10",
+      "FIPS 203, FIPS 204 y FIPS 205 como base de despliegues poscuánticos",
+      "Falcon y HQC seleccionados con estandarización en desarrollo a la fecha de consulta",
+      "Necesidad de iniciar migración y no confundir selección con estándar final"
+    ],
+    "rights": "Página institucional de acceso público. Síntesis original; no se reutilizan ilustraciones, logos ni diseño.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 18,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Estado del proyecto en página actualizada el 2026-12-10",
+          "FIPS 203, FIPS 204 y FIPS 205 como base de despliegues poscuánticos",
+          "Falcon y HQC seleccionados con estandarización en desarrollo a la fecha de consulta",
+          "Necesidad de iniciar migración y no confundir selección con estándar final"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+    "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode and GMAC",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2007-11",
+    "accessed": "2026-12-12",
+    "source_type": "recomendación institucional NIST SP 800-38D",
+    "supports": [
+      "Cifrado autenticado GCM, datos asociados y etiquetas de autenticación",
+      "Rechazo del mensaje cuando falla la autenticación",
+      "Unicidad de IV o nonce bajo una misma clave y coordinación de instancias",
+      "Consecuencias para confidencialidad y autenticación de repetir IV"
+    ],
+    "rights": "El documento indica que no está sujeto a copyright y agradece atribución. El capítulo conserva redacción original y no reproduce figuras ni algoritmos.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Cifrado autenticado GCM, datos asociados y etiquetas de autenticación",
+          "Rechazo del mensaje cuando falla la autenticación",
+          "Unicidad de IV o nonce bajo una misma clave y coordinación de instancias",
+          "Consecuencias para confidencialidad y autenticación de repetir IV"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+    "title": "Secure Hash Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2015-08-04",
+    "accessed": "2026-12-12",
+    "source_type": "ficha institucional de FIPS 180-4 y estándar enlazado",
+    "supports": [
+      "Funciones hash y resúmenes para detectar modificaciones de mensajes",
+      "Contexto de SHA-256 en Secure Hash Standard",
+      "Diferencia entre detección de cambios y autenticación de procedencia"
+    ],
+    "rights": "Ficha y publicación oficiales de acceso gratuito. Explicación y ejemplos redactados y calculados de forma independiente.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Funciones hash y resúmenes para detectar modificaciones de mensajes",
+          "Contexto de SHA-256 en Secure Hash Standard",
+          "Diferencia entre detección de cambios y autenticación de procedencia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "url": "https://csrc.nist.gov/pubs/fips/205/final",
+    "title": "Stateless Hash-Based Digital Signature Standard",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2024-08-13",
+    "accessed": "2026-12-12",
+    "source_type": "estándar institucional FIPS 205, ficha abierta",
+    "supports": [
+      "SLH-DSA como firma sin estado basada en hashes y derivada de SPHINCS+",
+      "Firma como esquema completo distinto de publicar un hash",
+      "Estado final consultado el 12 de diciembre de 2026"
+    ],
+    "rights": "Publicación oficial de acceso gratuito. Síntesis original sin copiar figuras, tablas ni programas.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 16,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "SLH-DSA como firma sin estado basada en hashes y derivada de SPHINCS+",
+          "Firma como esquema completo distinto de publicar un hash",
+          "Estado final consultado el 12 de diciembre de 2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "title": "Transition to Post-Quantum Cryptography Standards",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2026-10-27",
+    "accessed": "2026-12-12",
+    "source_type": "informe institucional final NIST IR 8547",
+    "supports": [
+      "Versión final de octubre de 2026 frente al borrador de noviembre de 2024",
+      "Autoría de Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson y David Cooper",
+      "Amenaza de Shor a RSA y logaritmos discretos sobre campos y curvas",
+      "Planificación diferenciada de algoritmos simétricos y de clave pública",
+      "Harvest now decrypt later y datos de larga confidencialidad",
+      "Inventario, protocolos, bibliotecas, firmas de código e infraestructura de confianza",
+      "Deprecación después de 2030 y desautorización después de 2035 bajo estándares NIST, con prioridades federales anteriores",
+      "Definición de algoritmo poscuántico y separación entre primitivas, protocolos y componentes"
+    ],
+    "rights": "Informe oficial de acceso gratuito. Sólo síntesis original; no se reproducen tablas, figuras ni pasajes.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 17,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Versión final de octubre de 2026 frente al borrador de noviembre de 2024",
+          "Autoría de Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson y David Cooper",
+          "Amenaza de Shor a RSA y logaritmos discretos sobre campos y curvas",
+          "Planificación diferenciada de algoritmos simétricos y de clave pública",
+          "Harvest now decrypt later y datos de larga confidencialidad",
+          "Inventario, protocolos, bibliotecas, firmas de código e infraestructura de confianza",
+          "Deprecación después de 2030 y desautorización después de 2035 bajo estándares NIST, con prioridades federales anteriores",
+          "Definición de algoritmo poscuántico y separación entre primitivas, protocolos y componentes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-146.pdf",
+    "title": "Cloud Computing Synopsis and Recommendations",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2012-05",
+    "accessed": "2026-12-12",
+    "source_type": "Guía técnica institucional primaria, NIST SP 800-146",
+    "supports": [
+      "Arquitectura lógica de nube e IaaS",
+      "Hipervisores, máquinas invitadas y ámbitos de administración",
+      "Costes totales, transferencia, migración y salida",
+      "Portabilidad e interoperabilidad",
+      "Recomendaciones generales de observación, seguridad y recuperación",
+      "Cronología de publicación de la guía"
+    ],
+    "rights": "Documento institucional de acceso público. Se utiliza síntesis propia con atribución, sin copiar figuras. Las recomendaciones criptográficas históricas no se presentan como normas actuales.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Arquitectura lógica de nube e IaaS",
+          "Hipervisores, máquinas invitadas y ámbitos de administración",
+          "Costes totales, transferencia, migración y salida",
+          "Portabilidad e interoperabilidad",
+          "Recomendaciones generales de observación, seguridad y recuperación",
+          "Cronología de publicación de la guía"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-144.pdf",
+    "title": "Guidelines on Security and Privacy in Public Cloud Computing",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2011-12",
+    "accessed": "2026-12-12",
+    "source_type": "Guía institucional de seguridad y privacidad, NIST SP 800-144",
+    "supports": [
+      "Identidad, autenticación, autorización y aislamiento",
+      "Protección de datos en tránsito y almacenados y gestión de claves",
+      "Supervisión y responsabilidad al externalizar",
+      "Disponibilidad, respaldo, restauración y continuidad",
+      "Privacidad, ubicación de datos y respuesta a incidentes",
+      "Cronología de publicación de la guía"
+    ],
+    "rights": "Documento institucional abierto. Síntesis original con atribución, sin reproducir figuras o tablas. No se presentan sus referencias normativas históricas como prescripciones vigentes.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Identidad, autenticación, autorización y aislamiento",
+          "Protección de datos en tránsito y almacenados y gestión de claves",
+          "Supervisión y responsabilidad al externalizar",
+          "Disponibilidad, respaldo, restauración y continuidad",
+          "Privacidad, ubicación de datos y respuesta a incidentes",
+          "Cronología de publicación de la guía"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-145.pdf",
+    "title": "The NIST Definition of Cloud Computing",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2011-09",
+    "accessed": "2026-12-12",
+    "source_type": "Publicación institucional primaria, NIST SP 800-145",
+    "supports": [
+      "Definición de computación en la nube y cinco características esenciales",
+      "Modelos de servicio IaaS, PaaS y SaaS",
+      "Despliegues privado, comunitario, público e híbrido",
+      "Ubicación abstracta, agrupación de recursos y medición",
+      "Cronología de publicación de la definición"
+    ],
+    "rights": "El documento declara no estar sujeto a copyright y solicita atribución. Síntesis original en español con atribución; sin reproducción de figuras.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Definición de computación en la nube y cinco características esenciales",
+          "Modelos de servicio IaaS, PaaS y SaaS",
+          "Despliegues privado, comunitario, público e híbrido",
+          "Ubicación abstracta, agrupación de recursos y medición",
+          "Cronología de publicación de la definición"
+        ]
       }
     ]
   },
@@ -3846,6 +4870,20 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "TLS 1.3; autenticación, confidencialidad e integridad; intercambio inicial, claves y protección de registros; autenticación opcional del cliente y límites frente al análisis de tráfico."
+      },
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "TLS 1.3 y separación entre establecimiento, firma y cifrado autenticado",
+          "Certificate, CertificateVerify y Finished",
+          "Derivación de claves, direcciones independientes, AEAD y nonces por registro",
+          "Acuerdo efímero, modalidades PSK y actualización de claves",
+          "Necesidad de validar autenticación y límites de la protección del canal"
+        ]
       }
     ]
   },
@@ -4396,6 +5434,38 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Propuesta de Dartmouth del 31 de agosto de 1955 y taller de 1956; autores; búsqueda heurística; Logic Theorist y General Problem Solver; referencia a John C. Shaw; DENDRAL y sistemas expertos de Feigenbaum y Buchanan."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "https://ee.stanford.edu/~hellman/publications/24.pdf",
+    "title": "New Directions in Cryptography",
+    "institution": "Stanford University; IEEE Transactions on Information Theory",
+    "language": "en",
+    "published": "1976-11",
+    "accessed": "2026-12-12",
+    "source_type": "artículo científico original, copia del autor abierta",
+    "supports": [
+      "Aportes de Whitfield Diffie y Martin Hellman y reconocimiento de Ralph Merkle",
+      "Problemas de distribución pública de claves y firmas digitales",
+      "Acuerdo mediante exponenciación modular y necesidad de diferenciar privacidad de autenticación",
+      "Seguridad computacional frente a seguridad incondicional"
+    ],
+    "rights": "Copia pública alojada por el autor; derechos editoriales del original. Síntesis propia sin reproducir texto, ilustraciones o algoritmos del artículo.",
+    "usages": [
+      {
+        "key": "criptografia",
+        "article": "Criptografía: del análisis de letras a la IA y la transición poscuántica",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Aportes de Whitfield Diffie y Martin Hellman y reconocimiento de Ralph Merkle",
+          "Problemas de distribución pública de claves y firmas digitales",
+          "Acuerdo mediante exponenciación modular y necesidad de diferenciar privacidad de autenticación",
+          "Seguridad computacional frente a seguridad incondicional"
+        ]
       }
     ]
   },
@@ -4968,6 +6038,76 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Análisis original RAID, coste de mecanismos y conjuntos, espejos/paridad, modelo de fallos independientes y límites respecto a fiabilidad del sistema completo."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/Archive/EECS-2009-28.pdf",
+    "title": "Above the Clouds: A Berkeley View of Cloud Computing",
+    "institution": "University of California, Berkeley, Reliable Adaptive Distributed Systems Laboratory",
+    "language": "en",
+    "published": "2009-02-10",
+    "accessed": "2026-12-12",
+    "source_type": "Informe técnico académico original, UCB/EECS-2009-28",
+    "supports": [
+      "Elasticidad y liberación de recursos frente a aprovisionamiento para demanda máxima",
+      "Multiplexación estadística y economía de los grandes centros de datos",
+      "Disponibilidad y dependencias compartidas",
+      "Transferencia de datos y dependencia del proveedor",
+      "Diferencia histórica entre su taxonomía y la definición posterior de NIST"
+    ],
+    "rights": "Copyright 2009 de los autores; el PDF permite determinados usos personales y docentes con condiciones. Se utiliza sólo síntesis propia, sin copiar figuras, tablas ni prosa.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Elasticidad y liberación de recursos frente a aprovisionamiento para demanda máxima",
+          "Multiplexación estadística y economía de los grandes centros de datos",
+          "Disponibilidad y dependencias compartidas",
+          "Transferencia de datos y dependencia del proveedor",
+          "Diferencia histórica entre su taxonomía y la definición posterior de NIST"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/Archive/EECS-2019-3.pdf",
+    "title": "Cloud Programming Simplified: A Berkeley View on Serverless Computing",
+    "institution": "University of California, Berkeley, RISELab",
+    "language": "en",
+    "published": "2019-02-10",
+    "accessed": "2026-12-12",
+    "source_type": "Informe técnico académico original, UCB/EECS-2019-3",
+    "supports": [
+      "Definición y motivación del modelo serverless",
+      "Separación entre cómputo y estado",
+      "Asignación automática y medición del trabajo realizado",
+      "Antecedentes de alojamiento compartido y CGI de la década de 1990",
+      "Límites de coordinación, comunicación, almacenamiento y rendimiento",
+      "Operaciones necesarias para ejecutar aplicaciones distribuidas"
+    ],
+    "rights": "Copyright 2019 de los autores; permisos docentes limitados descritos en el PDF. Sólo síntesis original en español; sin copiar diagramas, tablas ni pasajes.",
+    "usages": [
+      {
+        "key": "nube",
+        "article": "Computación en la nube: historia, arquitectura y decisiones",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": [
+          "Definición y motivación del modelo serverless",
+          "Separación entre cómputo y estado",
+          "Asignación automática y medición del trabajo realizado",
+          "Antecedentes de alojamiento compartido y CGI de la década de 1990",
+          "Límites de coordinación, comunicación, almacenamiento y rendimiento",
+          "Operaciones necesarias para ejecutar aplicaciones distribuidas"
+        ]
       }
     ]
   },

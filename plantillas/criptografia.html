@@ -1,0 +1,116 @@
+<main id="contenido" class="page-main container crypto-game">
+  <header class="page-intro crypto-intro">
+    <p class="eyebrow">Actividad integrada · Mensajes ficticios · Todo en tu navegador</p>
+    <h1>Sala de <span class="highlight">claves.</span></h1>
+    <p>Gira un alfabeto. Encuentra una sustitución. Observa cómo cambia una huella digital. Cada control responde al instante.</p>
+    <p class="crypto-boundary">Resolver estos acertijos clásicos no rompe AES, RSA ni TLS. Aquí no hay una IA descifrando: tú haces las pruebas y el navegador calcula.</p>
+    <div class="button-row"><a class="text-link" href="$chapter_link">Leer el capítulo de criptografía →</a><a class="text-link" href="$labs_link">Volver a los laboratorios</a></div>
+  </header>
+
+  <details class="note-panel crypto-tutorial" open>
+    <summary>Cómo jugar · Lee esto antes de tu primera misión</summary>
+    <ol>
+      <li><strong>César.</strong> Mueve el desplazamiento hasta leer una frase en español. El mensaje se cifró avanzando; tú retrocedes esa cantidad. Verifica para ganar puntos.</li>
+      <li><strong>Sustitución.</strong> Cada letra cifrada representa otra letra. Escribe las equivalencias en las casillas. Mira las repeticiones y el recuento; en un mensaje corto la letra más frecuente no tiene por qué ser E.</li>
+      <li><strong>Integridad.</strong> Edita una copia del mensaje y compara sus huellas SHA-256 reales. Marca si los bytes siguen iguales. Un hash sin clave no identifica al autor.</li>
+    </ol>
+    <p>Usamos A–Z sin Ñ ni tildes sólo en los cifrados clásicos; se conservan espacios y signos. El hash sí distingue tildes, mayúsculas y espacios: procesa UTF-8 sin normalizar.</p>
+    <p>Cada misión vale hasta 100 puntos: cada pista resta 20 y cada verificación incorrecta, 5; una solución acertada conserva al menos 20. Mostrar la solución da 0. Completa las tres misiones para cerrar la partida.</p>
+    <p>Las soluciones vienen con la página, porque es un ejercicio para aprender. No escribas contraseñas, claves ni información personal. Al recargar se pierde la partida. No se envían tus mensajes ni se guardan puntuaciones.</p>
+  </details>
+
+  <p id="game-load-note" class="note-panel tint-yellow">El juego necesita JavaScript local. Si no se carga, puedes seguir leyendo el tutorial y el capítulo sin activarlo.</p>
+  <noscript><p class="note-panel">JavaScript está desactivado. La lectura del portal y los enlaces anteriores siguen disponibles.</p></noscript>
+
+  <section id="game-setup" class="crypto-setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Abre un expediente.</h2>
+    <form id="setup-form">
+      <fieldset id="setup-controls" disabled>
+        <legend>Elige el ritmo de la partida</legend>
+        <label class="crypto-choice"><input type="radio" name="pace" value="practice" checked> Práctica, sin límite de tiempo</label>
+        <label class="crypto-choice"><input type="radio" name="pace" value="timed"> Contrarreloj opcional: 3 minutos por misión, con pausa</label>
+        <button id="start-game" class="button" type="submit">Empezar las tres misiones →</button>
+      </fieldset>
+    </form>
+  </section>
+
+  <section id="game-board" aria-labelledby="mission-title" hidden>
+    <div class="crypto-scoreboard" aria-label="Estado de la partida">
+      <p><span>Misión</span><strong id="mission-number">1 / 3</strong></p>
+      <p><span>Puntos de la partida</span><strong id="total-score">0 / 300</strong></p>
+      <p><span id="clock-label">Ritmo</span><strong id="game-clock">Sin límite</strong></p>
+      <button id="pause-game" type="button" class="button button-secondary" aria-pressed="false">Pausar</button>
+    </div>
+    <ol class="crypto-progress" aria-label="Misiones"><li data-mission="0">01 · César</li><li data-mission="1">02 · Sustitución</li><li data-mission="2">03 · Integridad</li></ol>
+    <h2 id="mission-title" tabindex="-1">La rueda de César</h2>
+    <p id="mission-instruction"></p>
+    <p id="pause-notice" class="note-panel tint-yellow" hidden>Partida en pausa. Pulsa «Continuar» para volver a los controles.</p>
+
+    <div class="crypto-stage">
+      <div class="crypto-workbench">
+        <section id="classic-message" aria-labelledby="cipher-title">
+          <h3 id="cipher-title">Mensaje cifrado</h3>
+          <p id="cipher-text" class="crypto-message"></p>
+        </section>
+        <fieldset id="caesar-controls" hidden>
+          <legend>Desplazamiento para descifrar</legend>
+          <label for="shift-range">Retroceder <output id="shift-output" for="shift-range">0</output> posiciones</label>
+          <input id="shift-range" type="range" min="0" max="25" step="1" value="0" aria-describedby="shift-help">
+          <p id="shift-help">Usa el dedo o las flechas del teclado. A se representa con 0; Z, con 25. El alfabeto vuelve a empezar después de Z.</p>
+        </fieldset>
+        <fieldset id="substitution-controls" hidden>
+          <legend>Letra cifrada → letra que crees que representa</legend>
+          <p id="mapping-help">Rellena las letras que aparecen en el mensaje. Dos letras cifradas distintas no pueden representar la misma letra.</p>
+          <div id="letter-map" class="crypto-letter-map"></div>
+          <p id="mapping-error" role="status"></p>
+        </fieldset>
+        <section id="decoded-panel" aria-labelledby="decoded-title">
+          <h3 id="decoded-title">Tu lectura, en vivo</h3>
+          <p id="decoded-text" class="crypto-message crypto-decoded" aria-live="polite" aria-atomic="true"></p>
+          <p id="decoded-help">Un punto medio indica una letra que todavía no has asignado.</p>
+        </section>
+        <fieldset id="integrity-controls" hidden>
+          <legend>Dos mensajes, dos huellas reales</legend>
+          <p>Mensaje original del expediente:</p>
+          <p id="hash-original" class="crypto-message crypto-preserve"></p>
+          <p>SHA-256 del original:</p><code id="hash-original-digest" class="crypto-digest"></code>
+          <label for="hash-candidate">Copia editable: prueba una letra, un espacio o una tilde</label>
+          <textarea id="hash-candidate" rows="3" maxlength="500" spellcheck="false" aria-describedby="hash-status"></textarea>
+          <p>SHA-256 de tu copia:</p><code id="hash-candidate-digest" class="crypto-digest"></code>
+          <p id="hash-status" role="status"></p>
+          <p>¿Tu copia conserva exactamente los mismos bytes UTF-8 que el original?</p>
+          <label class="crypto-choice"><input type="radio" name="integrity-answer" value="same"> Sí, son iguales</label>
+          <label class="crypto-choice"><input type="radio" name="integrity-answer" value="different"> No, hay un cambio</label>
+          <p>El hash muestra integridad sólo si confías en la huella original. Para autenticar un origen hacen falta otros mecanismos, como un MAC o una firma.</p>
+        </fieldset>
+      </div>
+      <aside id="frequency-panel" class="crypto-evidence" aria-labelledby="frequency-title">
+        <p class="eyebrow">Mesa de análisis</p>
+        <h3 id="frequency-title">Frecuencias del cifrado</h3>
+        <p>Recuento real de letras A–Z en este mensaje, sin espacios. La longitud de cada barra es su porcentaje del total.</p>
+        <ol id="frequency-list" class="crypto-frequencies"></ol>
+        <p>No es un modelo de IA ni una predicción automática. Las repeticiones son pistas que puedes contrastar.</p>
+      </aside>
+    </div>
+
+    <div class="crypto-actions">
+      <button id="verify-answer" type="button" class="button">Verificar respuesta</button>
+      <button id="get-hint" type="button" class="button button-secondary">Pista · −20 puntos</button>
+      <button id="reveal-answer" type="button" class="button button-secondary">Mostrar solución · 0 puntos</button>
+    </div>
+    <p id="hint-output" class="crypto-hint" role="status"></p>
+    <div id="game-feedback" class="crypto-feedback" role="status" aria-live="polite" aria-atomic="true">Prueba una hipótesis.</div>
+    <div class="button-row">
+      <button id="next-mission" type="button" class="button" hidden>Siguiente misión →</button>
+      <button id="reset-game" type="button" class="button button-secondary">Reiniciar partida</button>
+    </div>
+  </section>
+
+  <section id="game-complete" class="note-panel tint-violet crypto-complete" aria-labelledby="complete-title" hidden>
+    <p class="eyebrow">Expediente cerrado</p><h2 id="complete-title" tabindex="-1">Tres mecanismos. Tres preguntas distintas.</h2>
+    <p id="final-score"></p>
+    <p>César y la sustitución exponen patrones del lenguaje. SHA-256 calcula una huella; no cifra ni autentica por sí solo. La criptografía moderna necesita algoritmos, claves y protocolos adecuados.</p>
+    <p>Tu puntuación mide esta partida, no la seguridad de un sistema ni tu capacidad para atacar un cifrado moderno.</p>
+    <button id="play-again" type="button" class="button">Abrir otra partida</button>
+  </section>
+</main>

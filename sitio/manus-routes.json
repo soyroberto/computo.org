@@ -29,6 +29,10 @@
       "title": "Plantilla editorial"
     },
     {
+      "path": "/laboratorios/criptografia/index.html",
+      "title": "Sala de claves · Juego de criptografía"
+    },
+    {
       "path": "/historia/articulos/origenes-computacion-mecanica.html",
       "title": "De contar a programar: los orígenes de la computación mecánica"
     },
@@ -87,6 +91,14 @@
     {
       "path": "/historia/articulos/bases-datos-modelos-informacion.html",
       "title": "Bases de datos: modelos, consultas y transacciones"
+    },
+    {
+      "path": "/historia/articulos/computacion-nube-historia-arquitectura.html",
+      "title": "Computación en la nube: historia, arquitectura y decisiones"
+    },
+    {
+      "path": "/historia/articulos/criptografia-historia-ia-poscuantica.html",
+      "title": "Criptografía: del análisis de letras a la IA y la transición poscuántica"
     }
   ]
 }

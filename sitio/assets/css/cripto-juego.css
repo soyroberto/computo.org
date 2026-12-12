@@ -1,0 +1,63 @@
+/* Sala de claves: recursos exclusivos de su ruta; hereda la identidad del portal. */
+.crypto-game [hidden] { display: none !important; }
+.crypto-game { max-width: 1120px; }
+.crypto-game .crypto-intro { max-width: 920px; }
+.crypto-boundary { border-left: 4px solid var(--teal); padding-left: 1rem; font-size: .95rem; }
+.crypto-tutorial { margin-bottom: 2rem; background: var(--blue); }
+.crypto-tutorial summary { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+.crypto-tutorial li { margin-block: .75rem; }
+.crypto-setup { padding: 2rem; border: var(--line); border-radius: var(--radius); background: var(--peach); box-shadow: var(--shadow); margin-block: 2rem; }
+.crypto-game fieldset { min-width: 0; padding: 1rem; border: var(--line); border-radius: .7rem; margin: 0 0 1.5rem; }
+.crypto-setup fieldset { border: 0; padding: 0; margin: 0; }
+.crypto-game legend { font-weight: 700; padding: .25rem; }
+.crypto-game button { line-height: 1.4; }
+.crypto-game button:focus-visible, .crypto-game input:focus-visible, .crypto-game textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 6px var(--yellow); }
+.crypto-game button:disabled { cursor: not-allowed; box-shadow: none; opacity: .6; }
+.crypto-choice { display: flex; gap: .7rem; align-items: center; min-height: 48px; margin-bottom: .5rem; }
+.crypto-choice input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--teal); }
+.crypto-setup .button { margin-top: 1rem; }
+.crypto-scoreboard { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1.2rem; border: var(--line); border-radius: .8rem; background: var(--mint); margin-block: 2rem 1.5rem; align-items: center; }
+.crypto-scoreboard p { margin: 0; flex: 1 1 135px; }
+.crypto-scoreboard span { display: block; font-size: .8rem; }
+.crypto-scoreboard strong { font-family: var(--font-mono); font-size: 1.35rem; }
+.crypto-progress { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin-bottom: 2rem; }
+.crypto-progress li { border: var(--line); border-radius: 2rem; padding: .45rem .8rem; font-size: .85rem; }
+.crypto-progress [aria-current="step"] { background: var(--violet); font-weight: 700; }
+.crypto-stage { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.5rem; align-items: start; }
+.crypto-workbench { min-width: 0; }
+.crypto-game h3 { font-size: 1.2rem; }
+.crypto-message { border: var(--line); border-radius: .6rem; background: var(--paper-light); padding: 1rem; font-family: var(--font-mono); font-size: clamp(1.05rem, 2.2vw, 1.4rem); line-height: 1.7; overflow-wrap: anywhere; }
+.crypto-decoded { background: var(--mint); min-height: 5.5rem; }
+.crypto-preserve { white-space: pre-wrap; }
+.crypto-game input[type="range"] { display: block; width: 100%; min-height: 48px; accent-color: var(--teal); margin-block: .8rem; }
+.crypto-game output { display: inline-block; min-width: 2ch; font-weight: 700; }
+.crypto-letter-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: .7rem; }
+.crypto-letter-map label { text-align: center; font-family: var(--font-mono); font-weight: 700; }
+.crypto-letter-map span { display: block; }
+.crypto-letter-map input { width: 100%; min-height: 48px; text-align: center; text-transform: uppercase; background: var(--paper-light); color: var(--ink); border: var(--line); border-radius: .4rem; }
+.crypto-game [aria-invalid="true"] { border-color: #923535; }
+.crypto-evidence { padding: 1.2rem; border: var(--line); border-radius: .8rem; background: var(--violet); }
+.crypto-evidence p { font-size: .85rem; }
+.crypto-frequencies { list-style: none; margin: 0 0 1rem; padding: 0; }
+.crypto-frequencies li { display: grid; grid-template-columns: 2ch minmax(0, 1fr) 8ch; gap: .4rem; align-items: center; font-family: var(--font-mono); font-size: .8rem; padding-block: .2rem; }
+.crypto-bar-track { display: block; background: var(--paper-light); height: .7rem; border: 1px solid var(--ink); border-radius: .3rem; overflow: hidden; }
+.crypto-bar { display: block; height: 100%; background: var(--teal); }
+.crypto-game textarea { display: block; width: 100%; min-height: 100px; resize: vertical; font: 1rem/1.5 var(--font-mono); background: var(--paper-light); color: var(--ink); border: var(--line); border-radius: .5rem; padding: .75rem; margin-block: .5rem 1rem; }
+.crypto-digest { display: block; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--ink); border-radius: .4rem; background: var(--paper-light); margin-bottom: 1.2rem; font-size: .85rem; }
+.crypto-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+.crypto-feedback { padding: 1rem; background: var(--blue); border: var(--line); border-radius: .7rem; min-height: 4rem; }
+.crypto-feedback[data-result="solved"] { background: var(--mint); }
+.crypto-feedback[data-result="revealed"], .crypto-feedback[data-result="expired"] { background: var(--yellow); }
+.crypto-hint { margin-top: 1.2rem; }
+.crypto-complete { margin-top: 2rem; }
+@media (max-width: 760px) {
+  .crypto-stage { grid-template-columns: minmax(0, 1fr); }
+  .crypto-setup, .crypto-tutorial { padding: 1.2rem; }
+  .crypto-actions { flex-direction: column; }
+  .crypto-actions .button { width: 100%; }
+  .crypto-progress li { font-size: .75rem; padding-inline: .6rem; }
+}
+@media print {
+  .crypto-actions, .crypto-game button, #game-setup, #game-board, #game-complete { display: none !important; }
+  .crypto-tutorial { display: block; }
+}

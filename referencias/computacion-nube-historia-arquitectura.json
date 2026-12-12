@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-145.pdf",
+    "title": "The NIST Definition of Cloud Computing",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2011-09",
+    "accessed": "2026-12-12",
+    "source_type": "Publicación institucional primaria, NIST SP 800-145",
+    "supports": [
+      "Definición de computación en la nube y cinco características esenciales",
+      "Modelos de servicio IaaS, PaaS y SaaS",
+      "Despliegues privado, comunitario, público e híbrido",
+      "Ubicación abstracta, agrupación de recursos y medición",
+      "Cronología de publicación de la definición"
+    ],
+    "rights": "El documento declara no estar sujeto a copyright y solicita atribución. Síntesis original en español con atribución; sin reproducción de figuras."
+  },
+  {
+    "id": 2,
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/Archive/EECS-2009-28.pdf",
+    "title": "Above the Clouds: A Berkeley View of Cloud Computing",
+    "institution": "University of California, Berkeley, Reliable Adaptive Distributed Systems Laboratory",
+    "language": "en",
+    "published": "2009-02-10",
+    "accessed": "2026-12-12",
+    "source_type": "Informe técnico académico original, UCB/EECS-2009-28",
+    "supports": [
+      "Elasticidad y liberación de recursos frente a aprovisionamiento para demanda máxima",
+      "Multiplexación estadística y economía de los grandes centros de datos",
+      "Disponibilidad y dependencias compartidas",
+      "Transferencia de datos y dependencia del proveedor",
+      "Diferencia histórica entre su taxonomía y la definición posterior de NIST"
+    ],
+    "rights": "Copyright 2009 de los autores; el PDF permite determinados usos personales y docentes con condiciones. Se utiliza sólo síntesis propia, sin copiar figuras, tablas ni prosa."
+  },
+  {
+    "id": 3,
+    "url": "https://www.ibm.com/support/pages/zvm/history/timeline.html",
+    "title": "z/VM History: Timeline",
+    "institution": "IBM",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Cronología histórica institucional con enlaces a documentos originales",
+    "supports": [
+      "CP-40 como proyecto experimental de tiempo compartido de 1964",
+      "CP-67 en 1967",
+      "Anuncio de VM/370 el 2 de agosto de 1972",
+      "Antecedentes de máquinas virtuales anteriores a los servicios modernos de nube"
+    ],
+    "rights": "Contenido institucional de IBM con derechos reservados según sus condiciones. Acceso público; síntesis histórica original sin copiar imágenes ni diseño."
+  },
+  {
+    "id": 4,
+    "url": "https://press.aboutamazon.com/2006/3/amazon-web-services-launches",
+    "title": "Amazon Web Services Launches",
+    "institution": "Amazon, US Press Center",
+    "language": "en",
+    "published": "2006-03-14",
+    "accessed": "2026-12-12",
+    "source_type": "Comunicado de prensa original de lanzamiento",
+    "supports": [
+      "Anuncio de Amazon S3 el 14 de marzo de 2006",
+      "Objetos identificados por claves e interfaz de servicios web",
+      "Permisos públicos y privados sobre objetos",
+      "Existencia de la plataforma AWS desde antes de 2006, recordada por el propio anuncio"
+    ],
+    "rights": "Copyright de Amazon y condiciones de uso del centro de prensa. Sólo síntesis factual original; no se copian imágenes ni se trasladan tarifas históricas a la actualidad."
+  },
+  {
+    "id": 5,
+    "url": "https://aws.amazon.com/blogs/aws/amazon_ec2_beta/",
+    "title": "Amazon EC2 Beta",
+    "institution": "Amazon Web Services, AWS News Blog; Jeff Barr",
+    "language": "en",
+    "published": "2006-08-25",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio original de beta de un servicio",
+    "supports": [
+      "Beta limitada de EC2 anunciada el 25 de agosto de 2006",
+      "Entornos virtuales de cómputo, hipervisor Xen e imágenes de máquina",
+      "Asignación de varias instancias y separación de capas de aplicación"
+    ],
+    "rights": "Contenido de AWS bajo sus condiciones de uso. Síntesis original; sin copiar prosa ni gráficos. El artículo indica actualización de enlaces en 2020."
+  },
+  {
+    "id": 6,
+    "url": "https://cloudplatform.googleblog.com/2008/04/introducing-google-app-engine-our-new.html",
+    "title": "Introducing Google App Engine + our new blog",
+    "institution": "Google, Google Cloud Platform Blog; Paul McDonald",
+    "language": "en",
+    "published": "2008-04-07",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio original de vista previa de plataforma",
+    "supports": [
+      "Vista previa de Google App Engine del 7 de abril de 2008",
+      "Ejecución de aplicaciones, almacenamiento persistente y servicios integrados",
+      "Balanceo y escalado automático como rasgos del anuncio",
+      "Distinción entre vista previa y lanzamiento completo"
+    ],
+    "rights": "Contenido de Google sujeto a sus condiciones. Síntesis factual propia sin copiar material visual ni reproducir la prosa del anuncio."
+  },
+  {
+    "id": 7,
+    "url": "https://blogs.microsoft.com/blog/2010/02/01/windows-azure-general-availability/",
+    "title": "Windows Azure General Availability",
+    "institution": "Microsoft, The Official Microsoft Blog; Doug Hauger",
+    "language": "en",
+    "published": "2010-02-01",
+    "accessed": "2026-12-12",
+    "source_type": "Anuncio corporativo original de disponibilidad general",
+    "supports": [
+      "Disponibilidad general de Windows Azure y SQL Azure el 1 de febrero de 2010",
+      "Distinción respecto de las vistas previas anteriores",
+      "Oferta de ejecución y servicios de datos en la trayectoria de nube comercial"
+    ],
+    "rights": "Contenido de Microsoft sujeto a sus condiciones y derechos. Síntesis histórica original sin copiar prosa, imágenes ni testimonios promocionales."
+  },
+  {
+    "id": 8,
+    "url": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/",
+    "title": "10 Years of Kubernetes",
+    "institution": "Comunidad de Kubernetes, Kubernetes Blog",
+    "language": "en",
+    "published": "2024-06-06",
+    "accessed": "2026-12-12",
+    "source_type": "Retrospectiva histórica oficial del proyecto",
+    "supports": [
+      "Presentación de Docker en PyCon en marzo de 2013",
+      "Primer commit de Kubernetes el 6 de junio de 2014 y anuncio el día 10",
+      "Versión 1.0 el 21 de julio de 2015",
+      "Anuncio de donación a la recién formada CNCF junto con el lanzamiento 1.0",
+      "Colaboración comunitaria y evolución de interfaces extensibles"
+    ],
+    "rights": "Contenido abierto del proyecto bajo las condiciones publicadas por Kubernetes. Se realiza una síntesis propia; no se reproducen fotografías, figuras ni estadísticas de comunidad."
+  },
+  {
+    "id": 9,
+    "url": "https://kubernetes.io/docs/concepts/overview/",
+    "title": "Overview",
+    "institution": "Comunidad de Kubernetes, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica oficial mantenida",
+    "supports": [
+      "Máquinas virtuales con sistema operativo propio y contenedores con sistema compartido",
+      "Estado deseado y controladores",
+      "Reemplazo de componentes, balanceo, escalado y despliegue de aplicaciones",
+      "Kubernetes no incorpora por sí solo todos los servicios de una aplicación o un PaaS completo",
+      "Portabilidad de contenedores y necesidad de servicios adicionales"
+    ],
+    "rights": "Documentación abierta del proyecto bajo sus condiciones. Síntesis propia sin copiar diagramas. La última modificación visible no se usa como fecha de publicación original."
+  },
+  {
+    "id": 10,
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/Archive/EECS-2019-3.pdf",
+    "title": "Cloud Programming Simplified: A Berkeley View on Serverless Computing",
+    "institution": "University of California, Berkeley, RISELab",
+    "language": "en",
+    "published": "2019-02-10",
+    "accessed": "2026-12-12",
+    "source_type": "Informe técnico académico original, UCB/EECS-2019-3",
+    "supports": [
+      "Definición y motivación del modelo serverless",
+      "Separación entre cómputo y estado",
+      "Asignación automática y medición del trabajo realizado",
+      "Antecedentes de alojamiento compartido y CGI de la década de 1990",
+      "Límites de coordinación, comunicación, almacenamiento y rendimiento",
+      "Operaciones necesarias para ejecutar aplicaciones distribuidas"
+    ],
+    "rights": "Copyright 2019 de los autores; permisos docentes limitados descritos en el PDF. Sólo síntesis original en español; sin copiar diagramas, tablas ni pasajes."
+  },
+  {
+    "id": 11,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-146.pdf",
+    "title": "Cloud Computing Synopsis and Recommendations",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2012-05",
+    "accessed": "2026-12-12",
+    "source_type": "Guía técnica institucional primaria, NIST SP 800-146",
+    "supports": [
+      "Arquitectura lógica de nube e IaaS",
+      "Hipervisores, máquinas invitadas y ámbitos de administración",
+      "Costes totales, transferencia, migración y salida",
+      "Portabilidad e interoperabilidad",
+      "Recomendaciones generales de observación, seguridad y recuperación",
+      "Cronología de publicación de la guía"
+    ],
+    "rights": "Documento institucional de acceso público. Se utiliza síntesis propia con atribución, sin copiar figuras. Las recomendaciones criptográficas históricas no se presentan como normas actuales."
+  },
+  {
+    "id": 12,
+    "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+    "title": "AWS Regions and Availability Zones",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria mantenida",
+    "supports": [
+      "Definición específica de regiones y zonas en AWS",
+      "Una zona puede contener uno o más centros de datos",
+      "Recursos regionales y zonales",
+      "Aislamiento geográfico y distribución de componentes",
+      "La replicación entre regiones no es automática para todos los recursos"
+    ],
+    "rights": "Documentación de AWS sujeta a sus condiciones de uso. Síntesis propia sin reproducir figuras. No se generaliza la nomenclatura de AWS a toda nube."
+  },
+  {
+    "id": 13,
+    "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+    "title": "Shared Responsibility Model",
+    "institution": "Amazon Web Services",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación primaria de responsabilidades de seguridad",
+    "supports": [
+      "Reparto de tareas entre proveedor y cliente según el servicio",
+      "Parches del sistema invitado y configuración de IaaS",
+      "Permisos, clasificación de datos y opciones de cifrado en servicios gestionados",
+      "Aplicación de IAM y responsabilidades que no desaparecen al delegar infraestructura"
+    ],
+    "rights": "Contenido de AWS sujeto a sus condiciones. Se sintetizan las responsabilidades; no se reproduce el diagrama corporativo."
+  },
+  {
+    "id": 14,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-144.pdf",
+    "title": "Guidelines on Security and Privacy in Public Cloud Computing",
+    "institution": "National Institute of Standards and Technology, NIST",
+    "language": "en",
+    "published": "2011-12",
+    "accessed": "2026-12-12",
+    "source_type": "Guía institucional de seguridad y privacidad, NIST SP 800-144",
+    "supports": [
+      "Identidad, autenticación, autorización y aislamiento",
+      "Protección de datos en tránsito y almacenados y gestión de claves",
+      "Supervisión y responsabilidad al externalizar",
+      "Disponibilidad, respaldo, restauración y continuidad",
+      "Privacidad, ubicación de datos y respuesta a incidentes",
+      "Cronología de publicación de la guía"
+    ],
+    "rights": "Documento institucional abierto. Síntesis original con atribución, sin reproducir figuras o tablas. No se presentan sus referencias normativas históricas como prescripciones vigentes."
+  },
+  {
+    "id": 15,
+    "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+    "title": "Energy demand from AI",
+    "institution": "International Energy Agency, IEA, Agencia Internacional de la Energía",
+    "language": "en",
+    "published": "2025",
+    "accessed": "2026-12-12",
+    "source_type": "Capítulo de informe institucional, Energy and AI",
+    "supports": [
+      "Estimación para 2024 de 415 TWh de electricidad de centros de datos y alrededor del 1,5 por ciento mundial",
+      "Consumo de servidores, almacenamiento, red, refrigeración y equipos auxiliares",
+      "Diferencias entre instalaciones e incertidumbre de estimaciones y escenarios",
+      "Distinción entre centros de datos en conjunto y nube pública",
+      "Importancia de considerar energía y trabajo agregado"
+    ],
+    "rights": "La página atribuye el informe a IEA 2025 con licencia CC BY 4.0. Se sintetiza y atribuye el dato; no se reproducen gráficos ni se presentan escenarios como observaciones."
+  },
+  {
+    "id": 16,
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "title": "What is Amazon CloudFront?",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria de distribución de contenidos",
+    "supports": [
+      "Origen de referencia, puntos de presencia y cachés de borde",
+      "Recorrido de aciertos y fallos de caché",
+      "Políticas de expiración y acceso a contenido público o privado",
+      "Contadores de solicitudes y transferencia de salida",
+      "Mecanismo que fundamenta el ejemplo original del museo"
+    ],
+    "rights": "Documentación de AWS bajo sus condiciones de uso. Síntesis propia sin copiar figuras, ejemplos gráficos ni recomendaciones de precios."
+  },
+  {
+    "id": 17,
+    "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+    "title": "What is Amazon Elastic Block Store?",
+    "institution": "Amazon Web Services, documentación oficial",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "Documentación técnica primaria de almacenamiento por bloques",
+    "supports": [
+      "Volúmenes por bloques conectados a instancias y utilizados como discos",
+      "Separación entre volumen y entorno de ejecución",
+      "Instantáneas como copias de un momento y restauración de nuevos volúmenes",
+      "Mecanismo de almacenamiento por bloques frente a objetos"
+    ],
+    "rights": "Documentación de AWS bajo sus condiciones de uso. Sólo síntesis técnica propia; se omiten cifras comerciales de rendimiento, disponibilidad y precios."
+  }
+]
