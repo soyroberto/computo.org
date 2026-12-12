@@ -185,6 +185,8 @@ def articles(chapters):
             target, separator, anchor = match.group(2).partition('#')
             if target in article_targets:
                 target = relative('descargas/' + info['file'], article_targets[target])
+            elif target.startswith('../../descargas/'):
+                target = relative('descargas/' + info['file'], target.removeprefix('../../'))
             return match.group(1) + target + separator + anchor + match.group(3)
         portable = re.sub(r'(?<!!)(\[[^\]]*\]\()([^)]+)(\))', portable_internal_link, portable)
         (SITE / 'descargas' / info['file']).write_text(portable, encoding='utf-8')
@@ -222,6 +224,13 @@ def main():
     if not {'mecanica', 'valvulas'} <= chapters.keys():
         raise SystemExit('Falta un capítulo original.')
     sources = collect_sources(chapters, CHAPTERS)
+    design_source = ROOT / 'diseno/animacion-memoria'
+    design_target = SITE / 'descargas/animacion-memoria'
+    design_target.mkdir(parents=True, exist_ok=True)
+    for filename in ('guion-tecnico.md', 'vinetas-ram.webp', 'vinetas-hdd.webp', 'manifiesto.json'):
+        source = design_source / filename
+        if source.is_file():
+            (design_target / filename).write_bytes(source.read_bytes())
     home(chapters, sources)
     themes(chapters)
     chapter_index(chapters)

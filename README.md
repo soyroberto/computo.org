@@ -10,9 +10,13 @@ La arquitectura vigente se describe en `architecture.md` y los requisitos reconc
 
 La generación usa `python3 -m herramientas.generar` y las pruebas `python3 -m herramientas.comprobar`. El catálogo de rutas es dinámico. La sección de referencias elimina duplicados por URL sin perder la relación con los artículos. Los campos de fuentes antiguas no registrados se señalan como tales y no se inventa una nueva fecha de consulta.
 
-La edición ampliada produce 20 páginas y 13 capítulos completos. La biblioteca reúne 214 fuentes únicas y la cronología enlaza 230 hitos. El capítulo 13 desarrolla memoria y almacenamiento: núcleos, DRAM, jerarquía, memoria virtual, cintas, discos, NAND, NVMe, RAID y preservación digital. Tiene 17 referencias verificadas y 21 acontecimientos cronológicos.
+La edición ampliada produce 21 páginas y 14 capítulos completos. La biblioteca reúne 228 fuentes únicas y la cronología enlaza 245 hitos. El capítulo 13 desarrolla memoria y almacenamiento con 17 referencias y 21 acontecimientos. El capítulo 14 dedica 6.396 palabras a historia y práctica de C, con 14 referencias y 15 hitos. Conserva íntegros los trece capítulos anteriores.
 
-La primera tanda incorporó cuatro ilustraciones originales y verificadas de compilación, supercomputadoras, CPU/GPU y entrenamiento/inferencia en IA. El capítulo de memoria añade una figura conceptual de datos en uso y datos guardados y un cómic original de seis viñetas sobre RAM, HDD y SSD. Las seis son archivos WebP locales verificados, con alternativas y pies documentados; su estado y procedencia se registran en `investigacion/ilustraciones.json`. La suite de 17 pruebas incluye conservación de los capítulos originales, navegación del Markdown descargable e identificación de ilustraciones gestionadas sin confundir archivos homónimos.
+La primera tanda incorporó cuatro ilustraciones originales de compilación, supercomputadoras, CPU/GPU y entrenamiento/inferencia. Memoria añade una figura de datos en uso/guardados y un cómic de seis viñetas RAM/HDD/SSD. Las seis figuras de artículos son WebP locales verificados con alternativas y pies citados; su procedencia se registra en `investigacion/ilustraciones.json`.
+
+`diseno/animacion-memoria/guion-tecnico.md` describe doce escenas y sus estados, controles, preguntas y criterios de aceptación. Lo acompañan dos series originales de seis viñetas cada una, WebP de 1280×1920, y un manifiesto con fuentes, hashes y revisión visual. El generador conserva copias portables en `sitio/descargas/animacion-memoria/`; C enlaza al guion. Es diseño, no animación funcional ni compilador web instalado.
+
+La suite actual tiene 20 pruebas. Incluye bibliografías, navegación, conservación de originales, índices C sin falsas citas y recursos del guion. `herramientas/comprobar_c.py` extrae los 13 bloques identificados del artículo, compila 11 programas con GCC 13.3.0 y C17 explícito, y ejecuta 23 casos incluyendo entrada inválida y enlace por objetos. No hubo advertencias. Trabaja en un directorio temporal, sin código de visitantes ni pruebas destructivas.
 
 Las secciones siguientes documentan también la entrega inicial de dos capítulos. Sus recuentos antiguos no representan el tamaño de la edición ampliada; consultar el generador y el manifiesto para los recuentos actuales.
 
@@ -37,7 +41,7 @@ computo/
 │   ├── historia/
 │   │   ├── temas/index.html        Ocho áreas y estado del contenido
 │   │   ├── por-anos/index.html     Cronología enlazada a los capítulos
-│   │   └── articulos/             Dos capítulos completos
+│   │   └── articulos/             Capítulos completos del catálogo
 │   ├── plantillas/articulo.html   Ejemplo y guía del módulo editorial
 │   ├── assets/
 │   │   ├── css/main.css           Hoja de entrada

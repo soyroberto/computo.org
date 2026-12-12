@@ -11,6 +11,15 @@ from herramientas.componentes import ROOT, SITE, PAGES
 from herramientas.generar import CHAPTERS, TOPICS
 from herramientas.contenido import REF_RE, load_chapter
 from .bibliografia import collect_sources, metadata_for
+from herramientas.comprobar_c import check_examples
+
+
+def prose_citations(raw):
+    """Los índices de arreglos y otros literales de código no son citas."""
+    body = REF_RE.sub('', raw)
+    body = re.sub(r'```.*?```', '', body, flags=re.DOTALL)
+    body = re.sub(r'`[^`\n]*`', '', body)
+    return re.findall(r'(?<!!)\[(\d+)\](?![(:])', body)
 
 
 def normalize(value):
@@ -90,8 +99,7 @@ class StaticSiteTests(unittest.TestCase):
     def test_citations_preserved_independently_of_markdown_parser(self):
         for info in self.catalog:
             raw = (ROOT / 'contenidos' / info['file']).read_text(encoding='utf-8')
-            body = re.sub(r'^\[\d+\]:.*$', '', raw, flags=re.MULTILINE)
-            expected = re.findall(r'(?<!!)\[(\d+)\](?![(:])', body)
+            expected = prose_citations(raw)
             output = self.pages[SITE / PAGES[info['key']]]
             citations = output.select('.article-prose a.citation')
             actual = [a.get_text(strip=True).strip('[]') for a in citations]
@@ -171,8 +179,7 @@ class StaticSiteTests(unittest.TestCase):
             refs = REF_RE.findall(raw)
             ids = {row[0] for row in refs}
             self.assertEqual(len(refs), len(ids), info['key'])
-            body = REF_RE.sub('', raw)
-            cited = set(re.findall(r'(?<!!)\[(\d+)\](?![(:])', body))
+            cited = set(prose_citations(raw))
             self.assertTrue(cited <= ids, f'Citas sin definición: {info["key"]} {cited - ids}')
             metadata = metadata_for(info, refs)
             downloaded = json.loads((SITE / 'descargas' / (Path(info['file']).stem + '-referencias.json')).read_text())
@@ -223,6 +230,47 @@ class StaticSiteTests(unittest.TestCase):
         self.assertFalse(matches_illustration('/manus-storage/public/async-images/other/image-1.webp', item))
         self.assertTrue(matches_illustration('../../assets/img/comic.webp', item))
         self.assertFalse(matches_illustration('../../assets/img/other.webp', item))
+
+    def test_c_array_indexes_are_not_bibliographic_citations(self):
+        raw = 'Texto [1]. `datos[0]`\n```c\nint datos[3];\n```\n[1]: https://example.org "Fuente"\n'
+        self.assertEqual(prose_citations(raw), ['1'])
+        soup = self.pages[SITE / PAGES['c']]
+        for code in soup.select('.article-prose code'):
+            self.assertFalse(code.select('a.citation'))
+        self.assertIn('datos[3]', soup.get_text())
+
+    def test_c_examples_compile_and_run(self):
+        result = check_examples()
+        self.assertEqual(result['source_blocks'], 13)
+        self.assertEqual(result['programs'], 11)
+        self.assertEqual(result['execution_cases'], 23)
+        self.assertEqual(result['warnings'], 0)
+
+    def test_ram_hdd_design_downloads_are_complete_and_portable(self):
+        source = ROOT / 'diseno/animacion-memoria'
+        target = SITE / 'descargas/animacion-memoria'
+        raw = (source / 'guion-tecnico.md').read_text()
+        scenes = re.findall(r'^### ([RH]\d)\.', raw, flags=re.MULTILINE)
+        self.assertEqual(scenes, ['R1', 'R2', 'R3', 'R4', 'R5', 'R6',
+                                  'H1', 'H2', 'H3', 'H4', 'H5', 'H6'])
+        self.assertEqual(len(REF_RE.findall(raw)), 5)
+        images = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', raw)
+        self.assertEqual(images, ['vinetas-ram.webp', 'vinetas-hdd.webp'])
+        for filename in ['guion-tecnico.md', 'manifiesto.json', *images]:
+            self.assertEqual((source / filename).read_bytes(), (target / filename).read_bytes())
+        items = json.loads((source / 'manifiesto.json').read_text())
+        self.assertEqual(len(items), 2)
+        for item in items:
+            self.assertEqual(item['status'], 'complete')
+            self.assertEqual(item['visual_verification'], 'approved')
+            digest = hashlib.sha256((source / item['local_filename']).read_bytes()).hexdigest()
+            self.assertEqual(digest, item['sha256'])
+            self.assertTrue(item['sources'])
+        soup = self.pages[SITE / PAGES['c']]
+        self.assertIsNotNone(soup.select_one('a[href="../../descargas/animacion-memoria/guion-tecnico.md"]'))
+        download = (SITE / 'descargas/lenguaje-c-historia-practica.md').read_text()
+        self.assertIn('](animacion-memoria/guion-tecnico.md)', download)
+        self.assertIn('no animación funcional', raw)
 
     def test_no_remote_runtime_dependencies(self):
         for path, soup in self.pages.items():

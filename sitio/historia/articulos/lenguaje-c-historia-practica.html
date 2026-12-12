@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Historia de C y programas originales: compilación, tipos, funciones, punteros, arreglos, cadenas, memoria dinámica y archivos. Una ruta documentada al futuro laboratorio educativo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Lenguaje C: historia, memoria y práctica · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="index.html" aria-current="page">Capítulos</a>
+        <a href="../../referencias/index.html">Referencias</a>
+        <a href="../../laboratorios/index.html">Laboratorios</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="index.html">Capítulos</a></li><li aria-current="page">Lenguaje C: historia, memoria y práctica</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 14 · Software y programación</p><h1>Lenguaje C: historia, memoria y práctica</h1><p class="article-deck">Historia de C y programas originales: compilación, tipos, funciones, punteros, arreglos, cadenas, memoria dinámica y archivos. Una ruta documentada al futuro laboratorio educativo.</p><div class="article-meta"><span>1969–2026 · ejemplos C17</span><span>6.396 palabras · 14 fuentes</span><span>Manus AI · 2026-12-12</span></div><div class="button-row"><a class="text-link" href="../../descargas/lenguaje-c-historia-practica.md" download>Descargar el texto Markdown</a><a class="text-link" href="../../descargas/lenguaje-c-historia-practica-referencias.json" download>Descargar sus referencias</a><a class="text-link" href="../../referencias/index.html">Índice general de fuentes</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#1-de-bcpl-y-b-al-trabajo-en-bell-labs">1. De BCPL y B al trabajo en Bell Labs</a></li><li><a href="#2-unix-portabilidad-y-trabajo-colectivo">2. Unix, portabilidad y trabajo colectivo</a></li><li><a href="#3-de-c89-a-c23-que-significa-una-version-del-lenguaje">3. De C89 a C23: qué significa una versión del lenguaje</a></li><li><a href="#4-del-archivo-fuente-al-programa-ejecutable">4. Del archivo fuente al programa ejecutable</a></li><li><a href="#5-tipos-objetos-y-tamanos">5. Tipos, objetos y tamaños</a></li><li><a href="#6-decisiones-y-repeticion">6. Decisiones y repetición</a></li><li><a href="#7-funciones-y-paso-de-argumentos">7. Funciones y paso de argumentos</a></li><li><a href="#8-arreglos-indices-y-punteros">8. Arreglos, índices y punteros</a></li><li><a href="#9-tiempo-de-vida-y-propiedad-de-la-memoria">9. Tiempo de vida y propiedad de la memoria</a></li><li><a href="#10-cadenas-y-capacidad-de-un-bufer">10. Cadenas y capacidad de un búfer</a></li><li><a href="#11-entrada-validada-texto-conversion-y-errores">11. Entrada validada: texto, conversión y errores</a></li><li><a href="#12-reserva-dinamica-con-malloc-y-free">12. Reserva dinámica con malloc y free</a></li><li><a href="#13-estructuras-datos-relacionados-sin-confundir-sus-representaciones">13. Estructuras: datos relacionados sin confundir sus representaciones</a></li><li><a href="#14-cabeceras-archivos-fuente-y-enlace">14. Cabeceras, archivos fuente y enlace</a></li><li><a href="#15-archivos-flujos-y-persistencia">15. Archivos, flujos y persistencia</a></li><li><a href="#16-diagnosticos-errores-y-comportamiento-indefinido">16. Diagnósticos, errores y comportamiento indefinido</a></li><li><a href="#17-gcc-implementaciones-y-entornos-alojados">17. GCC, implementaciones y entornos alojados</a></li><li><a href="#18-c-y-webassembly-el-futuro-laboratorio-educativo">18. C y WebAssembly: el futuro laboratorio educativo</a></li><li><a href="#19-cronologia-de-c-y-sus-herramientas">19. Cronología de C y sus herramientas</a></li><li><a href="#20-glosario-de-lectura">20. Glosario de lectura</a></li><li><a href="#21-actividades-con-resultados-observables">21. Actividades con resultados observables</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<details class="editorial-note"><summary>Ficha editorial y estado del contenido</summary><p><strong>Autor:</strong> Manus AI · <strong>Portal:</strong> computo.org · <strong>Edición:</strong> 12 de diciembre de 2026. Capítulo dedicado a C que complementa, sin reemplazar, la lectura de lenguajes, sistemas operativos, Unix y Linux. Los ejemplos son originales y usan C17 en un entorno con biblioteca estándar. El laboratorio de C en el navegador se describe como propuesta; no está implementado.</p></details>
+<p>C permite expresar algoritmos y organizar datos con un control explícito sobre tipos, memoria y operaciones. Su historia está ligada a Unix, pero su alcance supera a ese sistema. Aprenderlo ayuda a entender qué hace un compilador, cómo se representa un objeto y por qué un programa debe respetar límites y tiempos de vida.</p>
+<p>La lectura tiene dos recorridos. El histórico explica de dónde salió C y cómo llegó a ser un lenguaje normalizado. El práctico construye programas pequeños que pueden compilarse localmente. Ninguno de los ejemplos requiere modificar los laboratorios públicos del portal.</p>
+<h2 id="1-de-bcpl-y-b-al-trabajo-en-bell-labs">1. De BCPL y B al trabajo en Bell Labs</h2>
+<p>Dennis M. Ritchie sitúa la formación de C entre 1969 y 1973, con una etapa especialmente activa en 1972. Ese intervalo expresa un proceso de diseño, no una invención instantánea. Las necesidades de Unix y los cambios de hardware influyeron en las decisiones del lenguaje. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>BCPL, diseñado por Martin Richards, fue un antecedente importante. Ken Thompson desarrolló B a partir de ese entorno de ideas. B ofrecía una notación compacta para programas, pero trataba sus valores con un modelo centrado en la palabra de máquina. Era una opción razonable para cierto hardware y un punto de partida limitado para otros equipos. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El PDP-11 de Bell Labs hizo más relevante trabajar con bytes y objetos de tamaños distintos. Las cadenas de caracteres no encajaban cómodamente en una representación que tratara todo como palabras equivalentes. Ritchie introdujo tipos y transformó la implementación. Una etapa intermedia recibió el nombre NB, de <em>New B</em>. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>C heredó parte de la sintaxis y de las convenciones de sus predecesores. La aportación no consistió en cambiar sólo los símbolos. Los tipos permitieron describir operaciones sobre caracteres, enteros, arreglos y punteros con reglas diferentes. El compilador podía traducir esas diferencias a instrucciones adecuadas para el equipo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>La historia también explica su aspecto actual. Las llaves agrupan instrucciones; el punto y coma termina muchas sentencias; los operadores permiten expresiones breves. Esa brevedad exige lectura cuidadosa. Un programa corto puede ocultar una conversión, una modificación o una condición de borde que conviene hacer explícita.</p>
+<h2 id="2-unix-portabilidad-y-trabajo-colectivo">2. Unix, portabilidad y trabajo colectivo</h2>
+<p>Unix se reescribió en C durante el verano de 1973. Eso permitió expresar una parte importante del sistema con un lenguaje de más alto nivel que el ensamblador. Persistieron componentes dependientes de la máquina. La portabilidad necesitaba separar esas dependencias, revisar supuestos y disponer de herramientas para el nuevo destino. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Un código escrito en C no se vuelve portátil por cambiar la extensión del archivo. Puede depender del tamaño de un entero, del orden de los bytes o de una interfaz del sistema operativo. La experiencia de trasladar Unix obligó a distinguir lo que pertenecía al algoritmo de lo que pertenecía al entorno. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Steve Johnson desarrolló el compilador portable de C, conocido como <em>pcc</em>, y la herramienta <em>lint</em>. Mike Lesk contribuyó a la biblioteca de entrada y salida portable. Esos trabajos ampliaron la posibilidad de revisar y trasladar programas. La difusión de C incluyó lenguaje, bibliotecas, documentación y herramientas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>En 1978 apareció el libro de Brian W. Kernighan y Dennis M. Ritchie. Se lo conoce como K&amp;R por sus autores. Según el relato de Ritchie, Kernighan se ocupó principalmente de la exposición y Ritchie de la descripción de referencia y de la interfaz de Unix. El libro ayudó a consolidar una forma compartida de aprender y describir el lenguaje. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>K&amp;R es una referencia histórica, no la especificación de todos los programas actuales. Entre esa etapa y C17 cambiaron las declaraciones, las bibliotecas y las reglas que una implementación debe cumplir. Al leer software antiguo conviene identificar su época antes de compilarlo con opciones modernas.</p>
+<p>El capítulo <a href="lenguajes-sistemas-operativos-unix-linux.html">Lenguajes, sistemas operativos, Unix y Linux</a> desarrolla el contexto del software. Esta lectura se concentra en la relación entre un programa C, sus objetos y las herramientas que lo transforman.</p>
+<h2 id="3-de-c89-a-c23-que-significa-una-version-del-lenguaje">3. De C89 a C23: qué significa una versión del lenguaje</h2>
+<p>La normalización estableció reglas comunes para implementaciones distintas. La documentación de GCC distingue la ratificación ANSI de C89 en 1989 y su publicación en 1990. ISO adoptó C90 en 1990. Los nombres C89 y C90 suelen referirse a esa misma base técnica desde dos recorridos institucionales. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>C99 incorporó cambios como comentarios de una línea y nuevas posibilidades para declarar variables. C11 añadió, entre otras cosas, un modelo de memoria para concurrencia y operaciones atómicas. No todas las instalaciones ofrecen las mismas partes opcionales o la misma biblioteca. La versión seleccionada y el entorno siguen importando. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>C17 fue preparado en 2017 y publicado como ISO/IEC 9899:2018. Es una revisión principalmente correctiva de C11. En este capítulo se selecciona C17 de forma explícita para ofrecer una base estable de ejercicios. Las construcciones utilizadas pertenecen a esa base y no requieren extensiones de GNU. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>C23 conserva ese nombre de uso, aunque la quinta edición de la norma se publicó como ISO/IEC 9899:2024. La ficha de ISO registra octubre de 2024 y el historial de publicación señala el día 31. Confundir el nombre informal con la fecha de publicación produce una cronología incorrecta. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Una opción del compilador elige el dialecto. <code>-std=c17</code> pide la versión ISO correspondiente; un dialecto como <code>gnu17</code> admite además extensiones de GNU. El valor predeterminado depende de la versión del compilador. Por eso los comandos de esta lectura siempre incluyen la opción y no dependen de ese valor. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>El borrador público WG14 N1570, fechado el 12 de abril de 2011, permite consultar muchas reglas básicas que siguen siendo útiles para estos ejemplos. Es un borrador de C11, no una reproducción de la norma final C17 o C23. Se utiliza aquí para tipos, objetos, funciones y biblioteca de esa base. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h2 id="4-del-archivo-fuente-al-programa-ejecutable">4. Del archivo fuente al programa ejecutable</h2>
+<p>Un archivo <code>.c</code> contiene texto fuente. El compilador y las herramientas relacionadas lo transforman en otra representación. En una cadena típica de GCC se distinguen preprocesamiento, compilación, ensamblado y enlace. El comando <code>gcc</code> puede coordinar todas esas etapas. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El preprocesador atiende directivas como <code>#include</code> y expande macros. Incluir una cabecera proporciona declaraciones y otros elementos; no inserta por sí solo la implementación completa de cada función de biblioteca. El compilador analiza el programa y produce código para un destino. El ensamblador genera archivos objeto. El enlazador combina objetos y resuelve referencias entre ellos. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Un objeto <code>.o</code> puede contener código y referencias aún pendientes de resolución. Para crear un ejecutable se necesita completar el enlace con los objetos y bibliotecas adecuados. Un fallo de sintaxis y una referencia no resuelta son problemas de etapas distintas, aunque ambos impidan ejecutar el programa. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<figure class="infographic"><img alt="Ilustración conceptual de un archivo fuente, un compilador, código transformado y ejecución; se reutiliza la figura original del portal para acompañar las etapas descritas en el texto" decoding="async" height="1080" loading="lazy" src="../../assets/img/explicacion-compiladores.webp" width="1920"/><a class="figure-open" href="../../assets/img/explicacion-compiladores.webp">Abrir la infografía a tamaño completo</a><figcaption><em>La figura resume el recorrido del código. En una compilación local de C conviene distinguir las cuatro etapas del texto; no todos los destinos producen el mismo formato ejecutable. Ilustración original reutilizada del portal. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></em></figcaption></figure>
+
+<p>Este primer programa escribe una línea y devuelve éxito:</p>
+<pre><code class="language-c">/* archivo: hola.c */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    puts("Hola, computo.org");
+    return 0;
+}
+</code></pre>
+<p>En un entorno alojado, <code>main</code> es el punto de entrada definido para estas formas de programa. <code>int main(void)</code> declara una función que no recibe argumentos y devuelve un entero. <code>puts</code> está declarada en <code>&lt;stdio.h&gt;</code> y añade un salto de línea. Devolver cero desde <code>main</code> comunica terminación satisfactoria al entorno. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Guarda el bloque como <code>hola.c</code> y utiliza un compilador instalado localmente:</p>
+<pre><code class="language-bash">gcc -std=c17 -Wall -Wextra -Wpedantic hola.c -o hola
+./hola
+</code></pre>
+<p>La salida es <code>Hola, computo.org</code>. En Windows, el nombre y la forma de invocar el ejecutable pueden variar según las herramientas instaladas. Estos comandos son para una terminal compatible con los ejemplos de GCC; no implican que el Linux público tenga un compilador disponible.</p>
+<p>Para observar etapas por separado:</p>
+<pre><code class="language-bash">gcc -std=c17 -E hola.c -o hola.i
+gcc -std=c17 -S hola.c -o hola.s
+gcc -std=c17 -c hola.c -o hola.o
+gcc hola.o -o hola
+</code></pre>
+<p><code>-E</code>, <code>-S</code> y <code>-c</code> detienen el recorrido en etapas diferentes. Los archivos <code>.i</code>, <code>.s</code> y <code>.o</code> permiten estudiar el proceso sin confundir su propósito. El ensamblador generado depende del destino y de las opciones de optimización. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<h2 id="5-tipos-objetos-y-tamanos">5. Tipos, objetos y tamaños</h2>
+<p>En C, un objeto es una región de almacenamiento cuyos contenidos representan un valor. Una declaración como <code>int contador = 3;</code> introduce un objeto con un tipo y una inicialización. El tipo determina qué valores y operaciones corresponden, además de influir en su representación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p><code>char</code>, <code>int</code>, <code>double</code> y los tipos de puntero resuelven necesidades distintas. Un entero no tiene por qué ocupar cuatro bytes en todas las implementaciones. <code>sizeof</code> informa del tamaño en bytes de C. El byte de C tiene <code>CHAR_BIT</code> bits; tampoco se debe fijar ese número universalmente en ocho. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: tipos.c */
+#include &lt;limits.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int contador = 3;
+    double promedio = 2.5;
+    printf("contador=%d promedio=%.1f\n", contador, promedio);
+    printf("char=%zu int=%zu bits_por_byte=%d\n",
+           sizeof(char), sizeof(int), CHAR_BIT);
+    return 0;
+}
+</code></pre>
+<p>La primera línea es <code>contador=3 promedio=2.5</code> en la configuración inicial de locale de estos ejemplos. La segunda informa de propiedades de la implementación. <code>sizeof(char)</code> vale uno; el tamaño de <code>int</code> y <code>CHAR_BIT</code> se consultan en lugar de adivinarlos. <code>%zu</code> corresponde al tipo <code>size_t</code> que produce <code>sizeof</code>. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Las conversiones requieren atención. Asignar un valor de coma flotante a un entero puede perder su parte fraccionaria. Mezclar enteros con signo y sin signo puede cambiar la comparación por las conversiones aplicadas. Un formato de <code>printf</code> incompatible con el argumento también es un error; no basta con que el número se vea plausible. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Los tipos sin signo tienen aritmética modular definida. El desbordamiento de una operación con enteros con signo puede producir comportamiento indefinido. Para cálculos con tamaños, el objetivo no es aprovechar el ajuste modular: es comprobar que el resultado representará la cantidad requerida antes de reservar memoria. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El modelo abstracto de C describe efectos observables y reglas del lenguaje. Un compilador puede mantener un valor en un registro o eliminar un cálculo sin efecto observable. Dibujar cada variable como una celda física de DRAM sería una simplificación excesiva. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h2 id="6-decisiones-y-repeticion">6. Decisiones y repetición</h2>
+<p><code>if</code> selecciona una rama según una condición. En una condición, cero se interpreta como falso y un valor distinto de cero como verdadero. Los bucles repiten operaciones mientras se cumpla su condición. Las llaves hacen visible qué instrucciones pertenecen al mismo bloque. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: bucles.c */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int total = 0;
+    for (int i = 1; i &lt;= 4; ++i) {
+        total += i;
+    }
+    if (total == 10) {
+        printf("total=%d\n", total);
+    } else {
+        puts("Resultado inesperado");
+        return 1;
+    }
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>total=10</code>. <code>i</code> toma los valores del uno al cuatro. En cada iteración se suma su valor al acumulador. La condición se evalúa antes de entrar de nuevo en el cuerpo; al llegar a cinco, el bucle termina.</p>
+<p><code>=</code> asigna y <code>==</code> compara. Esa diferencia merece una revisión deliberada. Una asignación accidental dentro de una condición puede seguir siendo un programa aceptado por el compilador. Las advertencias ayudan a detectarla, pero no sustituyen la lectura del algoritmo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p><code>while</code> es útil cuando el número de repeticiones depende de una condición. <code>do</code>–<code>while</code> ejecuta el cuerpo al menos una vez. <code>break</code> sale del bucle y <code>continue</code> pasa a la siguiente iteración. Es preferible empezar con una condición sencilla y visible antes de acumular salidas especiales. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h2 id="7-funciones-y-paso-de-argumentos">7. Funciones y paso de argumentos</h2>
+<p>Una función tiene un contrato: tipos de entrada, resultado y condiciones que espera de quien la invoca. C pasa los argumentos por valor. La función recibe valores propios; cambiar un parámetro entero no cambia automáticamente el objeto del llamador. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Para modificar un objeto del llamador puede pasarse un puntero a ese objeto. El puntero también se pasa por valor. Lo compartido es el objeto al que permite acceder, siempre que ese objeto siga existiendo y el acceso sea válido. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: funciones.c */
+#include &lt;stdio.h&gt;
+
+static int sumar(int a, int b)
+{
+    return a + b;
+}
+
+static void incrementar(int *valor)
+{
+    if (valor != NULL) {
+        ++*valor;
+    }
+}
+
+int main(void)
+{
+    int puntos = sumar(2, 3);
+    incrementar(&amp;puntos);
+    printf("puntos=%d\n", puntos);
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>puntos=6</code>. <code>&amp;puntos</code> obtiene un puntero al objeto. <code>*valor</code> accede al objeto designado por el puntero. <code>static</code> aplicado a estas funciones limita su enlace al archivo fuente correspondiente; no describe el tiempo de vida del objeto <code>puntos</code>. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La comprobación de <code>NULL</code> evita desreferenciar un puntero nulo. No demuestra que cualquier otro puntero sea válido. Puede apuntar a un objeto cuyo tiempo de vida terminó o a una zona que no permite la operación requerida. La validez necesita un contrato, no sólo una comparación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>El ejemplo usa valores pequeños y representables. Una función de suma general que acepte cualquier par de enteros tendría que especificar cómo trata los límites. El nombre de la función no concede a su operación una protección contra el desbordamiento.</p>
+<h2 id="8-arreglos-indices-y-punteros">8. Arreglos, índices y punteros</h2>
+<p>Un arreglo reúne elementos del mismo tipo. Para un arreglo de tres elementos, los índices válidos son cero, uno y dos. El nombre puede convertirse en un puntero al primer elemento en muchas expresiones. El arreglo y el puntero siguen siendo conceptos distintos. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<pre><code class="language-c">/* archivo: arreglos.c */
+#include &lt;stddef.h&gt;
+#include &lt;stdio.h&gt;
+
+static int sumar_elementos(const int *datos, size_t cantidad)
+{
+    int total = 0;
+    for (size_t i = 0; i &lt; cantidad; ++i) {
+        total += datos[i];
+    }
+    return total;
+}
+
+int main(void)
+{
+    int datos[3] = {2, 4, 6};
+    size_t cantidad = sizeof(datos) / sizeof(datos[0]);
+    printf("cantidad=%zu suma=%d\n",
+           cantidad, sumar_elementos(datos, cantidad));
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>cantidad=3 suma=12</code>. Dentro de <code>main</code>, <code>sizeof(datos)</code> mide el arreglo completo. <code>sizeof(datos[0])</code> mide un elemento. El cociente da el número de elementos en ese contexto. Dentro de una función que recibe un puntero, medir el parámetro mediría el puntero, no el arreglo original. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>La función recibe la cantidad de forma explícita. Su contrato exige que existan al menos tantos elementos accesibles y que la suma quepa en un <code>int</code>. <code>const int *</code> expresa que la función no modificará esos elementos por medio de ese puntero. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La aritmética de punteros está definida dentro de un mismo arreglo y permite formar el puntero inmediatamente posterior. Ese puntero final sirve como límite de recorrido; no permite leer un elemento adicional. Los índices fuera de rango y la desreferenciación de ese límite violan las reglas. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Una dirección impresa no revela por sí sola una dirección física de RAM. En un sistema con memoria virtual intervienen traducciones y permisos del entorno. Para aprender C conviene empezar con objetos, límites y tiempos de vida; la traducción al hardware se estudia en el capítulo de memoria.</p>
+<h2 id="9-tiempo-de-vida-y-propiedad-de-la-memoria">9. Tiempo de vida y propiedad de la memoria</h2>
+<p>Un objeto automático local vive durante la ejecución de su bloque en las condiciones definidas por el lenguaje. Un objeto de duración estática existe durante la ejecución del programa. C11 también contempla duración de hilo. La memoria asignada tiene una duración vinculada a las operaciones de reserva y liberación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Ámbito y tiempo de vida responden a preguntas diferentes. El ámbito determina dónde puede usarse un nombre. El tiempo de vida determina cuándo existe el objeto. Un puntero puede seguir almacenado después de que el objeto al que designaba deje de existir. Ese puntero no permite recuperar legítimamente el objeto desaparecido. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Una función no debe devolver un puntero a un objeto automático local que termina al salir de ella. Si necesita entregar datos duraderos, puede recibir almacenamiento del llamador, devolver un valor o establecer un contrato de asignación dinámica. La elección afecta a quién controla y libera los datos. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Es útil documentar la propiedad de cada reserva: quién la crea, quién puede usarla y quién la libera. C no incorpora un recolector general de basura en su biblioteca estándar. Que un puntero se pierda no ejecuta <code>free</code>. La disciplina de propiedad hace visibles las fugas y las liberaciones duplicadas. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p><code>volatile</code> tiene un propósito relacionado con accesos observables en el modelo del lenguaje y con requisitos del entorno. No es un sustituto general de operaciones atómicas ni de sincronización entre hilos. La concurrencia requiere su propio diseño; los ejercicios de esta lectura son de un solo hilo. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h2 id="10-cadenas-y-capacidad-de-un-bufer">10. Cadenas y capacidad de un búfer</h2>
+<p>Una cadena de C es una secuencia de caracteres terminada por el carácter nulo. Su longitud lógica y la capacidad del arreglo que la contiene son cantidades diferentes. El terminador también ocupa espacio. <code>strlen</code> cuenta caracteres anteriores al terminador; no conoce la capacidad total del destino. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: cadenas.c */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char nombre[16] = "RAM";
+    int escritos = snprintf(nombre, sizeof(nombre), "%s", "HDD");
+    if (escritos &lt; 0 || (size_t)escritos &gt;= sizeof(nombre)) {
+        fputs("No cabe el texto\n", stderr);
+        return 1;
+    }
+    printf("nombre=%s longitud=%zu\n", nombre, strlen(nombre));
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>nombre=HDD longitud=3</code>. La capacidad es dieciséis bytes de C. Se comprueba el retorno de <code>snprintf</code> para distinguir éxito, error y truncamiento. Su límite de escritura no elimina la necesidad de verificar si el texto previsto cabía. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Un literal como <code>"RAM"</code> tiene duración estática y no debe modificarse. En <code>char nombre[16] = "RAM"</code>, el arreglo recibe una copia inicial que sí puede modificarse. En un puntero al literal, usar <code>const char *</code> deja explícita la intención de sólo leer. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Un carácter de C y una letra visible no siempre coinciden. Un texto codificado en UTF-8 puede emplear varios bytes por carácter. <code>strlen</code> mide bytes anteriores al terminador en esa representación, no caracteres visuales. Estos ejercicios usan cadenas ASCII breves para concentrarse en la capacidad y los límites.</p>
+<h2 id="11-entrada-validada-texto-conversion-y-errores">11. Entrada validada: texto, conversión y errores</h2>
+<p>La entrada de un usuario es texto que hay que interpretar. Una conversión debe distinguir falta de número, caracteres sobrantes y desbordamiento. <code>atoi</code> no proporciona el conjunto de comprobaciones que necesita este caso. La regla ERR34-C de SEI CERT recomienda detectar los errores de conversión. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Este programa lee una línea, acepta un entero entre cero y cien y rechaza el resto. Utiliza <code>fgets</code> para limitar la lectura y <code>strtol</code> para observar dónde termina la conversión. También comprueba el rango y el estado de error. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<pre><code class="language-c">/* archivo: entrada.c */
+#include &lt;ctype.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char linea[80];
+    if (fgets(linea, sizeof(linea), stdin) == NULL) {
+        fputs("No se recibio una linea\n", stderr);
+        return 1;
+    }
+    if (strchr(linea, '\n') == NULL &amp;&amp; !feof(stdin)) {
+        fputs("Linea demasiado larga\n", stderr);
+        return 1;
+    }
+    errno = 0;
+    char *fin = NULL;
+    long valor = strtol(linea, &amp;fin, 10);
+    if (fin == linea || errno == ERANGE) {
+        fputs("Conversion invalida\n", stderr);
+        return 1;
+    }
+    while (isspace((unsigned char)*fin)) {
+        ++fin;
+    }
+    if (*fin != '\0' || valor &lt; 0 || valor &gt; 100) {
+        fputs("Se requiere un entero entre 0 y 100\n", stderr);
+        return 1;
+    }
+    printf("valor=%ld\n", valor);
+    return 0;
+}
+</code></pre>
+<p>Con <code>42</code> y un salto de línea, produce <code>valor=42</code>. Acepta espacios antes o después del número. Rechaza <code>42x</code>, <code>-1</code>, <code>101</code>, una línea vacía y números fuera del rango de <code>long</code>. También rechaza una línea que no se recibió completa dentro del búfer.</p>
+<p>El puntero <code>fin</code> permite comprobar si se consumió algún carácter y si quedaron caracteres ajenos al formato. <code>errno</code> se pone a cero antes de convertir para observar un error nuevo. El resultado de <code>strtol</code> es <code>long</code>; no se lo estrecha a un tipo menor antes de validar. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>El argumento de <code>isspace</code> se convierte a <code>unsigned char</code>. Esa familia de funciones exige un valor representable como <code>unsigned char</code> o el valor especial <code>EOF</code>. La conversión evita pasar un <code>char</code> negativo fuera de ese dominio. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Una aplicación que solicite más datos tendría que consumir el resto de una línea demasiado larga y volver a preguntar. Este programa termina ante ese error. La decisión mantiene pequeño y verificable el contrato del ejemplo.</p>
+<h2 id="12-reserva-dinamica-con-malloc-y-free">12. Reserva dinámica con malloc y free</h2>
+<p><code>malloc</code> solicita una cantidad de almacenamiento. Si tiene éxito, devuelve un puntero a una región adecuada para los usos definidos por el lenguaje; si falla, devuelve un puntero nulo. El contenido inicial de la región no está inicializado para usarlo como datos del programa. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Calcular la reserva correctamente exige conocer cuántos objetos se necesitan y cuánto ocupa cada uno. La expresión <code>cantidad * sizeof(*datos)</code> vincula el cálculo al tipo del objeto. Medir el propio puntero daría otra cantidad. SEI CERT señala esa diferencia en MEM35-C. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<pre><code class="language-c">/* archivo: dinamica.c */
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    size_t cantidad = 3;
+    int *datos = NULL;
+    if (cantidad &gt; SIZE_MAX / sizeof(*datos)) {
+        fputs("Tamano no representable\n", stderr);
+        return 1;
+    }
+    datos = malloc(cantidad * sizeof(*datos));
+    if (datos == NULL) {
+        fputs("No se pudo reservar memoria\n", stderr);
+        return 1;
+    }
+    int total = 0;
+    for (size_t i = 0; i &lt; cantidad; ++i) {
+        datos[i] = (int)i + 1;
+        total += datos[i];
+    }
+    printf("total=%d\n", total);
+    free(datos);
+    datos = NULL;
+    return 0;
+}
+</code></pre>
+<p>La salida normal es <code>total=6</code>. Se comprueba la multiplicación antes de realizarla. Los tres elementos se inicializan antes de leerlos y la reserva se libera una vez. La conversión del índice es segura para esta cantidad fija; un ejemplo con tamaños arbitrarios tendría que comprobar también ese rango. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Después de <code>free</code>, la región ya no pertenece al programa para acceder a esos objetos. Asignar <code>NULL</code> al puntero local puede evitar un uso accidental a través de esa variable. Otros alias que conservaran la dirección también quedarían inválidos; no cambian por esa asignación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p><code>calloc</code> reserva y pone a cero los bits del almacenamiento solicitado. Esa operación no sustituye todos los contratos de inicialización posibles. <code>realloc</code> puede mover una reserva; si falla para un tamaño no nulo, la reserva anterior sigue disponible. En código que la utiliza conviene conservar el puntero anterior hasta confirmar éxito. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Una reserva dinámica es almacenamiento de trabajo del proceso. No es un archivo guardado en HDD o SSD. El recorrido entre RAM, cachés y almacenamiento se desarrolla en <a href="memoria-almacenamiento-jerarquias.html">Memoria y almacenamiento</a>.</p>
+<h2 id="13-estructuras-datos-relacionados-sin-confundir-sus-representaciones">13. Estructuras: datos relacionados sin confundir sus representaciones</h2>
+<p>Una <code>struct</code> agrupa miembros con nombres y tipos. Es útil cuando un registro tiene datos relacionados: por ejemplo, un año y una descripción. Los miembros se acceden con <code>.</code> desde el objeto y con <code>-&gt;</code> desde un puntero al objeto. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: estructuras.c */
+#include &lt;stdio.h&gt;
+
+struct Hito {
+    int anio;
+    const char *descripcion;
+};
+
+int main(void)
+{
+    struct Hito hito = {1973, "Unix reescrito en C"};
+    const struct Hito *vista = &amp;hito;
+    printf("%d: %s\n", vista-&gt;anio, vista-&gt;descripcion);
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>1973: Unix reescrito en C</code>. El puntero <code>descripcion</code> designa un literal que sólo se lee. La estructura no incorpora una copia dinámica de toda la cadena; guarda el puntero indicado. Copiar la estructura copiaría ese valor de puntero. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Una estructura puede incluir relleno para satisfacer requisitos de alineación. Su tamaño no se obtiene universalmente sumando los tamaños visibles de sus miembros. Guardar su representación cruda en un archivo produciría un formato dependiente de la implementación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Para intercambiar registros conviene definir un formato: campos, codificación, orden y validación. Un formato textual simple facilita inspección. Un formato binario exige especificar tamaños y representación de manera deliberada, además de comprobar lo leído.</p>
+<h2 id="14-cabeceras-archivos-fuente-y-enlace">14. Cabeceras, archivos fuente y enlace</h2>
+<p>Separar un programa en archivos permite mantener interfaces pequeñas. La cabecera declara lo que otros archivos pueden utilizar. El archivo fuente contiene la implementación. El compilador comprueba cada unidad de traducción y el enlazador conecta las referencias externas. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Los tres bloques siguientes forman un único programa. No son tres ejecutables independientes.</p>
+<pre><code class="language-c">/* archivo: medida.h */
+#ifndef MEDIDA_H
+#define MEDIDA_H
+
+int doble(int valor);
+
+#endif
+</code></pre>
+<pre><code class="language-c">/* archivo: medida.c */
+#include "medida.h"
+
+int doble(int valor)
+{
+    return valor * 2;
+}
+</code></pre>
+<pre><code class="language-c">/* archivo: modulo.c */
+#include &lt;stdio.h&gt;
+#include "medida.h"
+
+int main(void)
+{
+    printf("doble=%d\n", doble(7));
+    return 0;
+}
+</code></pre>
+<p>La salida es <code>doble=14</code>. El contrato de <code>doble</code> exige un argumento cuyo doble pueda representarse en <code>int</code>. La guarda de inclusión evita repetir las declaraciones de esta cabecera dentro de una unidad de traducción. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-bash">gcc -std=c17 -Wall -Wextra -Wpedantic -c medida.c -o medida.o
+gcc -std=c17 -Wall -Wextra -Wpedantic -c modulo.c -o modulo.o
+gcc medida.o modulo.o -o modulo
+./modulo
+</code></pre>
+<p>Compilar sólo <code>modulo.c</code> no proporciona por sí mismo la definición de <code>doble</code>. El objeto puede generarse con una referencia pendiente; el ejecutable necesita enlazar la implementación. Esta separación ayuda a reconocer un error de enlace sin atribuirlo a la función <code>main</code>. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Las macros no son funciones normales. Su expansión textual puede evaluar un argumento varias veces si el diseño lo repite. Para operaciones sencillas como la de este ejemplo, una función con tipos y contrato visibles suele ser una opción más clara.</p>
+<h2 id="15-archivos-flujos-y-persistencia">15. Archivos, flujos y persistencia</h2>
+<p>La biblioteca estándar ofrece flujos mediante <code>FILE *</code> y funciones como <code>fopen</code>, <code>fgets</code>, <code>fputs</code> y <code>fclose</code>. Un flujo puede incorporar almacenamiento intermedio. Comprobar el resultado de una escritura y el cierre ayuda a detectar errores que no aparecen en la primera llamada. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Este ejemplo usa un archivo temporal creado por <code>tmpfile</code>. Es una práctica de escritura y lectura sin sobrescribir archivos elegidos por el usuario. El archivo se elimina automáticamente al cerrarlo o en la terminación normal del programa según su contrato. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<pre><code class="language-c">/* archivo: archivos.c */
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *archivo = tmpfile();
+    if (archivo == NULL) {
+        perror("tmpfile");
+        return 1;
+    }
+    if (fputs("RAM y HDD\n", archivo) == EOF) {
+        perror("escritura");
+        fclose(archivo);
+        return 1;
+    }
+    if (fseek(archivo, 0L, SEEK_SET) != 0) {
+        perror("posicion");
+        fclose(archivo);
+        return 1;
+    }
+    char linea[32];
+    if (fgets(linea, sizeof(linea), archivo) == NULL) {
+        fputs("No se pudo leer la linea\n", stderr);
+        fclose(archivo);
+        return 1;
+    }
+    fputs(linea, stdout);
+    if (fclose(archivo) == EOF) {
+        perror("cierre");
+        return 1;
+    }
+    return 0;
+}
+</code></pre>
+<p>La salida normal es <code>RAM y HDD</code>. <code>fseek</code> reposiciona el flujo y permite pasar de la escritura a la lectura en este archivo de actualización. La comprobación del cierre forma parte del ejemplo; el resultado no depende de provocar un fallo físico del equipo. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p><code>fflush</code> entrega datos pendientes del búfer de la biblioteca al entorno correspondiente. ISO C no define una garantía universal de supervivencia a un corte de energía. El sistema operativo, el sistema de archivos, las cachés del dispositivo y el medio forman parte del recorrido de persistencia. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>POSIX ofrece <code>fsync</code> para solicitar sincronización de un archivo mediante un descriptor. No es una función de ISO C y su alcance depende de la implementación y de las opciones de entrada y salida sincronizada. Los requisitos de datos y metadatos deben ajustarse a la plataforma concreta. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Guardar en una aplicación, aceptar una solicitud y completar una escritura en el medio son estados distintos. Esa separación guía el <a href="../../descargas/animacion-memoria/guion-tecnico.md">guion técnico de la animación RAM/HDD</a>. El diseño es un recurso descargable; todavía no ejecuta una animación.</p>
+<h2 id="16-diagnosticos-errores-y-comportamiento-indefinido">16. Diagnósticos, errores y comportamiento indefinido</h2>
+<p>Un compilador puede detectar una declaración incompatible o una violación de restricciones. C distingue también comportamiento definido por la implementación, comportamiento no especificado y comportamiento indefinido. Esas categorías afectan a lo que un programa puede esperar de una ejecución. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Un tamaño de tipo documentado por una implementación puede ser una decisión válida de ese entorno. Un orden permitido de evaluación puede variar sin que el programa esté necesariamente mal. El comportamiento indefinido, en cambio, deja fuera del contrato del lenguaje la operación realizada. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Acceder fuera de un arreglo, usar un objeto después de liberarlo o desbordar ciertas operaciones con signo son errores que pueden conducir a comportamiento indefinido. No producen siempre un mensaje inmediato. Que una ejecución parezca funcionar no concede validez a la operación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Los ejemplos usan <code>-Wall -Wextra -Wpedantic</code>. <code>-Wall</code> no activa literalmente todas las advertencias de GCC. <code>-Wextra</code> añade otras y <code>-Wpedantic</code> diagnostica determinadas desviaciones respecto del dialecto ISO elegido. Algunas advertencias dependen del análisis y de las opciones de optimización. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Una ejecución de diagnóstico para un programa local puede incorporar instrumentación:</p>
+<pre><code class="language-bash">gcc -std=c17 -Wall -Wextra -Wpedantic -g -Og \
+  -fsanitize=address,undefined -fno-omit-frame-pointer \
+  arreglos.c -o arreglos-diagnostico
+./arreglos-diagnostico
+</code></pre>
+<p>AddressSanitizer instrumenta accesos para detectar ciertas clases de errores de memoria. UndefinedBehaviorSanitizer comprueba varias operaciones que pueden violar reglas del lenguaje. Su disponibilidad y cobertura dependen del destino y de la herramienta. Ninguno prueba por sí solo la corrección de todos los caminos del programa. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>La práctica adecuada combina compilación con advertencias, contratos claros y casos de prueba. Para entrada numérica deben probarse valores válidos, bordes y texto inválido. Para memoria dinámica deben revisarse tamaños, inicialización y todas las salidas que necesiten liberar recursos.</p>
+<h2 id="17-gcc-implementaciones-y-entornos-alojados">17. GCC, implementaciones y entornos alojados</h2>
+<p>C es el lenguaje; GCC es una colección de compiladores y herramientas que lo implementa para distintos destinos. El historial oficial registra una beta 0.9 el 22 de marzo de 1987. GCC 1.0 apareció el 23 de mayo del mismo año. Son dos hitos distintos. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>La misma fuente registra GCC 13.3 el 21 de mayo de 2024 y GCC 16.1 el 30 de abril de 2026. La versión utilizada para comprobar esta edición es GCC 13.3.0 en Ubuntu, no la más reciente de esa cronología. Especificar herramienta y dialecto permite reproducir el alcance de la prueba. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Un entorno alojado ofrece las condiciones habituales para <code>main</code> y la biblioteca de estos programas. Un entorno independiente o <em>freestanding</em> puede tener otra forma de arranque y un conjunto de biblioteca más limitado. Firmware y núcleos requieren comprobar las características concretas del destino. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Compilar para otra arquitectura exige herramientas y bibliotecas compatibles con ella. También hace falta saber cómo se invocará el resultado. El compilador no proporciona automáticamente todas las funciones del sistema de destino.</p>
+<h2 id="18-c-y-webassembly-el-futuro-laboratorio-educativo">18. C y WebAssembly: el futuro laboratorio educativo</h2>
+<p>Es viable compilar C a WebAssembly y ejecutarlo con un entorno de navegador adecuado. El proyecto público <code>wasm-clang</code> demuestra una combinación de Clang, LLD y componentes de ejecución para ese propósito. Es una prueba técnica de viabilidad, no una función incorporada al portal. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>El compilador transforma el código fuente en un módulo. El ejecutor proporciona las operaciones de entrada, salida y archivos que se autoricen. La interfaz educativa puede separar editor, diagnósticos y terminal. Cada panel tendría que mostrar resultados reales de compilación y ejecución, no respuestas simuladas según el texto escrito.</p>
+<p>WebAssembly impone controles sobre la memoria lineal y las funciones importadas del anfitrión. Esos límites no equivalen a comprobar cada arreglo u objeto de un programa C. Un acceso incorrecto puede permanecer dentro de la región lineal y seguir violando las reglas de C. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>El diseño recomendado para un futuro laboratorio mantendría una sesión temporal, ejecución separada del hilo principal y límites de tiempo, salida y memoria. El acceso a archivos y red dependería sólo de las capacidades que se expusieran. Una interfaz de detener debe poder terminar una ejecución que no acaba.</p>
+<p>El Linux emulado de <a href="https://lab.computo.org/linux/">lab.computo.org/linux/</a> sigue siendo un laboratorio distinto. No se lo modifica para alojar el compilador. La publicación de un laboratorio nuevo requeriría implementar y probar esos componentes; esta entrega añade el capítulo y los documentos de diseño.</p>
+<h2 id="19-cronologia-de-c-y-sus-herramientas">19. Cronología de C y sus herramientas</h2>
+<div aria-label="Tabla: 19. Cronología de C y sus herramientas" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Acontecimiento</th>
+<th scope="col">Contexto y referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hito-1">
+<td>1969</td>
+<td>Unix y los antecedentes de C</td>
+<td>Comienza el intervalo en que Ritchie sitúa la formación del lenguaje, ligado al trabajo en Unix. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-2">
+<td>1971</td>
+<td>NB y desarrollo de tipos</td>
+<td>Ritchie describe la etapa de New B y la transformación que atiende tipos y necesidades del PDP-11. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-3">
+<td>1972</td>
+<td>Desarrollo activo de C</td>
+<td>Año central del trabajo creativo, dentro de un proceso que se extiende varios años. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-4">
+<td>1973</td>
+<td>Unix reescrito en C</td>
+<td>La reescritura se realiza durante el verano y amplía el papel de C en software de sistemas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-5">
+<td>1978</td>
+<td>Libro de Kernighan y Ritchie</td>
+<td>La exposición y la descripción de referencia ayudan a difundir una base compartida del lenguaje. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-6">
+<td>22 de marzo de 1987</td>
+<td>Primera beta de GCC</td>
+<td>El historial oficial identifica la versión 0.9, no la versión 1.0. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr id="hito-7">
+<td>23 de mayo de 1987</td>
+<td>GCC 1.0</td>
+<td>Se registra el primer lanzamiento con esa numeración. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr id="hito-8">
+<td>1989</td>
+<td>Ratificación de C89</td>
+<td>ANSI ratifica la primera norma; su publicación se produce en 1990. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-9">
+<td>1990</td>
+<td>C90 de ISO</td>
+<td>La normalización internacional comparte la base técnica de C89. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-10">
+<td>1999</td>
+<td>C99</td>
+<td>Nueva revisión del lenguaje y de la biblioteca. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-11">
+<td>2011</td>
+<td>C11</td>
+<td>Revisión con modelo de memoria y elementos de concurrencia; N1570 es un borrador público de ese año. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-12">
+<td>2018</td>
+<td>Publicación de C17</td>
+<td>ISO/IEC 9899:2018 publica la revisión preparada en 2017. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-13">
+<td>21 de mayo de 2024</td>
+<td>GCC 13.3</td>
+<td>Versión de la serie utilizada para las comprobaciones locales de los ejemplos de esta edición. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr id="hito-14">
+<td>31 de octubre de 2024</td>
+<td>Publicación de C23 como ISO 2024</td>
+<td>La quinta edición se publica con número ISO/IEC 9899:2024. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr id="hito-15">
+<td>30 de abril de 2026</td>
+<td>GCC 16.1</td>
+<td>Hito reciente del historial oficial; no cambia la herramienta de las pruebas documentadas aquí. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="20-glosario-de-lectura">20. Glosario de lectura</h2>
+<div aria-label="Tabla: 20. Glosario de lectura" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Término</th>
+<th scope="col">Significado en este capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dialecto</td>
+<td>Versión y conjunto de extensiones que selecciona el compilador.</td>
+</tr>
+<tr>
+<td>Unidad de traducción</td>
+<td>Archivo fuente con el contenido incorporado después del preprocesamiento.</td>
+</tr>
+<tr>
+<td>Archivo objeto</td>
+<td>Resultado intermedio con código y referencias que pueden necesitar enlace.</td>
+</tr>
+<tr>
+<td>Enlace</td>
+<td>Combinación de objetos y resolución de referencias para formar el resultado final.</td>
+</tr>
+<tr>
+<td>Objeto</td>
+<td>Almacenamiento que representa un valor según las reglas de C.</td>
+</tr>
+<tr>
+<td>Ámbito</td>
+<td>Parte del programa en la que puede usarse un nombre.</td>
+</tr>
+<tr>
+<td>Tiempo de vida</td>
+<td>Intervalo durante el cual existe un objeto.</td>
+</tr>
+<tr>
+<td>Puntero</td>
+<td>Valor que puede designar un objeto o función conforme a las reglas del lenguaje.</td>
+</tr>
+<tr>
+<td>Arreglo</td>
+<td>Conjunto de elementos de un mismo tipo con límites definidos.</td>
+</tr>
+<tr>
+<td>Búfer</td>
+<td>Almacenamiento utilizado para contener datos temporalmente.</td>
+</tr>
+<tr>
+<td>Comportamiento indefinido</td>
+<td>Operación para la que el lenguaje no impone requisitos de comportamiento.</td>
+</tr>
+<tr>
+<td>Entorno alojado</td>
+<td>Entorno de ejecución que ofrece las condiciones y bibliotecas de los ejemplos de esta lectura.</td>
+</tr>
+<tr>
+<td>Memoria lineal</td>
+<td>Región de memoria del modelo de WebAssembly, distinta de los límites de cada objeto C.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los términos del lenguaje se apoyan en el borrador WG14; las etapas de herramientas se describen en GCC y la memoria lineal en la documentación de WebAssembly. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="21-actividades-con-resultados-observables">21. Actividades con resultados observables</h2>
+<p><strong>Reconstruir una historia.</strong> Ordena NB, la reescritura de Unix, el libro K&amp;R y C89. Explica qué aporta cada hito: diseño del lenguaje, uso en sistemas, documentación o normalización. Consulta las fuentes del cuadro antes de asignar una prioridad absoluta. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p><strong>Observar tamaños.</strong> Compila <code>tipos.c</code> y registra el compilador, el dialecto y la segunda línea de salida. Repite en otra implementación si dispones de ella. La respuesta correcta es identificar lo observado y distinguirlo de una propiedad universal, no obtener obligatoriamente cuatro bytes para <code>int</code>.</p>
+<p><strong>Seguir un arreglo.</strong> Traza el valor de <code>i</code> y de <code>total</code> en <code>arreglos.c</code>. Para los tres elementos, el acumulador pasa por dos, seis y doce. Explica por qué el índice tres es el límite de finalización y no un elemento adicional. No ejecutes una lectura fuera de rango. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p><strong>Validar entrada.</strong> Prueba <code>entrada.c</code> con <code>0</code>, <code>100</code>, <code>101</code>, <code>42x</code> y una línea vacía. Los dos primeros casos son válidos; los demás deben terminar con error. Agrega un número de muchas cifras para observar el rechazo de conversión o de longitud.</p>
+<p><strong>Explicar propiedad.</strong> En <code>dinamica.c</code>, identifica dónde se reserva, dónde se inicializa y dónde se libera. Si añadieras una salida anticipada después de reservar, indica qué recurso tendría que liberarse. Responde sin provocar una fuga deliberada.</p>
+<p><strong>Separar enlace de compilación.</strong> Genera <code>medida.o</code> y <code>modulo.o</code>. Describe por qué se necesita enlazar ambos. La declaración en la cabecera permite compilar la llamada; la definición aporta el código requerido.</p>
+<p><strong>Distinguir memoria y archivo.</strong> Compara modificar un elemento de <code>datos</code> con escribir en un flujo. Usa el guion RAM/HDD para nombrar versión de trabajo, solicitud pendiente y versión durable. No desconectes físicamente el equipo para probar persistencia. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.pdf">Dennis M. Ritchie — The Development of the C Language</a><span class="source-url">https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.pdf</span><span class="source-meta">Institución: Dennis M. Ritchie / Bell Labs · Idioma: en · Publicación: 1993 · Consulta: 2026-12-12</span></li><li id="fuente-2" value="2"><a href="https://gcc.gnu.org/onlinedocs/gcc/Standards.html">GCC — Language Standards Supported by GCC</a><span class="source-url">https://gcc.gnu.org/onlinedocs/gcc/Standards.html</span><span class="source-meta">Institución: GNU Project / GCC · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-3" value="3"><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf">ISO/IEC JTC 1/SC 22/WG 14 — N1570, borrador de C11 del 12 de abril de 2011</a><span class="source-url">https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf</span><span class="source-meta">Institución: ISO/IEC JTC 1/SC 22/WG 14 · Idioma: en · Publicación: 2011-04-12 · Consulta: 2026-12-12</span></li><li id="fuente-4" value="4"><a href="https://www.iso.org/standard/82075.html">ISO — ISO/IEC 9899:2024, Information technology — Programming languages — C</a><span class="source-url">https://www.iso.org/standard/82075.html</span><span class="source-meta">Institución: International Organization for Standardization · Idioma: en · Publicación: 2024-10 · Consulta: 2026-12-12</span></li><li id="fuente-5" value="5"><a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html">GCC — Options Controlling the Kind of Output</a><span class="source-url">https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html</span><span class="source-meta">Institución: GNU Project / GCC · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-6" value="6"><a href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html">GCC — Options to Request or Suppress Warnings</a><span class="source-url">https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html</span><span class="source-meta">Institución: GNU Project / GCC · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-7" value="7"><a href="https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html">GCC — Program Instrumentation Options</a><span class="source-url">https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html</span><span class="source-meta">Institución: GNU Project / GCC · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-8" value="8"><a href="https://wiki.sei.cmu.edu/confluence/display/c/ARR30-C.+Do+not+form+or+use+out-of-bounds+pointers+or+array+subscripts">SEI CERT C — ARR30-C, Do not form or use out-of-bounds pointers or array subscripts</a><span class="source-url">https://wiki.sei.cmu.edu/confluence/display/c/ARR30-C.+Do+not+form+or+use+out-of-bounds+pointers+or+array+subscripts</span><span class="source-meta">Institución: Software Engineering Institute / Carnegie Mellon University · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-9" value="9"><a href="https://wiki.sei.cmu.edu/confluence/display/c/MEM35-C.+Allocate+sufficient+memory+for+an+object">SEI CERT C — MEM35-C, Allocate sufficient memory for an object</a><span class="source-url">https://wiki.sei.cmu.edu/confluence/display/c/MEM35-C.+Allocate+sufficient+memory+for+an+object</span><span class="source-meta">Institución: Software Engineering Institute / Carnegie Mellon University · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-10" value="10"><a href="https://wiki.sei.cmu.edu/confluence/display/c/ERR34-C.+Detect+errors+when+converting+a+string+to+a+number">SEI CERT C — ERR34-C, Detect errors when converting a string to a number</a><span class="source-url">https://wiki.sei.cmu.edu/confluence/display/c/ERR34-C.+Detect+errors+when+converting+a+string+to+a+number</span><span class="source-meta">Institución: Software Engineering Institute / Carnegie Mellon University · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-11" value="11"><a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/fsync.html">The Open Group y IEEE — POSIX 2024, fsync</a><span class="source-url">https://pubs.opengroup.org/onlinepubs/9799919799/functions/fsync.html</span><span class="source-meta">Institución: The Open Group / IEEE · Idioma: en · Publicación: 2024 · Consulta: 2026-12-12</span></li><li id="fuente-12" value="12"><a href="https://webassembly.org/docs/security/">WebAssembly — Security</a><span class="source-url">https://webassembly.org/docs/security/</span><span class="source-meta">Institución: WebAssembly Community Group · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-13" value="13"><a href="https://github.com/binji/wasm-clang">Ben Smith — wasm-clang, Clang and LLD in the browser</a><span class="source-url">https://github.com/binji/wasm-clang</span><span class="source-meta">Institución: Ben Smith · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-14" value="14"><a href="https://gcc.gnu.org/releases.html">GCC — GCC Releases</a><span class="source-url">https://gcc.gnu.org/releases.html</span><span class="source-meta">Institución: GNU Project / GCC · Idioma: en · Consulta: 2026-12-12</span></li></ol>
+<p>Las fuentes se consultaron y sintetizaron con redacción propia. Los ejemplos no reproducen código de los documentos. Las normas y los demás materiales conservan sus derechos. Las referencias de este capítulo también están disponibles en el índice central del portal.</p><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="index.html">Todos los capítulos</a><a href="memoria-almacenamiento-jerarquias.html">Anterior: Memoria y almacenamiento: de los núcleos magnéticos a los SSD</a></nav></article></div><section class="section"><h2>Lecturas conectadas</h2><ul><li><a href="lenguajes-sistemas-operativos-unix-linux.html">Lenguajes, sistemas operativos, Unix y Linux</a></li><li><a href="computacion-espacial-apollo-soyuz.html">Cómputo espacial: Apollo, Soyuz y navegación autónoma</a></li><li><a href="memoria-almacenamiento-jerarquias.html">Memoria y almacenamiento: de los núcleos magnéticos a los SSD</a></li></ul></section></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="index.html">Leer los capítulos</a></li><li><a href="../../referencias/index.html">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

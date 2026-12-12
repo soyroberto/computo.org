@@ -1,0 +1,83 @@
+[
+  {
+    "id": "vinetas-ram",
+    "local_filename": "vinetas-ram.webp",
+    "managed_url": "/manus-storage/public/async-images/idLqAPqpgAyBaS8bAGZsZW/image-1.webp",
+    "bytes": 547304,
+    "dimensions": [
+      1280,
+      1920
+    ],
+    "sha256": "70cc19c11668197bd00bd477769537615be9d3361b7f61f73f6108d1d6654921",
+    "visual_verification": "approved",
+    "local_path": "diseno/animacion-memoria/vinetas-ram.webp",
+    "status": "complete",
+    "created": "2026-12-12",
+    "kind": "Serie conceptual original de seis viñetas técnicas",
+    "style": "Crema/pastel, contornos navy y objetos ilustrados, sin personas.",
+    "rights": "Generada para computo.org con el cómic propio aprobado como referencia; sin figuras ni prosa de terceros.",
+    "source_refs": [
+      1,
+      2,
+      3
+    ],
+    "reference_style": "sitio/assets/img/comic-viaje-dato-ram-hdd-ssd.webp",
+    "sources": [
+      {
+        "id": 1,
+        "url": "https://csapp.cs.cmu.edu/2e/ch6-preview.pdf",
+        "title": "Randal E. Bryant y David R. O’Hallaron — The Memory Hierarchy",
+        "accessed": "2026-12-12"
+      },
+      {
+        "id": 2,
+        "url": "https://www.ti.com/lit/pdf/smou002",
+        "title": "Texas Instruments — TMS626162/TMS626812 SDRAM Technical Reference",
+        "accessed": "2026-12-12"
+      },
+      {
+        "id": 3,
+        "url": "https://www.cs.utexas.edu/~hunt/class/2016-spring/cs350c/lectures/DRAMNotes.pdf",
+        "title": "University of Texas at Austin — DRAM Notes, material de curso con documentación Micron",
+        "accessed": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "vinetas-hdd",
+    "local_filename": "vinetas-hdd.webp",
+    "managed_url": "/manus-storage/public/async-images/idLqAPqpgAyBaS8bAGZsZW/image-2.webp",
+    "bytes": 636414,
+    "dimensions": [
+      1280,
+      1920
+    ],
+    "sha256": "556e9e6439400aced5e61c6b14b60252a38ddca09932989e0baab244cc3375bc",
+    "visual_verification": "approved",
+    "local_path": "diseno/animacion-memoria/vinetas-hdd.webp",
+    "status": "complete",
+    "created": "2026-12-12",
+    "kind": "Serie conceptual original de seis viñetas técnicas",
+    "style": "Crema/pastel, contornos navy y objetos ilustrados, sin personas.",
+    "rights": "Generada para computo.org con el cómic propio aprobado como referencia; sin figuras ni prosa de terceros.",
+    "source_refs": [
+      4,
+      5
+    ],
+    "reference_style": "sitio/assets/img/comic-viaje-dato-ram-hdd-ssd.webp",
+    "sources": [
+      {
+        "id": 4,
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+        "title": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Hard Disk Drives",
+        "accessed": "2026-12-12"
+      },
+      {
+        "id": 5,
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/fsync.html",
+        "title": "The Open Group y IEEE — POSIX 2024, fsync",
+        "accessed": "2026-12-12"
+      }
+    ]
+  }
+]

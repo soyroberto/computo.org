@@ -79,6 +79,10 @@
     {
       "path": "/historia/articulos/memoria-almacenamiento-jerarquias.html",
       "title": "Memoria y almacenamiento: de los núcleos magnéticos a los SSD"
+    },
+    {
+      "path": "/historia/articulos/lenguaje-c-historia-practica.html",
+      "title": "Lenguaje C: historia, memoria y práctica"
     }
   ]
 }

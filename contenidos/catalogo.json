@@ -176,5 +176,18 @@
       "Computación y sociedad"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "c",
+    "file": "lenguaje-c-historia-practica.md",
+    "number": "14",
+    "label": "Lenguaje C: historia, memoria y práctica",
+    "period": "1969–2026 · ejemplos C17",
+    "short_period": "De Unix a los objetos y la memoria",
+    "summary": "Historia de C y programas originales: compilación, tipos, funciones, punteros, arreglos, cadenas, memoria dinámica y archivos. Una ruta documentada al futuro laboratorio educativo.",
+    "themes": [
+      "Software y programación"
+    ],
+    "date": "2026-12-12"
   }
 ]

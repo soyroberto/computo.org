@@ -41,4 +41,10 @@ Diez unidades independientes de investigación dentro de un único workflow, con
 
 El capítulo 13 amplía un hueco temático sin sustituir artículos anteriores. Usa el catálogo y los mismos componentes; no añade runtime, servicios o dependencias. Sus 16 referencias alimentan el índice central, y sus 21 filas históricas alimentan la cronología. La figura de caché, RAM y SSD es conceptual, no una comparación cuantitativa. La investigación directa cubre un solo tema, por lo que no requiere un nuevo workflow ni nuevas tareas.
 
-La ampliación visual posterior añade un cómic estático original y una fuente específica de HDD: el capítulo tiene ahora 17 referencias. Reutiliza el componente figure, el texto alternativo, el pie citado y las descargas portátiles. La narrativa explicativa permanece accesible sin movimiento ni JavaScript. No hay cambios de motores, infraestructura o laboratorios. La posible lectura independiente de lenguajes y el laboratorio de C se encuentran en fase de ideas, no implementados.
+La ampliación visual posterior añade un cómic estático original y una fuente específica de HDD: el capítulo tiene ahora 17 referencias. Reutiliza el componente figure, el texto alternativo, el pie citado y las descargas portátiles. La narrativa explicativa permanece accesible sin movimiento ni JavaScript. No hay cambios de motores, infraestructura o laboratorios.
+
+## Capítulo C y diseño de animación RAM/HDD
+
+La solicitud directa añade el capítulo 14 de C mediante el catálogo existente, con bibliografía propia e hitos enlazados. Conserva íntegros los trece capítulos previos. Los ejemplos se extraen de bloques C identificados por archivo y se comprueban localmente con GCC y -std=c17; no se ejecuta código enviado por visitantes. El compilador interactivo sigue en fase de propuesta.
+
+diseno/animacion-memoria/ conserva el guion técnico y el manifiesto de dos series ilustradas originales. El guion se exporta a descargas/animacion-memoria/ junto a las viñetas y es accesible como documento desde C. Sus doce escenas describen transiciones, copias de trabajo y durables, cachés, movimiento, accesibilidad y aceptación. No se añade una nueva aplicación, animación funcional ni ruta HTML ficticia; el número de páginas crece sólo con el capítulo C.

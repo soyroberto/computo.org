@@ -352,6 +352,28 @@
     ]
   },
   {
+    "id": 13,
+    "url": "https://github.com/binji/wasm-clang",
+    "title": "Ben Smith — wasm-clang, Clang and LLD in the browser",
+    "institution": "Ben Smith",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "software-project",
+    "supports": "Demostración pública de Clang/LLD en navegador con entorno de ejecución; sólo viabilidad, no implementación del portal.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Demostración pública de Clang/LLD en navegador con entorno de ejecución; sólo viabilidad, no implementación del portal."
+      }
+    ]
+  },
+  {
     "id": 11,
     "url": "https://www.bletchleypark.org.uk/our-story/75-years-since-colossus-arrived-at-bletchley/",
     "title": "Bletchley Park: 75 years since Colossus arrived at Bletchley",
@@ -1210,6 +1232,28 @@
     ]
   },
   {
+    "id": 1,
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.pdf",
+    "title": "Dennis M. Ritchie — The Development of the C Language",
+    "institution": "Dennis M. Ritchie / Bell Labs",
+    "language": "en",
+    "published": "1993",
+    "accessed": "2026-12-12",
+    "source_type": "primary",
+    "supports": "Formación de C1969–1973, NB, PDP11, reescritura de Unix verano1973, K&R1978 y aportes de Johnson y Lesk.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Formación de C1969–1973, NB, PDP11, reescritura de Unix verano1973, K&R1978 y aportes de Johnson y Lesk."
+      }
+    ]
+  },
+  {
     "id": 15,
     "url": "https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums",
     "title": "Digital Preservation Coalition — Fixity and checksums",
@@ -1382,6 +1426,116 @@
         "accessed": "2026-12-12",
         "language": "pt",
         "supports": "Propuesta docente de Patinho Feio en 1971 e inauguración el 24 de julio de 1972; hardware, software e interfaces de Poli-USP; testimonio de Edith Ranzini; Zezinho didáctico de 1961; G-10 con PUC-Rio y Marina; Cobra en 1974; Scopus en 1975 y conexiones con Itautec."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "https://gcc.gnu.org/releases.html",
+    "title": "GCC — GCC Releases",
+    "institution": "GNU Project / GCC",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "release-history",
+    "supports": "GCC0.9beta22mar1987,1.0el23may1987,13.3el21may2024 y16.1el30abr2026.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "GCC0.9beta22mar1987,1.0el23may1987,13.3el21may2024 y16.1el30abr2026."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Standards.html",
+    "title": "GCC — Language Standards Supported by GCC",
+    "institution": "GNU Project / GCC",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "C89/C90, C99, C11, C17 preparado2017/publicado2018, C23 publicado2024, dialectos y entornos.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "C89/C90, C99, C11, C17 preparado2017/publicado2018, C23 publicado2024, dialectos y entornos."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+    "title": "GCC — Options Controlling the Kind of Output",
+    "institution": "GNU Project / GCC",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Preprocesamiento, compilación, ensamblado y enlace; -E,-S,-c,-o y archivos objeto.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Preprocesamiento, compilación, ensamblado y enlace; -E,-S,-c,-o y archivos objeto."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+    "title": "GCC — Options to Request or Suppress Warnings",
+    "institution": "GNU Project / GCC",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Wall,Wextra,Wpedantic, diagnósticos y cobertura de advertencias no universal.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Wall,Wextra,Wpedantic, diagnósticos y cobertura de advertencias no universal."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+    "title": "GCC — Program Instrumentation Options",
+    "institution": "GNU Project / GCC",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Instrumentación ASan/UBSan, errores de memoria y operaciones comprobadas, opciones de depuración y límites de cobertura.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Instrumentación ASan/UBSan, errores de memoria y operaciones comprobadas, opciones de depuración y límites de cobertura."
       }
     ]
   },
@@ -2068,6 +2222,28 @@
     ]
   },
   {
+    "id": 4,
+    "url": "https://www.iso.org/standard/82075.html",
+    "title": "ISO — ISO/IEC 9899:2024, Information technology — Programming languages — C",
+    "institution": "International Organization for Standardization",
+    "language": "en",
+    "published": "2024-10",
+    "accessed": "2026-12-12",
+    "source_type": "standard-catalog",
+    "supports": "Datos bibliográficos de ISO/IEC9899:2024, quinta edición, publicación31octubre2024. No se reproduce texto de la norma.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Datos bibliográficos de ISO/IEC9899:2024, quinta edición, publicación31octubre2024. No se reproduce texto de la norma."
+      }
+    ]
+  },
+  {
     "id": 1,
     "url": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
     "title": "Internet Society — A Brief History of the Internet",
@@ -2108,6 +2284,28 @@
         "accessed": "2026-12-11",
         "language": "",
         "supports": "Consultar las citas del capítulo original."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+    "title": "ISO/IEC JTC 1/SC 22/WG 14 — N1570, borrador de C11 del 12 de abril de 2011",
+    "institution": "ISO/IEC JTC 1/SC 22/WG 14",
+    "language": "en",
+    "published": "2011-04-12",
+    "accessed": "2026-12-12",
+    "source_type": "draft",
+    "supports": "Borrador C11N1570: tipos, objetos, tamaños, funciones, arrays, punteros, lifetime, biblioteca y comportamiento. No se presenta como norma finalC17.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Borrador C11N1570: tipos, objetos, tamaños, funciones, arrays, punteros, lifetime, biblioteca y comportamiento. No se presenta como norma finalC17."
       }
     ]
   },
@@ -3718,6 +3916,72 @@
     ]
   },
   {
+    "id": 8,
+    "url": "https://wiki.sei.cmu.edu/confluence/display/c/ARR30-C.+Do+not+form+or+use+out-of-bounds+pointers+or+array+subscripts",
+    "title": "SEI CERT C — ARR30-C, Do not form or use out-of-bounds pointers or array subscripts",
+    "institution": "Software Engineering Institute / Carnegie Mellon University",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "secure-coding",
+    "supports": "Regla ARR30-C: límites de arreglos y aritmética de punteros, puntero one-past no desreferenciable.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Regla ARR30-C: límites de arreglos y aritmética de punteros, puntero one-past no desreferenciable."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "url": "https://wiki.sei.cmu.edu/confluence/display/c/ERR34-C.+Detect+errors+when+converting+a+string+to+a+number",
+    "title": "SEI CERT C — ERR34-C, Detect errors when converting a string to a number",
+    "institution": "Software Engineering Institute / Carnegie Mellon University",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "secure-coding",
+    "supports": "Regla ERR34-C: conversión validada con strtol, endptr, errno y rango; limitaciones de atoi.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Regla ERR34-C: conversión validada con strtol, endptr, errno y rango; limitaciones de atoi."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "url": "https://wiki.sei.cmu.edu/confluence/display/c/MEM35-C.+Allocate+sufficient+memory+for+an+object",
+    "title": "SEI CERT C — MEM35-C, Allocate sufficient memory for an object",
+    "institution": "Software Engineering Institute / Carnegie Mellon University",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "secure-coding",
+    "supports": "Regla MEM35-C: tamaño de objetos frente a punteros, cálculo de reservas y desbordamiento del tamaño.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Regla MEM35-C: tamaño de objetos frente a punteros, cálculo de reservas y desbordamiento del tamaño."
+      }
+    ]
+  },
+  {
     "id": 3,
     "url": "https://ai100.stanford.edu/reports/2016-report/appendix-i-short-history-ai",
     "title": "Stanford AI100 — Appendix I: A Short History of AI",
@@ -3846,6 +4110,28 @@
         "accessed": "2026-12-11",
         "language": "",
         "supports": "Consultar las citas del capítulo original."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/fsync.html",
+    "title": "The Open Group y IEEE — POSIX 2024, fsync",
+    "institution": "The Open Group / IEEE",
+    "language": "en",
+    "published": "2024",
+    "accessed": "2026-12-12",
+    "source_type": "standard",
+    "supports": "POSIX2024fsync: sincronización, implementación y errores; distinción respecto de biblioteca ISO C y fflush.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "POSIX2024fsync: sincronización, implementación y errores; distinción respecto de biblioteca ISO C y fflush."
       }
     ]
   },
@@ -4528,6 +4814,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Luminary 099/1, LMY99 revisión 001, como versión del módulo lunar de Apollo 11; distinción de 099/0 fabricada pero no volada; procedencia de listados y validación del archivo digital. Página modificada el 12 de abril de 2025."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://webassembly.org/docs/security/",
+    "title": "WebAssembly — Security",
+    "institution": "WebAssembly Community Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Memoria lineal, límites del aislamiento e imports del anfitrión; no garantiza límites por objeto C.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa, código ni imágenes de la fuente. Los materiales conservan sus derechos.",
+    "usages": [
+      {
+        "key": "c",
+        "article": "Lenguaje C: historia, memoria y práctica",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Memoria lineal, límites del aislamiento e imports del anfitrión; no garantiza límites por objeto C."
       }
     ]
   },
