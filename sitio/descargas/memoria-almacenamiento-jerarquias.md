@@ -55,6 +55,8 @@ La capacidad histórica se describía en caracteres, no con la misma unidad que 
 
 En disco, la ubicación de los datos y la secuencia de solicitudes influyen en el movimiento de los mecanismos. Una lectura larga de zonas contiguas tiene un comportamiento distinto al de muchas consultas pequeñas repartidas por la superficie. Esta diferencia reaparece en el diseño de sistemas de archivos y en las propuestas posteriores de conjuntos de discos. [13]
 
+En un HDD, los platos llevan una capa magnética donde se codifica la información. El motor hace girar los platos y un brazo posiciona los cabezales sobre la pista requerida. Escribir modifica estados magnéticos; leer detecta los patrones registrados. El cabezal trabaja sobre la superficie sin tener que rayarla. El acceso combina posicionamiento, espera de rotación y transferencia. El sistema suele solicitar bloques lógicos en lugar de controlar directamente cada movimiento mecánico. [17]
+
 ## 5. DRAM: fabricar memoria como circuito integrado
 
 Robert Dennard desarrolló en IBM la idea de una celda de memoria dinámica con un transistor y un condensador en 1966. La patente se presentó en 1967 y se concedió en 1968. El condensador mantiene una carga y el transistor permite acceder a ella. Como la carga se pierde gradualmente, la información necesita refrescarse. La reducción de componentes por celda permitió aumentar la densidad de memoria. [5] [6] [7]
@@ -82,6 +84,18 @@ La caché no necesita contener el programa entero. Es suficiente con que una pro
 Consideremos una persona que modifica un documento. El programa trabaja con representaciones en memoria. Para que los cambios queden disponibles tras apagar, el sistema debe llevar la información necesaria al almacenamiento y completar las operaciones correspondientes. Las escrituras pueden atravesar memorias intermedias. Que una función del programa haya terminado no describe por sí solo en qué punto de ese recorrido está cada dato. [8] [11]
 
 La misma separación explica por qué disponer de más almacenamiento no resuelve automáticamente la falta de RAM. Ambas capacidades atienden necesidades distintas. La memoria virtual puede coordinar movimientos entre ellas, pero esos movimientos tienen un coste y requieren mecanismos del sistema operativo. [8]
+
+### El viaje de un dato: cómic de RAM, HDD y SSD
+
+![Cómic de seis viñetas: abrir un archivo lleva datos a RAM; la DRAM usa transistores, condensadores y refresco; guardar solicita escrituras; el HDD registra estados magnéticos sobre platos giratorios; el SSD utiliza celdas NAND sin piezas móviles; al apagar, la DRAM pierde el estado mientras HDD y SSD conservan las escrituras completadas. El personaje-dato es una metáfora.](../assets/img/comic-viaje-dato-ram-hdd-ssd.webp)
+
+*El viaje de un dato. Las seis viñetas comparan la memoria principal DRAM habitual con dos alternativas de almacenamiento: HDD y SSD. El personaje representa información, no una partícula que recorra físicamente los dispositivos. Las operaciones pueden pasar por cachés y otras capas antes de quedar persistentes. Cómic original de computo.org. [5] [7] [8] [11] [17]*
+
+Al abrir un archivo, la aplicación utiliza en memoria los datos que necesita; no tiene que cargar siempre el archivo completo. Al editar, puede cambiar esa representación antes de modificar el archivo almacenado. Guardar inicia operaciones que deben completarse en las capas correspondientes. El cómic simplifica ese recorrido para distinguir el trabajo activo de su conservación. [7] [8] [11]
+
+El HDD y el SSD son alternativas, no dos etapas obligatorias en serie. El primero utiliza registro magnético y movimiento mecánico. El segundo utiliza estados eléctricos persistentes en NAND y un controlador que administra sus posiciones. En una actualización del SSD, la nueva versión puede ocupar otra página física y la anterior quedar obsoleta. Borrar un bloque exige atender también a las páginas válidas que contiene. La DRAM, en cambio, renueva continuamente su información mientras recibe alimentación. [5] [7] [11] [17]
+
+La última viñeta supone que las escrituras necesarias se han completado antes de apagar. Ninguno de los dos medios conserva archivos indefinidamente ni sustituye las copias de seguridad. La actividad es seguir el dato en el dibujo y explicar qué versión se perdería si sólo existiera en la memoria de trabajo, sin realizar cortes de energía en una computadora real. [11] [14] [15]
 
 ## 7. Memoria virtual: una dirección no es una posición fija del disco
 
@@ -226,3 +240,4 @@ Las palabras «página» y «bloque» aparecen en varias capas. Una página de m
 [14]: https://www.digitalpreservation.gov/documents/NDSA-Fixity-Guidance-Report-final100214.pdf "National Digital Stewardship Alliance — Checking Your Digital Content: What is Fixity, and When Should I Be Checking It?"
 [15]: https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums "Digital Preservation Coalition — Fixity and checksums"
 [16]: https://www.ibm.com/history/magnetic-tape "IBM — Magnetic tape"
+[17]: https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Hard Disk Drives"

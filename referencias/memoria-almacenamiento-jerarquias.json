@@ -190,5 +190,17 @@
     "source_type": "institutional",
     "supports": "Mecanismos de columnas de vacío para cinta, uso con IBM 701 en 1953, cartuchos 3480 en 1984 y continuidad de cinta como archivo y copia; no se adopta vida útil universal ni proyecciones antiguas.",
     "rights": "Consulta y síntesis original en español; no se reproduce prosa ni imágenes. Las condiciones de los documentos permanecen en sus fuentes."
+  },
+  {
+    "id": 17,
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+    "title": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Hard Disk Drives",
+    "institution": "University of Wisconsin–Madison / Operating Systems: Three Easy Pieces",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "textbook",
+    "supports": "Registro magnético en platos giratorios; pistas y cabezal sobre brazo; posicionamiento, espera de rotación y transferencia; interfaz de bloques lógicos. No se generalizan cifras históricas del documento a todos los discos actuales.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa ni imágenes. Las condiciones del documento permanecen en su fuente."
   }
 ]

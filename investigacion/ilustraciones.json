@@ -135,5 +135,34 @@
       1080
     ],
     "sha256": "39241c2bd30d26e1a48c4ab618b938b0a27d7df982a4938e4dc2848508247b33"
+  },
+  {
+    "id": "comic-ram-hdd-ssd",
+    "title": "El viaje de un dato: RAM, HDD y SSD por dentro",
+    "article_key": "memoria",
+    "local_filename": "comic-viaje-dato-ram-hdd-ssd.webp",
+    "managed_url": "/manus-storage/public/async-images/FxHZlJ3q5qnCCLV48ROzLH/image-1.webp",
+    "placement": "El viaje de un dato: cómic de RAM, HDD y SSD",
+    "source_refs": [
+      5,
+      7,
+      8,
+      11,
+      17
+    ],
+    "kind": "Cómic conceptual original de seis viñetas",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados y dato-personaje metafórico; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generado para computo.org con referencia de estilo propia del portal, sin personas ni logos.",
+    "visual_verification": "approved",
+    "status": "complete",
+    "local_path": "sitio/assets/img/comic-viaje-dato-ram-hdd-ssd.webp",
+    "bytes": 600702,
+    "dimensions": [
+      1280,
+      1920
+    ],
+    "sha256": "9213c3d05630b009b70b7b41cda031837bbc3b380f5b79df3949c8514d92cd87"
   }
 ]

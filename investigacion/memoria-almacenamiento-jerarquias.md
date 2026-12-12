@@ -39,3 +39,11 @@ El artículo completo quedó añadido como capítulo 13, clave memoria, con diec
 Se corrigió un problema concreto al introducir enlaces entre lecturas: el Markdown descargable estaba situado en descargas/, pero conservaba destinos HTML relativos a historia/articulos/. El generador adapta ahora esos destinos al exportar, sin tocar el texto fuente. Una prueba persistente comprueba que los enlaces locales y sus anclas existen en las descargas. La suite pasa a dieciséis pruebas.
 
 La ilustración final se obtuvo en una única descarga al cierre y fue revisada visualmente. Es un WebP original de 1920×1080 con títulos correctos y sin personas; se guarda localmente y se registra como aprobada. No quedan fuentes o recursos de esta tanda pendientes de generación o verificación. No se publicaron cambios.
+
+## Ampliación solicitada: cómic de RAM, HDD y SSD
+
+Se abrió directamente https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf, capítulo Hard Disk Drives de Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau (OSTEP, University of Wisconsin–Madison). Respalda platos con capa magnética, brazo/cabezal, pistas, rotación y fases de posicionamiento/espera/transferencia. No se adoptan cifras de RPM, sectores o caché como especificaciones universales actuales. Se añade como referencia 17 y se conserva fecha de publicación vacía.
+
+El usuario pidió un cómic explicativo: se solicitó una página de seis viñetas, original y sin personas ni Roberto, con el estilo de la ilustración propia de memoria ya existente. Las dos referencias restringidas del usuario no se abrieron. Se aclara que RAM significa DRAM principal habitual; HDD y SSD son alternativas; el dato-personaje es una metáfora; abrir no siempre carga el archivo entero y guardar exige completar las escrituras. Los mecanismos NAND y DRAM se distinguen. La actualización de páginas y el borrado por bloques se explican en la prosa accesible contigua.
+
+Se descargó el WebP una sola vez y se revisó visualmente: 1280×1920, seis viñetas finales correctas y legibles, sin placeholder ni defectos fatales. La ruta local es sitio/assets/img/comic-viaje-dato-ram-hdd-ssd.webp; procedencia y hash quedan en el manifiesto. Se mantiene el resto del contenido íntegro, se regenera la lectura completa y se guarda sin publicar. El capítulo tiene ahora 17 referencias y el portal 214 fuentes únicas.

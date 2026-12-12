@@ -18,6 +18,13 @@ def normalize(value):
     return re.sub(r'\s+', ' ', value).strip()
 
 
+def matches_illustration(src, item):
+    """Las rutas gestionadas se identifican completas, no por su basename."""
+    if src.startswith('/manus-storage/'):
+        return src == item['managed_url']
+    return Path(src).name == item['local_filename']
+
+
 class StaticSiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -199,7 +206,8 @@ class StaticSiteTests(unittest.TestCase):
         manifest = json.loads((ROOT / 'investigacion/ilustraciones.json').read_text())
         for item in manifest:
             page = self.pages[SITE / PAGES[item['article_key']]]
-            images = [image for image in page.select('.article-prose figure img') if Path(str(image.get('src', ''))).name in (Path(item['managed_url']).name, item['local_filename'])]
+            images = [image for image in page.select('.article-prose figure img')
+                      if matches_illustration(str(image.get('src', '')), item)]
             self.assertEqual(len(images), 1, item['local_filename'])
             self.assertGreater(len(str(images[0].get('alt', ''))), 30)
             figure = images[0].find_parent('figure')
@@ -207,6 +215,14 @@ class StaticSiteTests(unittest.TestCase):
             if figure is not None:
                 self.assertIsNotNone(figure.find('figcaption'))
                 self.assertTrue(figure.select('figcaption a.citation'))
+
+    def test_illustration_matching_distinguishes_managed_storage_folders(self):
+        item = {'managed_url': '/manus-storage/public/async-images/original/image-1.webp',
+                'local_filename': 'comic.webp'}
+        self.assertTrue(matches_illustration(item['managed_url'], item))
+        self.assertFalse(matches_illustration('/manus-storage/public/async-images/other/image-1.webp', item))
+        self.assertTrue(matches_illustration('../../assets/img/comic.webp', item))
+        self.assertFalse(matches_illustration('../../assets/img/other.webp', item))
 
     def test_no_remote_runtime_dependencies(self):
         for path, soup in self.pages.items():

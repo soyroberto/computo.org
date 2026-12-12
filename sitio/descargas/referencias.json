@@ -4444,6 +4444,28 @@
     ]
   },
   {
+    "id": 17,
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+    "title": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Hard Disk Drives",
+    "institution": "University of Wisconsin–Madison / Operating Systems: Three Easy Pieces",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "textbook",
+    "supports": "Registro magnético en platos giratorios; pistas y cabezal sobre brazo; posicionamiento, espera de rotación y transferencia; interfaz de bloques lógicos. No se generalizan cifras históricas del documento a todos los discos actuales.",
+    "rights": "Consulta y síntesis original en español; no se reproduce prosa ni imágenes. Las condiciones del documento permanecen en su fuente.",
+    "usages": [
+      {
+        "key": "memoria",
+        "article": "Memoria y almacenamiento: de los núcleos magnéticos a los SSD",
+        "id": 17,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Registro magnético en platos giratorios; pistas y cabezal sobre brazo; posicionamiento, espera de rotación y transferencia; interfaz de bloques lógicos. No se generalizan cifras históricas del documento a todos los discos actuales."
+      }
+    ]
+  },
+  {
     "id": 8,
     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
     "title": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Beyond Physical Memory: Mechanisms",
