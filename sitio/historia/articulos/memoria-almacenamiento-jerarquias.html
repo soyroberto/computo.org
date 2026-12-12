@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Núcleos, DRAM, cachés, discos, cintas y flash. Cómo viajan los datos por la jerarquía y qué hace falta para conservarlos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Memoria y almacenamiento: de los núcleos magnéticos a los SSD · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="index.html" aria-current="page">Capítulos</a>
+        <a href="../../referencias/index.html">Referencias</a>
+        <a href="../../laboratorios/index.html">Laboratorios</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="index.html">Capítulos</a></li><li aria-current="page">Memoria y almacenamiento: de los núcleos magnéticos a los SSD</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 13 · Componentes y arquitectura / Software y programación / Computación y sociedad</p><h1>Memoria y almacenamiento: de los núcleos magnéticos a los SSD</h1><p class="article-deck">Núcleos, DRAM, cachés, discos, cintas y flash. Cómo viajan los datos por la jerarquía y qué hace falta para conservarlos.</p><div class="article-meta"><span>1947–2016 · mecanismos y preservación</span><span>5.115 palabras · 16 fuentes</span><span>Manus AI · 2026-12-12</span></div><div class="button-row"><a class="text-link" href="../../descargas/memoria-almacenamiento-jerarquias.md" download>Descargar el texto Markdown</a><a class="text-link" href="../../descargas/memoria-almacenamiento-jerarquias-referencias.json" download>Descargar sus referencias</a><a class="text-link" href="../../referencias/index.html">Índice general de fuentes</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#1-las-preguntas-que-distinguen-una-tecnologia">1. Las preguntas que distinguen una tecnología</a></li><li><a href="#2-mantener-un-programa-disponible-memorias-que-debian-regenerarse">2. Mantener un programa disponible: memorias que debían regenerarse</a></li><li><a href="#3-nucleos-magneticos-acceso-aleatorio-sin-perder-el-estado-al-apagar">3. Núcleos magnéticos: acceso aleatorio sin perder el estado al apagar</a></li><li><a href="#4-la-cinta-y-el-disco-resuelven-problemas-diferentes">4. La cinta y el disco resuelven problemas diferentes</a></li><li><a href="#5-dram-fabricar-memoria-como-circuito-integrado">5. DRAM: fabricar memoria como circuito integrado</a></li><li><a href="#6-la-jerarquia-registros-caches-ram-y-archivos">6. La jerarquía: registros, cachés, RAM y archivos</a></li><li><a href="#7-memoria-virtual-una-direccion-no-es-una-posicion-fija-del-disco">7. Memoria virtual: una dirección no es una posición fija del disco</a></li><li><a href="#8-medios-removibles-mover-datos-tambien-cambia-quien-puede-usarlos">8. Medios removibles: mover datos también cambia quién puede usarlos</a></li><li><a href="#9-flash-nand-conservar-carga-y-administrar-el-borrado">9. Flash NAND: conservar carga y administrar el borrado</a></li><li><a href="#10-nand-tridimensional-y-nvme-cambiar-el-medio-y-cambiar-la-interfaz">10. NAND tridimensional y NVMe: cambiar el medio y cambiar la interfaz</a></li><li><a href="#11-raid-combinar-dispositivos-para-atender-fallos">11. RAID: combinar dispositivos para atender fallos</a></li><li><a href="#12-preservar-informacion-comprobar-bits-y-mantener-su-significado">12. Preservar información: comprobar bits y mantener su significado</a></li><li><a href="#13-cronologia-de-memorias-y-formas-de-conservar-datos">13. Cronología de memorias y formas de conservar datos</a></li><li><a href="#14-glosario-para-seguir-el-recorrido-de-un-dato">14. Glosario para seguir el recorrido de un dato</a></li><li><a href="#15-actividades-explicar-donde-esta-una-informacion">15. Actividades: explicar dónde está una información</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<details class="editorial-note"><summary>Ficha editorial y estado del contenido</summary><p>Autor: Manus AI. Edición: 12 de diciembre de 2026. Artículo original para computo.org, elaborado mediante consulta de fuentes abiertas. Los documentos y las imágenes de terceros conservan sus derechos; este capítulo no reproduce su prosa ni sus ilustraciones.</p></details>
+<p>Una computadora necesita mantener disponibles las instrucciones y los datos con los que está trabajando. También necesita conservar resultados para utilizarlos después. Estas funciones se reparten entre tecnologías con diferentes tiempos de acceso, capacidades y formas de escritura. La historia de la memoria y el almacenamiento explica cómo se organizó ese reparto, desde las memorias electrónicas y magnéticas hasta las jerarquías de caché, DRAM y unidades de estado sólido. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Una memoria de núcleos podía retener sus bits sin alimentación y servir de memoria principal. Un SSD contiene memoria electrónica no volátil, pero suele presentarse al sistema como un dispositivo de almacenamiento. «Memoria» y «almacenamiento» describen usos y mecanismos que se cruzan; la diferencia entre ambos no se reduce a que uno use chips y el otro piezas móviles. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<h2 id="1-las-preguntas-que-distinguen-una-tecnologia">1. Las preguntas que distinguen una tecnología</h2>
+<p>Antes de comparar capacidades conviene preguntar cómo se llega a un dato. El acceso aleatorio permite seleccionar una posición sin tener que recorrer lógicamente todas las anteriores. El acceso secuencial organiza la lectura como un recorrido. Una cinta puede localizar una sección desplazándose hasta ella, pero cambiar entre regiones alejadas exige movimiento del medio. Un disco permite seleccionar sectores, aunque el tiempo de acceso depende de la posición del cabezal y de la rotación. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<p>La volatilidad responde a otra pregunta: ¿se conserva el estado cuando desaparece la alimentación? La SRAM y la DRAM habituales son volátiles. Los núcleos magnéticos y la flash son no volátiles. Esa clasificación no informa por sí sola de la velocidad, de la resistencia a escrituras ni de la facilidad para modificar un dato pequeño. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<div aria-label="Tabla: 1. Las preguntas que distinguen una tecnología" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tecnología</th>
+<th scope="col">Función habitual en el sistema descrito</th>
+<th scope="col">Cómo mantiene la información</th>
+<th scope="col">Aspecto que condiciona su uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Núcleos magnéticos</td>
+<td>Memoria principal histórica</td>
+<td>Orientación magnética de pequeños anillos</td>
+<td>Fabricación y ensamblado de las matrices</td>
+</tr>
+<tr>
+<td>SRAM</td>
+<td>Cachés y memorias internas</td>
+<td>Circuitos que mantienen un estado mientras reciben alimentación</td>
+<td>Coste y superficie por bit</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>Memoria principal de trabajo</td>
+<td>Carga eléctrica que necesita refresco</td>
+<td>Refresco, latencia y movimiento de datos</td>
+</tr>
+<tr>
+<td>Flash NAND</td>
+<td>Medio interno de muchos SSD y tarjetas</td>
+<td>Estados eléctricos no volátiles en celdas</td>
+<td>Programación, borrado por bloques y desgaste</td>
+</tr>
+<tr>
+<td>Disco magnético</td>
+<td>Almacenamiento de archivos y bloques</td>
+<td>Registro magnético sobre platos giratorios</td>
+<td>Posicionamiento mecánico y transferencias</td>
+</tr>
+<tr>
+<td>Cinta magnética</td>
+<td>Archivo y copias de grandes conjuntos</td>
+<td>Registro magnético sobre una banda</td>
+<td>Orden de acceso y tiempo de posicionamiento</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tabla compara funciones y restricciones, no especificaciones de productos concretos. Las implementaciones cambian y un mismo sistema combina varias tecnologías. La jerarquía funciona porque no exige que todos los datos tengan simultáneamente el coste y el tiempo de acceso del nivel más cercano al procesador. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<h2 id="2-mantener-un-programa-disponible-memorias-que-debian-regenerarse">2. Mantener un programa disponible: memorias que debían regenerarse</h2>
+<p>Las primeras computadoras electrónicas no resolvieron la memoria con un único método. La cronología del Computer History Museum recoge tubos Williams-Kilburn probados en 1947 y líneas de retardo de mercurio utilizadas por EDSAC en 1949. En el primer caso se detectaban estados eléctricos sobre un tubo de rayos catódicos. En el segundo, la información circulaba como señales que debían recuperarse y mantenerse en un recorrido temporal. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El tubo Williams-Kilburn necesitaba renovar sus patrones antes de que se desvanecieran. Este detalle permite reconocer un problema que reaparecería con otros materiales: conservar información puede exigir una actividad permanente del sistema. El mecanismo físico y el intervalo de renovación no son iguales a los de la DRAM, aunque ambos requieren sostener estados que se degradan. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>También existieron tambores magnéticos, con información sobre una superficie cilíndrica giratoria y cabezales situados alrededor de ella. El siguiente dato disponible dependía de cuándo pasara por el punto de lectura. La organización del programa y de sus datos debía adaptarse a esa espera. La evolución posterior no consistió solamente en aumentar la cantidad de posiciones almacenadas, sino en cambiar el coste de llegar a cada posición. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El capítulo sobre la <a href="era-electromecanica-valvulas.html">era electromecánica y las computadoras de válvulas</a> desarrolla el contexto de estas máquinas. Aquí interesa el problema que dejaron planteado: una unidad de cálculo rápida puede pasar buena parte de su tiempo esperando instrucciones o datos si la memoria no acompaña su ritmo.</p>
+<h2 id="3-nucleos-magneticos-acceso-aleatorio-sin-perder-el-estado-al-apagar">3. Núcleos magnéticos: acceso aleatorio sin perder el estado al apagar</h2>
+<p>Una memoria de núcleos utiliza pequeños anillos de material magnético atravesados por conductores. Los pulsos eléctricos permiten seleccionar y modificar el estado de magnetización de los núcleos. La matriz organiza posiciones accesibles eléctricamente sin esperar el giro de una superficie. A diferencia de la DRAM posterior, los núcleos conservan el estado magnético cuando se interrumpe la alimentación. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>El trabajo de Jay Forrester y el equipo de Whirlwind en el MIT convirtió esta técnica en una memoria principal práctica. En agosto de 1953, Whirlwind sustituyó su problemática memoria electrostática por una matriz de núcleos. Robert Everett participó en el desarrollo del sistema, cuyo origen estaba relacionado con simulación y respuesta en tiempo real. La mejora de la memoria formaba parte de un trabajo conjunto sobre fiabilidad, control y operación de la computadora. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La invención tuvo antecedentes y contribuciones distintas. El Computer History Museum documenta solicitudes de patente de Frederick Viehe, An Wang, Jan Rajchman y Forrester. El valor histórico del proyecto Whirlwind está en su realización técnica y en su influencia posterior, no en que una sola persona hubiera concebido de forma aislada cualquier uso de magnetismo para almacenar datos. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>Construir las matrices exigía ensamblar muchos elementos y conductores. Su fabricación fue intensiva en trabajo manual, y el museo sitúa la expansión de parte de ese ensamblado hacia plantas asiáticas entre los primeros desplazamientos de producción de la industria electrónica estadounidense. La reducción del coste dependió tanto del diseño como de la organización de la fabricación. Los núcleos siguieron utilizándose hasta que las memorias de semiconductores resultaron competitivas durante los años setenta. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<h2 id="4-la-cinta-y-el-disco-resuelven-problemas-diferentes">4. La cinta y el disco resuelven problemas diferentes</h2>
+<p>La cinta permitió conservar grandes conjuntos de datos fuera de la memoria principal. La UNISERVO del UNIVAC I aparece en la cronología de 1951. IBM desarrolló unidades con columnas de vacío para controlar el movimiento de la cinta sin obligar a que los carretes completos acelerasen y se detuvieran al mismo ritmo que el tramo cercano al cabezal. El sistema utilizaba una reserva de cinta entre mecanismos con exigencias diferentes. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<p>Esta organización encajaba con el procesamiento por lotes. Si los registros podían leerse en un orden conocido, una pasada secuencial permitía procesarlos sin buscar continuamente posiciones alejadas. Las cintas también eran transportables: los datos podían separarse de la computadora que los había producido. Su utilidad como archivo y copia de seguridad no desapareció cuando el disco ganó importancia. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<p>El IBM 305 RAMAC incorporó almacenamiento en discos en 1956. Su desarrollo en San José, dirigido por Reynold B. Johnson, había comenzado en 1952. El dispositivo podía seleccionar zonas del conjunto de platos mediante un mecanismo de acceso. Esto favoreció aplicaciones que necesitaban consultar o modificar registros sin recorrer previamente una cinta completa. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>La capacidad histórica se describía en caracteres, no con la misma unidad que una ficha de un SSD actual. IBM documenta cinco millones de caracteres codificados con siete bits por carácter. Por eso resulta más preciso conservar esa descripción que convertirla sin explicación en una cantidad exacta de bytes modernos. Tampoco debe confundirse el acceso aleatorio del disco RAMAC con que su latencia fuese equivalente a la de una memoria principal de núcleos. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>En disco, la ubicación de los datos y la secuencia de solicitudes influyen en el movimiento de los mecanismos. Una lectura larga de zonas contiguas tiene un comportamiento distinto al de muchas consultas pequeñas repartidas por la superficie. Esta diferencia reaparece en el diseño de sistemas de archivos y en las propuestas posteriores de conjuntos de discos. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<h2 id="5-dram-fabricar-memoria-como-circuito-integrado">5. DRAM: fabricar memoria como circuito integrado</h2>
+<p>Robert Dennard desarrolló en IBM la idea de una celda de memoria dinámica con un transistor y un condensador en 1966. La patente se presentó en 1967 y se concedió en 1968. El condensador mantiene una carga y el transistor permite acceder a ella. Como la carga se pierde gradualmente, la información necesita refrescarse. La reducción de componentes por celda permitió aumentar la densidad de memoria. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El Intel 1103, introducido en 1970, fue un producto importante en la competencia con los núcleos magnéticos. Almacenaba 1024 bits. Su desarrollo incorporó una propuesta de Bill Regitz y trabajo de Joel Karp, con aportes de Ted Hoff, Bob Abbott y Bob Reed. La fuente técnica del museo describe una celda de tres transistores: el éxito comercial del 1103 y la celda de un transistor de Dennard pertenecen a una misma evolución, pero no son el mismo diseño. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>El camino incluyó otras memorias dinámicas anteriores y productos de varias empresas. El museo documenta que Mostek adoptó la celda de un transistor en la generación de 16 Kbits de 1976. Aumentar densidad, reducir conexiones y ajustar procesos de fabricación fueron tareas sucesivas. El cambio de núcleos a semiconductores ocurrió a través de productos, fábricas y decisiones de los fabricantes de computadoras. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La SRAM resolvió otra necesidad. Sus celdas mantienen un estado estable mientras reciben alimentación, sin el refresco periódico propio de la DRAM. Una celda SRAM convencional utiliza más transistores que una celda DRAM y ocupa más superficie por bit. Esa diferencia ayuda a explicar por qué la SRAM se utiliza en cachés pequeñas y rápidas, mientras la DRAM proporciona una memoria principal de mayor capacidad. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El capítulo de <a href="transistores-circuitos-integrados-microprocesadores.html">transistores, circuitos integrados y microprocesadores</a> explica la fabricación de esos componentes. En una computadora, el efecto de integrarlos depende también de cómo se conectan y de qué datos se mantienen en cada nivel.</p>
+<h2 id="6-la-jerarquia-registros-caches-ram-y-archivos">6. La jerarquía: registros, cachés, RAM y archivos</h2>
+<p>Una jerarquía de memoria distribuye datos entre niveles. Los registros forman parte del estado inmediato de ejecución del procesador. Las cachés conservan copias de instrucciones y datos para evitar accesos más costosos a memoria principal. La RAM mantiene una parte del trabajo activo, y el almacenamiento conserva archivos o proporciona respaldo para datos que no están presentes en memoria. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La localidad temporal consiste en volver a utilizar un dato o una instrucción ya usados recientemente. La localidad espacial aparece cuando se accede a posiciones cercanas. Un programa que recorre de forma ordenada una región de memoria puede aprovechar datos traídos juntos. Un patrón de acceso disperso puede desperdiciar buena parte de esa transferencia. La organización del programa influye así en el rendimiento aunque no cambie el número de operaciones aritméticas. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>La caché no necesita contener el programa entero. Es suficiente con que una proporción útil de los próximos accesos encuentre allí sus datos. Cuando no ocurre, se necesita obtenerlos de otro nivel. El coste depende del destino de la solicitud y del estado del sistema. No existe una cifra única de «velocidad de memoria» que describa todos esos caminos. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<figure class="infographic"><img alt="Ilustración conceptual que distingue la caché para reutilizar datos cerca de la CPU, la RAM para mantener trabajo activo y el SSD para conservar archivos; la caché y RAM habituales son volátiles, y guardar exige completar escrituras." decoding="async" height="1080" loading="lazy" src="../../assets/img/explicacion-memoria-almacenamiento.webp" width="1920"/><a class="figure-open" href="../../assets/img/explicacion-memoria-almacenamiento.webp">Abrir la infografía a tamaño completo</a><figcaption><em>Datos en uso y datos guardados. El dibujo resume funciones habituales y no representa capacidades, tiempos de acceso o conexiones exactas de un equipo. La persistencia depende de completar las escrituras y de conservar tanto datos como información de control. Las copias y las comprobaciones permiten atender fallos posteriores. Ilustración original de computo.org. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></em></figcaption></figure>
+
+<p>Consideremos una persona que modifica un documento. El programa trabaja con representaciones en memoria. Para que los cambios queden disponibles tras apagar, el sistema debe llevar la información necesaria al almacenamiento y completar las operaciones correspondientes. Las escrituras pueden atravesar memorias intermedias. Que una función del programa haya terminado no describe por sí solo en qué punto de ese recorrido está cada dato. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>La misma separación explica por qué disponer de más almacenamiento no resuelve automáticamente la falta de RAM. Ambas capacidades atienden necesidades distintas. La memoria virtual puede coordinar movimientos entre ellas, pero esos movimientos tienen un coste y requieren mecanismos del sistema operativo. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<h2 id="7-memoria-virtual-una-direccion-no-es-una-posicion-fija-del-disco">7. Memoria virtual: una dirección no es una posición fija del disco</h2>
+<p>Con memoria virtual, un proceso utiliza un espacio de direcciones cuya relación con la memoria física gestiona el sistema. Las tablas de páginas registran correspondencias y permisos. El hardware de traducción y el sistema operativo permiten ejecutar procesos sin exigir que cada uno conozca las posiciones físicas utilizadas por los demás. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Cuando una página necesaria no está presente en memoria, el procesador puede provocar una excepción que atiende el sistema operativo. Si su contenido debe recuperarse del almacenamiento, el sistema obtiene un marco disponible, solicita la lectura, actualiza la correspondencia y permite reintentar el acceso. Mientras espera, puede ejecutar otro proceso preparado. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>El espacio de intercambio, o swap, es una posible ubicación para páginas retiradas de RAM. Otras páginas tienen respaldo en archivos, como partes de un ejecutable. Una página que puede recuperarse sin modificaciones desde su archivo no necesita conservar necesariamente otra copia idéntica en swap. La memoria virtual abarca traducción y gestión de direcciones; swap es sólo uno de sus recursos. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La selección de páginas que permanecen en memoria importa. Si el sistema retira repetidamente datos que los programas vuelven a necesitar enseguida, dedica mucho trabajo a transferirlos. Un almacenamiento rápido puede reducir una parte de ese coste, pero no elimina los pasos adicionales ni convierte la transferencia en un acceso normal a RAM. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Esta sección conecta con <a href="lenguajes-sistemas-operativos-unix-linux.html">lenguajes, sistemas operativos, Unix y Linux</a>. El laboratorio del portal se mantiene como un entorno separado: que aquí se expliquen memoria virtual y persistencia no añade almacenamiento duradero a sus sesiones.</p>
+<h2 id="8-medios-removibles-mover-datos-tambien-cambia-quien-puede-usarlos">8. Medios removibles: mover datos también cambia quién puede usarlos</h2>
+<p>El disquete surgió en IBM como respuesta a una necesidad de carga y actualización de sistemas. El proyecto Minnow comenzó en 1967 bajo la dirección de David Noble. IBM empezó a vender unidades en 1971. El disco flexible, su cubierta protectora y la unidad que lo hacía girar formaban una solución física para transportar instrucciones y datos entre equipos. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Su importancia fue más allá del material magnético. Un programa podía distribuirse separado de la computadora y llegar a muchos usuarios. El soporte facilitaba instalación, intercambio de archivos y copias, sin exigir una conexión permanente entre máquinas. La historia de las computadoras personales incluye por eso una historia de lectores, formatos y prácticas de distribución. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Los medios ópticos ampliaron esa circulación. La cronología del museo sitúa la enciclopedia de Grolier en CD-ROM en 1985, dentro de la expansión del formato anunciado por Philips y Sony. Para obras de consulta y colecciones de software, el soporte permitía distribuir un conjunto amplio de información ya grabada. La utilidad dependía también de disponer de un lector y de programas capaces de interpretar su organización. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Conservar un disco o un cartucho no garantiza conservar la experiencia completa. Un archivo puede depender de un formato, una aplicación y un entorno de ejecución. La preservación debe atender esas dependencias, además del estado físico del soporte. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h2 id="9-flash-nand-conservar-carga-y-administrar-el-borrado">9. Flash NAND: conservar carga y administrar el borrado</h2>
+<p>La flash permite mantener información sin alimentación y volver a programarla. Toshiba presentó memoria flash en 1984 y NAND en 1987. Su continuidad empresarial, Kioxia, distingue esos anuncios de la comercialización de NAND en 1991. Fujio Masuoka figura como una persona central en esta historia. El desarrollo de memorias no volátiles fue una línea técnica distinta de la DRAM utilizada como memoria principal. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Las celdas flash representan valores mediante estados eléctricos. Algunas codifican un bit por celda; otras distinguen varios niveles para representar más información. Aumentar los niveles exige diferenciar estados más próximos. La densidad, el rendimiento y la resistencia a operaciones de programación y borrado forman parte del compromiso técnico. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>En NAND, leer y programar se organiza por páginas, mientras el borrado afecta a bloques que contienen varias páginas. Para cambiar el contenido físico de una página ya programada, el dispositivo debe gestionar esa restricción de borrado. Borrar directamente su bloque eliminaría también otras páginas que quizá sigan conteniendo datos válidos. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Un SSD resuelve este problema mediante un controlador y una capa de traducción de flash, conocida como FTL. El sistema operativo solicita bloques lógicos; la FTL determina qué posiciones físicas contienen las versiones vigentes. Una actualización puede escribirse en una página libre, dejando la versión anterior como obsoleta. Desde fuera sigue pareciendo una modificación de la misma dirección lógica. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Un ejemplo didáctico ayuda a seguir la operación. Supongamos que una página física contiene la versión inicial de un registro. Al actualizarlo, el controlador escribe la nueva versión en otra página disponible y cambia su correspondencia. La página anterior ya no es la versión vigente. Más adelante, antes de borrar el bloque donde estaba, el controlador debe conservar cualquier otra página válida que comparta ese bloque. El ejemplo describe decisiones lógicas, no la secuencia exacta de todos los modelos de SSD. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>La recolección recupera espacio que ocupan versiones obsoletas. La nivelación de desgaste distribuye operaciones para evitar concentrarlas innecesariamente en una zona. Estas tareas pueden generar más escrituras internas que las solicitadas por la aplicación: ese fenómeno se conoce como amplificación de escritura. La FTL también necesita poder recuperar sus correspondencias después de perder alimentación. Los datos y la información que permite encontrarlos forman una misma obligación de persistencia. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<h2 id="10-nand-tridimensional-y-nvme-cambiar-el-medio-y-cambiar-la-interfaz">10. NAND tridimensional y NVMe: cambiar el medio y cambiar la interfaz</h2>
+<p>El aumento de densidad no dependió únicamente de reducir dimensiones sobre una superficie. Kioxia documenta el anuncio de su tecnología de flash tridimensional en 2007 y la comercialización de una generación BiCS de 48 capas en 2015. La organización vertical de celdas añadió otra vía de integración. Anunciar una tecnología, fabricar muestras y comercializar un producto son hitos diferentes. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>El medio físico tampoco determina por sí solo cómo se comunica el dispositivo con el sistema. NVMe se diseñó como una interfaz orientada al almacenamiento no volátil y al paralelismo. Su versión inicial se publicó el 1 de marzo de 2011. La documentación del consorcio explica el uso de colas de solicitudes y terminaciones para repartir trabajo y reducir limitaciones de interfaces concebidas en otras condiciones. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>NVMe no es un nombre alternativo de la celda NAND. La flash es el medio de muchos dispositivos; NVMe define una forma de comunicarse con el almacenamiento. Tampoco es el nombre de un único tamaño físico. Un dispositivo puede adoptar distintos formatos sin que cambie esa distinción. La ampliación NVMe over Fabrics, completada en 2016 según el documento de época, extendió el modelo hacia conexiones de almacenamiento a través de redes. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Para comprender un resultado de rendimiento hay que preguntar qué se midió. El ancho de banda describe cantidad de datos transferidos por unidad de tiempo. La latencia describe el tiempo de respuesta de una operación. La cantidad de operaciones completadas por unidad de tiempo es otra medida. El tamaño y el patrón de las solicitudes influyen en su relación. Un máximo anunciado para transferencias grandes no describe necesariamente el comportamiento de una aplicación que realiza consultas pequeñas y dependientes. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<h2 id="11-raid-combinar-dispositivos-para-atender-fallos">11. RAID: combinar dispositivos para atender fallos</h2>
+<p>En 1988, David Patterson, Garth Gibson y Randy Katz presentaron un análisis de conjuntos redundantes de discos económicos, RAID. El trabajo estudió cómo organizar dispositivos relativamente pequeños para obtener rendimiento y tolerancia a determinados fallos. Parte del problema era que aumentar la cantidad de discos también aumentaba las oportunidades de que alguno fallara. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Un espejo mantiene copias de la misma información dentro del conjunto. Los diseños con paridad utilizan información redundante para reconstruir datos bajo condiciones definidas. Cada organización tiene costes de capacidad, lectura, escritura y reconstrucción. La redundancia se diseña para un modelo concreto de fallo, no como protección ilimitada ante cualquier incidente. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>El propio artículo advertía que sus cálculos suponían fallos independientes y no representaban la fiabilidad de todo el sistema electrónico y de software. Un fallo compartido, una operación incorrecta o un problema durante la reconstrucción puede quedar fuera de una estimación simplificada. Sus predicciones históricas no son garantías para un conjunto actual. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Una copia de seguridad atiende una necesidad adicional: recuperar una versión anterior o separada. Si un conjunto en espejo recibe el borrado de un archivo, puede reproducir correctamente ese borrado en sus miembros. El espejo continúa funcionando según su diseño y, sin embargo, ya no ofrece por sí solo la versión perdida. La separación de copias y la conservación de versiones requieren decisiones que van más allá de duplicar escrituras dentro de un conjunto. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="12-preservar-informacion-comprobar-bits-y-mantener-su-significado">12. Preservar información: comprobar bits y mantener su significado</h2>
+<p>La no volatilidad permite conservar estados sin alimentación, pero preservar información exige trabajo posterior. La guía publicada por la National Digital Stewardship Alliance en 2014 explica la integridad de bits, o fixity, como la estabilidad verificable del contenido. Un valor de referencia permite comparar un archivo recibido o almacenado con una versión conocida. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Una suma de comprobación o un hash sirve para detectar cambios respecto a esa referencia. Por sí solo no proporciona el contenido perdido ni identifica la intención del cambio. Para reparar un archivo alterado hace falta una copia correcta y un procedimiento de recuperación. La Digital Preservation Coalition combina por eso comprobaciones, registros de resultados y mantenimiento de varias copias. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>Las transformaciones deliberadas también deben documentarse. Convertir un archivo a otro formato puede cambiar sus bits aunque se quiera conservar su contenido intelectual. La nueva versión necesita sus propios valores de referencia y una relación documentada con el original. La historia de un objeto digital incluye esas operaciones, no sólo el soporte en el que está guardado. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>La guía de NDSA distingue expresamente la integridad de bits del acceso comprensible a largo plazo. Mantener todos los bytes de un documento no asegura que exista una aplicación capaz de abrirlo o que se conserven las dependencias necesarias para interpretarlo. Los archivos históricos requieren información sobre formatos, procedencia y contexto de uso. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Este trabajo también tiene protagonistas. La publicación de NDSA reúne autoras y autores de bibliotecas, archivos y centros de investigación. Entre ellos figuran Paula De Stefano, Andrea Goethals, Jane Mandelbaum, Kate Murray y Kate Zwaard. Su contribución documentada en este caso es elaborar criterios operativos para comprobar y conservar información digital. La historia del almacenamiento comprende tanto a quienes fabricaron dispositivos como a quienes hicieron posible cuidar sus contenidos. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h2 id="13-cronologia-de-memorias-y-formas-de-conservar-datos">13. Cronología de memorias y formas de conservar datos</h2>
+<div aria-label="Tabla: 13. Cronología de memorias y formas de conservar datos" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Acontecimiento</th>
+<th scope="col">Contexto y documentación</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hito-1">
+<td>1947</td>
+<td>Pruebas del tubo Williams-Kilburn</td>
+<td>Memoria electrónica basada en patrones sobre un tubo de rayos catódicos, con renovación de estados. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-2">
+<td>1949</td>
+<td>EDSAC utiliza líneas de retardo</td>
+<td>La memoria mantiene información mediante un recorrido de señales en mercurio. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-3">
+<td>1951</td>
+<td>UNISERVO en UNIVAC I</td>
+<td>La cinta aparece como soporte de datos de una computadora comercial. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-4">
+<td>1953</td>
+<td>Whirlwind incorpora núcleos magnéticos</td>
+<td>El equipo del MIT sustituye memoria electrostática por una solución magnética práctica. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-5">
+<td>1956</td>
+<td>RAMAC utiliza almacenamiento en disco</td>
+<td>El equipo dirigido por Reynold Johnson facilita consultas de registros sin recorrer una cinta completa. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr id="hito-6">
+<td>1966</td>
+<td>Dennard desarrolla su idea de celda DRAM</td>
+<td>Un transistor y un condensador reducen los componentes necesarios para almacenar un bit. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-7">
+<td>1968</td>
+<td>Concesión de la patente de Dennard</td>
+<td>La patente de memoria con transistor de efecto de campo había sido presentada en 1967. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></td>
+</tr>
+<tr id="hito-8">
+<td>1970</td>
+<td>Intel introduce el 1103</td>
+<td>La memoria de 1024 bits constituye un competidor comercial importante de los núcleos. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></td>
+</tr>
+<tr id="hito-9">
+<td>1971</td>
+<td>IBM vende unidades de disquete</td>
+<td>Un proyecto iniciado para carga de sistemas favorece la distribución de software y archivos. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-10">
+<td>1976</td>
+<td>Mostek adopta la celda de un transistor</td>
+<td>La generación de 16 Kbits forma parte del aumento de densidad de la DRAM. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></td>
+</tr>
+<tr id="hito-11">
+<td>1984</td>
+<td>Toshiba presenta memoria flash</td>
+<td>El anuncio precede al de la arquitectura NAND y a su comercialización. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-12">
+<td>1984</td>
+<td>IBM introduce cartuchos 3480</td>
+<td>La evolución hacia cartuchos continúa la historia de la cinta en centros de datos. <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></td>
+</tr>
+<tr id="hito-13">
+<td>1985</td>
+<td>Enciclopedia de Grolier en CD-ROM</td>
+<td>Un ejemplo de distribución de obras de consulta sobre soporte óptico. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-14">
+<td>1987</td>
+<td>Toshiba anuncia NAND flash</td>
+<td>La arquitectura se integra en la evolución de memorias no volátiles. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-15">
+<td>1988</td>
+<td>Patterson, Gibson y Katz publican sobre RAID</td>
+<td>El análisis combina rendimiento, redundancia y límites del modelo de fallo. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></td>
+</tr>
+<tr id="hito-16">
+<td>1991</td>
+<td>Comercialización de NAND en Toshiba</td>
+<td>La cronología corporativa distingue el producto de su anuncio anterior. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-17">
+<td>2007</td>
+<td>Anuncio de flash tridimensional de Toshiba</td>
+<td>La integración vertical abre otra vía de densidad para NAND. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-18">
+<td>2011</td>
+<td>Publicación de NVMe 1.0</td>
+<td>La interfaz se orienta al almacenamiento no volátil y al paralelismo de solicitudes. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></td>
+</tr>
+<tr id="hito-19">
+<td>2014</td>
+<td>NDSA publica su guía de comprobación de integridad</td>
+<td>El documento articula referencia inicial, auditoría, copias y recuperación. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr id="hito-20">
+<td>2015</td>
+<td>Comercialización de BiCS de 48 capas</td>
+<td>Un producto de flash tridimensional posterior al anuncio tecnológico de 2007. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-21">
+<td>2016</td>
+<td>NVMe over Fabrics extiende el modelo</td>
+<td>La documentación del consorcio sitúa en ese año la finalización de la especificación. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-glosario-para-seguir-el-recorrido-de-un-dato">14. Glosario para seguir el recorrido de un dato</h2>
+<div aria-label="Tabla: 14. Glosario para seguir el recorrido de un dato" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Término</th>
+<th scope="col">Significado en este capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceso aleatorio</td>
+<td>Selección de una posición sin recorrer lógicamente todas las anteriores; los costes concretos dependen del dispositivo.</td>
+</tr>
+<tr>
+<td>Volátil</td>
+<td>Estado que requiere alimentación para mantenerse en las tecnologías aquí descritas.</td>
+</tr>
+<tr>
+<td>Refresco</td>
+<td>Renovación periódica necesaria para conservar los datos de DRAM.</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td>Nivel que mantiene copias para atender accesos sin acudir siempre a otro nivel más costoso.</td>
+</tr>
+<tr>
+<td>Localidad</td>
+<td>Tendencia a reutilizar datos o a acceder a posiciones cercanas.</td>
+</tr>
+<tr>
+<td>Página de memoria virtual</td>
+<td>Unidad de gestión de una parte del espacio de direcciones de un proceso.</td>
+</tr>
+<tr>
+<td>Página de flash</td>
+<td>Unidad de lectura o programación dentro de la organización de un chip NAND.</td>
+</tr>
+<tr>
+<td>Bloque de borrado</td>
+<td>Conjunto de páginas flash afectadas por una operación de borrado.</td>
+</tr>
+<tr>
+<td>FTL</td>
+<td>Capa del dispositivo que relaciona direcciones lógicas con posiciones físicas de flash.</td>
+</tr>
+<tr>
+<td>Amplificación de escritura</td>
+<td>Relación entre escrituras internas en flash y escrituras solicitadas al dispositivo.</td>
+</tr>
+<tr>
+<td>Redundancia</td>
+<td>Información adicional que permite atender fallos bajo condiciones definidas.</td>
+</tr>
+<tr>
+<td>Integridad de bits</td>
+<td>Conservación verificable de un contenido respecto a una referencia.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las palabras «página» y «bloque» aparecen en varias capas. Una página de memoria virtual no es necesariamente una página de NAND. Identificar la capa evita confundir una decisión del sistema operativo con una operación física dentro del dispositivo. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<h2 id="15-actividades-explicar-donde-esta-una-informacion">15. Actividades: explicar dónde está una información</h2>
+<p><strong>Seguir un documento.</strong> Describe qué ocurre al abrir un archivo, modificarlo y guardarlo. Separa el archivo persistente, los datos que la aplicación utiliza en memoria y las posibles copias intermedias. Después explica qué información necesitas para afirmar que los cambios sobrevivirían a un apagado. El objetivo es identificar etapas, no probar cortes de energía en un equipo real. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p><strong>Reconocer la localidad.</strong> Imagina un programa que recorre una colección en orden y otro que salta entre posiciones alejadas. Explica por qué pueden realizar una cantidad parecida de trabajo lógico y, aun así, pedir transferencias distintas a la jerarquía. Evita asignarles tiempos concretos sin conocer la máquina y los datos. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p><strong>Distinguir actualización y borrado en NAND.</strong> Dibuja un bloque con varias páginas. Marca una como versión antigua y otra como versión nueva de un registro. Antes de borrar el bloque antiguo, señala qué páginas válidas deben conservarse. El dibujo es un modelo de la restricción, no una especificación de un SSD comercial. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p><strong>Planificar la conservación de una colección.</strong> Elige un conjunto de documentos propios y describe qué copia permitiría recuperar un borrado, cómo detectarías cambios inesperados y qué programa necesitarías para abrirlos en el futuro. No cambies ni borres los originales para realizar el ejercicio. Compara el papel de las copias con el de sus comprobaciones de integridad. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p><strong>Relacionarlo con Linux.</strong> En el <a href="https://lab.computo.org/linux/">laboratorio Linux</a> la sesión vive en RAM y se descarta al reiniciar. Un archivo que se crea allí puede existir dentro del sistema de archivos de esa sesión sin convertirse en un archivo persistente del visitante. Conservarlo requiere la exportación manual disponible. El ejercicio no activa red, persistencia ni servicios adicionales.</p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://www.computerhistory.org/timeline/memory-storage/">Computer History Museum — Memory &amp; Storage | Timeline of Computer History</a><span class="source-url">https://www.computerhistory.org/timeline/memory-storage/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-2" value="2"><a href="https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/">Computer History Museum — 1953: Whirlwind computer debuts core memory</a><span class="source-url">https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-3" value="3"><a href="https://lemelson.mit.edu/resources/robert-everett">Lemelson-MIT — Robert Everett and Jay Forrester</a><span class="source-url">https://lemelson.mit.edu/resources/robert-everett</span><span class="source-meta">Institución: Lemelson-MIT / Massachusetts Institute of Technology · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-4" value="4"><a href="https://www.ibm.com/history/ramac">IBM — RAMAC</a><span class="source-url">https://www.ibm.com/history/ramac</span><span class="source-meta">Institución: IBM · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-5" value="5"><a href="https://research.ibm.com/blog/bob-dennard-in-memoriam">IBM Research — Remembering Bob Dennard, inventor of the chip that changed the world</a><span class="source-url">https://research.ibm.com/blog/bob-dennard-in-memoriam</span><span class="source-meta">Institución: IBM Research · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-6" value="6"><a href="https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/">Computer History Museum — 1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price</a><span class="source-url">https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-7" value="7"><a href="https://csapp.cs.cmu.edu/2e/ch6-preview.pdf">Randal E. Bryant y David R. O’Hallaron — The Memory Hierarchy</a><span class="source-url">https://csapp.cs.cmu.edu/2e/ch6-preview.pdf</span><span class="source-meta">Institución: Carnegie Mellon University / Randal E. Bryant y David R. O’Hallaron · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-8" value="8"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Beyond Physical Memory: Mechanisms</a><span class="source-url">https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf</span><span class="source-meta">Institución: University of Wisconsin–Madison / Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-9" value="9"><a href="https://www.ibm.com/history/floppy-disk">IBM — Floppy disk storage</a><span class="source-url">https://www.ibm.com/history/floppy-disk</span><span class="source-meta">Institución: IBM · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-10" value="10"><a href="https://www.kioxia.com/en-jp/rd/technology/history.html">Kioxia — Technology Development History</a><span class="source-url">https://www.kioxia.com/en-jp/rd/technology/history.html</span><span class="source-meta">Institución: Kioxia · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-11" value="11"><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf">Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau — Flash-based SSDs</a><span class="source-url">https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf</span><span class="source-meta">Institución: University of Wisconsin–Madison / Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-12" value="12"><a href="https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf">NVM Express — NVMe Overview</a><span class="source-url">https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf</span><span class="source-meta">Institución: NVM Express · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-13" value="13"><a href="https://www.cs.cmu.edu/~garth/RAIDpaper/Patterson88.pdf">David A. Patterson, Garth Gibson y Randy H. Katz — A Case for Redundant Arrays of Inexpensive Disks</a><span class="source-url">https://www.cs.cmu.edu/~garth/RAIDpaper/Patterson88.pdf</span><span class="source-meta">Institución: University of California, Berkeley / David A. Patterson, Garth Gibson y Randy H. Katz · Idioma: en · Publicación: 1988 · Consulta: 2026-12-12</span></li><li id="fuente-14" value="14"><a href="https://www.digitalpreservation.gov/documents/NDSA-Fixity-Guidance-Report-final100214.pdf">National Digital Stewardship Alliance — Checking Your Digital Content: What is Fixity, and When Should I Be Checking It?</a><span class="source-url">https://www.digitalpreservation.gov/documents/NDSA-Fixity-Guidance-Report-final100214.pdf</span><span class="source-meta">Institución: National Digital Stewardship Alliance · Idioma: en · Publicación: 2014 · Consulta: 2026-12-12</span></li><li id="fuente-15" value="15"><a href="https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums">Digital Preservation Coalition — Fixity and checksums</a><span class="source-url">https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums</span><span class="source-meta">Institución: Digital Preservation Coalition · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-16" value="16"><a href="https://www.ibm.com/history/magnetic-tape">IBM — Magnetic tape</a><span class="source-url">https://www.ibm.com/history/magnetic-tape</span><span class="source-meta">Institución: IBM · Idioma: en · Consulta: 2026-12-12</span></li></ol><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="index.html">Todos los capítulos</a><a href="supercomputacion-datos-arquitecturas.html">Anterior: Supercomputación, datos y arquitecturas paralelas</a></nav></article></div><section class="section"><h2>Lecturas conectadas</h2><ul><li><a href="transistores-circuitos-integrados-microprocesadores.html">Transistores, circuitos integrados y microprocesadores</a></li><li><a href="computadoras-personales-interfaces.html">Computadoras personales e interfaces</a></li><li><a href="lenguajes-sistemas-operativos-unix-linux.html">Lenguajes, sistemas operativos, Unix y Linux</a></li></ul></section></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="index.html">Leer los capítulos</a></li><li><a href="../../referencias/index.html">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

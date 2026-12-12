@@ -156,6 +156,7 @@ def references_page(chapters, sources):
 
 def articles(chapters):
     available = [info for info in CHAPTERS if info['key'] in chapters]
+    article_targets = {Path(PAGES[item['key']]).name: PAGES[item['key']] for item in available}
     for index, info in enumerate(available):
         key = info['key']
         page, chapter = PAGES[key], chapters[key]
@@ -180,6 +181,12 @@ def articles(chapters):
                 target = '../assets/img/' + Path(target).stem + '.webp'
             return match.group(1) + target + match.group(3)
         portable = re.sub(r'(!\[[^\]]*\]\()([^)]+)(\))', portable_image, chapter['raw'])
+        def portable_internal_link(match):
+            target, separator, anchor = match.group(2).partition('#')
+            if target in article_targets:
+                target = relative('descargas/' + info['file'], article_targets[target])
+            return match.group(1) + target + separator + anchor + match.group(3)
+        portable = re.sub(r'(?<!!)(\[[^\]]*\]\()([^)]+)(\))', portable_internal_link, portable)
         (SITE / 'descargas' / info['file']).write_text(portable, encoding='utf-8')
         (SITE / 'descargas' / ref_name).write_text(json.dumps(metadata_for(info, chapter['refs']), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

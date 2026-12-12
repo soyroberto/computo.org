@@ -36,3 +36,7 @@ El origen público de esta ampliación aún no está elegido. Se conserva noinde
 ## Ampliación del día
 
 Diez unidades independientes de investigación dentro de un único workflow, con caminos de salida exclusivos y bibliografía efectivamente abierta. El padre integra el catálogo y las páginas; no vuelve a investigar los temas delegados. Los bloques posteriores continúan en la misma tarea, cada dos horas y sólo hasta el 12 de diciembre de 2026 a las 23:59:59 +11. Cada bloque deja una entrega finita comprobada y actualiza el registro.
+
+## Segunda tanda: memoria y almacenamiento
+
+El capítulo 13 amplía un hueco temático sin sustituir artículos anteriores. Usa el catálogo y los mismos componentes; no añade runtime, servicios o dependencias. Sus 16 referencias alimentan el índice central, y sus 21 filas históricas alimentan la cronología. La figura de caché, RAM y SSD es conceptual, no una comparación cuantitativa. La investigación directa cubre un solo tema, por lo que no requiere un nuevo workflow ni nuevas tareas.

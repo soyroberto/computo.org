@@ -107,5 +107,33 @@
     "sha256": "b4a1a09e4832c184521d1da951eb8cd3d76c76ef1f1571b41cdbfc306128d51f",
     "visual_verification": "approved",
     "status": "complete"
+  },
+  {
+    "id": "memoria-almacenamiento",
+    "title": "Datos en uso y datos guardados",
+    "article_key": "memoria",
+    "local_filename": "explicacion-memoria-almacenamiento.webp",
+    "managed_url": "/manus-storage/public/async-images/JKrqPk76vVULGFOCgr6KO6/image-1.webp",
+    "placement": "La jerarquía: registros, cachés, RAM y archivos",
+    "source_refs": [
+      7,
+      8,
+      11,
+      14
+    ],
+    "kind": "Ilustración conceptual original",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generada para computo.org a partir del estilo de una ilustración original del portal, sin personas ni logos.",
+    "visual_verification": "approved",
+    "status": "complete",
+    "local_path": "sitio/assets/img/explicacion-memoria-almacenamiento.webp",
+    "bytes": 352504,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "39241c2bd30d26e1a48c4ab618b938b0a27d7df982a4938e4dc2848508247b33"
   }
 ]

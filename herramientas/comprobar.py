@@ -101,6 +101,18 @@ class StaticSiteTests(unittest.TestCase):
                     if not target.startswith('/manus-storage/public/'):
                         self.assertTrue((path.parent / target).resolve().is_file(), target)
 
+    def test_downloaded_markdown_article_links_are_portable(self):
+        for path in (SITE / 'descargas').glob('*.md'):
+            for url in re.findall(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', path.read_text()):
+                parts = urlsplit(url)
+                if parts.scheme or parts.netloc or url.startswith('/manus-storage/public/'):
+                    continue
+                target = (path.parent / unquote(parts.path)).resolve() if parts.path else path
+                self.assertTrue(target.is_file(), (path.name, url))
+                if parts.fragment and target.suffix == '.html':
+                    soup = self.pages[target]
+                    self.assertIsNotNone(soup.find(id=unquote(parts.fragment)), url)
+
     def test_all_chapters_integrated_in_full(self):
         for info in self.catalog:
             source = ROOT / 'contenidos' / info['file']

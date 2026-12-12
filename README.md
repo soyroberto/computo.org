@@ -10,7 +10,9 @@ La arquitectura vigente se describe en `architecture.md` y los requisitos reconc
 
 La generación usa `python3 -m herramientas.generar` y las pruebas `python3 -m herramientas.comprobar`. El catálogo de rutas es dinámico. La sección de referencias elimina duplicados por URL sin perder la relación con los artículos. Los campos de fuentes antiguas no registrados se señalan como tales y no se inventa una nueva fecha de consulta.
 
-Esta tanda produce 19 páginas y 12 capítulos completos. La biblioteca reúne 197 fuentes únicas y la cronología enlaza 209 hitos. Se incorporaron cuatro ilustraciones originales y verificadas de compilación, supercomputadoras, CPU/GPU y entrenamiento/inferencia en IA. Sus archivos WebP son locales, con alternativas y pies documentados. La suite de 15 pruebas incluye la conservación exacta de las fuentes de los dos capítulos iniciales.
+La edición ampliada produce 20 páginas y 13 capítulos completos. La biblioteca reúne 213 fuentes únicas y la cronología enlaza 230 hitos. El capítulo 13 desarrolla memoria y almacenamiento: núcleos, DRAM, jerarquía, memoria virtual, cintas, discos, NAND, NVMe, RAID y preservación digital. Tiene 16 referencias verificadas y 21 acontecimientos cronológicos.
+
+La primera tanda incorporó cuatro ilustraciones originales y verificadas de compilación, supercomputadoras, CPU/GPU y entrenamiento/inferencia en IA. Sus archivos WebP son locales, con alternativas y pies documentados. El capítulo de memoria añade una figura conceptual de datos en uso y datos guardados; su estado y procedencia se registran en `investigacion/ilustraciones.json`. La suite de 16 pruebas incluye la conservación exacta de las fuentes de los dos capítulos iniciales y la navegación entre artículos desde el Markdown descargable.
 
 Las secciones siguientes documentan también la entrega inicial de dos capítulos. Sus recuentos antiguos no representan el tamaño de la edición ampliada; consultar el generador y el manifiesto para los recuentos actuales.
 
