@@ -24,6 +24,10 @@ Sala de claves se integra en `sitio/laboratorios/criptografia/index.html` y tien
 
 Las secciones siguientes documentan también la entrega inicial de dos capítulos. Sus recuentos antiguos no representan el tamaño de la edición ampliada; consultar el generador y el manifiesto para los recuentos actuales.
 
+## Cierre de la jornada
+
+El [estado editorial del 12 de diciembre](estado-editorial-2026-12-12.md) reúne el inventario final, las comprobaciones y los pendientes de lanzamiento. El portal contiene 118.259 palabras en veinte capítulos. El programa de continuaciones quedó deshabilitado y confirmado pausado; no se dejó trabajo para después de la autorización. La edición permanece sin publicar, con auto_publish desactivado. Una ampliación o publicación futura requiere un encargo nuevo.
+
 ## Abrir la maqueta
 
 Descomprime el paquete y abre `sitio/index.html` con un navegador. Los enlaces usan rutas relativas explícitas; funcionan también desde el sistema de archivos. Las hojas de estilo y las imágenes son locales. No se utilizan Google Fonts, bibliotecas JavaScript, CDNs ni servicios externos para mostrar las páginas.
