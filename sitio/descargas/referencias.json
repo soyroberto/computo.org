@@ -1,5 +1,27 @@
 [
   {
+    "id": 6,
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+    "title": "NIST — Incident Response Recommendations and Considerations for Cybersecurity Risk Management: SP 800-61 Revision 3",
+    "institution": "Alexander Nelson, Sanjay Rekhi, Murugiah Souppaya y Karen Scarfone / National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2025-04-03",
+    "accessed": "2026-12-12",
+    "source_type": "official-incident-response-guidance",
+    "supports": "Revisión3 final y sustitución deRev2; preparación en Govern/Identify/Protect, respuesta Detect/Respond/Recover e integración de mejora continua; afinar falsos positivos/negativos, planes y ejercicios de mesa, continuidad y lecciones durante el incidente. Ejemplo temporal propio.",
+    "rights": "Guía pública consultada y sintetizada originalmente. No se copian tablas, figuras ni listas oficiales.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Revisión3 final y sustitución deRev2; preparación en Govern/Identify/Protect, respuesta Detect/Respond/Recover e integración de mejora continua; afinar falsos positivos/negativos, planes y ejercicios de mesa, continuidad y lecciones durante el incidente. Ejemplo temporal propio."
+      }
+    ]
+  },
+  {
     "id": 16,
     "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
     "title": "Giuseppe DeCandia y colaboradores — Dynamo: Amazon’s Highly Available Key-value Store",
@@ -938,6 +960,28 @@
     ]
   },
   {
+    "id": 4,
+    "url": "https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/",
+    "title": "Software Engineering Institute — Fostering Growth in Professional Cyber Incident Management",
+    "institution": "Carnegie Mellon University, Software Engineering Institute",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-history",
+    "supports": "Gusano Morris2nov1988 y posterior creación de CERT/CC a solicitud de DARPA; coordinación neutral entre reportantes y fabricantes, notas de vulnerabilidades. No se emplean cifras históricas como censo actual.",
+    "rights": "Historia institucional consultada para redacción propia, sin copiar imágenes ni prosa.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Gusano Morris2nov1988 y posterior creación de CERT/CC a solicitud de DARPA; coordinación neutral entre reportantes y fabricantes, notas de vulnerabilidades. No se emplean cifras históricas como censo actual."
+      }
+    ]
+  },
+  {
     "id": 6,
     "url": "https://www.computinghistory.org.uk/det/5487/Grace-Hopper-completes-the-A-0-Compiler/",
     "title": "Centre for Computing History — Grace Hopper completes the A-0 compiler",
@@ -1798,6 +1842,72 @@
     ]
   },
   {
+    "id": 15,
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "title": "CISA — Known Exploited Vulnerabilities Catalog",
+    "institution": "Cybersecurity and Infrastructure Security Agency",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "official-dynamic-vulnerability-catalog",
+    "supports": "Catálogo de vulnerabilidades explotadas en la práctica, utilizado como entrada a priorización contextual. No se guarda censo ni ranking actual ni se convierten fechas de remediación federales en plazos universales.",
+    "rights": "Catálogo público consultado para explicar su función. No se reproduce la base de registros ni se ejecutan escaneos.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 15,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Catálogo de vulnerabilidades explotadas en la práctica, utilizado como entrada a priorización contextual. No se guarda censo ni ranking actual ni se convierten fechas de remediación federales en plazos universales."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+    "title": "CISA — StopRansomware Guide",
+    "institution": "Cybersecurity and Infrastructure Security Agency y organismos coautores de la guía",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "joint-government-preparation-and-response-guidance",
+    "supports": "Copias offline cifradas y pruebas de disponibilidad/integridad/restauración, imágenes/configuración, planes y comunicación offline, recuperación de servicios prioritarios en entorno limpio y prevención de reinfección. No se universalizan notificaciones federales ni se copian comandos o listas operacionales.",
+    "rights": "Guía pública consultada para explicación propia; no se reproducen tablas, figuras, comandos ni prosa.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Copias offline cifradas y pruebas de disponibilidad/integridad/restauración, imágenes/configuración, planes y comunicación offline, recuperación de servicios prioritarios en entorno limpio y prevención de reinfección. No se universalizan notificaciones federales ni se copian comandos o listas operacionales."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "url": "https://www.cisa.gov/sites/default/files/2023-10/SecureByDesign_1025_508c.pdf",
+    "title": "CISA y organismos asociados — Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software",
+    "institution": "Cybersecurity and Infrastructure Security Agency y organismos internacionales coautores de la guía conjunta",
+    "language": "en",
+    "published": "2023-10",
+    "accessed": "2026-12-12",
+    "source_type": "joint-government-secure-design-guidance",
+    "supports": "Edición deoctubre2023 amplíaabril2023; responsabilidad por resultados del cliente, transparencia/rendición de cuentas y liderazgo; seguridad por diseño y predeterminada, reducción de causas y carga del cliente. No se trasladan referencias legales históricas ni se juzga calidad sólo por número deCVEs.",
+    "rights": "Guía pública consultada para síntesis propia. No se reproducen logos, figuras, tablas ni prosa de los coautores.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Edición deoctubre2023 amplíaabril2023; responsabilidad por resultados del cliente, transparencia/rendición de cuentas y liderazgo; seguridad por diseño y predeterminada, reducción de causas y carga del cliente. No se trasladan referencias legales históricas ni se juzga calidad sólo por número deCVEs."
+      }
+    ]
+  },
+  {
     "id": 14,
     "url": "https://www.nature.com/articles/nature14543",
     "title": "Daniela Rus y Michael T. Tolley — Design, fabrication and control of soft robots",
@@ -1816,6 +1926,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Resumen público y metadatos: cuerpos de materiales deformables frente eslabones rígidos y articulaciones discretas, diseño/control bioinspirado y autoría Rus/Tolley. No se afirma lectura del cuerpo bajo suscripción ni se trasladan sus figuras o métricas."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "url": "https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/ware70.pdf",
+    "title": "Defense Science Board — Security Controls for Computer Systems",
+    "institution": "Defense Science Board Task Force on Computer Security, presidido por Willis H. Ware; RAND, copia pública conservada por NIST",
+    "language": "en",
+    "published": "1970-02-11",
+    "accessed": "2026-12-12",
+    "source_type": "primary-historical-technical-report",
+    "supports": "Informe de sistemas multiacceso y tiempo compartido; integración de hardware, software, comunicaciones, protección física, personal y administración. Fecha de portada11feb1970, distinta del memo1ene1970. Sus limitaciones tecnológicas corresponden a1970, no al estado actual.",
+    "rights": "Informe público consultado para síntesis histórica original. No se reproducen prosa, figuras ni procedimientos operacionales militares.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Informe de sistemas multiacceso y tiempo compartido; integración de hardware, software, comunicaciones, protección física, personal y administración. Fecha de portada11feb1970, distinta del memo1ene1970. Sus limitaciones tecnológicas corresponden a1970, no al estado actual."
       }
     ]
   },
@@ -1882,6 +2014,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "IDS y Bachman, DBTG 1969–1971, System R e INGRES 1973, SEQUEL 1974 y 1976, nombre SQL 1977, productos 1979–1983, contribuciones Selinger/Reisner, estándares 1986/1987/2023, SQLite 2000 y distinciones NULL/duplicados/NoSQL."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://www.utc.edu/document/71701",
+    "title": "Dorothy E. Denning — An Intrusion-Detection Model",
+    "institution": "Dorothy E. Denning; IEEE Transactions on Software Engineering SE13, número2, pp.222–232; copia docente en University of Tennessee at Chattanooga",
+    "language": "en",
+    "published": "1987-02",
+    "accessed": "2026-12-12",
+    "source_type": "primary-academic-research-paper",
+    "supports": "Modelo de registros, sujetos, objetos, perfiles, anomalías y reglas; cambios legítimos de tarea, habilidad y software pueden producir anomalías. Ejercicio de tasas original; no se usan fórmulas con OCR defectuoso ni ejemplos copiados.",
+    "rights": "Artículo académico público consultado. No se reproducen texto, diagramas, tablas ni ejemplos de la publicación.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Modelo de registros, sujetos, objetos, perfiles, anomalías y reglas; cambios legítimos de tarea, habilidad y software pueden producir anomalías. Ejercicio de tasas original; no se usan fórmulas con OCR defectuoso ni ejemplos copiados."
       }
     ]
   },
@@ -3282,6 +3436,28 @@
     ]
   },
   {
+    "id": 2,
+    "url": "https://web.mit.edu/saltzer/www/publications/protection/Basic.html",
+    "title": "Jerome H. Saltzer y Michael D. Schroeder — The Protection of Information in Computer Systems: Basic Principles",
+    "institution": "Jerome H. Saltzer y Michael D. Schroeder / MIT Project MAC y EECS; artículo de1975, copia académica",
+    "language": "en",
+    "published": "1975",
+    "accessed": "2026-12-12",
+    "source_type": "primary-academic-paper-section",
+    "supports": "Protección frente divulgación, modificación y denegación; autenticación/autorización, ACL y capacidades; ocho principios de diseño. Ejemplos y matriz del portal son originales, sin trasladar los de la fuente.",
+    "rights": "Consulta académica y explicación propia en español. No se copia ni traduce literalmente la prosa, sus ejemplos o figuras.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Protección frente divulgación, modificación y denegación; autenticación/autorización, ACL y capacidades; ocho principios de diseño. Ejemplos y matriz del portal son originales, sin trasladar los de la fuente."
+      }
+    ]
+  },
+  {
     "id": 9,
     "url": "http://www.johngustafson.net/pubs/pub57/ABCPaper.htm",
     "title": "John Gustafson: Reconstruction of the Atanasoff-Berry Computer",
@@ -3520,6 +3696,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Robots móviles con bandeja y sin manos, localización con objetos de larga/corta duración y dinámicos; programación y transferencias, pedir ayuda para acciones como ascensores, ausencia o ayuda equivocada, planificación centrada en personas y aportes Rosenthal/Veloso. Métricas de despliegue contextualizadas no usadas como benchmark universal."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+    "title": "NIST — Contingency Planning Guide for Federal Information Systems, SP 800-34 Revision 1",
+    "institution": "Marianne Swanson, Pauline Bowen, Amy Wohl Phillips, Dean Gallup y David Lynes / National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2010-05",
+    "accessed": "2026-12-12",
+    "source_type": "official-contingency-planning-guidance-2010-edition",
+    "supports": "Análisis de impacto, dependencias y prioridades; RPO como punto recuperable anterior al fallo y tolerancia de pérdida de datos; RTO como indisponibilidad máxima objetivo de recurso; diferencia frente a interrupción tolerable del proceso. Se utiliza edición2010 para conceptos, sin trasladar reglas federales ni tecnología histórica como requisito global actual. Ejemplo temporal propio calculado con Python.",
+    "rights": "Guía pública consultada para definiciones explicadas originalmente y ejercicio propio. No se reproducen tablas, figuras, procedimientos o ejemplos de la fuente.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 17,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Análisis de impacto, dependencias y prioridades; RPO como punto recuperable anterior al fallo y tolerancia de pérdida de datos; RTO como indisponibilidad máxima objetivo de recurso; diferencia frente a interrupción tolerable del proceso. Se utiliza edición2010 para conceptos, sin trasladar reglas federales ni tecnología histórica como requisito global actual. Ejemplo temporal propio calculado con Python."
       }
     ]
   },
@@ -3917,6 +4115,28 @@
   },
   {
     "id": 10,
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf",
+    "title": "NIST — Secure Software Development Framework Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities",
+    "institution": "Murugiah Souppaya, Karen Scarfone y Donna Dodson / National Institute of Standards and Technology, SP800-218",
+    "language": "en",
+    "published": "2022-02",
+    "accessed": "2026-12-12",
+    "source_type": "official-secure-development-framework",
+    "supports": "Edición1.1 final: preparar organización, proteger software, producir software seguro y responder a vulnerabilidades; integración en ciclo existente, requisitos, componentes, configuración y causas. Prácticas no ordenadas ni igualmente aplicables; se identifica edición sin declarar universalmente última versión.",
+    "rights": "Guía pública consultada y sintetizada con prosa y ejemplos originales; no se copian tablas o fragmentos.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Edición1.1 final: preparar organización, proteger software, producir software seguro y responder a vulnerabilidades; integración en ciclo existente, requisitos, componentes, configuración y causas. Prácticas no ordenadas ni igualmente aplicables; se identifica edición sin declarar universalmente última versión."
+      }
+    ]
+  },
+  {
+    "id": 10,
     "url": "https://www.nasa.gov/history/sts1/pages/computer.html",
     "title": "NASA y Dennis Jenkins — Advanced Vehicle Automation and Computers Aboard the Shuttle",
     "institution": "NASA",
@@ -4268,6 +4488,14 @@
           "Autenticación multifactor y amenazas a los extremos",
           "Definición de sal como valor no secreto"
         ]
+      },
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Factores y niveles AAL; AAL2 ofrece opción resistente al phishing, AAL3 requiere resistencia y clave no exportable; contraseña y OTPmanual no resistentes al relé, WebAuthn enlaza nombre del verificador. Recuperación formal y notificación; no toda passkey equivale aAAL3."
       }
     ]
   },
@@ -4358,6 +4586,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Publicación de FIPS 203 ML-KEM, FIPS 204 ML-DSA y FIPS 205 SLH-DSA; encapsulación de claves y firmas; estándares poscuánticos implementables en sistemas clásicos. Se omiten predicciones temporales de terceros y planes futuros de la nota."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf",
+    "title": "NIST — Zero Trust Architecture, SP 800-207",
+    "institution": "National Institute of Standards and Technology",
+    "language": "en",
+    "published": "2020-08",
+    "accessed": "2026-12-12",
+    "source_type": "official-security-architecture-guidance",
+    "supports": "Defensa centrada en recursos, sujetos humanos/no humanos, identidad y permisos antes del acceso, sin confianza por red o propiedad; componentes de decisión/administración/aplicación de política, migración gradual e híbrida. No elimina abuso de privilegios legítimos ni es un producto único.",
+    "rights": "Documento público consultado para redacción y diagrama originales; no se reproducen sus arquitecturas ni figuras.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Defensa centrada en recursos, sujetos humanos/no humanos, identidad y permisos antes del acceso, sin confianza por red o propiedad; componentes de decisión/administración/aplicación de política, migración gradual e híbrida. No elimina abuso de privilegios legítimos ni es un producto único."
       }
     ]
   },
@@ -4632,6 +4882,28 @@
     ]
   },
   {
+    "id": 5,
+    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+    "title": "NIST — The NIST Cybersecurity Framework 2.0",
+    "institution": "National Institute of Standards and Technology, NIST CSWP29",
+    "language": "en",
+    "published": "2024-02-26",
+    "accessed": "2026-12-12",
+    "source_type": "official-cybersecurity-framework",
+    "supports": "Core, perfiles actual/objetivo y niveles de implementación; funciones Govern, Identify, Protect, Detect, Respond y Recover concurrentes; resultados adaptables, no implementación prescrita ni certificación. Gobernanza de contexto, roles, políticas y cadena de suministro.",
+    "rights": "Documento público consultado para explicación original. No se reproducen tablas ni figuras oficiales.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Core, perfiles actual/objetivo y niveles de implementación; funciones Govern, Identify, Protect, Detect, Respond y Recover concurrentes; resultados adaptables, no implementación prescrita ni certificación. Gobernanza de contexto, roles, políticas y cadena de suministro."
+      }
+    ]
+  },
+  {
     "id": 6,
     "url": "https://tf.nist.gov/general/pdf/140.pdf",
     "title": "NIST — Demonstration of a Fundamental Quantum Logic Gate",
@@ -4892,6 +5164,94 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "GPT-3 de 175 000 millones de parámetros; modelos autorregresivos; evaluación cero/uno/pocos ejemplos sin actualizaciones de pesos; diferencia con ajuste fino; contaminación, correlaciones espurias y rendimiento desigual."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "title": "OWASP — Authorization Cheat Sheet",
+    "institution": "OWASP Foundation, Cheat Sheet Series Team",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "community-technical-guidance",
+    "supports": "Denegación predeterminada, mínimo privilegio, controles por petición/objeto y recursos estáticos; RBAC/ABAC/ReBAC, aplicación fuera del cliente, errores, registros proporcionales y pruebas. Matriz y diagrama originales del portal.",
+    "rights": "Fuente declara CC BY-SA4.0. Se consultan hechos y mecanismos para explicación original, con enlace y atribución; no se reproduce o traduce literalmente texto, ejemplos ni figuras.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Denegación predeterminada, mínimo privilegio, controles por petición/objeto y recursos estáticos; RBAC/ABAC/ReBAC, aplicación fuera del cliente, errores, registros proporcionales y pruebas. Matriz y diagrama originales del portal."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "title": "OWASP — SQL Injection Prevention Cheat Sheet",
+    "institution": "OWASP Foundation, Cheat Sheet Series Team",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "community-technical-guidance",
+    "supports": "Separar estructura de consulta y valores mediante parámetros; opciones fijas para identificadores/orden, mínimo privilegio y validación complementaria. Parametrizar no decide autorización; no se copian cargas ni código vulnerable.",
+    "rights": "Fuente declara CC BY-SA4.0. Explicación original de mecanismos con atribución y enlace, sin copiar código, tablas, ejemplos o prosa.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Separar estructura de consulta y valores mediante parámetros; opciones fijas para identificadores/orden, mínimo privilegio y validación complementaria. Parametrizar no decide autorización; no se copian cargas ni código vulnerable."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "title": "OWASP Gen AI Security Project — LLM01:2025 Prompt Injection",
+    "institution": "OWASP Foundation, Generative AI Security Project",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "community-ai-security-risk-guidance-2025-edition",
+    "supports": "Inyección directa/indirecta desde contenido externo, RAG/ajuste no eliminan riesgo; separación de contenido no confiable, validación determinista, permisos mínimos fuera del modelo y aprobación humana de acciones de riesgo. Se identifica documento2025 sin llamarlo última edición2026.",
+    "rights": "Fuente declara CC BY-SA4.0. Se sintetizan mecanismos con redacción y ejemplo originales, sin copiar escenarios, cadenas de instrucciones ni prosa.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 16,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Inyección directa/indirecta desde contenido externo, RAG/ajuste no eliminan riesgo; separación de contenido no confiable, validación determinista, permisos mínimos fuera del modelo y aprobación humana de acciones de riesgo. Se identifica documento2025 sin llamarlo última edición2026."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "url": "https://asvs.owasp.org/",
+    "title": "OWASP — Application Security Verification Standard: Overview",
+    "institution": "OWASP Foundation, proyecto Application Security Verification Standard",
+    "language": "en",
+    "published": "2025-05-30",
+    "accessed": "2026-12-12",
+    "source_type": "official-project-overview-and-release-metadata",
+    "supports": "Portada consultada: ASVS5.0.0 estable publicada30may2025, requisitos para diseño/desarrollo/pruebas y contratación; referencias incluyen versión porque identificadores cambian. No se afirma lectura del PDF completo ni adopción/certificación del portal.",
+    "rights": "Metadatos y alcance del proyecto sintetizados originalmente con enlace. No se reproducen requisitos ni documentos descargables.",
+    "usages": [
+      {
+        "key": "ciberseguridad",
+        "article": "Ciberseguridad: historia, permisos, software y recuperación",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Portada consultada: ASVS5.0.0 estable publicada30may2025, requisitos para diseño/desarrollo/pruebas y contratación; referencias incluyen versión porque identificadores cambian. No se afirma lectura del PDF completo ni adopción/certificación del portal."
       }
     ]
   },

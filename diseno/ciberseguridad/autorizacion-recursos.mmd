@@ -1,0 +1,41 @@
+flowchart TD
+  subgraph modelo["Biblioteca ficticia · modelo sobre papel"]
+    direction TB
+    req["Solicitud<br/>Sujeto + recurso + acción"]
+    ctx["Contexto de identidad<br/>Sesión validada o acceso público explícito"]
+    pol["Política por recurso y acción<br/>Considera el estado: borrador / publicado<br/>Recurso público: lectura sin cuenta, por política explícita"]
+    dec{"¿La política permite esta acción?"}
+    yes["Permitir sólo la acción autorizada"]
+    no["Denegar sin exponer el recurso"]
+    log["Registrar decisión y contexto mínimo"]
+    note["Identidad no equivale a permiso"]
+
+    req --> pol
+    ctx --> pol
+    pol --> dec
+    dec -- Sí --> yes
+    dec -- No --> no
+    dec -- Error --> no
+    yes --> log
+    no --> log
+    note -.-> dec
+  end
+
+  classDef request fill:#f6c9a9,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef identity fill:#c9eadc,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef policy fill:#e6dcf5,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef decision fill:#f5dfb8,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef allow fill:#c9eadc,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef deny fill:#f6c9a9,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef audit fill:#eee3c8,stroke:#192e38,color:#192e38,stroke-width:2px;
+  classDef note fill:#e6dcf5,stroke:#192e38,color:#192e38,stroke-width:2px,stroke-dasharray:5 4;
+  class req request;
+  class ctx identity;
+  class pol policy;
+  class dec decision;
+  class yes allow;
+  class no deny;
+  class log audit;
+  class note note;
+  style modelo fill:#fff8e9,stroke:#192e38,stroke-width:2px,color:#192e38;
+  linkStyle default stroke:#192e38,stroke-width:2px;

@@ -264,5 +264,20 @@
       "Aplicaciones de la computación"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "ciberseguridad",
+    "file": "ciberseguridad-historia-sistemas-defensa.md",
+    "number": "20",
+    "label": "Ciberseguridad: historia, permisos, software y recuperación",
+    "period": "1970–2025 · principios y ejercicios educativos",
+    "short_period": "Compartir recursos y recuperar el servicio",
+    "summary": "Ware, Saltzer, Schroeder, Denning y CERT/CC. Identidad, autorización, desarrollo seguro, vulnerabilidades, detección e IA, con una biblioteca ficticia y cálculos de alertas y recuperación.",
+    "themes": [
+      "Software y programación",
+      "Redes e Internet",
+      "Computación y sociedad"
+    ],
+    "date": "2026-12-12"
   }
 ]

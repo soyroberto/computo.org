@@ -107,6 +107,10 @@
     {
       "path": "/historia/articulos/robotica-historia-percepcion-control.html",
       "title": "Robótica: historia, percepción, planificación y control"
+    },
+    {
+      "path": "/historia/articulos/ciberseguridad-historia-sistemas-defensa.html",
+      "title": "Ciberseguridad: historia, permisos, software y recuperación"
     }
   ]
 }
