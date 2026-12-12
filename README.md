@@ -1,8 +1,18 @@
-# computo.org · Maqueta estática en HTML y CSS
+# computo.org · Portal estático en ampliación
 
-Esta entrega implementa la capa de presentación del portal: inicio, ocho temas, cronología, una plantilla de artículo y los dos capítulos completos. Funciona con archivos locales y no requiere JavaScript para leer o navegar.
+El portal se genera desde artículos originales en español y un catálogo editorial JSON. Conserva los dos capítulos iniciales completos y amplía las lecturas, los ocho temas y la cronología. Una sección dedicada reúne las fuentes por institución o autor y enlaza a cada artículo que las utiliza. Funciona con archivos locales y no requiere JavaScript para leer o navegar.
 
-El código está separado de la futura implementación con CMS. No hay base de datos, cuentas, API, búsqueda de servidor ni circuito de publicación. No se ha publicado el portal ni se ha conectado el dominio computo.org.
+Los laboratorios espacial y Linux están publicados por separado en https://lab.computo.org/ y https://lab.computo.org/linux/. La ampliación editorial conserva sus motores, sus límites y su alojamiento. El portal sigue sin CMS, base de datos, cuentas ni búsqueda de servidor. Guardar esta edición no migra el dominio computo.org ni publica automáticamente sus cambios.
+
+## Edición del 12 de diciembre de 2026
+
+La arquitectura vigente se describe en `architecture.md` y los requisitos reconciliados en `requirements.md`. `contenidos/catalogo.json` mantiene títulos, temas, fechas y rutas. `referencias/` conserva los metadatos por artículo; `investigacion/` guarda hallazgos documentados y el registro editorial para las continuaciones de hoy. Las descargas incluyen Markdown completo y bibliografía JSON por artículo, además del catálogo general.
+
+La generación usa `python3 -m herramientas.generar` y las pruebas `python3 -m herramientas.comprobar`. El catálogo de rutas es dinámico. La sección de referencias elimina duplicados por URL sin perder la relación con los artículos. Los campos de fuentes antiguas no registrados se señalan como tales y no se inventa una nueva fecha de consulta.
+
+Esta tanda produce 19 páginas y 12 capítulos completos. La biblioteca reúne 197 fuentes únicas y la cronología enlaza 209 hitos. Se incorporaron cuatro ilustraciones originales y verificadas de compilación, supercomputadoras, CPU/GPU y entrenamiento/inferencia en IA. Sus archivos WebP son locales, con alternativas y pies documentados. La suite de 15 pruebas incluye la conservación exacta de las fuentes de los dos capítulos iniciales.
+
+Las secciones siguientes documentan también la entrega inicial de dos capítulos. Sus recuentos antiguos no representan el tamaño de la edición ampliada; consultar el generador y el manifiesto para los recuentos actuales.
 
 ## Abrir la maqueta
 
@@ -53,7 +63,7 @@ La lectura solo necesita `sitio/`. Las herramientas Python son opcionales y sirv
 
 ## Editar HTML y CSS
 
-Puedes modificar directamente cualquier HTML de `sitio/`. El archivo `assets/css/main.css` importa los cinco módulos. Cambia los colores en `tokens.css`, la disposición general en `layout.css` y los componentes repetidos en `components.css`. Los artículos usan `article.css` para mantener una medida de lectura cómoda y tablas desplazables.
+Edita los textos y catálogos de `contenidos/` y `referencias/`, las plantillas y las herramientas; después regenera `sitio/`. No mantengas cambios sólo en el HTML generado. El archivo `assets/css/main.css` importa los cinco módulos. Cambia los colores en `tokens.css`, la disposición general en `layout.css` y los componentes repetidos en `components.css`. Los artículos usan `article.css` para mantener una medida de lectura cómoda y tablas desplazables.
 
 La cabecera, el pie y la plantilla de artículo se repiten en el HTML final porque el navegador debe poder leerlo sin plantillas de servidor. Para evitar mantener esas repeticiones a mano, usa el generador opcional.
 

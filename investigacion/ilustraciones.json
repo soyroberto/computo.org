@@ -1,0 +1,111 @@
+[
+  {
+    "id": "compiladores",
+    "title": "Del código a la ejecución",
+    "article_key": "software",
+    "local_filename": "explicacion-compiladores.webp",
+    "managed_url": "/manus-storage/public/async-images/1lLy6Ci2gR7Tk5WgBpT5YD/image-1.webp",
+    "placement": "Del texto de un programa a su ejecución",
+    "source_refs": [
+      7,
+      8,
+      14
+    ],
+    "kind": "Ilustración conceptual original",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generada para computo.org; no reproduce logos, textos o composición de la referencia de estilo.",
+    "local_path": "sitio/assets/img/explicacion-compiladores.webp",
+    "bytes": 307340,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "48effbc970f01bb9908f9b0547ff580cb00ce68ad3662be3bc0019b2028b5351",
+    "visual_verification": "approved",
+    "status": "complete"
+  },
+  {
+    "id": "supercomputadoras",
+    "title": "Una supercomputadora trabaja en equipo",
+    "article_key": "supercomputacion",
+    "local_filename": "explicacion-supercomputadoras.webp",
+    "managed_url": "/manus-storage/public/async-images/1lLy6Ci2gR7Tk5WgBpT5YD/image-2.webp",
+    "placement": "Introducción del capítulo de supercomputación",
+    "source_refs": [
+      5,
+      10,
+      16
+    ],
+    "kind": "Ilustración conceptual original",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generada para computo.org; no reproduce logos, textos o composición de la referencia de estilo.",
+    "local_path": "sitio/assets/img/explicacion-supercomputadoras.webp",
+    "bytes": 417794,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "066677777ef2f616fc7495fbe14f349d4b24a8dd34f98babda15a28a9b5a3cae",
+    "visual_verification": "approved",
+    "status": "complete"
+  },
+  {
+    "id": "cpu-gpu",
+    "title": "CPU y GPU: distintas formas de repartir el trabajo",
+    "article_key": "supercomputacion",
+    "local_filename": "explicacion-cpu-gpu.webp",
+    "managed_url": "/manus-storage/public/async-images/1lLy6Ci2gR7Tk5WgBpT5YD/image-3.webp",
+    "placement": "GPU y arquitecturas heterogéneas",
+    "source_refs": [
+      5,
+      9,
+      10,
+      14
+    ],
+    "kind": "Ilustración conceptual original",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generada para computo.org; no reproduce logos, textos o composición de la referencia de estilo.",
+    "local_path": "sitio/assets/img/explicacion-cpu-gpu.webp",
+    "bytes": 380050,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "79f44dd7449a5c647fb1b91e4d86a7e1aef53c51114249307c59a0abe17d4c1a",
+    "visual_verification": "approved",
+    "status": "complete"
+  },
+  {
+    "id": "ia-entrenamiento-inferencia",
+    "title": "IA: entrenar no es lo mismo que usar",
+    "article_key": "ia",
+    "local_filename": "explicacion-ia-entrenamiento-inferencia.webp",
+    "managed_url": "/manus-storage/public/async-images/1lLy6Ci2gR7Tk5WgBpT5YD/image-4.webp",
+    "placement": "Entrenamiento, inferencia y evaluación",
+    "source_refs": [
+      10,
+      14,
+      16
+    ],
+    "kind": "Ilustración conceptual original",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Contornos azul oscuro; objetos ilustrados; paneles redondeados; violeta, cian, menta y crema.",
+    "rights": "Generada para computo.org; no reproduce logos, textos o composición de la referencia de estilo.",
+    "local_path": "sitio/assets/img/explicacion-ia-entrenamiento-inferencia.webp",
+    "bytes": 316302,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "sha256": "b4a1a09e4832c184521d1da951eb8cd3d76c76ef1f1571b41cdbfc306128d51f",
+    "visual_verification": "approved",
+    "status": "complete"
+  }
+]

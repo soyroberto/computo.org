@@ -2,27 +2,79 @@
   "routes": [
     {
       "path": "/",
-      "title": "computo.org"
+      "title": "Inicio"
     },
     {
       "path": "/historia/temas/index.html",
-      "title": "temas"
+      "title": "Historia por temas"
     },
     {
       "path": "/historia/por-anos/index.html",
-      "title": "cronologia"
+      "title": "Historia por años"
     },
     {
-      "path": "/historia/articulos/origenes-computacion-mecanica.html",
-      "title": "mecanica"
+      "path": "/historia/articulos/index.html",
+      "title": "Capítulos"
     },
     {
-      "path": "/historia/articulos/era-electromecanica-valvulas.html",
-      "title": "valvulas"
+      "path": "/referencias/index.html",
+      "title": "Referencias"
+    },
+    {
+      "path": "/laboratorios/index.html",
+      "title": "Laboratorios"
     },
     {
       "path": "/plantillas/articulo.html",
-      "title": "plantilla"
+      "title": "Plantilla editorial"
+    },
+    {
+      "path": "/historia/articulos/origenes-computacion-mecanica.html",
+      "title": "De contar a programar: los orígenes de la computación mecánica"
+    },
+    {
+      "path": "/historia/articulos/era-electromecanica-valvulas.html",
+      "title": "De los relés a las válvulas: la era electromecánica y las primeras computadoras electrónicas"
+    },
+    {
+      "path": "/historia/articulos/transistores-circuitos-integrados-microprocesadores.html",
+      "title": "Transistores, circuitos integrados y microprocesadores"
+    },
+    {
+      "path": "/historia/articulos/computadoras-personales-interfaces.html",
+      "title": "Computadoras personales e interfaces"
+    },
+    {
+      "path": "/historia/articulos/lenguajes-sistemas-operativos-unix-linux.html",
+      "title": "Lenguajes, sistemas operativos, Unix y Linux"
+    },
+    {
+      "path": "/historia/articulos/redes-internet-web.html",
+      "title": "Redes, Internet y la Web"
+    },
+    {
+      "path": "/historia/articulos/historia-inteligencia-artificial.html",
+      "title": "Historia de la inteligencia artificial"
+    },
+    {
+      "path": "/historia/articulos/historia-computacion-cuantica.html",
+      "title": "Historia de la computación cuántica"
+    },
+    {
+      "path": "/historia/articulos/computacion-espacial-apollo-soyuz.html",
+      "title": "Cómputo espacial: Apollo y Soyuz"
+    },
+    {
+      "path": "/historia/articulos/personas-mujeres-historia-computacion.html",
+      "title": "Personas y equipos que hicieron la computación"
+    },
+    {
+      "path": "/historia/articulos/historia-computacion-america-latina-espana.html",
+      "title": "Historia del cómputo en América Latina y España"
+    },
+    {
+      "path": "/historia/articulos/supercomputacion-datos-arquitecturas.html",
+      "title": "Supercomputación, datos y arquitecturas paralelas"
     }
   ]
 }

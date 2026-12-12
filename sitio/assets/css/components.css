@@ -60,3 +60,24 @@
 .timeline-date span { display: inline-block; padding: .25rem; }
 .jump-card { border-top: var(--line); padding-top: 1.2rem; margin-top: 1.2rem; }
 @media (max-width: 720px) { .chapter-card { padding: 1.5rem; } .timeline { padding-left: 1rem; } .timeline-card { grid-template-columns: 1fr; gap: .8rem; padding: 1.2rem; } .timeline-date { font-size: 1.2rem; } .fact-strip > div { border-bottom: 1px solid var(--ink); } }
+
+/* Bibliografía y conexiones: navegación nativa, sin servicios externos. */
+.source-list { display: flex; flex-direction: column; gap: 1rem; }
+.source-card { padding: 1.5rem; border: var(--line); border-radius: .85rem; background: var(--paper-light); }
+.source-card h3 { font-size: 1.15rem; margin-bottom: .65rem; }
+.source-card .source-url { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .8rem; }
+.source-card summary { cursor: pointer; font-weight: 700; padding-block: .7rem; }
+.source-card dl { margin-block: 1rem; }
+.source-card dt { font-weight: 700; margin-top: .7rem; }
+.source-card dd { margin-left: 0; }
+.source-usages { margin-bottom: 0; }
+.institution-index { columns: 2 24rem; column-gap: 2rem; }
+.institution-index li { break-inside: avoid; padding-bottom: .5rem; }
+.reference-article-list li { padding-bottom: .7rem; }
+.related-readings { border-top: var(--line); padding-top: 3rem; margin-top: 3rem; }
+.related-readings .chapter-card { padding: 1.4rem; }
+.related-readings .chapter-card h3 { font-size: 1.3rem; }
+.related-readings .chapter-number { font-size: 2rem; }
+.lab-grid h3 { font-size: 1.5rem; line-height: 1.25; }
+.lab-grid .button { margin-top: .75rem; }
+@media (max-width: 1100px) { .header-inner { flex-wrap: wrap; } .main-nav { justify-content: flex-start; } }

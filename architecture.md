@@ -1,0 +1,38 @@
+# Arquitectura de computo.org
+
+computo.org es un portal independiente de historia de la computación en español. La lectura pública se entrega como HTML estático completo, generado desde Markdown y catálogos JSON. El laboratorio espacial y Linux son aplicaciones separadas ya publicadas en https://lab.computo.org/ y https://lab.computo.org/linux/. Esta ampliación no cambia sus motores ni su alojamiento.
+
+## Estructura técnica
+
+- contenidos/: artículos originales Markdown y catalogo.json, fuente única de títulos, temas, fechas y rutas.
+- referencias/: metadatos bibliográficos por artículo. Los dos capítulos originales conservan sus definiciones de referencia y su fecha de consulta original.
+- investigacion/: criterios, hallazgos con URLs y registro editorial para continuaciones.
+- herramientas/contenido.py: conserva el cuerpo completo, procesa citas, crea anclas, tablas accesibles y bibliografía.
+- herramientas/generar.py: inicio, índice de capítulos, temas, cronología, laboratorios, referencias y artículos.
+- herramientas/componentes.py y plantillas/base.html: navegación, pie y documento compartido.
+- herramientas/comprobar.py: pruebas persistentes de rutas, integridad, citas, metadatos, temas y referencias.
+- sitio/: salida estática versionada, CSS modular, imágenes originales y descargas Markdown/JSON.
+
+Dependencias editoriales fijadas en requirements-edicion.txt. La lectura no depende de Python, JavaScript, CDNs ni una API. La vista de desarrollo sirve sitio/ en el puerto 3000. El build gestionado utiliza los HTML generados y versionados; build.command=true y outputDirectory=sitio. No se activa servidor de aplicación ni base de datos.
+
+## Identidad y diseño conservados
+
+Movimiento: ilustración editorial didáctica con contornos de tinta y colores pastel. Principios: lectura larga tranquila, evidencia a la vista, navegación nativa y distinción explícita entre documentos y demostraciones. Fondo crema #fff8e9; tinta azul oscura #192e38; menta, violeta, azul y melocotón para diferenciar recorridos. Color de marca: verde petróleo #086a62.
+
+Disposición: portada asimétrica de texto y Roberto, recorridos longitudinales, capítulos con índice lateral y medida de lectura en serif. Elementos distintivos: marca [c], contornos de dos píxeles, sombras desplazadas e insignias editoriales pequeñas. Se reutilizan las imágenes originales locales y Roberto; no se vuelve a abrir la referencia prohibida por el usuario.
+
+Interacciones: enlaces HTML, detalles desplegables, anclas y tablas desplazables con teclado. Ningún control simulado. Sin animación ornamental; transiciones breves sólo para estados de foco y enlaces, respetando reducción de movimiento. Tipografía: Trebuchet MS para títulos, Arial para interfaz, Charter/Georgia para lecturas y Courier New para fechas/código.
+
+Esencia: historia del cómputo en español que conecta mecanismos, personas y evidencia. Personalidad: clara, curiosa y rigurosa. Voz: títulos concretos y llamadas breves, como «Leer el capítulo» y «Ver la fuente de este acontecimiento». Roberto plantea preguntas; nunca se utiliza como autoridad histórica.
+
+Las ilustraciones de conceptos usan el estilo aportado el 12 de diciembre: contornos azul oscuro y paneles ilustrados con violeta vivo, cian, menta y crema. Se colocan dentro de los capítulos, junto al mecanismo explicado, sin convertir la portada en un cartel de colores ni repetir a Roberto en cada imagen. No se reutilizan los logos o la composición de la referencia. Las cifras cuantitativas se representan determinísticamente; las ilustraciones conceptuales se generan de forma original y llevan alternativa y pie.
+
+## Navegación y referencias
+
+Una página canónica por capítulo dentro de historia/articulos/. Un capítulo puede pertenecer a varios temas sin duplicación. La cronología se deriva de tablas documentadas en los artículos y enlaza a sus secciones. La sección referencias/ reúne fuentes únicas por URL, sus metadatos y enlaces de vuelta a cada cita bibliográfica de los artículos. Las referencias por artículo se conservan completas y se descargan junto con sus textos.
+
+El origen público de esta ampliación aún no está elegido. Se conserva noindex para esta edición de trabajo y se omiten canonicals, og:url y sitemap absolutos hasta configurar el origen real. No se presenta computo.org como dominio ya conectado. Guardar un checkpoint y publicar son operaciones distintas; auto_publish permanece desactivado. No cambiar apex, www, correo, DNS o Worker del laboratorio.
+
+## Ampliación del día
+
+Diez unidades independientes de investigación dentro de un único workflow, con caminos de salida exclusivos y bibliografía efectivamente abierta. El padre integra el catálogo y las páginas; no vuelve a investigar los temas delegados. Los bloques posteriores continúan en la misma tarea, cada dos horas y sólo hasta el 12 de diciembre de 2026 a las 23:59:59 +11. Cada bloque deja una entrega finita comprobada y actualiza el registro.

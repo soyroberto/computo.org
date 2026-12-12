@@ -1,133 +1,208 @@
 #!/usr/bin/env python3
-"""Genera HTML estático. La lectura final no requiere Python ni JavaScript."""
+"""Generación del portal estático desde artículos y bibliografía."""
 from html import escape
 from pathlib import Path
 import json
 import re
-from herramientas.componentes import ROOT, SITE, PAGES, breadcrumbs, link, relative, save_page
+from herramientas.componentes import ROOT, SITE, PAGES, CATALOG, breadcrumbs, link, relative, save_page
 from herramientas.contenido import load_chapter, slug, toc
+from .bibliografia import collect_sources, metadata_for
 
-CHAPTERS = [
-    {'key': 'mecanica', 'file': 'origenes-computacion-mecanica.md', 'number': '01', 'label': 'Orígenes de la computación mecánica', 'period': 'Siglos XVII–XIX · con reconstrucciones posteriores', 'short_period': 'Del cálculo manual a Babbage', 'summary': 'Varillas, ruedas y tarjetas. Cómo se mecanizó la aritmética y surgió la idea de cambiar las instrucciones de una máquina.', 'theme': 'Orígenes del cálculo'},
-    {'key': 'valvulas', 'file': 'era-electromecanica-valvulas.md', 'number': '02', 'label': 'De los relés a las primeras computadoras de válvulas', 'period': '1888–1951 · tabulación, relés y electrónica', 'short_period': 'De la electricidad al programa almacenado', 'summary': 'Contactos eléctricos, válvulas y memorias. Las distintas rutas que llevaron del tratamiento de datos a las primeras computadoras electrónicas.', 'theme': 'Evolución de las computadoras'},
-]
+CHAPTERS = CATALOG
 TOPICS = [
-    ('Orígenes del cálculo', 'Instrumentos, numeración y primeras máquinas para calcular.', 'mecanica', 'tint-mint'),
-    ('Evolución de las computadoras', 'Relés, válvulas y nuevas formas de organizar el cálculo.', 'valvulas', 'tint-violet'),
-    ('Componentes y arquitectura', 'Cómo se representan, guardan y transforman los datos.', None, ''),
-    ('Software y programación', 'Algoritmos, lenguajes y formas de expresar instrucciones.', None, ''),
-    ('Redes e Internet', 'Comunicación entre máquinas y construcción de redes.', None, ''),
-    ('Inteligencia artificial y robótica', 'Modelos, automatización y máquinas que actúan.', None, ''),
-    ('Aplicaciones de la computación', 'Usos científicos, administrativos y cotidianos.', None, ''),
-    ('Computación y sociedad', 'Personas, trabajo, acceso y decisiones tecnológicas.', None, ''),
+    ('Orígenes del cálculo', 'Instrumentos, numeración y primeras máquinas para calcular.', 'tint-mint'),
+    ('Evolución de las computadoras', 'Del relé al microprocesador y a la computadora personal.', 'tint-violet'),
+    ('Componentes y arquitectura', 'Semiconductores, memoria, paralelismo y cómputo cuántico.', 'tint-blue'),
+    ('Software y programación', 'Lenguajes, sistemas operativos y software de vuelo.', 'tint-peach'),
+    ('Redes e Internet', 'Paquetes, protocolos y la construcción de la Web.', 'tint-mint'),
+    ('Inteligencia artificial y robótica', 'Modelos, aprendizaje y formas de automatizar tareas.', 'tint-violet'),
+    ('Aplicaciones de la computación', 'Espacio, ciencia y centros de cálculo.', 'tint-blue'),
+    ('Computación y sociedad', 'Personas, equipos, acceso y experiencias regionales.', 'tint-peach'),
 ]
 
 
-def chapter_cards(page, chapters):
+def number(value):
+    return format(value, ',').replace(',', '.')
+
+
+def intro(eyebrow, title, description):
+    return f'<header class="page-intro"><p class="eyebrow">{escape(eyebrow)}</p><h1>{title}</h1><p>{escape(description)}</p></header>'
+
+
+def section(title, body, identity=''):
+    anchor = f' id="{identity}"' if identity else ''
+    return f'<section class="section"{anchor}><h2>{escape(title)}</h2>{body}</section>'
+
+
+def chapter_cards(page, chapters, selected=None):
     cards = []
     for info in CHAPTERS:
         key = info['key']
-        available = key in chapters
-        word_count = f'{chapters[key]["word_count"]:,}'.replace(',', '.') if available else ''
-        status = '<span class="status">Lectura completa</span>' if available else '<span class="status status-pending">En preparación</span>'
-        action = f'<a class="text-link" href="{link(page, key)}">Leer el capítulo {info["number"]} <span aria-hidden="true">→</span></a>' if available else '<p>Este capítulo se incorporará al cerrar la revisión.</p>'
-        meta = f'{escape(info["short_period"])} · {word_count} palabras' if available else escape(info['short_period'])
-        cards.append(f'''<article class="chapter-card"><div class="chapter-top"><span class="chapter-number" aria-hidden="true">{info['number']}</span>{status}</div><h3>{escape(info['label'])}</h3><p class="card-meta">{meta}</p><p>{escape(info['summary'])}</p>{action}</article>''')
+        if key not in chapters or (selected is not None and key not in selected):
+            continue
+        chapter = chapters[key]
+        cards.append(f'<article class="chapter-card"><div class="chapter-top"><span class="chapter-number" aria-hidden="true">{info["number"]}</span><span class="status">Lectura completa</span></div><h3>{escape(info["label"])}</h3><p class="card-meta">{escape(info["short_period"])} · {number(chapter["word_count"])} palabras · {len(chapter["refs"])} fuentes</p><p>{escape(info["summary"])}</p><a class="text-link" href="{link(page, key)}">Leer el capítulo {info["number"]} <span aria-hidden="true">→</span></a></article>')
     return '<div class="chapter-grid">' + ''.join(cards) + '</div>'
 
 
 def topic_cards(page, chapters):
     cards = []
-    for i, (title, summary, key, tint) in enumerate(TOPICS, start=1):
-        available = key in chapters if key else False
-        status = '<span class="status">Capítulo disponible</span>' if available else '<span class="status status-pending">Contenido pendiente</span>'
-        action = f'<a class="text-link" href="{link(page, key)}">Entrar al tema <span aria-hidden="true">→</span></a>' if available else '<span class="card-meta">Ruta editorial prevista</span>'
-        cards.append(f'<article class="topic-card {tint if available else ""}"><span class="topic-number">TEMA {i:02d}</span><h3>{escape(title)}</h3><p>{escape(summary)}</p>{status}{action}</article>')
+    for i, (title, summary, tint) in enumerate(TOPICS, 1):
+        count = sum(info['key'] in chapters and title in info['themes'] for info in CHAPTERS)
+        status = f'<span class="status">{count} lecturas disponibles</span>' if count else '<span class="status status-pending">Contenido pendiente</span>'
+        action = f'<a class="text-link" href="{link(page, "temas", slug(title))}">Explorar el tema <span aria-hidden="true">→</span></a>' if count else '<span class="card-meta">Ruta editorial prevista</span>'
+        cards.append(f'<article class="topic-card {tint if count else ""}"><span class="topic-number">TEMA {i:02d}</span><h3>{escape(title)}</h3><p>{escape(summary)}</p>{status}{action}</article>')
     return '<div class="topic-grid">' + ''.join(cards) + '</div>'
 
 
-def home(chapters):
+def lab_cards():
+    return '''<div class="chapter-grid lab-grid"><article class="note-panel"><p class="eyebrow">Laboratorio espacial</p><h3>El teclado del Apollo. Las decisiones de una nave.</h3><p>Prueba el DSKY con Virtual AGC y Luminary099. El vuelo docente y el panel Neptun son modelos educativos separados.</p><a class="button" href="https://lab.computo.org/">Abrir el laboratorio espacial <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-violet"><p class="eyebrow">Laboratorio Linux</p><h3>Una terminal verde. Un Linux real.</h3><p>Aprende con el tutorial, explora los comandos y prueba imágenes y gráficas CSV. La sesión vive en RAM y se descarta al reiniciar.</p><a class="button" href="https://lab.computo.org/linux/">Abrir el laboratorio Linux <span aria-hidden="true">↗</span></a></article></div>'''
+
+
+def home(chapters, sources):
     page = PAGES['inicio']
-    main = f'''<main id="contenido" class="page-main container">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy"><p class="eyebrow">Historia de la computación, en español</p><h1 id="hero-title">Antes de la pantalla,<br><span class="highlight">muchas ideas.</span></h1><p>Un recorrido por las máquinas, las personas y los procedimientos que hicieron posible la computación. Empieza por una pregunta: ¿qué significa que una máquina calcule?</p><div class="button-row"><a class="button" href="{link(page, 'mecanica')}">Comenzar por los orígenes <span aria-hidden="true">→</span></a><a class="text-link" href="{link(page, 'cronologia')}">Recorrer los años</a></div></div>
-        <figure class="hero-art"><img src="assets/img/roberto-guia.webp" alt="Roberto, nuestro guía, con gorra verde y una R roja en una nube blanca" width="640" height="640" fetchpriority="high"><figcaption class="hero-caption"><span>Roberto, tu guía</span><span>Una pregunta a la vez.</span></figcaption></figure>
-      </section>
-      <div class="fact-strip" aria-label="Estado de esta edición"><div><strong>{len(chapters):02d} capítulos</strong><span>Lecturas completas con referencias</span></div><div><strong>8 áreas temáticas</strong><span>Un mapa editorial para seguir creciendo</span></div><div><strong>HTML + CSS</strong><span>Maqueta estática, sin publicación</span></div></div>
-      <section class="section" id="capitulos" aria-labelledby="chapters-title"><div class="section-heading"><div><p class="eyebrow">Empieza a leer</p><h2 id="chapters-title">Dos etapas, muchas conexiones.</h2></div><p>Cada capítulo incluye mecanismos explicados, cronología, glosario y actividades con respuestas.</p></div>{chapter_cards(page, chapters)}</section>
-      <section class="section" aria-labelledby="topics-title"><div class="section-heading"><div><p class="eyebrow">El mapa del portal</p><h2 id="topics-title">Elige una pregunta.</h2></div><a class="text-link" href="{link(page, 'temas')}">Ver todos los temas <span aria-hidden="true">→</span></a></div>{topic_cards(page, chapters)}</section>
-      <section class="section split" id="metodo" aria-labelledby="method-title"><div><p class="eyebrow">Fuentes y método</p><h2 id="method-title">Las afirmaciones tienen una historia detrás.</h2><p>La redacción es original. Los hechos se documentan con fuentes institucionales y especializadas que puedes consultar al final de cada capítulo.</p><p>Distinguimos un diseño de una máquina construida, y una demostración de su uso habitual. Tampoco reducimos la historia a una única «primera computadora».</p><a class="text-link" href="{link(page, 'mecanica') + '#referencias'}">Consultar las referencias del capítulo 1 <span aria-hidden="true">→</span></a></div><aside class="note-panel"><p class="eyebrow">Cómo utilizar esta edición</p><h3>Lee, compara y vuelve a preguntar.</h3><p>El índice de cada capítulo enlaza a sus secciones. Las tablas se pueden desplazar horizontalmente si falta espacio. Las infografías se pueden abrir a tamaño completo.</p><p>No hay una búsqueda simulada ni cuentas de usuario. Para encontrar una palabra, usa la función «Buscar en la página» de tu navegador.</p></aside></section>
-      <section class="section" id="derechos" aria-labelledby="rights-title"><div class="split"><div><p class="eyebrow">Derechos y reutilización</p><h2 id="rights-title">Consultar una fuente no es copiarla.</h2></div><div><p>Este proyecto es independiente. No está afiliado a los museos citados. No reproduce sus textos, fotografías ni diseños editoriales.</p><p>Las infografías son originales y Roberto procede del personaje aportado por el propietario. La licencia general del portal deberá decidirse antes de una publicación. Los materiales de terceros conservan sus condiciones.</p><p>Esta entrega es una maqueta de trabajo. No implementa el CMS, la base de datos ni el circuito de publicación de la arquitectura propuesta.</p></div></div></section>
-    </main>'''
-    save_page('inicio', 'Antes de la pantalla, muchas ideas', 'Historia de la computación en español: dos capítulos completos, recorridos temáticos y cronología documentada.', main)
+    hero = f'''<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Historia de la computación, en español</p><h1 id="hero-title">Antes de la pantalla,<br><span class="highlight">muchas ideas.</span></h1><p>Máquinas, personas y procedimientos. Un recorrido para entender cómo funciona el cómputo, de dónde viene y qué preguntas siguen abiertas.</p><div class="button-row"><a class="button" href="{link(page, 'lecturas')}">Explorar los capítulos <span aria-hidden="true">→</span></a><a class="text-link" href="{link(page, 'cronologia')}">Recorrer los años</a></div></div><figure class="hero-art"><img src="assets/img/roberto-guia.webp" alt="Roberto, nuestro guía, con gorra verde y una R roja en una nube blanca" width="640" height="640" fetchpriority="high"><figcaption class="hero-caption"><span>Roberto, tu guía</span><span>Una pregunta a la vez.</span></figcaption></figure></section>'''
+    stats = f'<div class="fact-strip" aria-label="Estado de esta edición"><div><strong>{len(chapters):02d} capítulos</strong><span>Lecturas completas en español</span></div><div><strong>{len(sources)} fuentes únicas</strong><span>Referencias por artículo y en un índice general</span></div><div><strong>2 laboratorios</strong><span>Espacio y Linux, ya disponibles</span></div></div>'
+    labs = section('La historia también se puede explorar.', lab_cards(), 'laboratorios')
+    featured = [key for key in ('mecanica', 'valvulas', 'ia', 'cuantica') if key in chapters]
+    readings = section('Del cálculo mecánico a los nuevos modelos.', f'<p><a class="text-link" href="{link(page, "lecturas")}">Ver las {len(chapters)} lecturas →</a></p>' + chapter_cards(page, chapters, featured), 'capitulos')
+    themes_body = section('Elige una pregunta.', topic_cards(page, chapters))
+    method = section('Las afirmaciones tienen una historia detrás.', f'<div class="split"><div><p>La redacción es original. Cada artículo enlaza sus afirmaciones con documentos institucionales, académicos y especializados. Las fuentes extranjeras se leen y se sintetizan en español; no se reproducen sus textos.</p><p>Una publicación, un prototipo y un producto comercial son acontecimientos distintos. Las explicaciones conservan esas diferencias y los aportes de personas y equipos.</p><a class="button button-secondary" href="{link(page, "referencias")}">Abrir el índice general de referencias</a></div><aside class="note-panel"><h3>Lee, compara y vuelve a preguntar.</h3><p>Los capítulos incluyen índices, cronologías, glosarios y actividades. Los temas reúnen artículos sin duplicarlos. Para encontrar una palabra, usa «Buscar en la página» del navegador.</p><p>Las tablas se pueden desplazar y las infografías abrir a tamaño completo. No hay cuentas ni búsqueda simulada.</p></aside></div>', 'metodo')
+    rights = section('Consultar una fuente no es copiarla.', '<p>Este proyecto es independiente y no está afiliado a los museos citados. No reproduce sus textos, fotografías ni diseños editoriales. Las infografías son originales; Roberto procede del personaje aportado por el propietario.</p><p>Una referencia bibliográfica no concede permiso para reutilizar un recurso. Las condiciones de las fuentes se mantienen. La licencia general del portal deberá decidirse antes del lanzamiento definitivo.</p><p>Esta es una edición de trabajo del portal estático. El dominio principal aún no se ha migrado; los laboratorios públicos continúan en lab.computo.org.</p>', 'derechos')
+    save_page('inicio', 'Historia del cómputo en español', 'Historia del cómputo: capítulos originales, cronología, referencias y acceso a los laboratorios espacial y Linux.', '<main id="contenido" class="page-main container">' + hero + stats + labs + readings + themes_body + method + rights + '</main>')
 
 
 def themes(chapters):
     page = PAGES['temas']
-    main = breadcrumbs(page, 'Historia por temas') + f'''<main id="contenido" class="page-main container"><header class="page-intro"><p class="eyebrow">Recorrido temático · 8 áreas</p><h1>La misma historia,<br><span class="highlight">distintas preguntas.</span></h1><p>Los temas conectan contenidos. Cada capítulo conserva una sola página; no se duplica por aparecer en varios recorridos.</p></header>{topic_cards(page, chapters)}<section class="section"><div class="section-heading"><div><p class="eyebrow">Disponible en esta edición</p><h2>Lecturas para empezar.</h2></div><p>Las áreas pendientes muestran el plan del portal, no páginas vacías ni contenido ficticio.</p></div>{chapter_cards(page, chapters)}</section></main>'''
-    save_page('temas', 'Historia por temas', 'Ocho áreas temáticas y los capítulos disponibles de computo.org.', main)
+    body = intro('Recorrido temático · 8 áreas', 'La misma historia,<br><span class="highlight">distintas preguntas.</span>', 'Cada artículo conserva una sola página aunque forme parte de varios recorridos.') + topic_cards(page, chapters)
+    for title, summary, _ in TOPICS:
+        selected = [info['key'] for info in CHAPTERS if info['key'] in chapters and title in info['themes']]
+        if selected:
+            body += section(title, '<p>' + escape(summary) + '</p>' + chapter_cards(page, chapters, selected), slug(title))
+    save_page('temas', 'Historia por temas', 'Ocho áreas para recorrer la historia del cómputo, sus mecanismos, personas y aplicaciones.', breadcrumbs(page, 'Historia por temas') + '<main id="contenido" class="page-main container">' + body + '</main>')
+
+
+def chapter_index(chapters):
+    page = PAGES['lecturas']
+    body = intro(f'Biblioteca de lecturas · {len(chapters)} capítulos', 'De los mecanismos<br><span class="highlight">a los sistemas.</span>', 'Lecturas completas, originales y documentadas. Puedes seguir la secuencia o entrar por el tema que te interesa. Los capítulos iniciales se conservan íntegros.') + chapter_cards(page, chapters)
+    save_page('lecturas', 'Capítulos de historia del cómputo', 'Biblioteca de capítulos originales en español con referencias, cronologías, glosarios y ejercicios.', breadcrumbs(page, 'Capítulos') + '<main id="contenido" class="page-main container">' + body + '</main>')
 
 
 def best_anchor(chapter, row):
-    text = slug(row['title'])
-    aliases = [('napier', 'napier'), ('schickard', 'schickard'), ('pascal', 'pascal'), ('leibniz', 'leibniz'), ('thomas', 'thomas'), ('lovelace', 'lovelace'), ('scheutz', 'scheutz'), ('hollerith', 'hollerith'), ('colossus', 'colossus'), ('eniac', 'eniac'), ('edsac', 'edsac'), ('univac', 'univac'), ('z3', 'z3'), ('baby', 'baby'), ('mark-i', 'mark'), ('analitica', 'analitica'), ('reconstruccion', 'reconstrucciones')]
-    for needle, target in aliases:
-        if needle in text:
-            found = next((h['id'] for h in chapter['headings'] if target in slug(h['text'])), None)
-            if found:
-                return found
+    words = {word for word in slug(row['title']).split('-') if len(word) > 3}
+    scores = [(len(words & set(slug(h['text']).split('-'))), h['id']) for h in chapter['headings'] if 'cronolog' not in h['id']]
+    if scores:
+        score, anchor = max(scores)
+        if score >= 2:
+            return anchor
     return row['anchor']
+
+
+def dated_rows(chapters):
+    result = []
+    for info in CHAPTERS:
+        chapter = chapters.get(info['key'])
+        if not chapter:
+            continue
+        for row in chapter['chronology']:
+            years = re.findall(r'(?<!\d)(?:1\d{3}|20\d{2})(?!\d)', row['date'])
+            if years:
+                result.append((int(years[0]), info['key'], row))
+    return sorted(result, key=lambda item: (item[0], item[2]['date'], item[1]))
 
 
 def chronology(chapters):
     page = PAGES['cronologia']
-    groups = [('mecanica', 'Cálculo mecánico', '1614–1849'), ('valvulas', 'Electricidad, relés y válvulas', '1888–1951'), ('reconstrucciones', 'Volver a construir el pasado', '1991–2002')]
-    nav = ''.join(f'<a href="#{key}">{escape(label)}</a>' for key, label, _ in groups)
-    body = []
-    for group, label, span in groups:
-        key = 'mecanica' if group == 'reconstrucciones' else group
-        if key not in chapters:
-            continue
-        chapter = chapters[key]
+    periods = [('antes-1950', 'Hasta 1949', 0, 1949), ('1950-1975', '1950–1975', 1950, 1975), ('1976-1999', '1976–1999', 1976, 1999), ('2000-2014', '2000–2014', 2000, 2014), ('2015-2026', '2015–2026', 2015, 2026)]
+    all_rows = dated_rows(chapters)
+    body = intro(f'Recorrido temporal · {len(all_rows)} entradas', 'Una fecha es<br><span class="highlight">el comienzo de una pregunta.</span>', 'Cada acontecimiento enlaza a su explicación y documentación. Un mismo año puede aparecer en varios capítulos por razones diferentes.')
+    body += '<nav class="timeline-nav" aria-label="Periodos de la cronología">' + ''.join(f'<a href="#{key}">{label}</a>' for key, label, _, _ in periods) + '</nav>'
+    for group, label, low, high in periods:
         rows = []
-        for row in chapter['chronology']:
-            years = [int(x) for x in re.findall(r'\b\d{4}\b', row['date'])]
-            modern = bool(years and min(years) >= 1991)
-            if group == 'mecanica' and (modern or ('1890' in row['date'] and 'valvulas' in chapters)):
-                continue
-            if group == 'reconstrucciones' and not modern:
-                continue
-            href = link(page, key, best_anchor(chapter, row))
-            detail = f'<p>{escape(row["detail"])}</p>' if row['detail'] else ''
-            rows.append(f'<li class="timeline-item"><article class="timeline-card"><div class="timeline-date"><span>{escape(row["date"])}</span></div><div><h3>{escape(row["title"])}</h3>{detail}<a class="text-link" href="{href}">Leer el contexto y sus fuentes <span aria-hidden="true">→</span></a></div></article></li>')
-        body.append(f'<section class="section" id="{group}"><div class="section-heading"><div><p class="eyebrow">{span}</p><h2>{escape(label)}</h2></div></div><ol class="timeline">{"".join(rows)}</ol></section>')
-    main = breadcrumbs(page, 'Historia por años') + f'''<main id="contenido" class="page-main container"><header class="page-intro"><p class="eyebrow">Recorrido temporal</p><h1>Una fecha es<br><span class="highlight">el comienzo de una pregunta.</span></h1><p>Una publicación, una patente y una máquina en funcionamiento son hitos diferentes. Esta selección enlaza con la explicación y las fuentes de cada capítulo.</p></header><nav class="timeline-nav" aria-label="Periodos de la cronología">{nav}</nav>{''.join(body)}<aside class="note-panel"><h2>Selección, no historia exhaustiva.</h2><p>Los intervalos conservan la precisión de las fuentes. Las reconstrucciones modernas aparecen separadas de los proyectos originales. El portal ampliará este índice cuando incorpore más contenidos revisados.</p></aside></main>'''
-    save_page('cronologia', 'Historia por años', 'Cronología documentada de la computación mecánica, electromecánica y de válvulas.', main)
+        for year, key, row in all_rows:
+            if low <= year <= high:
+                chapter = chapters[key]
+                rows.append(f'<li class="timeline-item"><article class="timeline-card"><div class="timeline-date"><span>{escape(row["date"])}</span></div><div><p class="card-meta">{escape(chapter["title"])}</p><h3>{escape(row["title"])}</h3><p>{escape(row["detail"])}</p><a class="text-link" href="{link(page, key, best_anchor(chapter, row))}">Leer el contexto y sus fuentes →</a></div></article></li>')
+        body += section(label, f'<p>{len(rows)} acontecimientos documentados</p><ol class="timeline">{"".join(rows)}</ol>', group)
+    body += '<aside class="note-panel"><h2>Fechas con contexto.</h2><p>Los intervalos conservan la precisión de cada artículo. Las reconstrucciones modernas se identifican como tales. Esta cronología es una selección documentada, no una lista de prioridades absolutas.</p></aside>'
+    save_page('cronologia', 'Historia del cómputo por años', 'Cronología documentada de máquinas, software, Internet, IA, cuántica y espacio, con enlaces a los capítulos.', breadcrumbs(page, 'Historia por años') + '<main id="contenido" class="page-main container">' + body + '</main>')
+
+
+def references_page(chapters, sources):
+    page = PAGES['referencias']
+    body = intro(f'Biblioteca de fuentes · {len(sources)} URL únicas', 'La historia,<br><span class="highlight">con sus referencias.</span>', 'Todas las fuentes de las lecturas, reunidas por institución o autor. Cada entrada enlaza al documento y a los artículos que lo citan. Una URL compartida aparece una sola vez.')
+    body += f'<a class="button button-secondary" href="{relative(page, "descargas/referencias.json")}" download>Descargar el catálogo bibliográfico JSON</a>'
+    article_links = ''.join(f'<li><a href="{link(page, info["key"], "referencias")}">{escape(chapters[info["key"]]["title"])}</a> · {len(chapters[info["key"]]["refs"])} fuentes</li>' for info in CHAPTERS if info['key'] in chapters)
+    body += section('Referencias por artículo', '<ul class="reference-article-list">' + article_links + '</ul>', 'por-articulo')
+    body += '<aside class="note-panel"><h2>Consulta, traducción y derechos</h2><p>Los artículos sintetizan información en español con redacción original. Las fuentes mantienen sus derechos; enlazarlas no autoriza a copiar sus textos o imágenes.</p><p>Las fechas de consulta de los capítulos originales se conservan. Los campos que entonces no se registraron se identifican como tales; no se presentan como una nueva verificación.</p><p>Para buscar un título o una institución utiliza «Buscar en la página» del navegador.</p></aside>'
+    groups = {}
+    for source in sources:
+        groups.setdefault(source.get('institution') or 'Institución no registrada', []).append(source)
+    anchors = {institution: 'institucion-' + str(i) for i, institution in enumerate(groups, 1)}
+    nav = ''.join(f'<li><a href="#{anchors[institution]}">{escape(institution)}</a> ({len(items)})</li>' for institution, items in groups.items())
+    body += section('Índice de instituciones y autores', '<ul class="institution-index">' + nav + '</ul>', 'instituciones')
+    for institution, items in groups.items():
+        cards = []
+        for source in items:
+            dates = sorted({use['accessed'] for use in source['usages'] if use.get('accessed')})
+            usages = ''.join(f'<li><a href="{link(page, use["key"], "fuente-" + str(use["id"]))}">{escape(use["article"])} · referencia [{use["id"]}]</a></li>' for use in source['usages'])
+            fields = [('Idioma', source.get('language') or 'No registrado en la edición original'), ('Consulta', ', '.join(dates)), ('Tipo de fuente', source.get('source_type', '')), ('Publicación', source.get('published') or 'Sin fecha registrada'), ('Contenido documentado', source.get('supports', '')), ('Uso del material', source.get('rights', ''))]
+            details = ''.join(f'<dt>{escape(label)}</dt><dd>{escape(str(value))}</dd>' for label, value in fields)
+            cards.append(f'<article class="source-card"><h3><a href="{escape(source["url"], quote=True)}">{escape(source["title"])}</a></h3><p class="card-meta">Consulta: {escape(", ".join(dates))}</p><p class="source-url">{escape(source["url"])}</p><details><summary>Datos bibliográficos y artículos que la utilizan</summary><dl>{details}</dl><ul class="source-usages">{usages}</ul></details></article>')
+        body += section(institution, '<div class="source-list">' + ''.join(cards) + '</div>', anchors[institution])
+    save_page('referencias', 'Referencias de historia del cómputo', 'Índice general de fuentes documentales, académicas e institucionales con metadatos y enlaces a cada artículo.', breadcrumbs(page, 'Referencias') + '<main id="contenido" class="page-main container">' + body + '</main>')
+    (SITE / 'descargas/referencias.json').write_text(json.dumps(sources, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def articles(chapters):
-    for info in CHAPTERS:
+    available = [info for info in CHAPTERS if info['key'] in chapters]
+    for index, info in enumerate(available):
         key = info['key']
-        if key not in chapters:
-            continue
         page, chapter = PAGES[key], chapters[key]
-        other = 'valvulas' if key == 'mecanica' else 'mecanica'
-        other_label = 'Siguiente: de los relés a las válvulas' if key == 'mecanica' else 'Anterior: los orígenes mecánicos'
-        navigation = f'<a href="{link(page, "inicio", "capitulos")}">Todos los capítulos</a>'
-        if other in chapters:
-            navigation += f'<a href="{link(page, other)}">{other_label} <span aria-hidden="true">→</span></a>'
+        navigation = f'<a href="{link(page, "lecturas")}">Todos los capítulos</a>'
+        for offset, label in [(-1, 'Anterior'), (1, 'Siguiente')]:
+            neighbor = index + offset
+            if 0 <= neighbor < len(available):
+                other = available[neighbor]
+                navigation += f'<a href="{link(page, other["key"])}">{label}: {escape(other["label"])}</a>'
         download = relative(page, 'descargas/' + info['file'])
-        main = breadcrumbs(page, info['label'], ('temas', 'Historia por temas')) + f'''<main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo {info['number']} · {escape(info['theme'])}</p><h1>{escape(chapter['title'])}</h1><p class="article-deck">{escape(info['summary'])}</p><div class="article-meta"><span>{escape(info['period'])}</span><span>{format(chapter['word_count'], ',').replace(',', '.')} palabras · lectura completa</span><span>Manus AI · 11 dic 2026</span></div><div class="button-row"><a class="text-link" href="{download}" download>Descargar el texto Markdown</a><a class="text-link" href="{link(page, 'cronologia')}">Situar en la cronología</a></div></header><div class="article-layout">{toc(chapter)}<article class="article-prose" aria-label="Texto completo del capítulo">{chapter['html']}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div></main>'''
-        save_page(key, chapter['title'], info['summary'], main, active='lecturas')
-        portable = re.sub(r'(!\[[^\]]*\]\()[^)]+(\))', lambda m: m.group(1) + '../assets/img/' + Path(m.group(0).split('](', 1)[1][:-1]).stem + '.webp' + m.group(2), chapter['raw'])
+        ref_name = Path(info['file']).stem + '-referencias.json'
+        body = f'<header class="article-header"><p class="eyebrow">Capítulo {info["number"]} · {escape(" / ".join(info["themes"]))}</p><h1>{escape(chapter["title"])}</h1><p class="article-deck">{escape(info["summary"])}</p><div class="article-meta"><span>{escape(info["period"])}</span><span>{number(chapter["word_count"])} palabras · {len(chapter["refs"])} fuentes</span><span>Manus AI · {info["date"]}</span></div><div class="button-row"><a class="text-link" href="{download}" download>Descargar el texto Markdown</a><a class="text-link" href="{relative(page, "descargas/" + ref_name)}" download>Descargar sus referencias</a><a class="text-link" href="{link(page, "referencias")}">Índice general de fuentes</a><a class="text-link" href="{link(page, "cronologia")}">Situar en la cronología</a></div></header>'
+        body += f'<div class="article-layout">{toc(chapter)}<article class="article-prose" aria-label="Texto completo del capítulo">{chapter["html"]}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div>'
+        related = [other for other in available if other['key'] != key and set(other['themes']) & set(info['themes'])][:3]
+        if related:
+            links = ''.join(f'<li><a href="{link(page, other["key"])}">{escape(other["label"])}</a></li>' for other in related)
+            body += section('Lecturas conectadas', '<ul>' + links + '</ul>')
+        save_page(key, chapter['title'], info['summary'], breadcrumbs(page, info['label'], ('lecturas', 'Capítulos')) + '<main id="contenido" class="page-main container">' + body + '</main>', active='lecturas')
+        def portable_image(match):
+            target = match.group(2)
+            if not target.startswith('/manus-storage/public/'):
+                target = '../assets/img/' + Path(target).stem + '.webp'
+            return match.group(1) + target + match.group(3)
+        portable = re.sub(r'(!\[[^\]]*\]\()([^)]+)(\))', portable_image, chapter['raw'])
         (SITE / 'descargas' / info['file']).write_text(portable, encoding='utf-8')
+        (SITE / 'descargas' / ref_name).write_text(json.dumps(metadata_for(info, chapter['refs']), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def laboratories(chapters):
+    page = PAGES['laboratorios']
+    body = intro('Laboratorios ya publicados', 'Prueba las ideas<br><span class="highlight">desde el navegador.</span>', 'Dos entornos educativos complementan la lectura. Abren aplicaciones separadas en lab.computo.org y no requieren instalar software.') + lab_cards()
+    body += section('Espacio: emulación y modelos educativos', '<p>El DSKY utiliza Virtual AGC con Luminary099. El entorno de vuelo docente está separado: no se presenta como un alunizaje controlado íntegramente por ese software. Neptun es un panel educativo, no una emulación de la CPU Argon-16.</p><p>El tutorial distingue teclas, estados y prácticas para comprender la operación. Los motores existentes no se alteran con esta ampliación editorial.</p>')
+    body += section('Linux: aprende sin guardar una sesión', '<p>El sistema Linux real se ejecuta por emulación v86. Ofrece terminal verde, tutorial y un catálogo amplio de comandos, incluido banner. El visor adjunto permite imágenes y gráficas CSV; no es un sistema gráfico histórico VT100.</p><p>La red está apagada por defecto. El acceso educativo opcional permite sólo cuatro hosts autorizados mediante una pasarela HTTPS; no es Internet general ni incluye SSH. Los archivos viven en RAM y se descartan al reiniciar. Las exportaciones se descargan manualmente.</p>')
+    connections = ''.join(f'<li><a href="{link(page, key)}">{escape(chapters[key]["title"])}</a></li>' for key in ('espacio', 'software') if key in chapters)
+    if connections:
+        body += section('Lecturas para acompañar la práctica', '<ul>' + connections + '</ul>')
+    save_page('laboratorios', 'Laboratorios de cómputo espacial y Linux', 'Acceso a los laboratorios publicados de AGC, vuelo educativo, Neptun y Linux real emulado; tutoriales y límites.', breadcrumbs(page, 'Laboratorios') + '<main id="contenido" class="page-main container">' + body + '</main>')
 
 
 def template_page():
     page = PAGES['plantilla']
-    example = escape('<article class="article-prose">\n  <h2 id="pregunta">Una pregunta concreta</h2>\n  <p>Explicación original con su evidencia.</p>\n</article>')
-    main = breadcrumbs(page, 'Plantilla de artículo') + f'''<main id="contenido" class="page-main container"><header class="page-intro"><p class="eyebrow">Recurso para edición y desarrollo</p><h1>Una plantilla.<br><span class="highlight">Contenido con estructura.</span></h1><p>Este ejemplo documenta el módulo editorial. No es un capítulo histórico ni una página publicada del portal.</p></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En esta plantilla</summary><nav aria-label="Índice de la plantilla"><ol><li><a href="#estructura">Estructura semántica</a></li><li><a href="#reutilizacion">Cómo reutilizar</a></li><li><a href="#evidencia">Fuentes y evidencias</a></li><li><a href="#limites">Qué no implementa</a></li></ol></nav></details></aside><article class="article-prose"><h2 id="estructura">Estructura semántica</h2><p>Una cabecera presenta título, tema, periodo y estado editorial. Un índice enlaza a identificadores estables. El cuerpo conserva encabezados, tablas, ejemplos y fuentes en el HTML inicial.</p><pre><code>{example}</code></pre><h2 id="reutilizacion">Cómo reutilizar</h2><p>Edita el Markdown de <code>contenidos/</code> y regenera las páginas con <code>herramientas/generar.py</code>. La plantilla común está en <code>plantillas/base.html</code>; cabecera, pie y rutas se componen en <code>herramientas/componentes.py</code>. El navegador no ejecuta estos archivos Python.</p><p>También puedes editar directamente el HTML entregado. Una regeneración posterior sobrescribirá esas modificaciones: mantén una única fuente de verdad.</p><h2 id="evidencia">Fuentes y evidencias</h2><p>Las citas numéricas enlazan a una lista con títulos y URL completas. Cada figura incluye alternativa textual y pie. Las tablas tienen encabezados de columna y un contenedor desplazable por teclado.</p><p>Consulta una aplicación real de la plantilla en <a href="{link(page, 'mecanica')}">el capítulo mecánico completo</a>.</p><h2 id="limites">Qué no implementa</h2><p>Los módulos del sitio estático son de presentación y composición. El CMS, las revisiones privadas, los permisos de publicación, la base de datos y la búsqueda de servidor de la arquitectura recomendada siguen siendo trabajo futuro.</p><aside class="template-note"><p>Los textos pendientes deben señalarse como tales. No añadas una búsqueda que no busque, un formulario sin destino ni enlaces a fichas inexistentes.</p></aside></article></div></main>'''
-    save_page('plantilla', 'Plantilla modular de artículo', 'Estructura y uso de la plantilla editorial estática de computo.org.', main)
+    body = intro('Recurso de edición', 'Una plantilla.<br><span class="highlight">Contenido con estructura.</span>', 'La fuente única es el Markdown del artículo, el catálogo de contenidos y su bibliografía JSON. El HTML permite leer sin Python ni JavaScript.')
+    body += section('Estructura del capítulo', '<p>Título, ficha editorial, explicación por secciones, cronología, glosario, actividades y referencias. Cada cita numérica corresponde a una definición con URL y título.</p>', 'estructura')
+    body += section('Cómo editar', '<p>Edita contenidos/ y referencias/. Regenera con <code>python3 -m herramientas.generar</code> y comprueba con <code>python3 -m herramientas.comprobar</code>. El catálogo mantiene rutas, temas y fechas. Editar sólo sitio/ pierde los cambios en la siguiente generación.</p>', 'reutilizacion')
+    body += section('Evidencia y derechos', f'<p>Registrar institución, idioma, consulta y hechos respaldados. Consultar documentos extranjeros y sintetizarlos en español no implica republicar su prosa. Los recursos gráficos de terceros requieren sus propios permisos.</p><p>Consulta un ejemplo en <a href="{link(page, "mecanica")}">el capítulo mecánico</a> y la relación documental en <a href="{link(page, "referencias")}">el índice general de referencias</a>.</p>', 'evidencia')
+    body += section('Alcance del portal', '<p>No se implementan CMS, cuentas, base de datos ni búsqueda de servidor. Los laboratorios son aplicaciones separadas. Esta plantilla es una guía editorial, no un capítulo histórico.</p>', 'limites')
+    save_page('plantilla', 'Plantilla editorial del portal', 'Guía de estructura, referencias, derechos y generación de capítulos del portal estático.', breadcrumbs(page, 'Plantilla de artículo') + '<main id="contenido" class="page-main container">' + body + '</main>')
 
 
 def main():
@@ -137,17 +212,23 @@ def main():
         source = ROOT / 'contenidos' / info['file']
         if source.is_file():
             chapters[info['key']] = load_chapter(source, PAGES[info['key']])
-    if 'mecanica' not in chapters:
-        raise SystemExit('Falta el capítulo mecánico original.')
-    home(chapters)
+    if not {'mecanica', 'valvulas'} <= chapters.keys():
+        raise SystemExit('Falta un capítulo original.')
+    sources = collect_sources(chapters, CHAPTERS)
+    home(chapters, sources)
     themes(chapters)
+    chapter_index(chapters)
     chronology(chapters)
+    references_page(chapters, sources)
     articles(chapters)
+    laboratories(chapters)
     template_page()
-    routes = [{'path': '/' if key == 'inicio' else '/' + path, 'title': ('computo.org' if key == 'inicio' else key)} for key, path in PAGES.items() if key not in ('mecanica', 'valvulas') or key in chapters]
+    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial'}
+    routes = [{'path': '/' if key == 'inicio' else '/' + PAGES[key], 'title': title} for key, title in base.items()]
+    routes += [{'path': '/' + PAGES[key], 'title': chapter['title']} for key, chapter in chapters.items()]
     (SITE / 'manus-routes.json').write_text(json.dumps({'routes': routes}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
-    print(f'Generadas {len(routes)} páginas estáticas, {len(chapters)} capítulos y sus referencias.')
+    print(f'Generadas {len(routes)} páginas, {len(chapters)} capítulos, {len(sources)} fuentes únicas y {len(dated_rows(chapters))} hitos.')
     for key, chapter in chapters.items():
         print(f'  {key}: {chapter["word_count"]} palabras, {len(chapter["headings"])} secciones, {len(chapter["refs"])} fuentes, {len(chapter["chronology"])} hitos')
 

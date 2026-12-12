@@ -2,18 +2,22 @@
 from html import escape
 from pathlib import Path
 from string import Template
+import json
 import posixpath
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'sitio'
+CATALOG = json.loads((ROOT / 'contenidos/catalogo.json').read_text(encoding='utf-8'))
 PAGES = {
     'inicio': 'index.html',
     'temas': 'historia/temas/index.html',
     'cronologia': 'historia/por-anos/index.html',
-    'mecanica': 'historia/articulos/origenes-computacion-mecanica.html',
-    'valvulas': 'historia/articulos/era-electromecanica-valvulas.html',
+    'lecturas': 'historia/articulos/index.html',
+    'referencias': 'referencias/index.html',
+    'laboratorios': 'laboratorios/index.html',
     'plantilla': 'plantillas/articulo.html',
 }
+PAGES.update({item['key']: 'historia/articulos/' + Path(item['file']).stem + '.html' for item in CATALOG})
 
 
 def relative(page, target):
@@ -26,11 +30,11 @@ def link(page, key, fragment=''):
 
 
 def header(page, active):
-    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos')]
+    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos'), ('referencias', 'Referencias'), ('laboratorios', 'Laboratorios')]
     nav = []
     for key, label in labels:
-        href = link(page, 'inicio', 'capitulos') if key == 'lecturas' else link(page, key)
-        current = (' class="nav-section-active"' if key == 'lecturas' else ' aria-current="page"') if key == active else ''
+        href = link(page, key)
+        current = ' aria-current="page"' if key == active else ''
         nav.append(f'        <a href="{href}"{current}>{label}</a>')
     return f'''  <!-- Componente: cabecera / navegación principal -->
   <header class="site-header">
@@ -48,11 +52,11 @@ def footer(page):
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Maqueta estática · edición de trabajo</span></p></div>
-        <div><h2>RECORRIDOS</h2><ul><li><a href="{link(page, 'temas')}">Explorar por temas</a></li><li><a href="{link(page, 'cronologia')}">Explorar por años</a></li><li><a href="{link(page, 'inicio', 'capitulos')}">Leer los capítulos</a></li></ul></div>
-        <div><h2>EL PROYECTO</h2><ul><li><a href="{link(page, 'inicio', 'metodo')}">Fuentes y método</a></li><li><a href="{link(page, 'inicio', 'derechos')}">Derechos y reutilización</a></li><li><a href="{link(page, 'plantilla')}">Plantilla de artículo</a></li></ul></div>
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="{link(page, 'temas')}">Explorar por temas</a></li><li><a href="{link(page, 'cronologia')}">Explorar por años</a></li><li><a href="{link(page, 'lecturas')}">Leer los capítulos</a></li><li><a href="{link(page, 'referencias')}">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="{link(page, 'inicio', 'derechos')}">Derechos y reutilización</a></li><li><a href="{link(page, 'plantilla')}">Plantilla de artículo</a></li></ul></div>
       </div>
-      <div class="footer-bottom"><span>Edición: 11 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
     </div>
   </footer>'''
 

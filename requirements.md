@@ -1,0 +1,33 @@
+# Requisitos de computo.org
+
+## Portal y contenido
+
+El portal independiente estará en español y eventualmente en computo.org. Debe ofrecer contenido original, detallado y verificable sobre historia del cómputo, sin reutilizar prosa, imágenes o diseños protegidos de los museos. La aspiración es construir un recurso de gran calidad y amplitud; no se afirma una superioridad demostrada frente a todos los sitios existentes.
+
+Conservar íntegros los capítulos de orígenes de la computación mecánica y de era electromecánica/válvulas, incluidas sus citas, infografías, cronologías y ejercicios. Ampliar los ocho temas con semiconductores, PC, software, Internet, IA, cuántica, aplicaciones espaciales, personas/equipos, América Latina/España y supercomputación. Dar atención a los últimos cincuenta años y a mujeres y hombres con aportes específicos.
+
+Toda lectura nueva lleva referencias numéricas cercanas y bibliografía completa. Las fuentes se abren y verifican, no se citan sólo a partir de snippets. Las fuentes en otro idioma se sintetizan en español con redacción propia. Guardar título, institución, URL, idioma, fecha de publicación cuando conste, fecha de consulta, tipo de fuente y hechos respaldados. Registrar lagunas en notas internas y no convertirlas en hechos. Mantener la fecha de consulta original de las referencias antiguas salvo verificación nueva real.
+
+Debe existir una sección dedicada de referencias con todas las fuentes de los artículos, eliminando duplicados por URL y conservando la relación fuente–artículo. Los artículos mantienen su bibliografía propia. Las cronologías enlazan a artículos y secciones reales; no hay fichas vacías ni enlaces ficticios. Los capítulos incorporan glosarios y actividades cuando sean útiles.
+
+Las explicaciones complejas y los conceptos importantes deben acompañarse de dibujos cuando ayuden a comprenderlos. Adoptar el estilo de la referencia nueva del 12 de diciembre: contornos oscuros, objetos ilustrados, paneles redondeados y colores vivos. Roberto no aparece necesariamente en cada gráfica. Primera serie: compiladores, supercomputadoras, CPU/GPU y entrenamiento/inferencia en IA. No copiar logos, texto o composición de la referencia ni volver a abrirla con herramientas de lectura de archivos. Cada ilustración debe tener alternativa textual, pie explicativo y contexto documentado. Los dibujos conceptuales no sustituyen cifras o relaciones verificadas ni son fotografías de máquinas históricas.
+
+## Experiencia y accesibilidad
+
+Conservar crema/pastel, contornos oscuros, la identidad [c] y Roberto guía. No volver a observar con herramientas la referencia /home/ubuntu/upload/pasted_file_6Sb3ah_image.webp. Reutilizar sólo recursos locales ya autorizados. HTML semántico en español, foco visible, navegación por teclado, índice de lectura, tablas con cabeceras y desplazamiento, imágenes con alternativas y dimensiones, adaptación móvil y modo impresión. La lectura y navegación principales funcionan sin JavaScript.
+
+La portada y la navegación deben mostrar los accesos a https://lab.computo.org/ y https://lab.computo.org/linux/. Una página de laboratorios explica qué es emulación real y qué es un modelo educativo. No atribuir al Neptun funciones de la computadora Argon-16 ni presentar la simulación de vuelo docente como vuelo cerrado por Luminary.
+
+## Laboratorios preservados
+
+No modificar DSKY Virtual AGC/Luminary099, vuelo docente ni Neptun educativo, sus motores ni la publicación Cloudflare. Linux real emulado conserva pantalla verde, tutorial, comandos ampliados y sesión en RAM sin persistencia. Acceso web educativo opcional apagado por defecto con cuatro hosts exactos; no añadir sitios, Internet general, SSH, entrantes o servicios de pago. Visor de imágenes y CSV adjunto conserva límites y exportación manual. No modificar las 156 pruebas o artefactos publicados salvo un encargo posterior específico.
+
+## Publicación y mantenimiento
+
+Mantener fuentes Markdown/JSON y generador como única verdad, no editar sólo salida HTML. Guardar HTML estático y descargas en sitio/. No activar CMS, cuentas, búsqueda simulada, base de datos o seguimiento. Mantener auto_publish apagado. No migrar computo.org ni tocar apex/www/correo/DNS. Hasta elegir el origen real, la nueva edición es de trabajo, sin canonicals inventados y con noindex.
+
+Ejecutar pruebas afectadas de integridad, citas, referencias, enlaces, rutas, cronología y metadatos; verificar HTTP de páginas generadas y manifiesto. Guardar el resultado en un checkpoint main, integrar cambios remotos sin sobrescribir y push sin force.
+
+## Autorización de trabajo de hoy
+
+El usuario autorizó continuar ampliando el sitio durante el 12 de diciembre de 2026, zona +11. La primera tanda se trabaja ahora como job finito. Las continuaciones programadas deben ejecutar en esta misma tarea, sin tareas nuevas, cada dos horas y con expiración al final del día. No se promete ejecución continua sin límite. Cada tanda conserva avances y pendientes en investigacion/registro-editorial.md; no reprogramar más allá de la autorización.

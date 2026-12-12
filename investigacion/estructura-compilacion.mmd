@@ -1,0 +1,9 @@
+flowchart LR
+    fuente["Código fuente"] --> compilador["Compilador"]
+    compilador --> objeto["Código objeto"]
+    objeto --> enlazador["Enlazador"]
+    bibliotecas["Bibliotecas"] --> enlazador
+    enlazador --> ejecutable["Ejecutable"]
+    ejecutable --> carga["Carga por el sistema operativo"]
+    carga --> ejecucion["Ejecución en el procesador"]
+    compilador -. "Diagnósticos de traducción" .-> error["Corrección del código fuente"]

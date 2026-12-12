@@ -1,0 +1,74 @@
+# Investigación: Historia de la inteligencia artificial
+
+Fecha de consulta: 12 de diciembre de 2026. Criterios leídos: criterios-articulos.md. Investigación propia mediante search y fetch; sin navegador ni delegación. Máximo previsto: cuatro rondas y una redacción final.
+
+## Ronda 1: fundamentos y contexto histórico
+
+- McCulloch y Pitts, 1943. URL abierta: https://home.csulb.edu/~cwallis/382/readings/482/mccolloch.logical.calculus.ideas.1943.pdf . Artículo original en Bulletin of Mathematical Biophysics, volumen 5, pp. 115–133. Neuronas todo-o-nada, umbral, inhibición, conexiones fijas en el modelo básico y equivalencia lógica. Los propios autores distinguen equivalencia formal de explicación fisiológica. Evitar llamarlo una red moderna entrenada o réplica del cerebro.
+- Turing, 1950. URL abierta: https://courses.cs.umbc.edu/471/papers/turing.pdf . Juego de imitación con respuestas escritas; distingue hipótesis de hechos y examina aprendizaje. La cabecera de la copia dice erróneamente Mind 49: no reproducir ese volumen; Stanford documenta Mind 59, n.º 236. Usar año y título.
+- Dartmouth. URL abierta con texto de la propuesta: https://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf . La extracción antepone metadatos de un documento ajeno; se ignoran. URL alternativa abierta y limpia: https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904 . Confirma propuesta del 31-08-1955, taller de verano de 1956 y autores John McCarthy, Marvin Minsky, Nathaniel Rochester, Claude Shannon. La reproducción se publicó el 15-12-2006: distinguir ambas fechas. La versión HTML de jmc.stanford.edu no devolvió contenido.
+- Rosenblatt, 1958. URL abierta: https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf . Psychological Review 65, n.º 6. Modelo de percepción y organización de información mediante conexiones que cambian con exposición/refuerzo. Artículo describe distintas arquitecturas: al explicar el clasificador lineal escolar, aclarar que es una simplificación y no la totalidad del artículo.
+- JRC, 2020, Historical Evolution of Artificial Intelligence. URL abierta: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC120469/jrc120469_historical_evolution_of_ai-v1.1.pdf . Autoría: Blagoj Delipetrev, Chrisa Tsinaraki y Uroš Kostić. Contexto de ALPAC 1966 y Lighthill 1973, financiación, complejidad combinatoria, sistemas expertos y segundo invierno. Algunas formulaciones del informe son excesivamente generales: no adoptar sus predicciones sobre AGI/ASI ni afirmar que problemas NP-completos tengan demostrado un tiempo exponencial obligatorio.
+- Stanford AI100, 2016. URL abierta: https://ai100.stanford.edu/reports/2016-report/appendix-i-short-history-ai . Confirma búsqueda heurística, Logic Theorist, General Problem Solver y John C. Shaw en referencia original. Fuente de contexto; su caracterización global de ausencia de éxitos prácticos antes del invierno es demasiado amplia y se omite.
+- Computer History Museum, 25-06-2020. URL abierta: https://computerhistory.org/blog/chm-releases-new-recordings-and-personal-stories-with-ai-expert-systems-pioneers/ . Documenta comunidades y empresas de sistemas expertos, trabajo académico/comercial y supervivencia de aplicaciones tras el declive de expectativas. No confundir declive con desaparición de la IA.
+- Fuente examinada y descartada para citas: https://arxiv.org/html/2109.01517v3 . Revisión con errores de cronología y caracterizaciones simplificadas; la extracción muestra fecha 24-08-2026 pero no se usa para afirmar hitos nuevos.
+
+## Decisiones editoriales en curso
+
+Diferenciar propuesta, publicación y demostración. Fechas de los inviernos aproximadas y contextualizadas por países/sectores. No usar prioridad absoluta para el nacimiento de IA. Explicar límites de pruebas concretas sin convertir resultados en evidencia de inteligencia general.
+
+## Vacíos pendientes al terminar la ronda 1
+
+Abrir retropropagación, ACM, Nobel, ImageNet/AlexNet, AlphaGo, atención/transformer, modelos generativos y fuente contemporánea de 2026. Comprobar alcance de contribuciones de mujeres mediante autoría y funciones documentadas.
+
+## Ronda 2: retropropagación, aprendizaje profundo e ImageNet
+
+- Retropropagación: https://www.nature.com/articles/323533a0 abierta. Fecha editorial verificada: 09-10-1986. Autores David E. Rumelhart, Geoffrey E. Hinton y Ronald J. Williams. Resumen disponible; texto completo bajo suscripción. Copia completa abierta: https://www.iro.umontreal.ca/~vincentp/ift3395/lectures/backprop_old.pdf . Contiene pasos hacia delante y atrás, regla de la cadena, actualización de pesos y representaciones ocultas. Reconoce descubrimientos independientes de David Parker y Yann Le Cun, y aclara que no es un modelo biológicamente plausible del aprendizaje cerebral. OCR de cabecera escribe 1946: usar 1986 comprobado en Nature.
+- ACM: https://www.acm.org/articles/bulletins/2019/march/turing-award-2018 y https://awards.acm.org/about/2018-turing abiertas. Premio correspondiente a 2018, anunciado en marzo de 2019. Reconoce fundamentos conceptuales e ingeniería de Yoshua Bengio, Geoffrey Hinton y Yann LeCun; no presentarlos como autores únicos del aprendizaje profundo. Menús extensos: revisar contenido relevante extraído.
+- Nobel: https://www.nobelprize.org/prizes/physics/2024/popular-information/ abierta. Física 2024 para John Hopfield y Geoffrey Hinton. Memoria asociativa de Hopfield, 1982; máquina de Boltzmann, 1985, trabajo de Hinton con Terrence Sejnowski. El reconocimiento es a métodos concretos basados en redes y física; no a una demostración de inteligencia general.
+- ImageNet: https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf abierta. Publicación de 2009; autores Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li y Li Fei-Fei. Versión descrita: 3,2 millones de imágenes y 5247 categorías. Recolección web, desduplicado, clasificación jerárquica WordNet, trabajo humano pagado mediante Mechanical Turk y votación de varias personas con control de calidad. Reconocer autoría de Li-Jia Li y Fei-Fei Li sin inventar reparto individual de tareas.
+- AlexNet: https://proceedings.neurips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf abierta. La extracción antepone metadatos ajenos; se ignoran. Texto primario confirma 5 capas convolucionales + 3 completamente conectadas, 60 millones de parámetros, dos GPU GTX 580 de 3 GB y entrenamiento de cinco a seis días. ILSVRC-2012: 15,3 % de error top-5 para combinación de redes; segundo resultado 26,2 %. No confundir con 17,0 % de error top-5 en datos ILSVRC-2010 ni atribuir 15,3 % a una única red.
+- Copia universitaria intentada de AlexNet: https://web.cs.ucdavis.edu/~yjlee/teaching/ecs289g-winter2018/alexnet.pdf abierta pero es presentación de 2018, no artículo original; no se cita como fuente primaria.
+- Informe JRC leído en sus secciones de sistemas expertos: base de conocimiento y motor de inferencia; dificultad de adquisición/mantenimiento; competencia de ordenadores generales frente a máquinas Lisp hacia 1987. No repetir cronología puntual poco consistente de MYCIN; describirlo en los años setenta.
+
+Pendiente: AlphaGo, atención y transformer, generación, evaluación y corte contemporáneo de 2026.
+
+## Ronda 3: juego, atención y generación de lenguaje
+
+AlphaGo: https://www.nature.com/articles/nature16961 abierta. Artículo de 2016, Nature 529, 484–489. Resumen disponible y contribuciones de equipo abiertas; texto completo bajo suscripción. Documenta cinco partidas a cero frente al campeón europeo Fan Hui, no el encuentro con Lee Sedol. Combina supervisión desde partidas humanas, refuerzo por autojuego, redes de política/valor y búsqueda Monte Carlo. Necesaria fuente primaria adicional para Lee Sedol si se incluye.
+
+Atención: https://arxiv.org/html/1409.0473 abierta, texto académico completo. Dzmitry Bahdanau, Kyunghyun Cho y Yoshua Bengio. El modelo asigna pesos a distintas partes del texto fuente al predecir una palabra de traducción; evita comprimir toda la oración en un único vector fijo. No confundir este mecanismo de 2014–2015 con el transformer posterior.
+
+Transformer: https://papers.neurips.cc/paper/7181-attention-is-all-you-need.pdf abierta. NIPS 2017. Ocho autores con contribución igual: Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser e Illia Polosukhin. Declaración explícita de tareas: Niki Parmar diseñó, implementó, ajustó y evaluó variantes en las bases de código original y tensor2tensor. Autoatención, consultas/claves/valores, varias cabezas, posiciones, capas densas y máscara causal. El título no significa que desaparezca el resto de la arquitectura. Entrenamiento más paralelo; generación autoregresiva sigue secuencial.
+
+GPT-3: https://proceedings.neurips.cc/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf abierta. Texto primario extenso; metadatos agregados de afiliaciones se ignoran. 175 000 millones de parámetros en su versión mayor. Comparación cero/uno/pocos ejemplos sin actualizar pesos durante las tareas evaluadas. Explica contaminación de pruebas, correlaciones espurias, resultados dispares y límites. Presentar aprendizaje en contexto separado de ajuste fino.
+
+ACM PDF limpio: https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf abierto completo. Fecha 27-03-2019. Aportes: Hinton y equipos en representaciones y redes; Bengio en secuencias, representaciones de palabras, atención y GAN con Ian Goodfellow; LeCun y colaboradores en convoluciones, reconocimiento de dígitos y entrenamiento modular con Léon Bottou. El comunicado fecha la invención de máquinas de Boltzmann en 1983; Nobel fecha publicación del método en 1985. Se elige publicación de 1985, no se fuerza prioridad única.
+
+Ficha original de AlexNet: https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks abierta. Confirma autores y año; su resumen difiere del PDF en cifras/capas, probablemente versiones. El capítulo usará los resultados del PDF completo de 2012 y señalará claramente competición y combinación de redes, sin mezclar resúmenes.
+
+Pendiente para cuarta y última ronda: fuente actual de 2026, lanzamiento de ChatGPT, resultado del encuentro de AlphaGo con Lee Sedol y documentos finales de fechas cuando sean necesarios.
+
+## Ronda 4: cierre contemporáneo y comprobaciones finales
+
+ChatGPT: https://openai.com/index/chatgpt/ abierta. Anuncio del 30-11-2022. OpenAI documenta ajuste supervisado con conversaciones creadas por entrenadores, clasificación humana de respuestas, modelo de recompensa y refuerzo RLHF. Reconoce respuestas plausibles pero incorrectas, sensibilidad a la formulación, sesgos y fallos de seguridad. Fuente corporativa atribuida expresamente; no convertir promesas en consenso.
+
+AlphaGo: https://deepmind.google/research/alphago/ abierta. Fuente corporativa para sus propios encuentros: octubre de 2015, Fan Hui, 5–0; marzo de 2016, Lee Sedol en Seúl, 4–1. Descripción de política/valor, partidas humanas, autojuego y búsqueda coincide con Nature. Se omiten afirmaciones promocionales de creatividad general, plazos predichos y audiencia, innecesarias para el capítulo.
+
+AlexNet: PDF final y limpio abierto en https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf . Confirma autoría, cifras del PDF original, arquitectura, entrenamiento y resultados. Esta URL reemplaza en las citas al PDF antiguo con metadatos de extracción contaminados.
+
+Atención: https://arxiv.org/abs/1409.0473 abierta y consultada. Publicación inicial el 01-09-2014; versión más reciente v7 de 19-05-2016. En el capítulo se distingue fecha de presentación inicial de evolución posterior, sin fechar todo el contenido de la versión v7 en 2014.
+
+Informe internacional: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026 abierta, fecha 03-02-2026. Síntesis científica de capacidades y riesgos; no recomienda políticas específicas. Explica fases: preparación de datos, preentrenamiento, postentrenamiento, integración, despliegue y seguimiento. Distingue inferencia de entrenamiento. Documenta capacidades desiguales, alucinaciones, brecha entre pruebas y desempeño real, límites en lenguas/contextos menos representados y dificultades de tareas largas. Explica que asignar más cálculo durante inferencia y postentrenamiento contribuye a mejoras: no atribuir progreso únicamente al número de parámetros. Nombres y tareas comprobados: Carina Prunkl es coautora principal; Shalaleh Rismani es integrante del equipo central de redacción.
+
+También abiertos: https://internationalaisafetyreport.org/sites/default/files/2026-02/ai-safety-report-2026-extended-summary-for-policymakers.pdf y versión oficial española https://internationalaisafetyreport.org/sites/default/files/2026-02/informe-internacional-sobre-la-seguridad-de-la-ia-2026.pdf . El capítulo usa síntesis propia, no traducción integral. No reproduce tablas/gráficos de esos documentos. Las cifras aproximadas extraídas automáticamente de gráficos no se usan. Se omiten escenarios y proyecciones hasta 2030 porque no son hechos contemporáneos.
+
+## Selección final y alcance
+
+Se seleccionan 16 fuentes para las definiciones Markdown y la lista JSON: McCulloch/Pitts, Turing, Stanford AI100, JRC, Rosenblatt, artículo completo de retropropagación, comunicado ACM, Nobel, ImageNet, PDF final AlexNet, archivo AlphaGo, artículo Bahdanau/Cho/Bengio, transformer, GPT-3, anuncio ChatGPT e informe internacional 2026. Las demás aperturas quedan registradas como comprobaciones auxiliares, sin añadir referencias redundantes.
+
+El hito más reciente del recorrido es la publicación del Informe internacional de febrero de 2026. No se afirma cubrir todos los anuncios de 2026 ni se incorporan acontecimientos posteriores no verificados. Reconocer autoría colectiva y trabajo de anotación. No inventar reparto individual de tareas de ImageNet. Para Niki Parmar sí hay declaración explícita de contribuciones.
+
+Los inviernos se presentan como periodos aproximados y desiguales. Se evita que ALPAC parezca una evaluación de toda la IA, que Lighthill tenga impacto mundial uniforme, o que Perceptrons sea su causa única. La autoría de John C. Shaw se respalda en las referencias originales recogidas por Stanford y JRC. DENDRAL se atribuye a Feigenbaum, Buchanan y colaboradores; se omiten nombres no documentados por las fuentes seleccionadas. MYCIN se describe como proyecto de investigación de los años setenta, sin inventar adopción hospitalaria.
+
+No quedan vacíos materiales para el alcance editorial elegido. Las discrepancias de OCR/metadatos y resúmenes se resolvieron con versiones primarias limpias o se omitieron. No se realizaron nuevas rondas tras esta cuarta ronda.

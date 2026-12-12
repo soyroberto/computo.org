@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cómo los semiconductores cambiaron el tamaño, el coste y la organización de las computadoras; fabricación, integración y límites físicos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Transistores, circuitos integrados y microprocesadores · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="index.html" aria-current="page">Capítulos</a>
+        <a href="../../referencias/index.html">Referencias</a>
+        <a href="../../laboratorios/index.html">Laboratorios</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="index.html">Capítulos</a></li><li aria-current="page">Transistores, circuitos integrados y microprocesadores</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 03 · Componentes y arquitectura / Evolución de las computadoras</p><h1>Transistores, circuitos integrados y microprocesadores</h1><p class="article-deck">Cómo los semiconductores cambiaron el tamaño, el coste y la organización de las computadoras; fabricación, integración y límites físicos.</p><div class="article-meta"><span>1947–2025</span><span>5.087 palabras · 16 fuentes</span><span>Manus AI · 2026-12-12</span></div><div class="button-row"><a class="text-link" href="../../descargas/transistores-circuitos-integrados-microprocesadores.md" download>Descargar el texto Markdown</a><a class="text-link" href="../../descargas/transistores-circuitos-integrados-microprocesadores-referencias.json" download>Descargar sus referencias</a><a class="text-link" href="../../referencias/index.html">Índice general de fuentes</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#del-material-semiconductor-a-una-senal-digital">Del material semiconductor a una señal digital</a></li><li><a href="#bell-labs-y-el-transistor-de-1947">Bell Labs y el transistor de 1947</a></li><li><a href="#kilby-noyce-y-la-integracion-de-circuitos">Kilby, Noyce y la integración de circuitos</a></li><li><a href="#mosfet-y-familias-de-logica">MOSFET y familias de lógica</a></li><li><a href="#que-integra-un-microprocesador">Qué integra un microprocesador</a></li><li><a href="#isa-y-microarquitectura-instrucciones-y-realizacion">ISA y microarquitectura: instrucciones y realización</a></li><li><a href="#la-memoria-tambien-es-un-circuito-integrado">La memoria también es un circuito integrado</a></li><li><a href="#fabricar-chips-patrones-conexiones-y-rendimiento-de-produccion">Fabricar chips: patrones, conexiones y rendimiento de producción</a></li><li><a href="#ley-de-moore-escalado-y-limites-termicos">Ley de Moore, escalado y límites térmicos</a></li><li><a href="#cronologia-de-la-amplificacion-a-la-fabricacion-tridimensional">Cronología: de la amplificación a la fabricación tridimensional</a></li><li><a href="#glosario-breve">Glosario breve</a></li><li><a href="#actividades-con-respuestas">Actividades con respuestas</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<details class="editorial-note"><summary>Ficha editorial y estado del contenido</summary><p>Autor: Manus AI.<br/>
+Edición: 12 de diciembre de 2026.<br/>
+Redacción original en español basada en las fuentes citadas.</p></details>
+<p>Un transistor controla una corriente eléctrica mediante una señal aplicada a sus terminales. Puede amplificar una señal o actuar como elemento de conmutación. Un circuito integrado reúne dispositivos y conexiones en una misma estructura de fabricación. Un microprocesador aplica esa integración a la unidad central de procesamiento, o CPU. Son tres niveles relacionados: el dispositivo físico, el circuito y la máquina que interpreta instrucciones. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Entre 1947 y 2025, la evolución de estos niveles cambió tanto la construcción de los equipos como la manera de diseñarlos. La reducción de tamaño permitió incorporar más funciones. También exigió controlar superficies, materiales, interconexiones y calor. El número de transistores es una medida de complejidad, pero el funcionamiento de un procesador depende de cómo se organizan y de cómo llegan los datos hasta ellos. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="del-material-semiconductor-a-una-senal-digital">Del material semiconductor a una señal digital</h2>
+<h3 id="portadores-dopaje-y-campo-electrico">Portadores, dopaje y campo eléctrico</h3>
+<p>El silicio es un semiconductor: su conducción puede modificarse mediante la composición del material y los campos eléctricos aplicados. En el dispositivo interesa controlar los portadores móviles de carga. Entre ellos están los electrones y los huecos. Un hueco describe la ausencia de un electrón en un estado que podría ocupar; su desplazamiento se trata como el de una carga positiva.</p>
+<p>El dopaje introduce cantidades controladas de otros elementos para modificar la población de portadores. En una región de tipo n predominan los electrones; en una de tipo p predominan los huecos. Estas etiquetas indican el tipo de portador mayoritario, no que todo el trozo de material tenga una carga eléctrica neta negativa o positiva. La concentración y la distribución del dopaje forman parte del diseño del dispositivo. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Cuando distintas regiones y electrodos se combinan, sus tensiones modifican el movimiento de las cargas. La geometría importa: una separación menor entre terminales puede favorecer la velocidad, pero también permitir que un terminal altere una región que debía controlar otro. Este problema aparece en el estudio de los MOSFET pequeños como efecto de canal corto. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h3 id="el-mosfet-como-dispositivo-de-puerta-aislada">El MOSFET como dispositivo de puerta aislada</h3>
+<p>MOSFET significa transistor de efecto de campo metal-óxido-semiconductor. En una descripción introductoria tiene una puerta, una fuente y un drenador; el cuerpo del semiconductor constituye otro terminal. La puerta está separada del semiconductor por un aislante. Su campo eléctrico modifica la concentración de portadores cerca de la superficie y controla un canal conductor entre fuente y drenador. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>En un MOSFET de canal n de enriquecimiento, una tensión suficiente de puerta respecto de la fuente permite formar el canal de electrones. La tensión umbral caracteriza aproximadamente el comienzo de una conducción apreciable. Los dispositivos de canal p requieren la polaridad correspondiente y emplean huecos. Para estudiar lógica digital suele simplificarse cada transistor como un interruptor gobernado por tensión. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Esa simplificación es útil para razonar sobre conexiones, pero deja fuera la corriente residual, las capacitancias y el tiempo de respuesta. Tampoco basta con decir que una puerta aislada nunca consume corriente. El circuito necesita cargar y descargar sus capacitancias; los dispositivos reales presentan fugas. La tensión de control regula el dispositivo, mientras la fuente de alimentación aporta la energía que utiliza el circuito. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>El nombre MOS conserva la historia de una estructura de metal, óxido y semiconductor. Los procesos posteriores cambiaron materiales y geometrías. La propiedad central sigue siendo el control electrostático del canal mediante una puerta aislada. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h3 id="como-aparecen-los-ceros-y-unos">Cómo aparecen los ceros y unos</h3>
+<p>Un circuito digital asigna significado binario a intervalos de tensión. Los valores físicos son continuos; las categorías lógicas son discretas. Una salida válida debe encontrarse dentro de un intervalo que la entrada siguiente pueda reconocer. La diferencia entre los límites de salida y entrada proporciona un margen de ruido. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Por eso una señal digital no necesita tener una tensión absolutamente exacta. Necesita permanecer dentro del intervalo permitido y llegar a tiempo. Cerca de la transición entre estados puede quedar fuera de los márgenes válidos. Las reglas eléctricas y temporales permiten conectar muchas etapas sin que pequeñas perturbaciones destruyan la información. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un inversor CMOS conecta su salida a la alimentación mediante un transistor de canal p y a tierra mediante uno de canal n. Con entrada baja conduce el primero y la salida queda alta. Con entrada alta conduce el segundo y la salida queda baja. En los estados ideales estables no hay un camino conductor completo entre alimentación y tierra. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Al cambiar la entrada, la salida tarda en cargar o descargar su capacitancia. Ese retardo de propagación limita la rapidez de una cadena de puertas. Las puertas NAND y NOR combinan varios transistores para producir funciones booleanas. Los biestables añaden almacenamiento de estado; a partir de estas piezas pueden construirse registros y circuitos secuenciales. Un transistor aislado, por tanto, no equivale automáticamente a un bit almacenado. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="bell-labs-y-el-transistor-de-1947">Bell Labs y el transistor de 1947</h2>
+<p>Bell Telephone Laboratories buscaba alternativas a las válvulas y a los interruptores electromecánicos de sus sistemas telefónicos. Mervin Kelly impulsó la investigación de estado sólido. William Shockley organizó un grupo que investigó amplificadores controlados mediante campos eléctricos. Sus primeros intentos no funcionaron como esperaba. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>John Bardeen propuso que las cargas asociadas a estados de la superficie impedían que el campo penetrara como se había previsto. Walter Brattain investigó experimentalmente esos fenómenos con Bardeen. El 16 de diciembre de 1947 obtuvieron amplificación en un pequeño fragmento de germanio con dos contactos de oro muy próximos. La señal aplicada a un contacto modulaba la corriente del otro. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El dispositivo era un transistor de contactos puntuales. Su funcionamiento y su construcción diferían del MOSFET de puerta aislada que después dominaría la integración digital. La delicadeza de los contactos también planteaba dificultades de fabricación y uso. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El 23 de diciembre lo demostraron a responsables del laboratorio. Bell Labs lo anunció públicamente el 30 de junio de 1948. Separar estas fechas permite distinguir el resultado experimental, su presentación interna y su comunicación pública. John Pierce propuso el nombre transistor. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Bardeen, Brattain y Shockley recibieron conjuntamente el Nobel de Física de 1956 por sus investigaciones sobre semiconductores y el descubrimiento del efecto transistor. Sus aportes se complementaron: teoría de superficies, experimentación y dirección de la investigación. La explicación del descubrimiento también requiere el contexto institucional y el trabajo de materiales del laboratorio. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>El transistor hizo posible construir circuitos sin la estructura de una válvula al vacío. Sin embargo, sustituir cada válvula por un transistor separado dejaba otro problema: conectar y ensamblar muchos componentes. La historia del circuito integrado comienza con ese límite de organización y fabricación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h2 id="kilby-noyce-y-la-integracion-de-circuitos">Kilby, Noyce y la integración de circuitos</h2>
+<h3 id="la-demostracion-de-kilby">La demostración de Kilby</h3>
+<p>El 12 de septiembre de 1958, Jack Kilby, de Texas Instruments, construyó un oscilador con elementos semiconductores que realizaban funciones de transistor, resistencia y condensador. Su prototipo empleaba germanio y conexiones finas de oro entre los elementos. Una semana después demostró un amplificador. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>El resultado mostraba que podían obtenerse funciones activas y pasivas con material semiconductor. Una función activa controla o amplifica señales; una pasiva, como una resistencia o un condensador, modifica la corriente o almacena energía. Reunir esas funciones reducía la dependencia de componentes fabricados y montados por separado. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Texas Instruments anunció el concepto en marzo de 1959 y ofreció el biestable Type 502 en marzo de 1960. Sus conexiones volantes dificultaban una producción práctica; se enviaron pocas unidades para evaluación. Demostrar una idea funcional y disponer de una técnica reproducible de fabricación eran etapas diferentes. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<h3 id="la-estructura-monolitica-de-noyce">La estructura monolítica de Noyce</h3>
+<p>Robert Noyce, de Fairchild Semiconductor, aprovechó el proceso planar de Jean Hoerni. Propuso fabricar dispositivos en silicio y conectarlos con líneas metálicas depositadas sobre una capa protectora de óxido. Así podían definirse las conexiones como parte del proceso de fabricación, en vez de tender hilos individuales entre elementos diminutos. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Noyce presentó su patente en julio de 1959. Un equipo de ingenieros de Fairchild produjo circuitos monolíticos funcionales en mayo de 1960. También era necesario aislar eléctricamente los dispositivos que compartían el sustrato. El equipo adoptó un método de uniones p-n polarizadas en inversa patentado por Kurt Lehovec. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Monolítico significa aquí que los dispositivos y sus conexiones se forman en una misma estructura de semiconductor. No implica que desaparezcan todos los componentes externos: alimentación, encapsulado y conexiones con otros circuitos siguen siendo necesarios. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Kilby y Noyce resolvieron aspectos distintos del problema. Kilby demostró circuitos con sus elementos formados a partir de semiconductor. Noyce propuso una interconexión compatible con la fabricación planar. Hoerni, Lehovec y los equipos de proceso contribuyeron a convertir esas ideas en dispositivos producibles. La disputa de patentes entre empresas forma parte de esa historia, pero no sustituye la explicación técnica de los aportes. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<h2 id="mosfet-y-familias-de-logica">MOSFET y familias de lógica</h2>
+<p>Mohamed M. Atalla y Dawon Kahng lograron un transistor de efecto de campo de puerta aislada en Bell Labs en 1959. Su demostración se sitúa en 1960. El tratamiento de la interfaz entre silicio y óxido redujo los estados superficiales que habían obstaculizado dispositivos anteriores. El control de una superficie permitió realizar una idea de amplificación por campo que llevaba décadas planteándose. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Los primeros MOS no fueron adoptados de inmediato por Bell Labs. Su velocidad y su relación con las necesidades telefónicas no favorecieron esa decisión. Fairchild y RCA exploraron sus posibilidades, y los dispositivos MOS llegaron al mercado en 1964. Una invención, su comercialización y su predominio industrial pueden estar separados por años. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Una familia lógica reúne circuitos con reglas eléctricas compatibles y una técnica común de implementación. Los diseñadores comparan tensión de alimentación, niveles de señal, retardo, consumo y carga que una salida puede manejar. Tener la misma función NAND no garantiza que dos circuitos puedan conectarse directamente. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<div aria-label="Tabla: MOSFET y familias de lógica" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tecnología o familia</th>
+<th scope="col">Cómo implementa la lógica</th>
+<th scope="col">Aporte y compromiso principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DTL, lógica diodo-transistor</td>
+<td>Combina diodos y transistores</td>
+<td>Fue una de las primeras bases de líneas de circuitos integrados de gran volumen. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></td>
+</tr>
+<tr>
+<td>TTL, lógica transistor-transistor</td>
+<td>Emplea transistores para las funciones de entrada y salida</td>
+<td>Amplió el mercado de lógica estándar con ventajas de velocidad, coste y variedad de funciones. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></td>
+</tr>
+<tr>
+<td>MOS de canal p o canal n</td>
+<td>Utiliza dispositivos MOS de una misma clase de canal</td>
+<td>Facilitó la integración de funciones complejas; el circuito y el proceso determinaban sus compromisos de velocidad y potencia. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr>
+<td>CMOS, MOS complementario</td>
+<td>Combina canales p y n</td>
+<td>Reduce el consumo ideal en reposo y permite gran integración; al conmutar consume energía y en dispositivos reales hay fugas. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>James Buie presentó una patente de TTL en 1961. Thomas Longo dirigió la familia SUHL de Sylvania en 1963. Texas Instruments introdujo después SN5400 y anunció SN7400 en 1966. La normalización de funciones y compatibilidades permitió ensamblar sistemas con piezas de distintos proveedores. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>En 1963, Chih-Tang Sah y Frank Wanlass describieron la configuración complementaria MOS. Wanlass patentó la idea. RCA desarrolló producción de CMOS, incluida la familia CD4000 en 1968. Las primeras aplicaciones de gran volumen favorecieron el bajo consumo, mientras las mejoras de proceso permitieron después competir en velocidad. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<h2 id="que-integra-un-microprocesador">Qué integra un microprocesador</h2>
+<p>Una CPU reúne circuitos que interpretan instrucciones y operan sobre datos. Sus registros mantienen valores de trabajo; una unidad aritmético-lógica realiza operaciones; el control selecciona qué ocurre en cada paso. El contador de programa identifica la instrucción que debe buscarse. Un microprocesador coloca esas funciones de CPU en un circuito integrado, pero puede necesitar memorias y circuitos de entrada y salida externos. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h3 id="el-4004-y-sus-colaboradores">El 4004 y sus colaboradores</h3>
+<p>En 1971, Intel reunió una CPU de 4 bits en el 4004, integrante del conjunto MCS-4. Ted Hoff y Stanley Mazor concibieron la CPU integrada. Federico Faggin realizó el diseño con tecnología MOS de puerta de silicio, asistido por Masatoshi Shima. El chip contenía unos 2 300 transistores. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El ancho de 4 bits describe su tratamiento básico de datos, no el tamaño máximo de todos los problemas que podía resolver. Un programa puede construir operaciones mayores mediante varias instrucciones. Tampoco había una computadora completa dentro del 4004: el conjunto requería componentes de apoyo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>La novedad práctica de una CPU programable era que parte del comportamiento del sistema podía cambiarse mediante instrucciones, sin rediseñar todas sus conexiones físicas. Las mismas clases de operaciones podían organizarse de formas distintas para cada aplicación. La integración reducía el espacio y las conexiones necesarios para realizar la CPU. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h3 id="otras-rutas-tempranas">Otras rutas tempranas</h3>
+<p>La prioridad cambia según se considere una sección de CPU, un conjunto de chips o una CPU completa monolítica. Lee Boysel diseñó en 1969 el AL-1 de Four-Phase Systems, una sección de CPU de 8 bits. Steve Geller y Ray Holt diseñaron en 1970 el conjunto MP944 para un computador de datos aéreos del F-14A, implementado con seis chips. Estas soluciones pertenecen al mismo proceso de integración, aunque su organización era diferente de la del 4004. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El Intel 8008, anunciado en 1972, fue un diseño de 8 bits destinado inicialmente a CTC, después Datapoint. Texas Instruments construyó prototipos de una función equivalente, TMX1795, que no ofreció comercialmente. Intel 8080 y Motorola 6800, de 1974, ayudaron a extender la aceptación del microprocesador. Después aparecieron diseños como MOS Technology 6502 y Zilog Z80. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Un microcontrolador integra una CPU con funciones de apoyo para controlar una aplicación. Frente a la CPU aislada, suele reunir memoria y periféricos en el mismo dispositivo. Esta distinción ayuda a entender por qué integrar la CPU y reunir un sistema completo son hitos relacionados, pero diferentes. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h2 id="isa-y-microarquitectura-instrucciones-y-realizacion">ISA y microarquitectura: instrucciones y realización</h2>
+<p>La arquitectura del conjunto de instrucciones, o ISA, define la interfaz de máquina visible para el software. Especifica instrucciones, registros accesibles, formatos y efectos de las operaciones. Una suma debe producir el resultado definido para sus operandos; una carga debe obtener datos de memoria según las reglas de la arquitectura. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>La microarquitectura es la organización interna que ejecuta esa interfaz. Decide cómo se distribuye el trabajo, cuántas unidades de cálculo hay y cómo se coordinan. Dos procesadores pueden implementar la misma ISA con estructuras diferentes. El manual RISC-V de Berkeley de 2016, por ejemplo, expresa el objetivo de admitir realizaciones en orden, fuera de orden o microprogramadas, sin fijar una única tecnología. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>En un diseño sencillo, las instrucciones avanzan siguiendo una secuencia directa. En uno segmentado, diferentes instrucciones ocupan simultáneamente etapas de búsqueda, decodificación y ejecución. La segmentación puede aumentar la cantidad de instrucciones completadas por unidad de tiempo, aunque añade registros y restricciones temporales. No elimina las dependencias entre operaciones. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Una realización fuera de orden puede aprovechar operaciones listas mientras otras esperan. Debe mantener el comportamiento que exige la ISA. Si una instrucción necesita el resultado de otra, el diseñador no puede ignorar esa relación para ganar velocidad. La libertad de implementación existe dentro de unas reglas observables. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Compartir ISA tampoco basta por sí solo para ejecutar cualquier programa ya compilado. La interfaz binaria de aplicación, o ABI, incluye convenciones como el uso de registros y la representación de datos. También importan bibliotecas, sistema operativo y dispositivos esperados por el programa. La compatibilidad de instrucciones es una capa de una compatibilidad mayor. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>La frecuencia de reloj mide ciclos por segundo. El rendimiento mide cuánto trabajo se completa en un tiempo dado. Un procesador puede necesitar distintos números de ciclos para ejecutar un programa, y puede esperar datos de memoria. Compararlo sólo por gigahercios omite esas diferencias. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="la-memoria-tambien-es-un-circuito-integrado">La memoria también es un circuito integrado</h2>
+<p>Los registros y la memoria conservan información mediante estados físicos. En una SRAM, memoria estática de acceso aleatorio, la celda mantiene su estado mediante un circuito realimentado mientras recibe alimentación. La estructura habitual utiliza varios transistores por bit. En una DRAM, memoria dinámica, el dato se representa mediante carga en un condensador y un transistor permite acceder a ella. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La carga de una celda DRAM se pierde gradualmente. El sistema debe refrescarla, recuperando y restaurando los datos de forma periódica. Estática y dinámica distinguen mecanismos de conservación, no permanencia después de desconectar la alimentación. Ambas son memorias volátiles. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Robert Dennard, de IBM, concibió en 1966 una celda DRAM de un transistor con condensador; la patente fue concedida en 1968. Intel introdujo en 1970 una DRAM de aproximadamente un kilobit con celdas de tres transistores. La idea de Dennard y la organización de esa primera memoria comercial no deben confundirse. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La densidad favorece a la DRAM para almacenar cantidades mayores de información. La SRAM se utiliza en memorias próximas a la CPU, como cachés, para reducir el tiempo de acceso. La jerarquía de memoria aprovecha la localidad: los programas suelen volver a usar datos o instrucciones recientes y acceder a posiciones próximas. Una pequeña memoria rápida puede atender una parte importante de los accesos. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Aumentar la capacidad no resuelve por sí solo todos los problemas. También cuentan la latencia, o tiempo de respuesta de un acceso, y el ancho de banda, o cantidad de datos transferidos por unidad de tiempo. El movimiento entre memoria y lógica requiere interconexiones y energía. La integración avanzada busca mejorar esas relaciones además de aumentar el número de dispositivos. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="fabricar-chips-patrones-conexiones-y-rendimiento-de-produccion">Fabricar chips: patrones, conexiones y rendimiento de producción</h2>
+<p>La fabricación parte de una oblea de semiconductor sobre la que se forman muchos dados, o unidades de circuito. Las etapas de crecimiento o depósito crean capas; el dopaje define propiedades de regiones; el grabado retira material. La litografía delimita patrones para realizar esas operaciones en posiciones específicas. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>El artículo de Dennard y sus colaboradores de 1974 describe, por ejemplo, dispositivos experimentales fabricados con varias máscaras, óxido de puerta, polisilicio e implantación iónica. Una máscara no representa el chip entero: interviene en la definición de una etapa. Los circuitos modernos requieren combinar numerosas operaciones y niveles de conexión. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>Los transistores necesitan contactos y líneas conductoras para formar circuitos. Esas líneas añaden resistencia y capacitancia. Reducir su anchura puede aumentar la resistencia; acercarlas cambia el acoplamiento capacitivo. Una puerta más rápida puede encontrar su límite en las conexiones que debe manejar. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>El rendimiento de fabricación es la proporción de unidades que cumplen los requisitos. Defectos, variación del proceso y complejidad afectan al coste de cada dado funcional. La reducción de tamaño sólo resulta económicamente útil cuando se combina con fabricación suficientemente repetible y pruebas adecuadas. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>La litografía ultravioleta extrema, o EUV, permite definir patrones pequeños con menos etapas que algunas estrategias de patronado múltiple. No sustituye el control de todos los demás procesos. La hoja de ruta IEEE de 2024 relaciona la litografía con las reglas de diseño, el coste y la complejidad de fabricación. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>Los nombres comerciales de nodo, como 7 nm o 2 nm, identifican generaciones tecnológicas. Ya no representan una única dimensión común de todos los transistores. La longitud de puerta, el paso entre puertas y el paso de las líneas metálicas son medidas diferentes. IEEE señala la falta de consenso entre fabricantes para nombrar nodos. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>La integración puede realizarse también mediante chiplets: dados separados que se conectan dentro de un conjunto. El apilamiento aproxima funciones en la dirección vertical. Estas técnicas permiten repartir memoria, lógica o entrada y salida entre estructuras distintas, pero añaden problemas de pruebas, conexiones, alimentación y evacuación del calor. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="ley-de-moore-escalado-y-limites-termicos">Ley de Moore, escalado y límites térmicos</h2>
+<h3 id="dos-ideas-que-conviene-separar">Dos ideas que conviene separar</h3>
+<p>Gordon Moore publicó en abril de 1965 una proyección sobre el número de componentes por circuito integrado que ofrecía el mínimo coste por componente. Observó una duplicación aproximadamente anual y proyectó unos 65 000 componentes para 1975. En ese último año revisó la tendencia hacia una duplicación cada dos años. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>La ley de Moore describe una trayectoria de complejidad y economía de integración. No establece que todos los programas dupliquen su velocidad con una periodicidad fija. Memorias y procesadores presentan densidades distintas; más transistores pueden destinarse a capacidad, funciones adicionales o paralelismo. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>El escalado de campo constante aborda otra cuestión: qué cambios físicos permiten reducir un MOSFET conservando unas condiciones eléctricas semejantes. Dennard, Fritz Gaensslen, Hwa-Nien Yu, V. Leo Rideout, Ernest Bassous y André LeBlanc publicaron en 1974 un estudio de dispositivos pequeños y sus relaciones de escalado. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>En el modelo se reducen dimensiones y tensiones por un mismo factor, y se modifica el dopaje. La corriente y la potencia por dispositivo disminuyen; el menor tamaño permite aumentar la densidad. Pero el propio artículo identifica un límite: la conducción subumbral no escala de la misma forma a temperatura ambiente. Un modelo de escalado exige hipótesis físicas, mientras la ley de Moore describe una tendencia de la industria. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h3 id="por-que-mas-frecuencia-exige-mas-energia">Por qué más frecuencia exige más energía</h3>
+<p>La potencia dinámica de un circuito CMOS puede aproximarse mediante <code>P ≈ α C V² f</code>. Aquí <code>C</code> es la capacitancia efectiva, <code>V</code> la tensión de alimentación y <code>f</code> la frecuencia. El factor <code>α</code> expresa la actividad de conmutación según la convención utilizada. La fórmula resume la energía necesaria para cargar y descargar nodos; no calcula toda la potencia del chip. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>Con la misma capacitancia, tensión y actividad, aumentar la frecuencia aumenta la potencia dinámica. Reducir la tensión tiene un efecto cuadrático en este modelo, pero también cambia la velocidad y los márgenes de funcionamiento. La potencia estática por fugas añade otro término incluso cuando una parte del circuito no conmuta. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<p>El calor debe atravesar el dispositivo, las interfaces y el sistema de refrigeración. La potencia por unidad de área dificulta esa evacuación. Los transistores más densos y las estructuras apiladas pueden concentrar generación de calor en regiones pequeñas; las interconexiones y la distribución de alimentación añaden restricciones. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>Las geometrías FinFET y de puerta envolvente, o GAA, mejoran el control del canal al rodearlo desde varias caras. Las nanosheets emplean láminas de canal en una estructura tridimensional. Estas soluciones ayudan a controlar los dispositivos pequeños, pero requieren nuevas decisiones sobre materiales, capacitancias, fabricación y disipación. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<p>El diseñador puede reducir actividad innecesaria, detener el reloj de bloques inactivos o desconectar su alimentación cuando sea apropiado. También puede repartir trabajo entre unidades, con el coste de coordinación correspondiente. Más recursos físicos sólo ayudan si la tarea y la organización del circuito permiten utilizarlos dentro del presupuesto de potencia. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h3 id="un-cierre-documentado-en-2025">Un cierre documentado en 2025</h3>
+<p>TSMC informa que su tecnología N2 inició producción en volumen en el cuarto trimestre de 2025 y utiliza transistores nanosheet. Ese es el último acontecimiento de este recorrido. Se trata de un hecho de fabricación atribuido a la empresa, distinto de una demostración experimental o de la disponibilidad de todos los productos que utilizarán el proceso. <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></p>
+<p>El cierre conecta los extremos de la historia: controlar la superficie de un semiconductor permitió el transistor; controlar sus interfaces y conexiones hizo posible integrar circuitos; controlar geometría, organización y energía sigue condicionando la fabricación de procesadores. Las previsiones futuras de hojas de ruta no son acontecimientos ya realizados. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="cronologia-de-la-amplificacion-a-la-fabricacion-tridimensional">Cronología: de la amplificación a la fabricación tridimensional</h2>
+<div aria-label="Tabla: Cronología: de la amplificación a la fabricación tridimensional" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Acontecimiento</th>
+<th scope="col">Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hito-1">
+<td>16 y 23 de diciembre de 1947</td>
+<td>Bardeen y Brattain obtienen amplificación y después la demuestran internamente.</td>
+<td>Primer funcionamiento y presentación a responsables son etapas distintas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-2">
+<td>30 de junio de 1948</td>
+<td>Bell Labs anuncia públicamente el transistor.</td>
+<td>Comunicación pública posterior al experimento. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-3">
+<td>1956</td>
+<td>Nobel de Física para Bardeen, Brattain y Shockley.</td>
+<td>Reconocimiento a investigaciones sobre semiconductores y efecto transistor. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-4">
+<td>Septiembre de 1958</td>
+<td>Kilby demuestra su oscilador semiconductor.</td>
+<td>Las conexiones volantes aún limitan la fabricación práctica. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-5">
+<td>Julio de 1959</td>
+<td>Noyce presenta su patente de estructura integrada.</td>
+<td>Interconexión metálica sobre óxido y proceso planar de Hoerni. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr id="hito-6">
+<td>1959–1960</td>
+<td>Atalla y Kahng logran y demuestran el MOSFET.</td>
+<td>El control de la interfaz silicio-óxido permite la puerta aislada. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-7">
+<td>Mayo de 1960</td>
+<td>Fairchild obtiene circuitos monolíticos funcionales.</td>
+<td>Realización por un equipo de ingeniería de la propuesta de Noyce. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr id="hito-8">
+<td>1963</td>
+<td>Se presentan SUHL TTL y la configuración CMOS.</td>
+<td>Distintas soluciones a velocidad, compatibilidad y consumo. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></td>
+</tr>
+<tr id="hito-9">
+<td>1965</td>
+<td>Moore publica su proyección de integración.</td>
+<td>Relaciona complejidad y coste por componente. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></td>
+</tr>
+<tr id="hito-10">
+<td>1966–1970</td>
+<td>Dennard concibe DRAM; se concede la patente y aparece una DRAM comercial de Intel.</td>
+<td>La celda propuesta y la celda del producto Intel son distintas. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-11">
+<td>1969–1970</td>
+<td>AL-1 y MP944 exploran otras integraciones de CPU.</td>
+<td>Sección de CPU y conjunto de chips, respectivamente. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-12">
+<td>1971–1972</td>
+<td>Intel desarrolla el 4004 y anuncia el 8008.</td>
+<td>CPU monolíticas de 4 y 8 bits con componentes externos de apoyo. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-13">
+<td>1974</td>
+<td>Llegan 8080 y 6800; se publica el estudio de escalado de Dennard y colaboradores.</td>
+<td>Evolución de procesadores y formulación física del escalado. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></td>
+</tr>
+<tr id="hito-14">
+<td>1975</td>
+<td>Moore revisa su proyección hacia duplicación bienal.</td>
+<td>Cambio de ritmo previsto, no regla de velocidad del software. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></td>
+</tr>
+<tr id="hito-15">
+<td>2016</td>
+<td>Berkeley publica la versión 2.1 del manual RISC-V.</td>
+<td>Ejemplo explícito de ISA que admite distintas microarquitecturas. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></td>
+</tr>
+<tr id="hito-16">
+<td>2024</td>
+<td>IEEE publica la hoja de ruta More Moore consultada.</td>
+<td>Identifica restricciones de interconexión, coste, energía y calor. <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></td>
+</tr>
+<tr id="hito-17">
+<td>Cuarto trimestre de 2025</td>
+<td>TSMC sitúa el inicio de producción en volumen de N2.</td>
+<td>Fabricación con nanosheets según la empresa. <a aria-label="Fuente 16" class="citation" href="#fuente-16">[16]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glosario-breve">Glosario breve</h2>
+<ul>
+<li><strong>Transistor:</strong> dispositivo que controla corriente y puede utilizarse para amplificar o conmutar.</li>
+<li><strong>Dopaje:</strong> introducción controlada de impurezas para modificar los portadores de un semiconductor.</li>
+<li><strong>MOSFET:</strong> transistor de efecto de campo con puerta aislada que controla un canal conductor.</li>
+<li><strong>CMOS:</strong> configuración que combina transistores MOS de canal p y n.</li>
+<li><strong>Circuito monolítico:</strong> circuito cuyos dispositivos y conexiones se forman en una misma estructura de semiconductor.</li>
+<li><strong>ISA:</strong> definición de las instrucciones y del estado de máquina visible para el software.</li>
+<li><strong>Microarquitectura:</strong> organización interna que ejecuta una ISA.</li>
+<li><strong>DRAM:</strong> memoria que conserva bits como carga y necesita refresco.</li>
+<li><strong>Latencia:</strong> tiempo de respuesta de una operación o acceso.</li>
+<li><strong>Rendimiento de fabricación:</strong> proporción de unidades producidas que cumplen los requisitos.</li>
+<li><strong>Nodo tecnológico:</strong> denominación de una generación de proceso, no una dimensión física universal.</li>
+</ul>
+<h2 id="actividades-con-respuestas">Actividades con respuestas</h2>
+<h3 id="1-seguir-una-senal-por-un-inversor">1. Seguir una señal por un inversor</h3>
+<p>La entrada de un inversor CMOS pasa de baja a alta. Describe el estado final de los dos transistores y de la salida. ¿Por qué el cambio no ocurre instantáneamente?</p>
+<p><strong>Respuesta:</strong> el transistor de canal p deja de conducir y el de canal n conduce hacia tierra. La salida pasa a nivel bajo. La capacitancia de salida debe descargarse mediante una corriente finita, de modo que existe retardo. El modelo de interruptores permite conocer el estado lógico, pero no calcular por sí solo ese tiempo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h3 id="2-clasificar-cuatro-hitos">2. Clasificar cuatro hitos</h3>
+<p>Clasifica el oscilador de Kilby, la patente de Noyce, el AL-1 y el MP944. ¿Cuál de ellos prueba por sí solo que ya existía una CPU comercial completa en un único chip?</p>
+<p><strong>Respuesta:</strong> corresponden a una demostración de circuito semiconductor, una propuesta patentada de estructura monolítica, una sección de CPU y un conjunto de chips. Ninguno de esos hechos demuestra por sí solo una CPU comercial completa monolítica. Las categorías y las etapas de desarrollo deben compararse por separado. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h3 id="3-separar-isa-y-microarquitectura">3. Separar ISA y microarquitectura</h3>
+<p>Dos procesadores ejecutan la misma ISA. Uno utiliza más etapas de segmentación y una caché mayor. ¿Han cambiado necesariamente sus instrucciones? ¿Tardarán lo mismo en ejecutar un programa?</p>
+<p><strong>Respuesta:</strong> esos cambios describen la microarquitectura y no obligan a cambiar la ISA. El tiempo puede variar por retardos, dependencias y accesos a memoria. Para comparar rendimiento hace falta un programa o prueba y condiciones definidas, además de la frecuencia. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<h3 id="4-calcular-un-cambio-de-potencia">4. Calcular un cambio de potencia</h3>
+<p>En un caso hipotético, la tensión disminuye al 80 % de la original y la frecuencia aumenta al 125 %. La capacitancia y la actividad permanecen constantes. ¿Qué ocurre con la potencia dinámica del modelo?</p>
+<p><strong>Respuesta:</strong> la relación es <code>0,8² × 1,25 = 0,80</code>. La potencia dinámica pasa al 80 % de la original, una reducción del 20 %. El ejercicio no incorpora fugas ni garantiza que el circuito funcione correctamente con la nueva tensión. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h3 id="5-examinar-una-afirmacion-sobre-fabricacion">5. Examinar una afirmación sobre fabricación</h3>
+<p>Un anuncio dice: «El nodo es más pequeño, así que cualquier programa correrá el doble de rápido». Identifica qué datos faltan para evaluar esa conclusión.</p>
+<p><strong>Respuesta:</strong> hacen falta dimensiones y propiedades comparables del proceso, microarquitectura, memoria, frecuencia, presupuesto de potencia y una prueba de software concreta. El nombre del nodo no determina por sí solo el rendimiento. La ley de Moore tampoco establece esa relación universal para programas. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 15" class="citation" href="#fuente-15">[15]</a></p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/">Computer History Museum — 1947: Invention of the Point-Contact Transistor</a><span class="source-url">https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-2" value="2"><a href="https://www.nobelprize.org/prizes/physics/1956/summary/">Nobel Prize Outreach — The Nobel Prize in Physics 1956</a><span class="source-url">https://www.nobelprize.org/prizes/physics/1956/summary/</span><span class="source-meta">Institución: Nobel Prize Outreach · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-3" value="3"><a href="https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/">Computer History Museum — 1958: All Semiconductor Solid Circuit is Demonstrated</a><span class="source-url">https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-4" value="4"><a href="https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/">Computer History Museum — 1959: Practical Monolithic Integrated Circuit Concept Patented</a><span class="source-url">https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-5" value="5"><a href="https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/">Computer History Museum — 1960: Metal Oxide Semiconductor MOS Transistor Demonstrated</a><span class="source-url">https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-6" value="6"><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/8aab78cf087999514dd6e0b73c6ab43e_MIT6_004s09_study_digital_guide.pdf">MIT OpenCourseWare — Margaret Chong: A Student’s Guide to the Digital World</a><span class="source-url">https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/8aab78cf087999514dd6e0b73c6ab43e_MIT6_004s09_study_digital_guide.pdf</span><span class="source-meta">Institución: Massachusetts Institute of Technology · Idioma: en · Publicación: 2009 · Consulta: 2026-12-12</span></li><li id="fuente-7" value="7"><a href="https://www.computerhistory.org/siliconengine/standard-logic-ic-families-introduced/">Computer History Museum — 1963: Standard Logic IC Families Introduced</a><span class="source-url">https://www.computerhistory.org/siliconengine/standard-logic-ic-families-introduced/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-8" value="8"><a href="https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/">Computer History Museum — 1963: Complementary MOS Circuit Configuration is Invented</a><span class="source-url">https://www.computerhistory.org/siliconengine/complementary-mos-circuit-configuration-is-invented/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-9" value="9"><a href="https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/">Computer History Museum — 1971: Microprocessor Integrates CPU Function onto a Single Chip</a><span class="source-url">https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-10" value="10"><a href="https://www.ibm.com/history/dram">IBM Heritage — Dynamic random-access memory DRAM</a><span class="source-url">https://www.ibm.com/history/dram</span><span class="source-meta">Institución: IBM · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-11" value="11"><a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/">Computer History Museum — 1965: Moore’s Law Predicts the Future of Integrated Circuits</a><span class="source-url">https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/</span><span class="source-meta">Institución: Computer History Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-12" value="12"><a href="https://web.stanford.edu/class/cs114/readings/dennard.pdf">IEEE Journal of Solid-State Circuits — Dennard y colaboradores: Design of Ion-Implanted MOSFETs with Very Small Physical Dimensions</a><span class="source-url">https://web.stanford.edu/class/cs114/readings/dennard.pdf</span><span class="source-meta">Institución: IEEE; autores de IBM T. J. Watson Research Center; copia alojada por Stanford University · Idioma: en · Publicación: 1974-10 · Consulta: 2026-12-12</span></li><li id="fuente-13" value="13"><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/Archive/EECS-2016-118.pdf">University of California, Berkeley — The RISC-V Instruction Set Manual, Volume I: User-Level ISA, Version 2.1</a><span class="source-url">https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/Archive/EECS-2016-118.pdf</span><span class="source-meta">Institución: University of California, Berkeley · Idioma: en · Publicación: 2016-05-31 · Consulta: 2026-12-12</span></li><li id="fuente-14" value="14"><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/ad62b47339d91756bd662c5b7540a1d0_9M0dd86FUoA.pdf">MIT OpenCourseWare — Computation Structures: 8.2.1 Power Dissipation</a><span class="source-url">https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/ad62b47339d91756bd662c5b7540a1d0_9M0dd86FUoA.pdf</span><span class="source-meta">Institución: Massachusetts Institute of Technology · Idioma: en · Publicación: 2017 · Consulta: 2026-12-12</span></li><li id="fuente-15" value="15"><a href="https://irds.ieee.org/images/files/pdf/2024/2024IRDS_MM.pdf">IEEE IRDS — International Roadmap for Devices and Systems 2024: More Moore</a><span class="source-url">https://irds.ieee.org/images/files/pdf/2024/2024IRDS_MM.pdf</span><span class="source-meta">Institución: IEEE International Roadmap for Devices and Systems · Idioma: en · Publicación: 2024 · Consulta: 2026-12-12</span></li><li id="fuente-16" value="16"><a href="https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm">TSMC — 2nm Technology</a><span class="source-url">https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm</span><span class="source-meta">Institución: Taiwan Semiconductor Manufacturing Company · Idioma: en · Consulta: 2026-12-12</span></li></ol><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="index.html">Todos los capítulos</a><a href="era-electromecanica-valvulas.html">Anterior: De los relés a las primeras computadoras de válvulas</a><a href="computadoras-personales-interfaces.html">Siguiente: Computadoras personales e interfaces</a></nav></article></div><section class="section"><h2>Lecturas conectadas</h2><ul><li><a href="era-electromecanica-valvulas.html">De los relés a las primeras computadoras de válvulas</a></li><li><a href="computadoras-personales-interfaces.html">Computadoras personales e interfaces</a></li><li><a href="historia-computacion-cuantica.html">Historia de la computación cuántica</a></li></ul></section></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="index.html">Leer los capítulos</a></li><li><a href="../../referencias/index.html">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>
