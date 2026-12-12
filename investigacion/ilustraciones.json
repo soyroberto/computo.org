@@ -232,5 +232,26 @@
     "sha256": "39d2ed98b7f7baa289b004e257578acd45aa8772b55c68b49394c82d20ec75a6",
     "visual_verification": "approved",
     "status": "complete"
+  },
+  {
+    "id": "analogica-realimentacion",
+    "title": "Un integrador con realimentación negativa",
+    "article_key": "analogica",
+    "local_filename": "modelo-analogico-realimentacion.webp",
+    "managed_url": "",
+    "placement": "9. Un depósito como modelo trabajado",
+    "source_refs": [6, 7],
+    "kind": "Diagrama matemático original determinista",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Tinta azul oscuro y cajas pastel; composición vertical con etiquetas y signos explícitos.",
+    "rights": "Fuente Mermaid original de computo.org, sin reproducción de figuras ajenas ni generación de IA. Es un modelo ideal, no un esquema eléctrico cableable.",
+    "local_path": "sitio/assets/img/modelo-analogico-realimentacion.webp",
+    "editable_source": "diseno/computacion-analogica/modelo-realimentacion.mmd",
+    "bytes": 76722,
+    "dimensions": [1536, 1960],
+    "sha256": "a867de16e2591e3931f48986d284546687153195c269b7072fa59e99e4964d04",
+    "visual_verification": "approved",
+    "status": "complete"
   }
 ]

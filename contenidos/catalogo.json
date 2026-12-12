@@ -234,5 +234,20 @@
       "Computación y sociedad"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "analogica",
+    "file": "computacion-analogica-modelos-continuos.md",
+    "number": "18",
+    "label": "Computación analógica: modelos, integradores y sistemas híbridos",
+    "period": "1873–2023 · modelos continuos",
+    "short_period": "Del giro mecánico al cálculo en memoria",
+    "summary": "Mareas, analizadores diferenciales, MONIAC y simulación de vuelo. Cómo se programa con integradores, se escalan variables y se combinan señales analógicas y digitales.",
+    "themes": [
+      "Orígenes del cálculo",
+      "Componentes y arquitectura",
+      "Aplicaciones de la computación"
+    ],
+    "date": "2026-12-12"
   }
 ]

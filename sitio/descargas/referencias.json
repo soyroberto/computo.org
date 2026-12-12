@@ -772,6 +772,28 @@
     ]
   },
   {
+    "id": 7,
+    "url": "https://web.eecs.utk.edu/~bmaclenn/Classes/494-594-UC/handouts/UC-VCD.pdf",
+    "title": "Bruce J. MacLennan — Fundamentals of analog computing",
+    "institution": "Bruce J. MacLennan / University of Tennessee, capítulo V, sección C de Analog Computation",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "academic-teaching-text",
+    "supports": "Estado continuo frente discreto y tiempo continuo/muestreado; operaciones, ruido y diferenciación; programación, exactitud, precisión, resolución, deriva, fuga, tolerancias, ancho de banda, escalas e hibridación. No se trasladan generalizaciones históricas a toda red neuronal actual.",
+    "rights": "Texto académico consultado y sintetizado en español sin copiar prosa ni figuras.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Estado continuo frente discreto y tiempo continuo/muestreado; operaciones, ruido y diferenciación; programación, exactitud, precisión, resolución, deriva, fuga, tolerancias, ancho de banda, escalas e hibridación. No se trasladan generalizaciones históricas a toda red neuronal actual."
+      }
+    ]
+  },
+  {
     "id": 1,
     "url": "https://home.csulb.edu/~cwallis/382/readings/482/mccolloch.logical.calculus.ideas.1943.pdf",
     "title": "McCulloch y Pitts — A Logical Calculus of the Ideas Immanent in Nervous Activity",
@@ -956,6 +978,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Preprint de 2021 y publicación de 2022; simulación por redes de tensores de circuitos de 53 qubits y 20 ciclos; un millón de muestras aproximadas no correlacionadas en unas 15 horas con 512 GPU; fidelidad estimada 0,0037; revisión de la comparación clásica de Sycamore. No se utiliza su proyección de decenas de segundos como ejecución real."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "https://oro.open.ac.uk/7942/1/04064850.pdf",
+    "title": "Chris Bissell — The Moniac: A Hydromechanical Analog Computer of the 1950s",
+    "institution": "Chris Bissell / The Open University; IEEE Control Systems Magazine, pp. 69–74",
+    "language": "en",
+    "published": "2007-02",
+    "accessed": "2026-12-12",
+    "source_type": "academic-history",
+    "supports": "Colaboración Phillips/Newlyn, demostración noviembre1949 y TypeII otoño1950; depósitos integradores, caudales, perfiles de salidas, supuestos y enseñanza; circulación hacia Guatemala y restauración Cambridge2003. No se reutilizan los ejemplos monetarios del artículo.",
+    "rights": "PDF académico abierto leído íntegro para síntesis original. Sus figuras tienen derechos específicos y no se reproducen; el depósito del capítulo es un ejemplo propio.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Colaboración Phillips/Newlyn, demostración noviembre1949 y TypeII otoño1950; depósitos integradores, caudales, perfiles de salidas, supuestos y enseñanza; circulación hacia Guatemala y restauración Cambridge2003. No se reutilizan los ejemplos monetarios del artículo."
       }
     ]
   },
@@ -1820,6 +1864,28 @@
     ]
   },
   {
+    "id": 4,
+    "url": "https://www.engineeringnz.org/programmes/heritage/engineering-heritage-records/new-zealand-innovations/moniac-and-bill-phillips/",
+    "title": "Engineering New Zealand — MONIAC and Bill Phillips",
+    "institution": "Engineering New Zealand; información del Reserve Bank of New Zealand Museum",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-heritage",
+    "supports": "MONIAC como modelo hidráulico de flujos monetarios y cantidades acumuladas; Phillips, Newlyn, depósitos, válvulas y sectores. Se omiten prioridades mundiales conjeturales y cifras de precisión no comparables con Bissell.",
+    "rights": "Consulta institucional y síntesis propia; no se copian fotografías, diseño ni prosa.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "MONIAC como modelo hidráulico de flujos monetarios y cantidades acumuladas; Phillips, Newlyn, depósitos, válvulas y sectores. Se omiten prioridades mundiales conjeturales y cifras de precisión no comparables con Bissell."
+      }
+    ]
+  },
+  {
     "id": 16,
     "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
     "title": "International AI Safety Report — International AI Safety Report 2026",
@@ -1948,6 +2014,28 @@
         "accessed": "2026-12-12",
         "language": "pt",
         "supports": "Propuesta docente de Patinho Feio en 1971 e inauguración el 24 de julio de 1972; hardware, software e interfaces de Poli-USP; testimonio de Edith Ranzini; Zezinho didáctico de 1961; G-10 con PUC-Rio y Marina; Cobra en 1974; Scopus en 1975 y conexiones con Itautec."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4520.pdf",
+    "title": "Gene L. Waltman — Black Magic and Gremlins: Analog Flight Simulations at NASA’s Flight Research Center",
+    "institution": "Gene L. Waltman / NASA History Division, NASA SP-2000-4520, Monographs in Aerospace History 20",
+    "language": "en",
+    "published": "2000",
+    "accessed": "2026-12-12",
+    "source_type": "primary-retrospective",
+    "supports": "Historia Flight Research Center1955–1975, cabinas y personal; incorporación digital al X-15 en1964, SDS930 y funciones no lineales, trabajo John Perry, interfaces, problemas de tierra y software de tiempo real, modos de operación y transición posterior. No se generalizan fechas a toda NASA ni se confunde simulador terrestre con ordenador de vuelo.",
+    "rights": "Historia institucional pública consultada para síntesis propia. No se reutilizan fotografías ni testimonios textuales; se respetan atribuciones particulares del documento.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Historia Flight Research Center1955–1975, cabinas y personal; incorporación digital al X-15 en1964, SDS930 y funciones no lineales, trabajo John Perry, interfaces, problemas de tierra y software de tiempo real, modos de operación y transición posterior. No se generalizan fechas a toda NASA ni se confunde simulador terrestre con ordenador de vuelo."
       }
     ]
   },
@@ -2420,6 +2508,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Publicación online de 2025 y volumen de 2026; hasta 448 átomos neutros; zonas de almacenamiento, interacción y lectura; corrección repetida, operaciones lógicas, entrelazamiento y reutilización; postselección en determinados protocolos. Página actualizada y corrección de enero de 2026 consultada."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://www.ccapitalia.net/descarga/docs/1959-ec-1-heathkit.pdf",
+    "title": "Heath Company — Educational Electronic Analog Computer Model EC-1",
+    "institution": "Heath Company; copia archivística alojada por ccapitalia",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "primary-manual-archive",
+    "supports": "Nueve amplificadores de válvulas, balance, coeficientes, condiciones iniciales, repetición, fugas y altas tensiones. El año del nombre del archivo no se utiliza como fecha editorial ni de lanzamiento.",
+    "rights": "Manual histórico leído para síntesis original; no se copian ilustraciones, instrucciones de montaje ni prosa. El capítulo no prescribe energizar ni restaurar el equipo.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Nueve amplificadores de válvulas, balance, coeficientes, condiciones iniciales, repetición, fugas y altas tensiones. El año del nombre del archivo no se utiliza como fecha editorial ni de lanzamiento."
       }
     ]
   },
@@ -3216,6 +3326,28 @@
     ]
   },
   {
+    "id": 12,
+    "url": "https://www.nature.com/articles/s41928-023-01010-1",
+    "title": "Manuel Le Gallo y colaboradores — A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference",
+    "institution": "Manuel Le Gallo y colaboradores / IBM Research; Nature Electronics6, pp.680–693",
+    "language": "en",
+    "published": "2023-08-10",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper-accessible-abstract-and-extended-data",
+    "supports": "Resumen y datos extendidos accesibles:64núcleos AIMC, memoriaPCM, conductancias con signo, corrientes sumadas, programación/ADC, procesamiento digital y comunicación en chip; tareas de inferencia. No se afirma lectura del cuerpo bajo suscripción ni se mezclan métricas de otro chip.",
+    "rights": "Artículo con derechos de Springer Nature; sólo se sintetizan hechos del resumen y datos extendidos públicos. No se reproducen texto, tablas ni figuras.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Resumen y datos extendidos accesibles:64núcleos AIMC, memoriaPCM, conductancias con signo, corrientes sumadas, programación/ADC, procesamiento digital y comunicación en chip; tareas de inferencia. No se afirma lectura del cuerpo bajo suscripción ni se mezclan métricas de otro chip."
+      }
+    ]
+  },
+  {
     "id": 4,
     "url": "https://news.mit.edu/2019/behind-scenes-apollo-mission-0718",
     "title": "MIT News — Behind the scenes of the Apollo mission at MIT",
@@ -3354,6 +3486,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Fecha de publicación; amplificación de pureza a partir de preparaciones ruidosas múltiples para obtener una salida reutilizable; optimalidad bajo modelos especificados de ruido; implementaciones de circuitos, simulaciones y pruebas finitas superconductoras. Se abrió también el texto arXiv 2409.18167v4, sin mezclar sus detalles con los de la versión final."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://ethw.org/Differential_Analyzers",
+    "title": "Michael R. Williams — Differential Analyzers",
+    "institution": "Michael R. Williams / IEEE STARS, Engineering and Technology History Wiki",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "academic-history",
+    "supports": "Problema de transmitir par de integradores; expansión internacional y aplicaciones científicas/militares de los analizadores diferenciales. Se excluyen errores concretos sobre cargo de Bush, ENIAC y sustitución general en una fecha única; atribución del amplificador se toma de Bush1931.",
+    "rights": "Consulta y síntesis original. No se reutilizan imágenes con permiso de terceros ni texto del artículo.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Problema de transmitir par de integradores; expansión internacional y aplicaciones científicas/militares de los analizadores diferenciales. Se excluyen errores concretos sobre cargo de Bush, ENIAC y sustitución general en una fecha única; atribución del amplificador se toma de Bush1931."
       }
     ]
   },
@@ -4302,6 +4456,28 @@
     ]
   },
   {
+    "id": 1,
+    "url": "https://tidesandcurrents.noaa.gov/predmach.html",
+    "title": "NOAA — Tide Predicting Machines",
+    "institution": "National Oceanic and Atmospheric Administration, Tides & Currents",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-history",
+    "supports": "Síntesis armónica de alturas y derivadas; Thomson 1873 y diez componentes, Ferrel 1882, No. 2 completada en 1910 con 37 componentes; predicción electrónica estadounidense desde 1966. El cierre histórico sobre CD-ROM no describe el servicio actual.",
+    "rights": "Consulta pública y síntesis original en español. No se reproducen fotografías, diagramas ni prosa de la fuente.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Síntesis armónica de alturas y derivadas; Thomson 1873 y diez componentes, Ferrel 1882, No. 2 completada en 1910 con 37 componentes; predicción electrónica estadounidense desde 1966. El cierre histórico sobre CD-ROM no describe el servicio actual."
+      }
+    ]
+  },
+  {
     "id": 3,
     "url": "https://www.npl.co.uk/about-us/history/timeline",
     "title": "National Physical Laboratory — NPL’s digital story",
@@ -4998,6 +5174,28 @@
     ]
   },
   {
+    "id": 6,
+    "url": "https://courses.grainger.illinois.edu/ECE486/sp2025/laboratory/docs/lab1/analog_computer_manual.pdf",
+    "title": "Robert Paz — Analog Computing: Programming Principles and Techniques",
+    "institution": "Robert Paz; material docente alojado por ECE486, University of Illinois Urbana-Champaign",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "teaching-manual",
+    "supports": "Operacionales, sumador/integrador inversores, coeficientes, realimentación, condiciones iniciales, paso de ecuaciones a conexiones, escalado de amplitud/tiempo y límites de GP-6. La carpeta sp2025 no se interpreta como fecha original del manual.",
+    "rights": "Manual consultado para explicación propia. No se reproducen sus diagramas, ejemplos ni prosa; el modelo del depósito y la figura se desarrollaron originalmente.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Operacionales, sumador/integrador inversores, coeficientes, realimentación, condiciones iniciales, paso de ecuaciones a conexiones, escalado de amplitud/tiempo y límites de GP-6. La carpeta sp2025 no se interpreta como fecha original del manual."
+      }
+    ]
+  },
+  {
     "id": 7,
     "url": "https://www.computer-museum.ru/english/argon16.htm",
     "title": "Russian Virtual Computer Museum — Argon-16 Computer",
@@ -5598,6 +5796,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "POSIX2024fsync: sincronización, implementación y errores; distinción respecto de biblioteca ISO C y fflush."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "url": "https://the-analog-thing.org/w/images/4/4b/THAT_First_Steps.pdf",
+    "title": "Thomas Fischer y Bernd Ulmann — THE ANALOG THING: First Steps",
+    "institution": "Thomas Fischer y Bernd Ulmann / anabrid GmbH, primera edición inglesa versión1.0",
+    "language": "en",
+    "published": "2022",
+    "accessed": "2026-12-12",
+    "source_type": "primary-manual",
+    "supports": "Práctica contemporánea de programación por conexiones, integradores inversores, IC/OP/HALT/REP, escalas y rango concreto de±10V; ejemplo masa-resorte-amortiguador como tipo de aplicación. No se adoptan promesas generales de rendimiento ni se reproduce su ejemplo.",
+    "rights": "La fuente declara CC BY-NC-SA4.0. Se consultan hechos para redacción y modelos propios; no se reutilizan prosa, esquemas, marcas ni composición.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Práctica contemporánea de programación por conexiones, integradores inversores, IC/OP/HALT/REP, escalas y rango concreto de±10V; ejemplo masa-resorte-amortiguador como tipo de aplicación. No se adoptan promesas generales de rendimiento ni se reproduce su ejemplo."
       }
     ]
   },
@@ -6332,6 +6552,28 @@
     ]
   },
   {
+    "id": 2,
+    "url": "https://fab.cba.mit.edu/classes/862.22/notes/computation/Bush-1931.pdf",
+    "title": "Vannevar Bush — The Differential Analyzer. A New Machine for Solving Differential Equations",
+    "institution": "Vannevar Bush / Massachusetts Institute of Technology; Journal of the Franklin Institute, volumen 212, pp. 447–488",
+    "language": "en",
+    "published": "1931-10",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper",
+    "supports": "Integración disco/rueda, par y carga, amplificador Bethlehem y apoyo de Nieman, interconexión y realimentación, holgura/deslizamiento, escalado y operación; agradecimientos a Hazen, Gardner, Caldwell, Frost y Forbes. Antecedentes Thomson 1876 y Bush/Hazen 1927 citados dentro del artículo.",
+    "rights": "Copia académica consultada para redacción propia. No se reproducen figuras, tablas, ejemplos ni prosa del artículo.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Integración disco/rueda, par y carga, amplificador Bethlehem y apoyo de Nieman, interconexión y realimentación, holgura/deslizamiento, escalado y operación; agradecimientos a Hazen, Gardner, Caldwell, Frost y Forbes. Antecedentes Thomson 1876 y Bush/Hazen 1927 citados dentro del artículo."
+      }
+    ]
+  },
+  {
     "id": 3,
     "url": "https://www.ibiblio.org/apollo/Luminary.html",
     "title": "Virtual AGC — Luminary: versiones, procedencia y validación del software lunar",
@@ -6526,6 +6768,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Borealis: muestreo gaussiano de bosones en 216 modos ópticos; 36 microsegundos por muestra; estimación de más de 9.000 años mediante algoritmos clásicos exactos considerados; validación con probabilidades, hipótesis y correlaciones; aparato de muestreo no universal y modos distintos de qubits lógicos."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "url": "https://www.ee.columbia.edu/news/not-your-fathers-analog-computer-professor-yannis-tsividis",
+    "title": "Yannis Tsividis — Not Your Father’s Analog Computer",
+    "institution": "Yannis Tsividis / Department of Electrical Engineering, Columbia University",
+    "language": "en",
+    "published": "2017-12-19",
+    "accessed": "2026-12-12",
+    "source_type": "academic-outreach",
+    "supports": "Sistema físico configurado por ecuaciones, historia de expansión electrónica desde1940s, trabajo teórico Shannon1941 y propuesta2017 de complementar cómputo digital. El fragmento accesible no respalda especificaciones o rendimientos de chips modernos.",
+    "rights": "Consulta y síntesis original del texto accesible, sin reproducir fotografía, diagramas ni prosa.",
+    "usages": [
+      {
+        "key": "analogica",
+        "article": "Computación analógica: máquinas que calculan con magnitudes continuas",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Sistema físico configurado por ecuaciones, historia de expansión electrónica desde1940s, trabajo teórico Shannon1941 y propuesta2017 de complementar cómputo digital. El fragmento accesible no respalda especificaciones o rendimientos de chips modernos."
       }
     ]
   },

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mareas, analizadores diferenciales, MONIAC y simulación de vuelo. Cómo se programa con integradores, se escalan variables y se combinan señales analógicas y digitales.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Computación analógica: máquinas que calculan con magnitudes continuas · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="index.html" aria-current="page">Capítulos</a>
+        <a href="../../referencias/index.html">Referencias</a>
+        <a href="../../laboratorios/index.html">Laboratorios</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="index.html">Capítulos</a></li><li aria-current="page">Computación analógica: modelos, integradores y sistemas híbridos</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 18 · Orígenes del cálculo / Componentes y arquitectura / Aplicaciones de la computación</p><h1>Computación analógica: máquinas que calculan con magnitudes continuas</h1><p class="article-deck">Mareas, analizadores diferenciales, MONIAC y simulación de vuelo. Cómo se programa con integradores, se escalan variables y se combinan señales analógicas y digitales.</p><div class="article-meta"><span>1873–2023 · modelos continuos</span><span>6.889 palabras · 12 fuentes</span><span>Manus AI · 2026-12-12</span></div><div class="button-row"><a class="text-link" href="../../descargas/computacion-analogica-modelos-continuos.md" download>Descargar el texto Markdown</a><a class="text-link" href="../../descargas/computacion-analogica-modelos-continuos-referencias.json" download>Descargar sus referencias</a><a class="text-link" href="../../referencias/index.html">Índice general de fuentes</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#1-que-hace-que-un-calculo-sea-analogico">1. Qué hace que un cálculo sea analógico</a></li><li><a href="#2-mareas-sumar-oscilaciones-antes-de-los-programas-digitales">2. Mareas: sumar oscilaciones antes de los programas digitales</a></li><li><a href="#3-como-un-disco-y-una-rueda-pueden-integrar">3. Cómo un disco y una rueda pueden integrar</a></li><li><a href="#4-el-analizador-diferencial-de-bush-fue-un-trabajo-de-equipo">4. El analizador diferencial de Bush fue un trabajo de equipo</a></li><li><a href="#5-del-eje-mecanico-a-la-tension-electrica">5. Del eje mecánico a la tensión eléctrica</a></li><li><a href="#6-programar-mediante-conexiones">6. Programar mediante conexiones</a></li><li><a href="#7-las-operaciones-basicas-y-sus-signos">7. Las operaciones básicas y sus signos</a></li><li><a href="#8-condiciones-iniciales-operar-retener-y-repetir">8. Condiciones iniciales, operar, retener y repetir</a></li><li><a href="#9-un-deposito-como-modelo-trabajado">9. Un depósito como modelo trabajado</a></li><li><a href="#10-escalar-amplitud-y-tiempo">10. Escalar amplitud y tiempo</a></li><li><a href="#11-moniac-distinguir-cantidades-acumuladas-y-flujos">11. MONIAC: distinguir cantidades acumuladas y flujos</a></li><li><a href="#12-un-sistema-de-segundo-orden-masa-resorte-y-amortiguamiento">12. Un sistema de segundo orden: masa, resorte y amortiguamiento</a></li><li><a href="#13-exactitud-resolucion-ruido-y-deriva">13. Exactitud, resolución, ruido y deriva</a></li><li><a href="#14-computacion-hibrida-y-simulacion-de-vuelo">14. Computación híbrida y simulación de vuelo</a></li><li><a href="#15-por-que-se-extendieron-las-soluciones-digitales">15. Por qué se extendieron las soluciones digitales</a></li><li><a href="#16-calculo-analogico-en-memoria-y-redes-neuronales">16. Cálculo analógico en memoria y redes neuronales</a></li><li><a href="#17-que-conviene-preguntar-ante-una-nueva-propuesta">17. Qué conviene preguntar ante una nueva propuesta</a></li><li><a href="#18-cronologia-de-mecanismos-y-usos">18. Cronología de mecanismos y usos</a></li><li><a href="#19-glosario-de-lectura">19. Glosario de lectura</a></li><li><a href="#20-actividades-sin-construir-circuitos">20. Actividades sin construir circuitos</a></li><li><a href="#21-lecturas-relacionadas">21. Lecturas relacionadas</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<details class="editorial-note"><summary>Ficha editorial y estado del contenido</summary><p><strong>Edición:</strong> computo.org · 12 de diciembre de 2026. Texto original en español. Los modelos, valores de ejemplo y el diagrama de realimentación son didácticos; no describen un equipo construido ni resultados experimentales.</p></details>
+<p>Una computadora analógica representa cantidades mediante magnitudes físicas que pueden variar de manera continua. Un giro puede representar una distancia; una tensión eléctrica, una velocidad; el nivel de un depósito, una cantidad acumulada. Sus conexiones hacen que esas magnitudes se relacionen de acuerdo con las ecuaciones del problema. Así puede obtener una curva de evolución sin convertir cada estado intermedio en una cadena de cifras. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Esta forma de calcular tuvo aplicaciones prácticas en navegación, redes eléctricas, economía y simulación de vuelo. Coexistió con las máquinas digitales y se combinó con ellas. La investigación sobre cálculo en memoria muestra otra organización: ciertas operaciones se realizan mediante conductancias y corrientes, mientras circuitos digitales coordinan el trabajo. La historia analógica permite entender esas decisiones y sus límites físicos. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="1-que-hace-que-un-calculo-sea-analogico">1. Qué hace que un cálculo sea analógico</h2>
+<p>La palabra «analógico» se refiere a una correspondencia entre representaciones. Si una tensión representa una altura, duplicar esa tensión representa duplicar la altura dentro de la escala elegida. La máquina debe preservar las relaciones matemáticas relevantes. No necesita parecerse físicamente al objeto estudiado: un circuito eléctrico puede representar un sistema mecánico porque ambos obedecen ecuaciones de la misma forma. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Un ejemplo sencillo es la acumulación. La cantidad de agua de un depósito aumenta con el caudal de entrada y disminuye con el de salida. La carga de un capacitor cambia con la corriente que recibe. Con las escalas apropiadas, ambos sistemas pueden representar una integral. El resultado depende de cuánto había al comienzo y de todo lo que entró o salió después. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Una computadora digital representa valores mediante símbolos de un conjunto discreto y aplica reglas a esas representaciones. Puede calcular aproximaciones excelentes de una evolución continua, pero sus estados numéricos tienen una codificación finita. En una máquina analógica, el valor representado depende directamente de una magnitud física. La resolución útil queda limitada por el dispositivo y su medición. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Conviene separar dos preguntas: cómo se representa un valor y cuándo se actualiza. Una señal puede conservar una amplitud continua y observarse en instantes separados. También puede digitalizarse una medición de un proceso continuo. Por eso «analógico» y «tiempo continuo» no son expresiones intercambiables en todos los sistemas. Las arquitecturas híbridas combinan deliberadamente estas posibilidades. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Tampoco toda computadora mecánica es analógica. Una rueda que codifica diez posiciones numeradas puede participar en aritmética digital decimal. Un eje cuyo ángulo representa una variable continua cumple otra función. La presencia de engranajes, cables o válvulas no basta para clasificar una máquina: hay que examinar qué representan y cómo operan. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="2-mareas-sumar-oscilaciones-antes-de-los-programas-digitales">2. Mareas: sumar oscilaciones antes de los programas digitales</h2>
+<p>Una predicción de mareas puede organizarse como suma de componentes periódicas. Cada componente tiene una amplitud, una velocidad angular y una fase. Los parámetros se obtienen del análisis de observaciones de un lugar. La máquina predictora combina esos movimientos para calcular la altura correspondiente a otros instantes. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>En una formulación didáctica reducida, la altura puede escribirse así:</p>
+<pre><code class="language-text">h(t) = h₀ + A₁ cos(ω₁t + φ₁) + A₂ cos(ω₂t + φ₂) + …
+</code></pre>
+<p>Cada término aporta una oscilación. Un mecanismo ajusta la amplitud; otro establece la relación de velocidades. El sistema de suma reúne sus desplazamientos y mueve un indicador o una pluma. La predicción resulta de esa composición física, no de leer una secuencia de instrucciones aritméticas almacenadas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>NOAA fecha en 1873 la construcción de la máquina diseñada por William Thomson, después lord Kelvin. Sumaba diez componentes principales y trazaba una curva. La máquina estadounidense de William Ferrel quedó terminada en 1882. Indicaba tiempos y alturas de pleamares y bajamares mediante escalas, con una organización distinta de la registradora de curvas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>La Tide-Predicting Machine No. 2 del Coast and Geodetic Survey se completó en 1910. Consideraba treinta y siete componentes. Sumaba tanto la expresión de la altura como la de su derivada para localizar los extremos. Así podía asociar las alturas con las horas de pleamar y bajamar. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Aquí hay una distinción técnica útil. Sumar armónicos ya conocidos es una forma de cálculo analógico. Integrar una ecuación diferencial es otra. Ambas pueden usar mecanismos continuos, pero no realizan necesariamente la misma operación. Una máquina de mareas tampoco incorpora por sí sola todas las causas de una inundación costera. Su cálculo depende de las variables y los términos incluidos en el modelo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El cambio de tecnología no eliminó la representación matemática del fenómeno. NOAA sitúa en 1966 el comienzo de sus predicciones mediante computadoras electrónicas. Las constantes y las expresiones armónicas podían trasladarse a software. Cambió la manera de ejecutar el cálculo, no la necesidad de observaciones y de un modelo adecuado para cada lugar. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<h2 id="3-como-un-disco-y-una-rueda-pueden-integrar">3. Cómo un disco y una rueda pueden integrar</h2>
+<p>Integrar significa acumular una cantidad variable respecto a otra. Si se conoce la velocidad de un vehículo durante un intervalo, su integral proporciona el desplazamiento correspondiente. Para obtener la posición hace falta añadir la posición inicial. En una representación gráfica, una integral también puede interpretarse como un área con signo. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un integrador mecánico de disco y rueda aprovecha la velocidad de la superficie de un disco giratorio. Cerca del centro, esa superficie recorre poca distancia por vuelta. Cerca del borde, recorre más. Una rueda apoyada en el disco gira según el radio de contacto, siempre que el contacto transmita el movimiento sin deslizar. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Si el giro del disco representa el avance de la variable independiente y el radio representa el valor de una función, el giro acumulado de la rueda representa su integral, con un factor de escala. Desplazar el punto de contacto al otro lado del centro permite cambiar el signo del movimiento. El principio relaciona una geometría ajustable con una acumulación mecánica. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>El problema aparece al conectar esa salida con otra máquina. Una rueda delicada puede registrar un movimiento con precisión, pero no entregar suficiente par para mover muchos ejes. Si la carga la hace deslizar, la representación pierde su relación matemática. Encadenar integradores exigía separar la señal que determina el movimiento de la energía necesaria para transmitirlo. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Un amplificador de par resuelve esa separación mediante una fuente externa de energía. Un pequeño movimiento de entrada gobierna una salida capaz de mover una carga mayor. No crea energía ni aumenta la exactitud automáticamente. Permite que una señal mecánica controle otro mecanismo sin pedir al contacto de integración todo el esfuerzo de arrastre. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<h2 id="4-el-analizador-diferencial-de-bush-fue-un-trabajo-de-equipo">4. El analizador diferencial de Bush fue un trabajo de equipo</h2>
+<p>En octubre de 1931, Vannevar Bush publicó la descripción de un analizador diferencial puesto en servicio en el MIT. Su artículo explica unidades integradoras, conexiones, escalas y procedimientos para resolver problemas. También trata el deslizamiento y la holgura mecánica, que podían introducir errores al transmitir movimientos. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>El equipo configuraba relaciones entre ejes para representar una ecuación. Una salida podía volver a otra unidad como entrada. Esa realimentación permitía que la máquina generara una solución completa a partir de sus condiciones iniciales. Las mesas de entrada incorporaban funciones dibujadas; las de salida registraban las curvas resultantes. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Bush reconoció la ayuda de Nieman y el amplificador de par desarrollado por Bethlehem Steel. Agradeció también el trabajo de Harold Hazen durante el desarrollo, la dirección de laboratorio de M. F. Gardner y S. H. Caldwell, y la labor de L. E. Frost y Maurice Forbes. El artículo deja ver una combinación de formulación matemática, diseño, dibujo y fabricación de precisión. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>Esta organización importa tanto como la máquina final. Un modelo podía estar bien planteado y fallar por una conexión equivocada. Un mecanismo bien construido podía responder a una ecuación mal escalada. Preparar el problema, ajustar la máquina, seguir las entradas y analizar la curva eran partes del cálculo. El operador no desaparecía al comenzar el movimiento. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></p>
+<p>Los analizadores diferenciales se extendieron a centros de investigación de distintos países durante las décadas siguientes. Se utilizaron en balística, redes eléctricas y otros problemas científicos. La historia documentada por IEEE también muestra máquinas con diferentes cantidades de integradores y formas de interconexión. «Analizador diferencial» designa una familia, no un único modelo con prestaciones universales. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Claude Shannon publicó en 1941 un tratamiento teórico de la computación analógica, señalado en la retrospectiva de Yannis Tsividis. Esa historia conecta el análisis de máquinas continuas con una figura asociada habitualmente a circuitos digitales e información. Un modelo matemático ideal, sin embargo, debe distinguirse de un aparato físico de precisión limitada. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h2 id="5-del-eje-mecanico-a-la-tension-electrica">5. Del eje mecánico a la tensión eléctrica</h2>
+<p>La computación analógica electrónica representa variables mediante tensiones o corrientes y organiza operaciones con circuitos. Resistencias, capacitores y amplificadores pueden producir relaciones equivalentes a las de un modelo dinámico. Durante la década de 1940 se expandió esta vía, que después tuvo fabricantes y usuarios en varios países. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El amplificador operacional resulta útil porque la realimentación externa permite definir una operación. Con ciertas resistencias actúa como sumador ponderado. Al introducir un capacitor en la realimentación puede actuar como integrador. Los coeficientes dependen de los componentes y de su configuración, dentro del intervalo de funcionamiento del circuito. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Las máquinas electrónicas evitaron problemas propios del contacto entre ruedas y discos, pero introdujeron otros. El desequilibrio del amplificador, la fuga de un capacitor y la temperatura podían alterar el resultado. La energía y el tiempo seguían teniendo una presencia física que la programación debía considerar. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El manual del Heathkit EC-1 permite observar cómo se enseñaba este trabajo. Describe nueve amplificadores, ajustes de balance, potenciómetros de coeficientes y controles de reinicio y repetición. Las instrucciones vinculan el funcionamiento del equipo con las ecuaciones que debía resolver. Es evidencia de una cultura de cálculo basada en preparar y medir circuitos. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Ese manual también documenta altas tensiones de alimentación. Su valor aquí es histórico y técnico; las actividades del capítulo se realizan con papel y cálculos numéricos. Operar o restaurar un aparato de válvulas requiere conocimientos y procedimientos de seguridad distintos de leer su esquema. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<h2 id="6-programar-mediante-conexiones">6. Programar mediante conexiones</h2>
+<p>Un panel de conexiones expresa qué señal recibe cada operación. Para representar una suma, se conectan las variables a las entradas correspondientes. Para representar una ecuación dinámica, se enlazan integradores y se devuelve una combinación de sus salidas a las entradas. Los ajustes de coeficientes completan ese programa físico. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Una diferencia respecto a un programa almacenado es dónde reside la relación entre operaciones. En un panel manual reside en los cables, las posiciones de los controles y los modos del equipo. No basta con conservar una lista de resultados. Para reproducir el experimento hacen falta el diagrama, las escalas, los coeficientes y las condiciones iniciales. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El procedimiento comienza con el problema. Primero se identifican las variables y sus unidades. Después se escribe la relación que describe sus cambios. Se despeja la derivada de mayor orden y se expresa el resto mediante variables disponibles. Cada integración produce un estado que puede utilizarse de nuevo en esa relación. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Una ecuación de segundo orden suele convertirse en dos ecuaciones de primer orden. Así se preparan dos integradores y se evitan, cuando es posible, diferenciadores directos. La diferenciación amplifica componentes rápidas de una señal, incluido ruido de alta frecuencia. Integrar y realimentar suele ofrecer una implementación más conveniente. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El panel tampoco obliga a que todo sea lineal. Multiplicadores y generadores de funciones permiten introducir ciertas relaciones no lineales. Comparadores pueden seleccionar ramas o detener una operación cuando se alcanza un umbral. La variedad de problemas depende de los elementos disponibles y de sus límites, no sólo de la cantidad de cables. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<h2 id="7-las-operaciones-basicas-y-sus-signos">7. Las operaciones básicas y sus signos</h2>
+<p>El bloque más sencillo multiplica una señal por una constante. Un potenciómetro usado como divisor proporciona una fracción ajustable de una tensión. Para conseguir otros factores se combinan las escalas de las variables y las ganancias de los amplificadores. Confundir el coeficiente del modelo con la posición de un mando puede producir una simulación incorrecta. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un sumador ponderado reúne varias entradas. En una configuración inversora ideal, su relación puede expresarse así:</p>
+<pre><code class="language-text">Vsalida = −(a·V₁ + b·V₂ + c·V₃)
+</code></pre>
+<p>Los coeficientes positivos corresponden a relaciones entre resistencias en esa configuración. El signo menos forma parte de la operación del circuito. Si el modelo necesita una suma positiva, hay que compensar esa inversión o elegir otras representaciones de las variables. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>El integrador operacional inversor tiene esta forma ideal:</p>
+<pre><code class="language-text">Vsalida(t) = Vsalida(0) − (1/RC)·∫ Ventrada(s) ds
+</code></pre>
+<p>La integral se toma desde el comienzo de la operación hasta el instante observado. <code>R</code> es la resistencia de entrada y <code>C</code> la capacidad de realimentación. La condición inicial establece el valor desde el que parte la salida. El factor <code>1/RC</code> fija una escala temporal, además de la inversión de signo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>Un integrador matemático dibujado sin inversión y un integrador operacional inversor no se pueden intercambiar sin revisar signos. Una realimentación que debería reducir una desviación puede reforzarla si se conecta con el signo equivocado. En un caso aparecerá aproximación al equilibrio; en el otro puede crecer la señal hasta saturar la salida. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un multiplicador de dos variables cumple otra función: hace que el resultado dependa del producto de dos señales cambiantes. Eso permite expresar interacciones que un coeficiente constante no representa. Su rango y su precisión también cuentan al decidir cómo escalar la ecuación. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="8-condiciones-iniciales-operar-retener-y-repetir">8. Condiciones iniciales, operar, retener y repetir</h2>
+<p>Una ecuación diferencial describe una familia de evoluciones. Las condiciones iniciales seleccionan una de ellas. En un modelo de movimiento, la posición inicial y la velocidad inicial pueden ser independientes. En un modelo de depósito, hace falta establecer la cantidad de líquido presente antes de abrir la entrada. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Las computadoras analógicas electrónicas preparan los integradores antes de resolver. El modo de condición inicial fija sus salidas a los valores requeridos. Al pasar a operación, los estados comienzan a cambiar según las entradas. Ciertos equipos ofrecen retención para suspender temporalmente esa evolución y observar los valores. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La retención real no convierte un capacitor en una memoria perfecta. La fuga, la deriva y otras imperfecciones pueden cambiar la señal durante la pausa. También hay que distinguir el valor que necesita la salida de la polaridad exigida por un terminal de condición inicial. El manual del equipo determina esa convención. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El modo repetitivo alterna preparación y operación. Permite observar una curva recurrente en un osciloscopio mientras se modifica un parámetro. La máquina vuelve a resolver el problema desde su inicio, en lugar de continuar indefinidamente el estado de la ejecución anterior. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Ese método favorece preguntas experimentales: ¿cómo cambia una oscilación al aumentar el amortiguamiento?, ¿qué condición inicial produce una trayectoria diferente?, ¿cuándo se sale una variable del rango? La observación rápida facilita explorar, pero las comparaciones cuantitativas todavía requieren calibración y registro de los ajustes. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<h2 id="9-un-deposito-como-modelo-trabajado">9. Un depósito como modelo trabajado</h2>
+<p>Supongamos un depósito de sección constante. Su entrada es regulable y su salida, dentro del intervalo modelado, es proporcional a la altura del líquido. El nivel sube rápido cuando hay una entrada grande y poca salida. A medida que aumenta la altura, crece la salida y se reduce la diferencia entre ambas.</p>
+<p>Esta proporcionalidad es una hipótesis del ejemplo, no la ley general de cualquier orificio. El diseño de la salida importa. El estudio histórico del MONIAC describe formas especiales que permitían obtener relaciones hidráulicas buscadas. Un depósito cualquiera no reproducirá automáticamente la misma ecuación. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Definimos una altura de referencia <code>H</code> y un tiempo característico <code>T</code>. La entrada normalizada <code>u</code> será constante durante cada prueba. El modelo queda así:</p>
+<pre><code class="language-text">dh/dt = (H·u − h)/T
+</code></pre>
+<p>Dividimos la altura por <code>H</code> y llamamos <code>x = h/H</code> al resultado. También definimos el tiempo sin unidades <code>τ = t/T</code>. La ecuación se simplifica:</p>
+<pre><code class="language-text">dx/dτ = u − x
+x(0) = 0
+</code></pre>
+<p>Para obtener la derivada basta con restar el estado actual a la entrada. Al integrar esa diferencia aparece el nuevo estado. La salida del integrador vuelve al bloque de resta y cierra la realimentación. Es una formulación original del ejemplo que utiliza las operaciones documentadas en los manuales. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<figure class="infographic"><img alt="Modelo matemático ideal: la entrada u llega con signo positivo al bloque diferencia e igual a u menos x; la diferencia alimenta un integrador no inversor; su salida x vuelve con signo negativo a la diferencia; una conexión discontinua fija x inicial igual a cero." decoding="async" height="1960" loading="lazy" src="../../assets/img/modelo-analogico-realimentacion.webp" width="1536"/><a class="figure-open" href="../../assets/img/modelo-analogico-realimentacion.webp">Abrir la infografía a tamaño completo</a><figcaption><em>Figura 1. Diagrama original y determinista del modelo <code>dx/dτ = u − x</code>. La conexión discontinua configura la condición inicial; la rama de retorno aporta <code>−x</code>. El integrador dibujado es matemático y no inversor. Para implementarlo con integradores operacionales inversores deben ajustarse los signos y las escalas. No es un plano eléctrico cableable. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></em></figcaption></figure>
+
+<p>Cuando <code>u = 1</code> y <code>x(0) = 0</code>, la solución ideal es <code>x(τ) = 1 − exp(−τ)</code>. Al principio la diferencia vale uno y el estado aumenta. Después, cuanto más se aproxima <code>x</code> a uno, menor es su derivada. El equilibrio está en <code>x = 1</code>, donde entrada y salida se compensan.</p>
+<p>La tabla usa <code>H = 100 cm</code> y la representación eléctrica <code>V = 5x</code>. Los valores se calcularon con la solución matemática y se redondearon. No son mediciones de una computadora analógica.</p>
+<div aria-label="Tabla: 9. Un depósito como modelo trabajado" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tiempo normalizado τ</th>
+<th scope="col">Estado x</th>
+<th scope="col">Altura h en cm</th>
+<th scope="col">Tensión V en voltios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,000000</td>
+<td>0,000</td>
+<td>0,0000</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>0,393469</td>
+<td>39,347</td>
+<td>1,9673</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,632121</td>
+<td>63,212</td>
+<td>3,1606</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,864665</td>
+<td>86,466</td>
+<td>4,3233</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,950213</td>
+<td>95,021</td>
+<td>4,7511</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0,993262</td>
+<td>99,326</td>
+<td>4,9663</td>
+</tr>
+</tbody>
+</table></div>
+<p>La forma de la curva ofrece una comprobación: con estas condiciones el nivel debe crecer sin superar el equilibrio. Una caída inicial o un crecimiento que se acelera indicarían otra ecuación, otra condición inicial o un error de signo. En una máquina real también habría que comprobar los componentes y la medición. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="10-escalar-amplitud-y-tiempo">10. Escalar amplitud y tiempo</h2>
+<p>Una variable del problema puede ser demasiado grande o demasiado pequeña para representarla directamente. No se requieren millones de voltios para simular una población de millones de individuos. Se define una correspondencia entre el valor físico de la señal y el valor del modelo. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>En el depósito, <code>V = 5x</code> equivale a <code>0,05 V</code> por centímetro. El equilibrio de cien centímetros se representa mediante cinco voltios. Si se eligiera una máquina cuyo intervalo de salida fuera de menos diez a más diez voltios, esa trayectoria usaría parte de su rango y dejaría margen. Ese intervalo es un ejemplo documentado en equipos concretos, no una propiedad universal de la computación analógica. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Elegir una escala demasiado grande puede provocar saturación. Una variable interna puede superar el rango aunque la salida que interesa parezca pequeña. Por eso hay que estimar también velocidades, aceleraciones y señales intermedias. Una escala demasiado pequeña reduce la separación entre el resultado útil y el ruido de la representación. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El tiempo de la máquina puede diferir del tiempo representado. Supongamos que <code>T = 10 minutos</code> para el depósito y que deseamos representar ese intervalo en dos segundos de máquina. Llamamos <code>tₘ</code> al tiempo del equipo:</p>
+<pre><code class="language-text">τ = t/(10 minutos) = tₘ/(2 segundos)
+V = 5x
+
+dV/dtₘ = (5u − V)/(2 segundos)
+</code></pre>
+<p>A los dos segundos de máquina corresponde un tiempo físico simulado de diez minutos. Con <code>u = 1</code>, la tensión ideal será aproximadamente <code>3,1606 V</code>. La altura representada será <code>63,212 cm</code>. Acelerar la simulación cambia la escala del integrador; no significa que el depósito real se haya llenado más rápido.</p>
+<p>La velocidad elegida también tiene límites. Una ejecución demasiado rápida puede exigir más ancho de banda del disponible. Una muy lenta da más tiempo a la fuga y a la deriva para alterar los estados. El escalado busca un intervalo en el que el dispositivo represente bien la evolución completa. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="11-moniac-distinguir-cantidades-acumuladas-y-flujos">11. MONIAC: distinguir cantidades acumuladas y flujos</h2>
+<p>Bill Phillips y Walter Newlyn construyeron un modelo hidráulico de una economía y lo demostraron en la London School of Economics en noviembre de 1949. El modelo posterior, conocido como Type II, estaba preparado en el otoño de 1950. Sus tuberías y depósitos hacían visibles relaciones que resultaban difíciles de seguir sólo mediante expresiones algebraicas. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El caudal representaba dinero por unidad de tiempo. Un depósito representaba una cantidad acumulada. Válvulas, flotadores y mecanismos de regulación relacionaban esos valores. La máquina permitía explorar respuestas dinámicas al cambiar parámetros y conexiones del modelo económico. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>La distinción entre flujo y acumulación evita una confusión frecuente. Un ingreso anual es un flujo; un saldo es una cantidad en un instante. Para pasar de los ingresos y gastos a la evolución del saldo hay que acumular sus diferencias. El depósito realiza físicamente esa acumulación, con la escala y las relaciones elegidas. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El MONIAC también muestra por qué un resultado visible puede ser convincente sin resolver todas las preguntas. La máquina materializa supuestos sobre consumo, ahorro y otros comportamientos. La correspondencia entre agua y dinero no demuestra esos supuestos. Un modelo puede ayudar a estudiar sus consecuencias y, aun así, representar de forma insuficiente una economía concreta. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Bissell documenta su difusión fuera del Reino Unido y menciona al banco central de Guatemala entre los destinos de estas máquinas. Es una conexión con la circulación internacional de herramientas de enseñanza y análisis. Su valor pedagógico incluía seguir varios cambios relacionados y modificar parámetros durante una demostración. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<h2 id="12-un-sistema-de-segundo-orden-masa-resorte-y-amortiguamiento">12. Un sistema de segundo orden: masa, resorte y amortiguamiento</h2>
+<p>Un modelo normalizado de movimiento puede describirse mediante posición <code>q</code> y velocidad <code>v</code>. Tomemos un resorte lineal, amortiguamiento proporcional a la velocidad y una fuerza externa normalizada <code>f</code>. Con una escala temporal apropiada, las ecuaciones pueden escribirse así:</p>
+<pre><code class="language-text">dq/dτ = v
+dv/dτ = f − 2ζv − q
+</code></pre>
+<p>El parámetro <code>ζ</code> representa el amortiguamiento normalizado. Una integración de la aceleración produce velocidad. Otra integración de la velocidad produce posición. El sumador que determina la aceleración recibe la fuerza y resta las contribuciones del amortiguamiento y del resorte. Este procedimiento sigue la conversión a integradores que describen los manuales, con notación y desarrollo propios. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Para empezar desde un resorte desplazado y en reposo, se fija <code>q(0) = 1</code> y <code>v(0) = 0</code>. No basta con inicializar sólo la posición. El otro integrador también debe partir del valor indicado. Si <code>f = 0</code>, la aceleración inicial del modelo vale menos uno, cualquiera que sea el amortiguamiento, porque la velocidad inicial es cero.</p>
+<p>Sin fuerza externa y con <code>ζ = 0</code>, el modelo ideal conserva oscilaciones. Con amortiguamiento positivo pierde energía. Para las variables normalizadas puede definirse <code>E = (q² + v²)/2</code>; su derivada es <code>−2ζv²</code>. Esta relación ofrece una comprobación independiente: la energía no debe aumentar cuando no entra fuerza y el amortiguamiento es positivo.</p>
+<p>En una representación física puede aparecer pérdida adicional o una pequeña ganancia no deseada. Una oscilación que crece lentamente no prueba un fenómeno nuevo del resorte: puede revelar deriva de los coeficientes o un error del montaje. También es posible que la señal alcance el límite del amplificador antes de que termine la ejecución. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="13-exactitud-resolucion-ruido-y-deriva">13. Exactitud, resolución, ruido y deriva</h2>
+<p>La exactitud describe la cercanía del resultado al valor que se desea conocer. La precisión de la representación depende de aspectos como resolución y estabilidad. Una máquina puede repetir una curva de manera consistente y, aun así, representar mal el sistema por haber usado una ecuación inadecuada. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>En una computadora analógica hay varias fuentes de diferencia. Los componentes tienen tolerancias. Los amplificadores pueden añadir una pequeña tensión de desequilibrio. Los capacitores presentan fugas. La temperatura y el envejecimiento cambian características. Las conexiones y la carga de los instrumentos también pueden alterar señales. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>La deriva merece atención porque cambia con el tiempo. Una entrada idealmente nula puede producir una salida del integrador que se desplaza despacio. Ese efecto es distinto de una dispersión rápida causada por ruido. Balancear y calibrar ayudan a reducir ciertos errores, pero no sustituyen una estimación de su efecto sobre el problema. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a></p>
+<p>La representación continua tampoco ofrece infinitos dígitos medibles. En la escala del depósito, un error hipotético de <code>10 mV</code> equivale a <code>0,2 cm</code>. Esa conversión utiliza <code>0,05 V/cm</code>. No afirma que una máquina concreta tenga ese error: muestra cómo traducir una incertidumbre eléctrica a las unidades del modelo.</p>
+<p>Una lectura digital posterior también tiene límites. Un cuantizador ideal de ocho bits que dividiera un intervalo de diez voltios en doscientos cincuenta y seis niveles tendría un paso de <code>0,0390625 V</code>. Con la misma escala, el paso correspondería a <code>0,78125 cm</code>. El ruido y la calibración serían factores adicionales. Cambiar la pantalla no recupera información que la cadena de medición no conserva.</p>
+<p>El esfuerzo de obtener más precisión tiene consecuencias distintas en ambas tecnologías. Una representación digital puede ampliar su cantidad de bits, con los costes de memoria y operación correspondientes. Una representación analógica más fina exige también controlar mejor el fenómeno físico que codifica cada valor. No basta con imprimir más cifras al lado de un voltímetro. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="14-computacion-hibrida-y-simulacion-de-vuelo">14. Computación híbrida y simulación de vuelo</h2>
+<p>En una computadora híbrida, una parte analógica y otra digital participan en el cálculo. La primera puede resolver una dinámica mediante integradores. La segunda puede evaluar funciones, gestionar secuencias o registrar resultados. La interfaz traduce representaciones y coordina cuándo se intercambian. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>El historiador y participante Gene L. Waltman describe el uso de computadoras analógicas en el Flight Research Center de NASA. Su relato cubre simulaciones desarrolladas entre 1955 y 1975. Incluye cabinas, programadores, técnicos y pilotos, además de los equipos de cálculo. La simulación debía responder a una persona que movía controles durante la ejecución. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>En 1964 se añadió una computadora digital al simulador del X-15 de ese centro. El equipo digital SDS 930 pasó a generar funciones no lineales necesarias para una configuración modificada de la aeronave. La dinámica analógica y las funciones digitales se integraron en un sistema común. Waltman atribuye a John Perry un papel de programación en esa transición. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>El caso muestra una decisión de reparto de trabajo. Las relaciones difíciles de preparar con generadores analógicos podían expresarse en software. Los integradores disponibles seguían aportando la evolución dinámica. La interfaz y el programa de tiempo real debían mantener la coherencia entre ambas partes. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La conversión introduce problemas propios. Una medición hacia la parte digital requiere muestreo y cuantización. La devolución de una orden al circuito necesita una representación física compatible. El retardo entre observar y actuar puede modificar el comportamiento de un lazo. No basta con que cada mitad dé por separado un resultado correcto. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Waltman documenta también dificultades de puesta a tierra y tendidos de señales, así como defectos de los primeros sistemas de software en tiempo real. Esas tareas formaban parte del simulador. Una fotografía de la cabina no permite conocer por sí sola la fidelidad de todo el sistema. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Estas instalaciones estaban en tierra. Sus fechas y configuraciones no se trasladan a la computadora de a bordo de Apollo o de Soyuz. El cómputo para diseñar, ensayar, entrenar y controlar un vehículo puede estar distribuido entre máquinas distintas. El capítulo espacial del portal profundiza en esa separación.</p>
+<h2 id="15-por-que-se-extendieron-las-soluciones-digitales">15. Por qué se extendieron las soluciones digitales</h2>
+<p>Las computadoras digitales fueron asumiendo problemas que antes se resolvían con equipos analógicos. Permitían conservar programas, cambiar modelos mediante instrucciones y combinar cálculo con lógica y manejo de datos. Al aumentar su capacidad, también resultaron más adecuadas para muchas simulaciones que necesitaban precisión, repetibilidad y funciones variadas. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La sustitución no ocurrió en un único año para todas las aplicaciones. Las máquinas de mareas siguieron su propio calendario. Los laboratorios de simulación combinaron equipos durante períodos de transición. El relato de Waltman sitúa después de 1975 otra etapa de simulación enteramente digital en su centro, con solapamiento entre instalaciones. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Una comparación útil necesita incluir la preparación del problema. Una ejecución analógica rápida podía requerir antes cableado, ajuste y comprobación. Un programa digital exigía desarrollo y pruebas, pero facilitaba conservar configuraciones y reutilizar procedimientos. El tiempo de una corrida aislada cuenta sólo una parte del trabajo. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>El método numérico también importa. Para el depósito, el método explícito de Euler puede escribirse como <code>x siguiente = x + Δτ·(1−x)</code>. Con paso <code>0,5</code>, comienza con los valores <code>0; 0,5; 0,75; 0,875</code>. La solución ideal en esos tiempos es diferente. Reducir el paso cambia la aproximación y el coste de cálculo.</p>
+<p>Un paso excesivo produce otro comportamiento. Con <code>Δτ = 2</code>, el mismo procedimiento alterna entre cero y dos desde la condición inicial elegida. Con <code>Δτ = 3</code>, las desviaciones crecen. El modelo continuo original se aproxima suavemente a uno. Aquí la inestabilidad procede del procedimiento numérico escogido, no del depósito.</p>
+<p>La máquina analógica evita esa discretización temporal particular al implementar la evolución continua, pero conserva sus errores físicos. Una simulación digital puede emplear métodos más apropiados y estimar el error numérico. Compararlas exige especificar la ecuación, el método, la tolerancia y el sistema completo de ejecución. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="16-calculo-analogico-en-memoria-y-redes-neuronales">16. Cálculo analógico en memoria y redes neuronales</h2>
+<p>Las redes neuronales realizan muchas operaciones que combinan multiplicación y suma. Una transformación lineal puede expresarse como <code>y = W·x</code>, donde <code>x</code> es un vector de entrada y <code>W</code> una matriz de pesos. Después pueden aplicarse funciones adicionales. El interés del cálculo en memoria es reducir ciertos movimientos de datos y ejecutar parte de esas combinaciones en el lugar donde están representados los pesos. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>En una explicación idealizada de una matriz resistiva, una conductancia <code>G</code> representa un coeficiente. Una tensión <code>V</code> aplicada a una celda produce una corriente relacionada por <code>I = G·V</code>. Las corrientes que llegan a una conexión común se suman. La organización de filas y columnas permite formar sumas de productos mediante el comportamiento eléctrico. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Los pesos con signo requieren una codificación adicional. El chip descrito por Le Gallo y sus colaboradores utiliza pares de conductancias de distintas polaridades en sus celdas. También incluye conversión de las corrientes y procesamiento digital. El cálculo útil no se reduce a conectar resistencias ideales y leer un resultado exacto. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>El trabajo publicado en Nature Electronics en agosto de 2023 presentó un chip con sesenta y cuatro núcleos de cálculo analógico en memoria. Empleaba memoria de cambio de fase, conocida como PCM, y una red de comunicación en el chip. Las operaciones digitales completaban funciones necesarias para las tareas de inferencia demostradas. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>En PCM, el estado físico del material permite ajustar la conductancia. Representar un peso exige programar y medir ese estado con suficiente control. La variación de dispositivos y los cambios de sus características condicionan la precisión. Los datos extendidos del artículo describen procedimientos de programación y las interfaces de lectura. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Este ejemplo se refiere a inferencia: ejecutar redes con pesos preparados para las tareas del estudio. Entrenar, programar los dispositivos y resolver otras aplicaciones son trabajos distintos. Evaluar una mejora requiere contar la conversión de señales, las comunicaciones y las operaciones que siguen siendo digitales. El propio artículo plantea la integración de esas partes como condición para obtener beneficios en el sistema completo. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>El vínculo histórico con el analizador diferencial está en representar operaciones mediante fenómenos físicos. La organización es diferente: un analizador clásico suele configurar una dinámica con integradores, mientras una matriz de cálculo en memoria acelera determinadas operaciones algebraicas. «Analógico» reúne principios de representación; no identifica una arquitectura única. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="17-que-conviene-preguntar-ante-una-nueva-propuesta">17. Qué conviene preguntar ante una nueva propuesta</h2>
+<p>Una propuesta de cómputo físico debe explicar qué cantidades codifica y qué operación realiza. También debe indicar el intervalo válido y cómo se prepara la entrada. Un resultado convincente para una ecuación o una red neuronal concreta no describe automáticamente todas las aplicaciones. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>La comparación debe usar una tarea y un criterio de calidad equivalentes. Importa saber si la energía citada corresponde sólo al núcleo de cálculo o incluye memoria, conversión y control. También importa qué trabajo previo requiere representar los coeficientes y cuándo hay que repetir su programación. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>La precisión necesaria depende de la pregunta. Una exploración cualitativa de oscilaciones y una predicción que exige pequeños márgenes de error tienen requisitos diferentes. Si el modelo o sus datos de entrada son inciertos, mostrar una larga sucesión de decimales no vuelve exacta la conclusión. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Los manuales contemporáneos, como First Steps de THE ANALOG THING, mantienen accesible la programación mediante conexiones y condiciones iniciales. Su utilidad docente consiste en observar la relación entre ecuación, estado y respuesta. Las afirmaciones comerciales sobre ventajas generales deben separarse de los resultados medidos para un dispositivo y una tarea. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="18-cronologia-de-mecanismos-y-usos">18. Cronología de mecanismos y usos</h2>
+<div aria-label="Tabla: 18. Cronología de mecanismos y usos" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Acontecimiento</th>
+<th scope="col">Contexto y fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hito-1">
+<td>1873</td>
+<td>Se construye la máquina predictora de mareas diseñada por William Thomson.</td>
+<td>Suma diez componentes principales y registra una curva de altura. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-2">
+<td>1876</td>
+<td>William Thomson publica una propuesta de integración mecánica de ecuaciones diferenciales.</td>
+<td>Bush identifica este antecedente al explicar la conexión de integradores desarrollados por James Thomson. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-3">
+<td>1882</td>
+<td>Se completa la máquina predictora de William Ferrel.</td>
+<td>Sus escalas indican horas y alturas de pleamar y bajamar. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-4">
+<td>1910</td>
+<td>Se completa la Tide-Predicting Machine No. 2 estadounidense.</td>
+<td>Organizada para treinta y siete componentes y cálculo de alturas y extremos. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-5">
+<td>1927</td>
+<td>Bush y Hazen publican trabajo sobre solución de ecuaciones mediante integradores.</td>
+<td>Forma parte de la secuencia de desarrollo citada por Bush en su artículo posterior. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-6">
+<td>1931</td>
+<td>Bush publica la descripción del analizador diferencial del MIT.</td>
+<td>Integra mecanismos, amplificación de par, interconexiones y procedimientos de preparación. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a></td>
+</tr>
+<tr id="hito-7">
+<td>1941</td>
+<td>Shannon publica un tratamiento teórico de computación analógica.</td>
+<td>Antecedente señalado en la retrospectiva académica de Tsividis. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-8">
+<td>1949</td>
+<td>Phillips y Newlyn demuestran su modelo hidráulico en la LSE.</td>
+<td>La demostración de noviembre relaciona flujos y cantidades acumuladas de una economía modelada. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-9">
+<td>1950</td>
+<td>Está preparada la máquina Type II de Phillips.</td>
+<td>Su versión desarrollada amplía la herramienta de enseñanza y experimentación dinámica. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-10">
+<td>1955</td>
+<td>Comienza la etapa de simuladores analógicos con cabina descrita por Waltman.</td>
+<td>Corresponde al centro de investigación de vuelo de NACA que pasó a NASA; no a toda simulación mundial. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></td>
+</tr>
+<tr id="hito-11">
+<td>1964</td>
+<td>Se incorpora cálculo digital al simulador X-15 del Flight Research Center.</td>
+<td>La combinación permite generar funciones no lineales junto al sistema analógico. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></td>
+</tr>
+<tr id="hito-12">
+<td>1966</td>
+<td>Las predicciones estadounidenses de mareas pasan a computadoras electrónicas.</td>
+<td>NOAA describe la transición de mecanismos a programas de predicción. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-13">
+<td>2003</td>
+<td>Se restaura la máquina Phillips de Cambridge para demostraciones.</td>
+<td>Bissell documenta su recuperación y uso pedagógico en el siglo XXI. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-14">
+<td>2017</td>
+<td>Tsividis plantea complementar el cálculo digital con nuevas realizaciones analógicas.</td>
+<td>Texto de divulgación universitaria sobre la continuidad de este campo. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-15">
+<td>2022</td>
+<td>First Steps documenta programación y observación de THE ANALOG THING.</td>
+<td>Manual contemporáneo de conexiones, escalado y modos de operación; no se atribuye aquí una fecha de invención. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></td>
+</tr>
+<tr id="hito-16">
+<td>2023</td>
+<td>Se publica el chip de sesenta y cuatro núcleos de cálculo analógico en memoria con PCM.</td>
+<td>Integra operaciones analógicas, procesamiento digital y comunicación para inferencia neuronal. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="19-glosario-de-lectura">19. Glosario de lectura</h2>
+<div aria-label="Tabla: 19. Glosario de lectura" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Término</th>
+<th scope="col">Significado en este capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analógico</td>
+<td>Representación de cantidades mediante magnitudes físicas continuas y relaciones entre ellas.</td>
+</tr>
+<tr>
+<td>Analizador diferencial</td>
+<td>Máquina que configura operaciones, especialmente integración, para resolver ecuaciones diferenciales.</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Conjunto de valores que, junto con las entradas, permite determinar la evolución del modelo.</td>
+</tr>
+<tr>
+<td>Integrador</td>
+<td>Operación que acumula una entrada respecto al tiempo o a otra variable independiente.</td>
+</tr>
+<tr>
+<td>Condición inicial</td>
+<td>Valor del estado desde el que comienza una ejecución.</td>
+</tr>
+<tr>
+<td>Realimentación</td>
+<td>Uso de una salida para determinar una entrada del mismo sistema.</td>
+</tr>
+<tr>
+<td>Coeficiente</td>
+<td>Parámetro que pondera una variable dentro de una relación.</td>
+</tr>
+<tr>
+<td>Escalado de amplitud</td>
+<td>Correspondencia elegida entre unidades del problema y magnitudes de la máquina.</td>
+</tr>
+<tr>
+<td>Escalado temporal</td>
+<td>Correspondencia entre el tiempo del fenómeno representado y el de la ejecución.</td>
+</tr>
+<tr>
+<td>Saturación</td>
+<td>Salida del intervalo en que un dispositivo puede representar correctamente la relación deseada.</td>
+</tr>
+<tr>
+<td>Deriva</td>
+<td>Cambio lento de una característica o de una señal que altera la representación.</td>
+</tr>
+<tr>
+<td>Computación híbrida</td>
+<td>Cálculo coordinado que utiliza representaciones y operaciones analógicas y digitales.</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td>Conversión de una magnitud analógica a una representación digital finita.</td>
+</tr>
+<tr>
+<td>PCM</td>
+<td>Memoria de cambio de fase; en el ejemplo moderno permite representar conductancias asociadas a pesos.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las definiciones se apoyan en los manuales, el tratamiento de MacLennan y el artículo de cálculo en memoria. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="20-actividades-sin-construir-circuitos">20. Actividades sin construir circuitos</h2>
+<p><strong>Seguir una realimentación.</strong> En la figura, parte de <code>x = 0</code> y <code>u = 1</code>. Explica el signo de la diferencia. Repite mentalmente con <code>x = 0,8</code> y con <code>x = 1,2</code>. Respuesta: la primera situación aumenta el estado; la segunda también, pero más despacio; la tercera lo reduce. La resta orienta la evolución hacia el equilibrio.</p>
+<p><strong>Cambiar la entrada.</strong> Supón <code>u = 0,5</code> y conserva <code>x(0) = 0</code>. El equilibrio será <code>x = 0,5</code>. Con la escala eléctrica del capítulo, corresponde a <code>2,5 V</code>. Si se parte de un nivel por encima de ese equilibrio, la derivada inicial será negativa. Comprueba el resultado sin cambiar el significado de las unidades.</p>
+<p><strong>Separar escalas.</strong> En el ejemplo, una constante temporal del depósito equivale a diez minutos físicos y a dos segundos de máquina. ¿Cuánto tiempo físico representan seis segundos de máquina? Respuesta: treinta minutos. La altura ideal en ese punto corresponde a la fila <code>τ = 3</code>, no a la fila <code>τ = 6</code>.</p>
+<p><strong>Auditar un signo.</strong> Cambia por error <code>u−x</code> por <code>u+x</code>. Con entrada positiva y estado inicial cero, el crecimiento se refuerza en lugar de frenarse. Explica por qué ajustar sólo la condición inicial no recupera la ecuación original. El error está en la relación dinámica, no en el punto de partida.</p>
+<p><strong>Comparar métodos.</strong> Usa una hoja de cálculo para aplicar Euler con pasos <code>0,5</code> y <code>0,1</code>. Compara los resultados en tiempos coincidentes con <code>1−exp(−τ)</code>. Guarda el paso junto a los valores. La hoja calcula una aproximación digital del modelo; no se convierte en una computadora analógica por dibujar una curva.</p>
+<p><strong>Examinar una afirmación de rendimiento.</strong> Imagina una ficha que dice «mil veces más rápido» sin indicar tarea ni precisión. Anota qué información pedirías: modelo, tamaño, tolerancia, preparación, conversión y sistema comparado. Distingue la velocidad de una operación de la del trabajo completo.</p>
+<h2 id="21-lecturas-relacionadas">21. Lecturas relacionadas</h2>
+<p>El capítulo de <a href="origenes-computacion-mecanica.html">orígenes de la computación mecánica</a> explica otras maneras de representar números e instrucciones mediante mecanismos. La lectura de <a href="memoria-almacenamiento-jerarquias.html">memoria y almacenamiento</a> profundiza en carga, estados y conservación de datos sin identificar todo almacenamiento con cálculo analógico.</p>
+<p>La <a href="historia-inteligencia-artificial.html">historia de la inteligencia artificial</a> sitúa las redes neuronales en su evolución conceptual. El capítulo de <a href="computacion-espacial-apollo-soyuz.html">cómputo espacial</a> distingue computadoras de a bordo, software y laboratorios de simulación. Los accesos a https://lab.computo.org/ y https://lab.computo.org/linux/ conservan sus actividades y tutoriales; este capítulo no altera sus motores.</p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://tidesandcurrents.noaa.gov/predmach.html">NOAA — Tide Predicting Machines</a><span class="source-url">https://tidesandcurrents.noaa.gov/predmach.html</span><span class="source-meta">Institución: National Oceanic and Atmospheric Administration, Tides &amp; Currents · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-2" value="2"><a href="https://fab.cba.mit.edu/classes/862.22/notes/computation/Bush-1931.pdf">Vannevar Bush — The Differential Analyzer. A New Machine for Solving Differential Equations</a><span class="source-url">https://fab.cba.mit.edu/classes/862.22/notes/computation/Bush-1931.pdf</span><span class="source-meta">Institución: Vannevar Bush / Massachusetts Institute of Technology; Journal of the Franklin Institute, volumen 212, pp. 447–488 · Idioma: en · Publicación: 1931-10 · Consulta: 2026-12-12</span></li><li id="fuente-3" value="3"><a href="https://ethw.org/Differential_Analyzers">Michael R. Williams — Differential Analyzers</a><span class="source-url">https://ethw.org/Differential_Analyzers</span><span class="source-meta">Institución: Michael R. Williams / IEEE STARS, Engineering and Technology History Wiki · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-4" value="4"><a href="https://www.engineeringnz.org/programmes/heritage/engineering-heritage-records/new-zealand-innovations/moniac-and-bill-phillips/">Engineering New Zealand — MONIAC and Bill Phillips</a><span class="source-url">https://www.engineeringnz.org/programmes/heritage/engineering-heritage-records/new-zealand-innovations/moniac-and-bill-phillips/</span><span class="source-meta">Institución: Engineering New Zealand; información del Reserve Bank of New Zealand Museum · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-5" value="5"><a href="https://oro.open.ac.uk/7942/1/04064850.pdf">Chris Bissell — The Moniac: A Hydromechanical Analog Computer of the 1950s</a><span class="source-url">https://oro.open.ac.uk/7942/1/04064850.pdf</span><span class="source-meta">Institución: Chris Bissell / The Open University; IEEE Control Systems Magazine, pp. 69–74 · Idioma: en · Publicación: 2007-02 · Consulta: 2026-12-12</span></li><li id="fuente-6" value="6"><a href="https://courses.grainger.illinois.edu/ECE486/sp2025/laboratory/docs/lab1/analog_computer_manual.pdf">Robert Paz — Analog Computing: Programming Principles and Techniques</a><span class="source-url">https://courses.grainger.illinois.edu/ECE486/sp2025/laboratory/docs/lab1/analog_computer_manual.pdf</span><span class="source-meta">Institución: Robert Paz; material docente alojado por ECE486, University of Illinois Urbana-Champaign · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-7" value="7"><a href="https://web.eecs.utk.edu/~bmaclenn/Classes/494-594-UC/handouts/UC-VCD.pdf">Bruce J. MacLennan — Fundamentals of analog computing</a><span class="source-url">https://web.eecs.utk.edu/~bmaclenn/Classes/494-594-UC/handouts/UC-VCD.pdf</span><span class="source-meta">Institución: Bruce J. MacLennan / University of Tennessee, capítulo V, sección C de Analog Computation · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-8" value="8"><a href="https://www.nasa.gov/wp-content/uploads/2023/04/sp-4520.pdf">Gene L. Waltman — Black Magic and Gremlins: Analog Flight Simulations at NASA’s Flight Research Center</a><span class="source-url">https://www.nasa.gov/wp-content/uploads/2023/04/sp-4520.pdf</span><span class="source-meta">Institución: Gene L. Waltman / NASA History Division, NASA SP-2000-4520, Monographs in Aerospace History 20 · Idioma: en · Publicación: 2000 · Consulta: 2026-12-12</span></li><li id="fuente-9" value="9"><a href="https://www.ee.columbia.edu/news/not-your-fathers-analog-computer-professor-yannis-tsividis">Yannis Tsividis — Not Your Father’s Analog Computer</a><span class="source-url">https://www.ee.columbia.edu/news/not-your-fathers-analog-computer-professor-yannis-tsividis</span><span class="source-meta">Institución: Yannis Tsividis / Department of Electrical Engineering, Columbia University · Idioma: en · Publicación: 2017-12-19 · Consulta: 2026-12-12</span></li><li id="fuente-10" value="10"><a href="https://the-analog-thing.org/w/images/4/4b/THAT_First_Steps.pdf">Thomas Fischer y Bernd Ulmann — THE ANALOG THING: First Steps</a><span class="source-url">https://the-analog-thing.org/w/images/4/4b/THAT_First_Steps.pdf</span><span class="source-meta">Institución: Thomas Fischer y Bernd Ulmann / anabrid GmbH, primera edición inglesa versión1.0 · Idioma: en · Publicación: 2022 · Consulta: 2026-12-12</span></li><li id="fuente-11" value="11"><a href="https://www.ccapitalia.net/descarga/docs/1959-ec-1-heathkit.pdf">Heath Company — Educational Electronic Analog Computer Model EC-1</a><span class="source-url">https://www.ccapitalia.net/descarga/docs/1959-ec-1-heathkit.pdf</span><span class="source-meta">Institución: Heath Company; copia archivística alojada por ccapitalia · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-12" value="12"><a href="https://www.nature.com/articles/s41928-023-01010-1">Manuel Le Gallo y colaboradores — A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference</a><span class="source-url">https://www.nature.com/articles/s41928-023-01010-1</span><span class="source-meta">Institución: Manuel Le Gallo y colaboradores / IBM Research; Nature Electronics6, pp.680–693 · Idioma: en · Publicación: 2023-08-10 · Consulta: 2026-12-12</span></li></ol>
+<p>Las referencias documentan los mecanismos y los episodios históricos próximos a cada cita. Los ejemplos del depósito, las comprobaciones de energía y los valores numéricos son desarrollos originales. El resumen y los datos extendidos accesibles del artículo de Nature Electronics respaldan el caso PCM; no se reutilizan sus figuras ni texto de suscripción. Los metadatos completos se conservan en la bibliografía descargable del artículo y en la sección central del portal.</p><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="index.html">Todos los capítulos</a><a href="criptografia-historia-ia-poscuantica.html">Anterior: Criptografía: historia, claves, IA y transición poscuántica</a></nav></article></div><section class="section"><h2>Lecturas conectadas</h2><ul><li><a href="origenes-computacion-mecanica.html">Orígenes de la computación mecánica</a></li><li><a href="transistores-circuitos-integrados-microprocesadores.html">Transistores, circuitos integrados y microprocesadores</a></li><li><a href="historia-computacion-cuantica.html">Historia de la computación cuántica</a></li></ul></section></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="index.html">Leer los capítulos</a></li><li><a href="../../referencias/index.html">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

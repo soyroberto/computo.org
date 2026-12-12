@@ -1,0 +1,10 @@
+flowchart TB
+  U["Entrada<br/>u(τ)"] -->|"+u"| D["Diferencia<br/>e = +u − x"]
+  D -->|"e(τ)"| I["Integrador ideal<br/>x(τ) = x(0) + ∫₀^τ e(s) ds"]
+  I -->|"x(τ)"| Y["Salida<br/>x(τ)"]
+  Y -. "−x · realimentación" .-> D
+  IC["Condición inicial<br/>x(0) = 0"] -. "configuración" .-> I
+
+  classDef base fill:#fffaf0,stroke:#192e38,color:#192e38,stroke-width:2px;
+  class U,D,I,Y,IC base;
+  linkStyle default stroke:#192e38,color:#192e38,stroke-width:2px;
