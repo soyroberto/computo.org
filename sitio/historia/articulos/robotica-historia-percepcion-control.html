@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unimate, Shakey, brazos y robots de servicio. Sensores, estimación, SLAM, cinemática, planificación y control con modelos originales; aprendizaje, colaboración humana y seguridad por aplicación.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Robótica: historia, percepción, planificación y control · computo.org</title>
+  <link rel="icon" type="image/webp" href="../../assets/img/roberto-guia.webp">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Componente: cabecera / navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="computo.org, inicio"><span class="brand-mark" aria-hidden="true">[c]</span>computo<span>.org</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../temas/index.html">Por temas</a>
+        <a href="../por-anos/index.html">Por años</a>
+        <a href="index.html" aria-current="page">Capítulos</a>
+        <a href="../../referencias/index.html">Referencias</a>
+        <a href="../../laboratorios/index.html">Laboratorios</a>
+      </nav>
+    </div>
+  </header>
+<nav class="breadcrumbs container" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="index.html">Capítulos</a></li><li aria-current="page">Robótica: historia, percepción, planificación y control</li></ol></nav><main id="contenido" class="page-main container"><header class="article-header"><p class="eyebrow">Capítulo 19 · Inteligencia artificial y robótica / Componentes y arquitectura / Aplicaciones de la computación</p><h1>Robótica: historia, percepción, planificación y control</h1><p class="article-deck">Unimate, Shakey, brazos y robots de servicio. Sensores, estimación, SLAM, cinemática, planificación y control con modelos originales; aprendizaje, colaboración humana y seguridad por aplicación.</p><div class="article-meta"><span>1959–2023 · mecanismos y documentación técnica</span><span>8.343 palabras · 14 fuentes</span><span>Manus AI · 2026-12-12</span></div><div class="button-row"><a class="text-link" href="../../descargas/robotica-historia-percepcion-control.md" download>Descargar el texto Markdown</a><a class="text-link" href="../../descargas/robotica-historia-percepcion-control-referencias.json" download>Descargar sus referencias</a><a class="text-link" href="../../referencias/index.html">Índice general de fuentes</a><a class="text-link" href="../por-anos/index.html">Situar en la cronología</a></div></header><div class="article-layout"><aside class="article-sidebar"><details open><summary>En este capítulo</summary><nav aria-label="Índice del capítulo"><ol><li><a href="#1-de-unimate-a-los-brazos-para-ensamblaje">1. De Unimate a los brazos para ensamblaje</a></li><li><a href="#2-shakey-percibir-y-elegir-acciones">2. Shakey: percibir y elegir acciones</a></li><li><a href="#3-comportamientos-y-arquitecturas-por-capas">3. Comportamientos y arquitecturas por capas</a></li><li><a href="#4-el-cuerpo-articulaciones-actuadores-y-contacto">4. El cuerpo: articulaciones, actuadores y contacto</a></li><li><a href="#5-sensores-que-se-mide-y-que-queda-oculto">5. Sensores: qué se mide y qué queda oculto</a></li><li><a href="#6-pose-configuracion-y-marcos-de-referencia">6. Pose, configuración y marcos de referencia</a></li><li><a href="#7-estimar-el-estado-con-incertidumbre">7. Estimar el estado con incertidumbre</a></li><li><a href="#8-slam-construir-el-mapa-mientras-se-localiza">8. SLAM: construir el mapa mientras se localiza</a></li><li><a href="#9-planificar-tareas-caminos-y-trayectorias">9. Planificar tareas, caminos y trayectorias</a></li><li><a href="#10-ejemplo-un-vehiculo-de-dos-ruedas">10. Ejemplo: un vehículo de dos ruedas</a></li><li><a href="#11-ejemplo-un-brazo-plano-de-dos-articulaciones">11. Ejemplo: un brazo plano de dos articulaciones</a></li><li><a href="#12-control-de-posicion-corregir-el-error">12. Control de posición: corregir el error</a></li><li><a href="#13-tiempo-de-calculo-latencia-y-energia">13. Tiempo de cálculo, latencia y energía</a></li><li><a href="#14-software-modular-ros-2-y-nav2">14. Software modular: ROS 2 y Nav2</a></li><li><a href="#15-aprendizaje-y-modelos-de-vision-lenguaje-y-accion">15. Aprendizaje y modelos de visión, lenguaje y acción</a></li><li><a href="#16-personas-equipos-y-colaboracion-humana">16. Personas, equipos y colaboración humana</a></li><li><a href="#17-seguridad-de-una-aplicacion-robotica">17. Seguridad de una aplicación robótica</a></li><li><a href="#18-evaluar-un-robot-como-sistema">18. Evaluar un robot como sistema</a></li><li><a href="#19-cronologia-documentada">19. Cronología documentada</a></li><li><a href="#20-glosario-de-mecanismos-y-representaciones">20. Glosario de mecanismos y representaciones</a></li><li><a href="#21-actividades-seguras-sobre-papel">21. Actividades seguras sobre papel</a></li><li><a href="#22-conexiones-con-otras-lecturas">22. Conexiones con otras lecturas</a></li><li><a href="#referencias">Referencias</a></li></ol></nav></details></aside><article class="article-prose" aria-label="Texto completo del capítulo">
+<p>Un robot transforma cálculos en movimiento físico. Para llevar una caja de una mesa a otra necesita describir la tarea, observar el entorno, estimar dónde está y decidir cómo actuar. Sus motores deben ejecutar esa decisión dentro de límites de velocidad, fuerza y energía. El resultado depende de todo el recorrido, desde la medición hasta el contacto con el mundo. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La historia de la robótica conecta dos tradiciones. La automatización industrial buscó repetir operaciones de fabricación con una máquina programable. La investigación en inteligencia artificial estudió cómo percibir, representar situaciones y elegir acciones. Los robots actuales combinan ambas, en proporciones diferentes según su trabajo. Un brazo de soldadura y un vehículo que recorre un edificio comparten problemas de control, pero sus entornos y requisitos son distintos. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a> <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Este capítulo sigue esa conexión sin reducirla a una lista de máquinas. Los ejemplos originales usan un vehículo de dos ruedas, un brazo de dos articulaciones y un modelo de control de posición. Son cálculos ideales para comprender mecanismos. Las actividades se realizan sobre papel o con una hoja de cálculo; no requieren conectar motores ni operar un robot real.</p>
+<h2 id="1-de-unimate-a-los-brazos-para-ensamblaje">1. De Unimate a los brazos para ensamblaje</h2>
+<p>La cronología industrial de la International Federation of Robotics sitúa en 1959 el desarrollo de un robot de George Devol y Joseph Engelberger. Utilizaba actuadores hidráulicos y un programa almacenado en tambor magnético. Durante la enseñanza se registraban posiciones articulares que después se repetían. La organización de las instrucciones importaba tanto como la potencia del mecanismo: una misma máquina podía recibir otra secuencia sin reconstruirse para cada operación. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>En 1961, Unimation instaló Unimate en una planta de General Motors en Nueva Jersey. La máquina manipulaba y apilaba piezas calientes de fundición. El episodio reúne programación, movimiento y una tarea industrial concreta. La fecha corresponde a una instalación de producción, distinta del desarrollo anterior del equipo. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Repetir posiciones funciona mejor cuando las piezas llegan donde se espera. Los útiles, guías y dispositivos de sujeción forman parte del sistema de fabricación. Si una pieza aparece desplazada, la secuencia puede fallar aunque el brazo repita perfectamente sus movimientos. Por eso la precisión del proceso depende también de la alimentación de piezas, la calibración y la herramienta. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Durante la década de 1970 creció la relación entre brazos articulados, sensores y computadoras. La cronología de IFR registra la producción del brazo Vicarm en 1973. Lo vincula con el trabajo de Scheinman y el Stanford Arm, con realimentación de tacto y presión para el ensamblaje de piezas pequeñas. En 1978 sitúa el desarrollo de PUMA por Unimation/Vicarm, con apoyo de General Motors. Estos casos acercaron la programación de movimientos a tareas de manipulación más variadas. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>El IRB 6 de ASEA ilustra otra transición: accionamiento eléctrico y control mediante microprocesador. La fuente distingue su presentación en agosto de 1973 de la entrada histórica de 1974. Esa separación evita confundir una demostración con la incorporación industrial del equipo. Los cambios de accionamiento y electrónica facilitaron nuevas formas de controlar e integrar los ejes, sin eliminar la necesidad de preparar el proceso. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<p>Hiroshi Makino desarrolló el concepto SCARA en 1978. Su disposición de articulaciones favorece ciertos movimientos de ensamblaje, con comportamiento mecánico diferente en el plano horizontal y en la dirección vertical. IFR fecha lanzamientos industriales en 1981. La forma del robot se eligió para una clase de trabajo: insertar, trasladar o montar piezas, no para imitar de manera general el cuerpo humano. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></p>
+<h2 id="2-shakey-percibir-y-elegir-acciones">2. Shakey: percibir y elegir acciones</h2>
+<p>SRI desarrolló Shakey entre 1966 y 1972. Era una plataforma móvil que combinaba percepción, planificación y ejecución en un entorno preparado. Una cámara de televisión, un medidor de distancia y sensores de contacto proporcionaban observaciones. Las habitaciones y los objetos geométricos facilitaban interpretar escenas y comprobar planes. Shakey no tenía un brazo manipulador; podía empujar objetos con su cuerpo. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La retrospectiva de Benjamin Kuipers, Edward Feigenbaum, Peter Hart y Nils Nilsson describe el trabajo como un proyecto colectivo. Charles Rosen impulsó la propuesta inicial. El cómputo se realizaba en equipos externos, con un SDS 940 y después un PDP-10. El robot físico era sólo una parte de un sistema que incluía comunicaciones, software y un espacio experimental. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Una orden como «llevar el bloque a otra habitación» necesita convertirse en acciones realizables. Primero hay que reconocer el bloque y las puertas. Después se debe encontrar una secuencia compatible con el estado del entorno. Finalmente, el movimiento debe comprobarse con nuevas observaciones. Una puerta cerrada o un empuje que no logra su efecto cambia la situación y puede exigir otro plan. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>A* surgió en 1968 del trabajo de Hart, Nilsson y Bertram Raphael. Busca en un grafo usando el coste acumulado y una estimación del coste restante. Su interés para la robótica está en orientar la exploración hacia soluciones prometedoras. La garantía de encontrar un camino de coste mínimo depende de las condiciones del problema, de la heurística y de cómo se gestione la búsqueda. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>STRIPS, de Richard Fikes y Nilsson, apareció en 1971. Representaba acciones mediante condiciones necesarias y cambios en el estado. PLANEX, desarrollado por Fikes, Hart y Nilsson en 1972, conectó planes con ejecución, detección de fallos y replanificación. El interés histórico de Shakey reside en integrar esas piezas y comprobar cómo se afectaban entre sí. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>Para entender una representación de acciones, imaginemos un carro educativo que transporta una caja ya colocada en su bandeja. La acción «cruzar la puerta» exige que la puerta esté abierta y que el paso sea suficiente. Su efecto previsto cambia la habitación del carro. Si la observación indica que el carro sigue delante de la puerta, el programa debe revisar la ejecución. Este ejemplo es propio; no reproduce una tarea del sistema Shakey.</p>
+<h2 id="3-comportamientos-y-arquitecturas-por-capas">3. Comportamientos y arquitecturas por capas</h2>
+<p>El enfoque de planificar con una descripción amplia del mundo no es la única forma de organizar un robot. En el memorando del MIT de septiembre de 1985, Rodney Brooks propuso una arquitectura con niveles de comportamiento y módulos asíncronos. Las capas superiores podían intervenir sobre señales de capas inferiores, mientras estas seguían activas. El diseño buscaba producir conducta mediante la interacción de módulos con el entorno. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>Una capa puede reaccionar ante obstáculos. Otra puede favorecer el movimiento hacia zonas libres. Una tercera puede orientar la exploración. Cuando cambian las observaciones, los módulos ajustan sus salidas sin esperar a reconstruir una descripción completa de toda la escena. El memorando presenta resultados en una simulación detallada; ese alcance es parte del episodio histórico. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<p>El reparto tiene ventajas y conflictos. Una reacción local puede responder con rapidez, pero quedarse atrapada en un rincón. Un plan global puede elegir una ruta alrededor del rincón, pero necesita una representación útil y tiempo de cálculo. Las arquitecturas de navegación combinan funciones de planificación con control y comportamientos de recuperación. Nav2 muestra una organización modular de ese tipo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La elección depende del problema. Un vehículo debe mantener un comportamiento definido mientras calcula una ruta nueva. Un brazo que inserta una pieza necesita gestionar contacto y tolerancias. El sistema debe precisar qué módulo tiene autoridad sobre cada orden, qué ocurre cuando dos objetivos compiten y cómo se detecta que una acción ha dejado de avanzar. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="4-el-cuerpo-articulaciones-actuadores-y-contacto">4. El cuerpo: articulaciones, actuadores y contacto</h2>
+<p>Una articulación introduce movimiento relativo entre partes. Puede ser de giro o de traslación. En un brazo rígido, las variables de sus articulaciones describen la configuración. Los grados de libertad cuentan movimientos independientes; las restricciones mecánicas reducen las configuraciones posibles. Las dimensiones, los topes y las transmisiones determinan qué posiciones y velocidades son realizables. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Los actuadores convierten energía en esfuerzo mecánico. Un motor eléctrico puede aplicar par a través de engranajes, correas o tornillos. Un sistema hidráulico utiliza presión de fluido. La transmisión puede aumentar el par disponible a cambio de velocidad y añadir fricción, elasticidad o juego. El programa necesita un modelo compatible con el conjunto, no sólo con el motor aislado. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>La cinemática describe la relación entre movimientos sin calcular las fuerzas que los producen. La dinámica incorpora masa, inercia, gravedad y esfuerzos. Una trayectoria geométricamente posible puede exigir aceleraciones que el actuador no alcanza. Una carga modifica la dinámica y puede alterar también la flexión de la estructura. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>El extremo de un brazo puede llevar una pinza, una herramienta o un sensor. La tarea incluye esa herramienta y la pieza transportada. Un movimiento permitido para el brazo vacío puede causar una colisión cuando lleva una caja. La geometría de todo el conjunto debe entrar en la planificación y en la evaluación de riesgos. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La robótica blanda amplía el estudio hacia cuerpos deformables. La revisión de Daniela Rus y Michael Tolley de 2015 presenta materiales flexibles y diseños inspirados en sistemas biológicos. Frente a eslabones rígidos unidos por articulaciones discretas, la deformación del cuerpo también participa en el movimiento. Este caso muestra por qué la robótica integra materiales, fabricación y control, además de software. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h2 id="5-sensores-que-se-mide-y-que-queda-oculto">5. Sensores: qué se mide y qué queda oculto</h2>
+<p>Los sensores proporcionan mediciones, no una descripción completa de la realidad. Un encoder mide el movimiento de un eje según su montaje y resolución. Una unidad inercial observa aceleraciones y velocidades angulares. Una cámara registra luz proyectada sobre una imagen. Un sensor de distancia estima separación mediante un principio físico concreto. Cada dato exige interpretar unidades, orientación y momento de adquisición. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<div aria-label="Tabla: 5. Sensores: qué se mide y qué queda oculto" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Sensor o medición</th>
+<th scope="col">Información que aporta</th>
+<th scope="col">Problema que debe tratar el sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder de rueda o articulación</td>
+<td>Giro o desplazamiento del mecanismo</td>
+<td>Deslizamiento, juego o diferencia entre eje y movimiento del cuerpo</td>
+</tr>
+<tr>
+<td>Unidad inercial</td>
+<td>Aceleración y velocidad angular</td>
+<td>Sesgo y deriva al integrar señales</td>
+</tr>
+<tr>
+<td>Cámara</td>
+<td>Apariencia y posición de rasgos en la imagen</td>
+<td>Iluminación, oclusión y ambigüedad de profundidad</td>
+</tr>
+<tr>
+<td>Medidor de distancia</td>
+<td>Distancia en una dirección o conjunto de direcciones</td>
+<td>Superficies problemáticas y campo de visión limitado</td>
+</tr>
+<tr>
+<td>Sensor de fuerza o par</td>
+<td>Esfuerzo en su lugar de instalación</td>
+<td>Calibración y relación con el contacto que interesa</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tabla resume funciones de medición, no especificaciones de un fabricante. La elección depende de la tarea, del entorno y del montaje. Un robot de navegación puede funcionar con diferentes combinaciones de sensores; Nav2 no exige una tecnología única de lidar. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La calibración relaciona la salida del sensor con una magnitud física. También hace falta determinar dónde está instalado respecto del robot. Si una cámara está desplazada hacia delante, sus mediciones no se originan en el centro del vehículo. Ignorar esa separación puede generar un mapa deformado o una distancia de frenado interpretada desde el punto equivocado. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>La frecuencia de medición y la latencia son variables diferentes. Un sensor puede producir muchos datos por segundo y entregarlos tarde. Para combinar una imagen con la posición de una rueda se necesita saber cuándo se adquirió cada una. Las marcas de tiempo y las transformaciones entre marcos permiten relacionar observaciones con el movimiento del robot. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un ejemplo sencillo es una rueda que gira sobre una superficie resbaladiza. El encoder registra giro, pero el vehículo avanza menos de lo previsto. Una observación externa puede revelar la diferencia. Combinar sensores requiere modelos de error: acumular más números sin interpretar su origen puede aumentar la confianza en una estimación equivocada. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h2 id="6-pose-configuracion-y-marcos-de-referencia">6. Pose, configuración y marcos de referencia</h2>
+<p>La pose describe posición y orientación. Para un vehículo sobre un plano puede escribirse como <code>(x, y, θ)</code>, con distancias en metros y orientación en radianes. La configuración de un brazo puede ser un conjunto de ángulos articulares. El espacio de tareas describe lo que interesa controlar, como la pose de la herramienta. No siempre hay una correspondencia única entre ambas descripciones. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Un punto necesita un marco de referencia. «Un metro delante» puede significar delante del robot o a lo largo de un eje fijo del edificio. Si el robot gira, esas direcciones dejan de coincidir. Para un desplazamiento local <code>(a, b)</code> respecto de una base situada en <code>(x, y, θ)</code>, la transformación plana es:</p>
+<pre><code class="language-text">X = x + a cos θ − b sin θ
+Y = y + a sin θ + b cos θ
+</code></pre>
+<p>Las fórmulas expresan una rotación seguida de una traslación. En un ejemplo original, un punto está a un metro delante de una base situada en <code>(2 m, 1 m)</code> y orientada 90 grados. El punto global queda en <code>(2 m, 2 m)</code>. Si se sumara el metro al eje global X sin aplicar la rotación, se obtendría otra ubicación. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Nav2 explica una cadena de marcos que conecta <code>map</code>, <code>odom</code>, <code>base_link</code> y los sensores. <code>odom</code> permite describir movimiento local continuo, aunque acumule deriva. El marco <code>map</code> admite correcciones de localización global. <code>base_link</code> acompaña al cuerpo del robot. Las transformaciones sitúan cada sensor dentro de ese conjunto. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Esta separación resuelve una tensión práctica. El controlador necesita movimientos suaves para seguir una referencia. La localización global puede corregir una estimación después de reconocer una zona. Mezclar ambos cambios sin distinguir sus marcos puede introducir saltos aparentes en señales que deberían describir movimiento continuo. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="7-estimar-el-estado-con-incertidumbre">7. Estimar el estado con incertidumbre</h2>
+<p>El estado reúne variables necesarias para predecir el comportamiento. Puede incluir pose, velocidad y parámetros que cambian con el tiempo. La estimación combina un modelo de movimiento con observaciones. El modelo predice dónde debería estar el robot; las mediciones corrigen esa predicción según su incertidumbre. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>La incertidumbre importa porque ninguna fuente es perfecta. Un modelo basado en ruedas acumula errores de deslizamiento. Una observación visual puede ser imprecisa o asociarse con el objeto equivocado. El estimador necesita representar cuánto confía en cada parte y cómo se relacionan sus errores. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Consideremos un ejemplo escalar propio, con errores gaussianos independientes y sin sesgos. La predicción de posición es <code>1,00 m</code>, con varianza <code>0,04 m²</code>. Una medición directa indica <code>1,10 m</code>, con varianza <code>0,01 m²</code>. La ganancia de corrección es la varianza de predicción dividida por la suma de ambas varianzas:</p>
+<pre><code class="language-text">K = 0,04 / (0,04 + 0,01) = 0,8
+posición corregida = 1,00 + 0,8 × (1,10 − 1,00) = 1,08 m
+varianza corregida = (1 − 0,8) × 0,04 = 0,008 m²
+</code></pre>
+<p>La medición pesa más porque su varianza es menor. El ejemplo ilustra una actualización lineal de estimación, no la localización completa de un robot. Si ambos valores compartieran el mismo error de origen, la independencia supuesta dejaría de ser válida. El tratamiento de correlaciones es central en los algoritmos de mapas y localización. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Una covarianza describe también relaciones entre variables. Un error de orientación puede desplazar varios puntos del mapa en direcciones relacionadas. Mantener sólo una «precisión media» pierde esa estructura. El filtro extendido de Kalman aproxima modelos no lineales mediante linealización; los métodos con partículas representan alternativas mediante muestras. Cada elección tiene costes y condiciones de funcionamiento. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>La estimación debe detectar observaciones incompatibles, no absorberlas siempre. Una puerta reconocida como otra puede producir una corrección grande y falsa. El sistema necesita gestionar esa asociación, la incertidumbre y el comportamiento posterior. Una confianza numérica alta sólo resulta útil cuando los modelos y los datos que la originan son adecuados. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<h2 id="8-slam-construir-el-mapa-mientras-se-localiza">8. SLAM: construir el mapa mientras se localiza</h2>
+<p>SLAM significa localización y construcción de mapas simultáneas. El robot estima su posición mientras estima características de un entorno inicialmente desconocido. Una observación depende de dónde está el robot y de dónde está aquello que observa. Resolver ambos problemas conjuntamente permite conservar las relaciones entre sus errores. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El tutorial de Hugh Durrant-Whyte y Tim Bailey describe el crecimiento de la formulación probabilística desde las discusiones de 1986. Presenta el papel de mapas de referencias, distribuciones conjuntas y algoritmos como EKF-SLAM y FastSLAM. También explica problemas de cálculo, asociación de datos y no linealidad. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Imaginemos que un vehículo mide dos esquinas desde una posición incierta. Las ubicaciones de ambas esquinas heredan parte del mismo error de pose. Si después observa otra vez una esquina desde una ubicación diferente, la nueva información puede corregir relaciones previas. Tratar cada esquina como completamente independiente del vehículo pierde una parte importante del problema. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El cierre de bucle ocurre cuando el robot reconoce una zona ya recorrida. Esa relación puede corregir una trayectoria y un mapa que habían acumulado deriva. También introduce riesgo de asociación falsa: dos pasillos parecidos pueden confundirse. Un algoritmo debe comprobar la coherencia de la correspondencia, no sólo la semejanza visual de una imagen. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>El mapa puede representar puntos de referencia, líneas, ocupación de celdas o relaciones entre lugares. La representación apropiada depende de los sensores y de lo que necesita el resto del sistema. Un mapa útil para navegar alrededor de paredes puede contener poca información sobre qué objetos son frágiles o quién tiene permiso para entrar en una sala. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p>Localizarse en un mapa conocido es un problema diferente de construirlo. Nav2 describe AMCL para localizar el robot en un mapa fijo y distingue esa función de SLAM. El funcionamiento requiere que las observaciones y los marcos se conecten de manera coherente con la navegación. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="9-planificar-tareas-caminos-y-trayectorias">9. Planificar tareas, caminos y trayectorias</h2>
+<p>La planificación de tareas decide qué acciones realizar y en qué orden. La planificación de movimiento busca cómo desplazarse entre estados respetando restricciones. Un camino geométrico describe una sucesión de configuraciones; una trayectoria añade su evolución temporal. La distinción permite separar «por dónde pasar» de «a qué velocidad y con qué aceleración». <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>En un brazo, el espacio de configuraciones puede tener una dimensión por articulación independiente. Una colisión ocupa regiones de ese espacio, aunque sea difícil dibujarlas. En un vehículo, el cuerpo tiene una huella que debe caber en el paso. Representar al robot como un punto sin ampliar los obstáculos puede producir un camino que atraviesa una puerta demasiado estrecha. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Una cuadrícula de ocupación divide el entorno en celdas. Un mapa de costes añade valores para orientar la elección de rutas, por ejemplo separándose de obstáculos. La resolución cambia el detalle y el coste de cálculo. El espacio desconocido necesita una política explícita: permitir atravesarlo o tratarlo como no disponible cambia la conducta. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>A* puede buscar un camino en un grafo de celdas o estados. En una cuadrícula didáctica con movimientos ortogonales de coste unitario, la distancia Manhattan estima el número de pasos restantes sin obstáculos. Si cambian los movimientos permitidos o sus costes, también deben cambiar las condiciones de la heurística. Una garantía válida para ese grafo no demuestra que un vehículo real pueda ejecutar cada paso. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>El vehículo diferencial no puede desplazarse lateralmente de forma instantánea como un punto libre en el plano. Necesita orientar y mover sus ruedas. Esa restricción no holonómica afecta los caminos realizables. La planificación debe considerar el tipo de base y sus límites, además de evitar obstáculos. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Nav2 separa servidores de planificación, control, suavizado y comportamientos. El planificador calcula un camino; el controlador produce órdenes para seguirlo. Un árbol de comportamiento coordina acciones y recuperaciones según sus resultados. Este reparto facilita cambiar un componente sin reescribir todo el sistema, siempre que se respeten sus interfaces. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<figure class="infographic"><img alt="Diagrama del ciclo robótico: la tarea y el mapa alimentan la planificación; la referencia deseada llega al controlador; sus órdenes pasan a los actuadores y al robot en el entorno. Los sensores producen mediciones para la estimación, que devuelve estado e incertidumbre a planificación y control. Una supervisión didáctica introduce límites, sin representar un circuito de seguridad certificado." decoding="async" height="3400" loading="lazy" src="../../assets/img/ciclo-robotico-percepcion-control.webp" width="3040"/><a class="figure-open" href="../../assets/img/ciclo-robotico-percepcion-control.webp">Abrir la infografía a tamaño completo</a><figcaption><em>Figura original y determinista del ciclo percepción–estimación–planificación–control. Las flechas distinguen mediciones, estimaciones, referencias y órdenes. La supervisión dibujada es didáctica, no un circuito de seguridad certificado. El reparto se apoya en los conceptos de Modern Robotics y Nav2. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></em></figcaption></figure>
+
+<p>El ciclo vuelve a observar después de actuar. Una referencia calculada hace unos segundos puede dejar de ser adecuada si aparece un obstáculo. La estimación alimenta tanto la selección del camino como su seguimiento. El sistema necesita definir qué condiciones detienen una acción, cuáles permiten replanificar y cuáles requieren intervención humana. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<h2 id="10-ejemplo-un-vehiculo-de-dos-ruedas">10. Ejemplo: un vehículo de dos ruedas</h2>
+<p>Construyamos un modelo original de una base diferencial. Tiene dos ruedas motrices de radio <code>r = 0,05 m</code>, separadas por <code>b = 0,30 m</code>. Las velocidades angulares de las ruedas derecha e izquierda son <code>ωR</code> y <code>ωL</code>. Suponemos suelo plano, ruedas sin deslizamiento y cumplimiento exacto de las velocidades ordenadas. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>La velocidad de avance del centro y su velocidad angular son:</p>
+<pre><code class="language-text">v = r × (ωR + ωL) / 2
+ω = r × (ωR − ωL) / b
+</code></pre>
+<p>Aquí <code>v</code> se mide en metros por segundo, y <code>ω</code> en radianes por segundo. Definimos giro positivo cuando la rueda derecha avanza más que la izquierda. Con orientación <code>θ</code>, el modelo de movimiento es:</p>
+<pre><code class="language-text">dx/dt = v cos θ
+dy/dt = v sin θ
+dθ/dt = ω
+</code></pre>
+<p>Las ecuaciones conectan el movimiento de las ruedas con la pose plana. El vehículo puede ocupar diferentes posiciones y orientaciones, pero su velocidad instantánea tiene restricciones. Una orden de desplazamiento lateral puro no cabe en este modelo. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<div aria-label="Tabla: 10. Ejemplo: un vehículo de dos ruedas" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">ωR en rad/s</th>
+<th scope="col">ωL en rad/s</th>
+<th scope="col">v en m/s</th>
+<th scope="col">ω en rad/s</th>
+<th scope="col">Movimiento ideal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>0,20</td>
+<td>0</td>
+<td>Avanza recto</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td>0,20</td>
+<td>0,6667</td>
+<td>Avanza y gira</td>
+</tr>
+<tr>
+<td>4</td>
+<td>−4</td>
+<td>0</td>
+<td>1,3333</td>
+<td>Gira alrededor del centro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los valores están calculados para estas dimensiones, no medidos en un vehículo. Si las dos ruedas giran a <code>4 rad/s</code> durante un segundo, desde pose <code>(0, 0, 0)</code>, el centro llega a <code>(0,20 m, 0 m, 0 rad)</code>. Cambiar el radio real modifica la distancia recorrida aunque el encoder registre la misma rotación.</p>
+<p>Para el segundo caso, las velocidades son constantes. El centro sigue un arco de radio <code>R = v/ω = 0,30 m</code>. Desde la misma pose inicial, después de un segundo:</p>
+<pre><code class="language-text">θ = ωt = 0,6667 rad
+x = R sin θ ≈ 0,18551 m
+y = R × (1 − cos θ) ≈ 0,06423 m
+</code></pre>
+<p>Multiplicar la velocidad de avance por el tiempo y asignar todo al eje X daría <code>0,20 m</code>. Ese cálculo ignora que la dirección cambia durante el intervalo. Para pasos cortos puede usarse una integración aproximada, pero debe conocerse su error y actualizar la orientación.</p>
+<p>La inversión también es útil. Para solicitar una velocidad de avance y de giro, las velocidades ideales de rueda son:</p>
+<pre><code class="language-text">ωR = (v + bω/2) / r
+ωL = (v − bω/2) / r
+</code></pre>
+<p>Los motores tienen límites. Si una rueda recibe una orden fuera de rango, limitarla por separado puede alterar la curvatura. El sistema debe decidir cómo reducir la orden conservando el comportamiento previsto y verificar después el movimiento real. La cinemática aporta relaciones; el control y la planificación gestionan su ejecución. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<h2 id="11-ejemplo-un-brazo-plano-de-dos-articulaciones">11. Ejemplo: un brazo plano de dos articulaciones</h2>
+<p>Un segundo modelo original tiene dos eslabones rígidos de longitudes <code>L1 = 0,40 m</code> y <code>L2 = 0,30 m</code>. Los ángulos <code>q1</code> y <code>q2</code> describen el giro de la primera articulación y el giro relativo de la segunda. La base está en el origen del plano. La cinemática directa sitúa el extremo:</p>
+<pre><code class="language-text">x = L1 cos q1 + L2 cos(q1 + q2)
+y = L1 sin q1 + L2 sin(q1 + q2)
+</code></pre>
+<p>La suma <code>q1 + q2</code> aparece porque la orientación del segundo eslabón depende de ambos giros. Con <code>q1 = 30°</code> y <code>q2 = 60°</code>, el segundo eslabón queda vertical. El extremo está aproximadamente en <code>(0,34641 m, 0,50000 m)</code>. Los grados facilitan la lectura; las funciones de un programa suelen requerir radianes. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>La cinemática inversa busca ángulos para un punto deseado. Para este brazo:</p>
+<pre><code class="language-text">cos q2 = (x² + y² − L1² − L2²) / (2 L1 L2)
+q1 = atan2(y, x) − atan2(L2 sin q2, L1 + L2 cos q2)
+</code></pre>
+<p>El primer resultado debe estar entre <code>−1</code> y <code>1</code>. Fuera de ese intervalo, el punto no es alcanzable en el modelo. El punto <code>(0,80 m, 0)</code> está más lejos que la extensión máxima de <code>0,70 m</code>. La imposibilidad geométrica aparece antes de calcular una trayectoria. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Para el objetivo <code>(0,40 m, 0,30 m)</code>, se obtiene <code>cos q2 = 0</code>. Hay dos soluciones: una usa <code>q1 = 0°</code> y <code>q2 = 90°</code>; la otra usa aproximadamente <code>q1 = 73,7398°</code> y <code>q2 = −90°</code>. Ambas colocan el extremo en el mismo punto, con el codo en posiciones distintas.</p>
+<p>Elegir una solución exige considerar topes, obstáculos y la configuración inicial. El camino del extremo puede parecer libre mientras el codo golpea un objeto. La comprobación de colisiones debe abarcar el brazo completo y su herramienta. Una solución de cinemática inversa es una configuración candidata, no una secuencia de movimiento ya validada. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>El jacobiano relaciona velocidades articulares con la velocidad del extremo. En este modelo plano su determinante es <code>L1 L2 sin q2</code>. Para la configuración de 60 grados vale aproximadamente <code>0,103923 m²</code>. Cuando el brazo queda alineado, ese determinante se anula y aparece una singularidad: ciertas velocidades del extremo no pueden producirse mediante pequeñas velocidades articulares independientes. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p>Cerca de una singularidad, una orden moderada en el espacio de tareas puede requerir velocidades articulares grandes. La planificación puede evitar la región o ajustar la tarea. El controlador necesita límites y métodos numéricos adecuados. La mecánica condiciona la computación incluso cuando las ecuaciones están escritas correctamente. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<h2 id="12-control-de-posicion-corregir-el-error">12. Control de posición: corregir el error</h2>
+<p>El controlador compara una referencia con una estimación y calcula una entrada. La referencia puede ser posición, velocidad o fuerza. En el suplemento de Modern Robotics dedicado a entradas de velocidad, se supone que un control inferior consigue las velocidades solicitadas. Esa simplificación permite estudiar la realimentación antes de incorporar la dinámica completa del actuador. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>En un modelo original de una dimensión, <code>x</code> es posición y <code>u</code> es velocidad. Suponemos <code>dx/dt = u</code>. La meta fija es <code>x* = 1 m</code>. El control proporcional ordena:</p>
+<pre><code class="language-text">e = x* − x
+u = Kp e
+</code></pre>
+<p>Si <code>Kp</code> es positivo, un error positivo genera movimiento hacia la meta. La ganancia se expresa en <code>s⁻¹</code>: al multiplicarla por un error en metros produce velocidad en metros por segundo. Para una meta fija y el modelo ideal, <code>de/dt = −Kp e</code>, de modo que el error decae exponencialmente. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Una implementación muestreada necesita elegir un intervalo. Tomemos <code>Kp = 1 s⁻¹</code> y <code>T = 0,20 s</code>. Suponemos una orden constante en cada intervalo y medición exacta al comienzo. El modelo discreto queda:</p>
+<pre><code class="language-text">x siguiente = x actual + T Kp × (1 − x actual)
+e siguiente = (1 − T Kp) × e actual
+</code></pre>
+<p>Desde <code>x = 0</code>, el error se multiplica por <code>0,8</code> en cada paso. La tabla omite algunos pasos intermedios, pero conserva su acumulación:</p>
+<div aria-label="Tabla: 12. Control de posición: corregir el error" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Paso</th>
+<th scope="col">Tiempo en s</th>
+<th scope="col">Posición en m</th>
+<th scope="col">Orden de velocidad al inicio del paso en m/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,0</td>
+<td>0,000000</td>
+<td>1,000000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0,2</td>
+<td>0,200000</td>
+<td>0,800000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0,4</td>
+<td>0,360000</td>
+<td>0,640000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0,8</td>
+<td>0,590400</td>
+<td>0,409600</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1,6</td>
+<td>0,832228</td>
+<td>0,167772</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2,4</td>
+<td>0,931281</td>
+<td>0,068719</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esta es la solución de la recurrencia indicada, no una medición ni una aproximación continua sin muestreo. El modelo discreto ideal converge cuando <code>0 &lt; T Kp &lt; 2</code>. Si el producto está entre cero y uno, el error disminuye sin cambiar de signo. Entre uno y dos, alterna de signo mientras su magnitud disminuye. Esas condiciones proceden de exigir que el valor absoluto del multiplicador sea menor que uno.</p>
+<p>Un límite de velocidad cambia la respuesta. Si el máximo permitido en este ejemplo fuera <code>0,40 m/s</code>, la primera orden quedaría limitada y el primer desplazamiento sería <code>0,08 m</code>. Ya no correspondería usar la tabla anterior para describir ese recorrido. La saturación debe incorporarse al modelo y al diseño. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>Para una referencia que avanza a velocidad constante, el control P necesita error para producir una velocidad distinta de cero. El suplemento muestra el error estacionario asociado. Añadir la velocidad prevista de la referencia como término anticipado o emplear un componente integral cambia el problema de seguimiento. El integral acumula error; su uso exige gestionar límites y acumulación durante saturación. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p>El control proporcional de este ejemplo no calcula pares, fricción ni inercia. Un brazo real necesita considerar esas variables y las propiedades del control inferior. Tampoco basta aumentar la ganancia para mejorar siempre la respuesta: ruido, retrasos, vibraciones y límites de actuadores condicionan el comportamiento. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<h2 id="13-tiempo-de-calculo-latencia-y-energia">13. Tiempo de cálculo, latencia y energía</h2>
+<p>Un robot actúa mientras el mundo cambia. La planificación de una tarea puede actualizarse con menos frecuencia que el seguimiento de un movimiento. El control de un motor puede necesitar otro ritmo. Las interfaces deben especificar qué variable recibe cada nivel, cómo se actualiza y qué ocurre si deja de llegar. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Frecuencia, latencia y variación temporal responden a preguntas diferentes. La frecuencia indica cuántas actualizaciones ocurren por unidad de tiempo. La latencia mide el retraso entre un evento y su efecto. La variación de ese retraso modifica la regularidad del ciclo. Un cálculo rápido en promedio puede incumplir un plazo importante en ciertos casos.</p>
+<p>En un ejemplo ideal, un carro avanza a <code>0,20 m/s</code>. Si una observación y su procesamiento retrasan <code>0,25 s</code> la reacción, recorre <code>0,05 m</code> durante ese intervalo. Si después frena con desaceleración constante de <code>0,40 m/s²</code>, la distancia adicional ideal es <code>v²/(2a) = 0,05 m</code>. La suma del modelo es <code>0,10 m</code>.</p>
+<p>Ese resultado sirve para separar recorrido durante el retraso y recorrido durante el frenado. Una distancia de protección real necesita evaluar el sistema completo, sus incertidumbres, su capacidad de parada y la aplicación. El cálculo didáctico no fija una distancia de seguridad ni sustituye la validación de medidas protectoras. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La energía también limita las tareas. Una planificación puede encontrar una ruta geométrica y aun así ignorar que la carga o la batería impiden completarla. En robots de servicio, programar tareas incluye restricciones y recursos compartidos. El trabajo de CoBots estudia asignaciones y transferencias entre robots, además de navegación individual. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Distribuir cómputo fuera del robot introduce comunicaciones en el recorrido. El caso histórico de Shakey utilizó computadoras externas. RT-2 también describe una infraestructura de inferencia remota para modelos grandes. Son decisiones de sistemas distintas, con demandas y tecnologías diferentes; ambas obligan a relacionar cálculo con ejecución física. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="14-software-modular-ros-2-y-nav2">14. Software modular: ROS 2 y Nav2</h2>
+<p>ROS ofrece herramientas y convenciones para organizar software robótico. La documentación de ROS 2 Jazzy describe un nodo como una unidad lógica de funcionalidad. Varios nodos pueden compartir proceso o ejecutarse en procesos y máquinas diferentes. Esa organización no obliga a que cada función corresponda a una computadora física. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Un nodo puede procesar imágenes, otro estimar posición y otro controlar una articulación. Los temas permiten intercambiar flujos de mensajes. Los servicios corresponden a solicitudes con respuesta. Las acciones proporcionan una interacción para tareas prolongadas, con realimentación y posibilidad de cancelación. Los parámetros configuran comportamientos. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La interfaz debe conservar significado. Un mensaje de pose necesita un marco y un momento. Una orden de velocidad necesita indicar qué cuerpo describe y cuánto tiempo sigue vigente. Si el estimador cambia de marco sin avisar, los módulos pueden intercambiar mensajes válidos en formato pero incompatibles en interpretación. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>Nav2 aplica modularidad a navegación. Sus conceptos incluyen mapas de costes globales y locales, huella del robot, planificación, seguimiento y comportamientos de recuperación. También explica estados de ciclo de vida de nodos, útiles para coordinar configuración y actividad. El funcionamiento depende de que sensores, transformaciones y control del vehículo estén integrados. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p>Un árbol de comportamiento puede organizar «calcular camino», «seguir camino» y «recuperarse» según los resultados. No es el modelo físico del robot. Una recuperación como girar o retroceder también necesita espacio y condiciones adecuadas. La arquitectura debe definir cuándo esa conducta está permitida. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La referencia de nodos corresponde a Jazzy, una distribución soportada, no a una afirmación sobre la versión más reciente. Este portal explica conceptos y mantiene sus páginas estáticas: no instala ROS ni conecta robots. Usar ese ecosistema tampoco establece por sí solo plazos de tiempo real o seguridad funcional certificada. <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<h2 id="15-aprendizaje-y-modelos-de-vision-lenguaje-y-accion">15. Aprendizaje y modelos de visión, lenguaje y acción</h2>
+<p>El aprendizaje puede intervenir en diferentes lugares del ciclo. Un modelo puede reconocer objetos, estimar una propiedad visual o proponer acciones. Su salida debe relacionarse con la representación del robot y con lo que sus actuadores pueden realizar. Reconocer una taza no determina automáticamente cómo sujetarla sin volcar su contenido. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El aprendizaje por demostraciones utiliza ejemplos de conducta. Es importante conocer cómo se registraron las observaciones y acciones, qué herramientas se usaron y en qué situaciones. Una política puede funcionar en las escenas del conjunto de entrenamiento y fallar cuando cambian la iluminación, la geometría, la carga o el contacto. La evaluación necesita separar esas variaciones. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>RT-2, presentado en 2023, estudia modelos de visión, lenguaje y acción. El equipo ajustó modelos de visión y lenguaje con datos de robot, junto con tareas de visión y lenguaje. Las acciones se representaban mediante tokens, con componentes discretizados. La entrada combinaba observaciones visuales e instrucciones; la salida representaba acciones para el robot. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El trabajo examinó transferencia de conocimiento visual y semántico hacia el uso de habilidades robóticas aprendidas. Una instrucción podía aprovechar relaciones entre objetos o indicaciones semánticas para seleccionar una acción. La publicación diferencia esa capacidad de adquirir movimientos nuevos: las destrezas físicas seguían limitadas por los datos robóticos. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Esa distinción ayuda a interpretar una demostración. Un modelo puede colocar un objeto en un lugar indicado con palabras nuevas y seguir usando un movimiento de recoger y colocar que ya aprendió. La novedad de la instrucción no mide por sí sola la capacidad de ejecutar contactos o maniobras fuera de la experiencia del robot. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>El coste de inferencia aparece entre las limitaciones de RT-2. Sus autores señalan que puede convertirse en un problema para control de alta frecuencia. La tasa de decisiones de un modelo grande y la frecuencia de un lazo de motor son magnitudes diferentes. Integrarlas requiere especificar qué mantiene el control inferior mientras llega una decisión nueva. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<p>Un modelo aprendido necesita pruebas sobre órdenes inválidas, escenas ambiguas y recuperación de fallos. La evaluación de la tarea debe registrar también contactos, intervenciones y tiempo, no sólo la interpretación de una frase. RT-2 es un caso publicado de 2023; el capítulo lo utiliza para explicar un mecanismo, sin presentarlo como catálogo de los sistemas más recientes. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<h2 id="16-personas-equipos-y-colaboracion-humana">16. Personas, equipos y colaboración humana</h2>
+<p>El trabajo robótico combina mecánica, electrónica, percepción, control y operación. Atribuirlo a una sola persona suele ocultar esa división. Shakey ofrece un ejemplo documentado: Rosen impulsó el proyecto, Hart y sus colaboradores desarrollaron búsqueda, y Fikes y Nilsson trabajaron en planificación. La retrospectiva describe también integración, pruebas y ejecución. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></p>
+<p>La robótica de servicio muestra otra relación con las personas. En la publicación de 2015, Manuela Veloso, Joydeep Biswas, Brian Coltin y Stephanie Rosenthal presentan CoBots, robots móviles capaces de realizar tareas en edificios de oficinas. El trabajo integra localización, asignación de tareas y autonomía simbiótica. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Los CoBots descritos tenían bandejas, pero carecían de manos para manipular objetos. Podían transportar una carga y pedir a una persona que la colocara o que accionara un ascensor. La petición de ayuda formaba parte del plan. También se trataban situaciones en que nadie ayudaba o la ayuda producía información equivocada. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>El artículo relaciona la localización de larga duración con el trabajo de Biswas y la programación de tareas y transferencias con el de Coltin. La planificación centrada en las personas incorpora trabajos de Rosenthal y Veloso sobre pedir ayuda y modelar disponibilidad. Es una contribución técnica: seleccionar cuándo, dónde y a quién preguntar modifica el coste y la viabilidad de una tarea. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>La autonomía simbiótica permite diseñar alrededor de capacidades reales. Un robot puede realizar ciertos tramos y necesitar ayuda en otros. La evaluación debe registrar esas intervenciones para que el visitante o usuario entienda el servicio que recibirá. La autonomía se describe mediante tareas y condiciones concretas, no mediante una etiqueta única. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Daniela Rus aporta otra línea: la conexión entre cuerpo, materiales y control. Su perfil institucional reúne investigación en robótica y proyectos de interacción, demostraciones y sistemas distribuidos. La revisión que escribió con Tolley en 2015 sitúa la robótica blanda como un campo de diseño y control de cuerpos deformables. Estos trabajos amplían la historia más allá del brazo rígido industrial. <a aria-label="Fuente 11" class="citation" href="#fuente-11">[11]</a> <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></p>
+<h2 id="17-seguridad-de-una-aplicacion-robotica">17. Seguridad de una aplicación robótica</h2>
+<p>Un sistema robótico puede golpear, atrapar, cortar o liberar una carga. El peligro depende del robot, la herramienta, la pieza, el espacio y la tarea. Una pinza pequeña con una pieza afilada plantea riesgos distintos de un brazo vacío. La guía técnica de OSHA organiza la evaluación de riesgos alrededor de aplicaciones y actividades. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>La integración debe considerar operación normal, programación, instalación y mantenimiento. Durante una intervención pueden cambiar las posiciones de las personas y el modo del equipo. La pérdida de energía no elimina necesariamente una carga suspendida o la energía acumulada en otros elementos. Las medidas protectoras necesitan abarcar esas situaciones. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Una aplicación colaborativa requiere funciones y medidas adecuadas para su caso. La guía distingue contactos transitorios de situaciones de atrapamiento. También incluye herramientas, cargas, geometría y validación. La palabra «cobot» no sustituye esa evaluación ni garantiza que toda tarea pueda realizarse junto a personas sin protección adicional. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>Evitar obstáculos en un mapa de navegación y proteger a personas son problemas relacionados, pero con requisitos diferentes. Un monitor de software puede mejorar la conducta y seguir sin constituir una función de seguridad certificada. La supervisión del diagrama del capítulo sirve para comprender el reparto de decisiones; no especifica un circuito protector. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<p>OSHA es una fuente estadounidense y la página consultada cita estándares de distintas fechas. Aquí se utilizan sus principios de evaluación por tarea, validación y formación. Una instalación real requiere determinar los requisitos aplicables a su lugar, equipo y uso. Las actividades del capítulo permanecen en modelos de papel para no trasladar ejercicios idealizados a máquinas en movimiento. <a aria-label="Fuente 10" class="citation" href="#fuente-10">[10]</a></p>
+<h2 id="18-evaluar-un-robot-como-sistema">18. Evaluar un robot como sistema</h2>
+<p>Una prueba debe comenzar con una tarea y condiciones definidas. «Llegar a la sala» necesita precisar la sala, la tolerancia de llegada, las zonas permitidas y qué cambios se esperan en el entorno. «Transportar la caja» incluye conservar la carga y entregarla en el lugar adecuado. La evaluación observa el proceso completo, no sólo un módulo aislado. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<div aria-label="Tabla: 18. Evaluar un robot como sistema" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Dimensión de evaluación</th>
+<th scope="col">Qué registrar</th>
+<th scope="col">Por qué cambia la interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éxito de tarea</td>
+<td>Resultado y criterios usados</td>
+<td>Una llegada próxima puede ser insuficiente para entregar una pieza</td>
+</tr>
+<tr>
+<td>Intervención humana</td>
+<td>Cantidad, motivo y duración</td>
+<td>Revela qué parte de la tarea necesitó ayuda</td>
+</tr>
+<tr>
+<td>Movimiento</td>
+<td>Error de seguimiento y condiciones de carga</td>
+<td>Conecta el plan con la ejecución física</td>
+</tr>
+<tr>
+<td>Percepción y localización</td>
+<td>Errores, pérdida de seguimiento y recuperación</td>
+<td>Explica fallos que una imagen final no muestra</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>Duración, retrasos y esperas</td>
+<td>Separa cálculo, desplazamiento y cooperación</td>
+</tr>
+<tr>
+<td>Incidentes</td>
+<td>Contactos no previstos y acciones protectoras</td>
+<td>Permite estudiar riesgos y corregir el sistema</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tabla es una propuesta editorial para organizar observaciones. Los métodos concretos deben adaptarse al robot y a la aplicación. El artículo de CoBots, por ejemplo, registra desplazamiento entre intervenciones y descompone tiempos de tareas; RT-2 evalúa habilidades e interpretación en condiciones experimentales definidas. Son preguntas de evaluación diferentes. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>La repetición ayuda a distinguir una demostración de un comportamiento consistente. Deben registrarse también fallos y cambios de condiciones. Una comparación pierde significado si un sistema recibe objetos más fáciles, otra iluminación o ayuda humana no contabilizada. El protocolo debe indicar esas diferencias antes de interpretar porcentajes. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a> <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p>Probar componentes sigue siendo necesario. Puede verificarse una transformación de coordenadas, una solución de cinemática o una transición de software. Después hay que comprobar su integración: que el controlador recibe el marco correcto, que un objetivo cancelado deja de producir órdenes y que las observaciones antiguas se gestionan como tales. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a> <a aria-label="Fuente 8" class="citation" href="#fuente-8">[8]</a></p>
+<p>La simulación permite experimentar con modelos y casos difíciles sin exponer personas a una máquina. Su utilidad depende de las propiedades representadas. El modelo de ruedas de este capítulo ignora deslizamiento; el del brazo ignora elasticidad y dinámica. Una prueba virtual debe declarar esos supuestos cuando se use para explicar o predecir conducta física. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></p>
+<h2 id="19-cronologia-documentada">19. Cronología documentada</h2>
+<p>Las fechas distinguen desarrollo, instalación, publicación y lanzamiento. Los hitos enlazan desde la cronología general del portal al contexto del capítulo. Las filas técnicas recientes describen publicaciones concretas, no el estado universal de la robótica.</p>
+<div aria-label="Tabla: 19. Cronología documentada" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Acontecimiento</th>
+<th scope="col">Contexto</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hito-1">
+<td>1959</td>
+<td>Desarrollo del robot de Devol y Engelberger</td>
+<td>IFR describe accionamiento hidráulico y programa en tambor magnético. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-2">
+<td>1961</td>
+<td>Unimate entra en una planta de General Motors</td>
+<td>Instalación para manipular piezas calientes de fundición en Nueva Jersey. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-3">
+<td>1966–1972</td>
+<td>Proyecto Shakey en SRI</td>
+<td>Integra percepción, planificación y acción en un entorno preparado. <a aria-label="Fuente 2" class="citation" href="#fuente-2">[2]</a> <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-4">
+<td>1968</td>
+<td>Publicación del trabajo de A*</td>
+<td>Hart, Nilsson y Raphael conectan costes y heurísticas para búsqueda. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-5">
+<td>1971</td>
+<td>STRIPS</td>
+<td>Fikes y Nilsson formalizan acciones mediante condiciones y cambios de estado. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-6">
+<td>1972</td>
+<td>PLANEX</td>
+<td>Fikes, Hart y Nilsson relacionan ejecución, fallos y replanificación. <a aria-label="Fuente 3" class="citation" href="#fuente-3">[3]</a></td>
+</tr>
+<tr id="hito-7">
+<td>1973</td>
+<td>Producción de Vicarm</td>
+<td>La cronología industrial vincula el brazo con Scheinman y el Stanford Arm. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-8">
+<td>1974</td>
+<td>IRB 6 de ASEA en la cronología industrial</td>
+<td>Control por microprocesador y accionamiento eléctrico; la presentación previa fue en 1973. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-9">
+<td>1978</td>
+<td>Desarrollo de PUMA</td>
+<td>Unimation/Vicarm, con apoyo de General Motors, trabaja en manipulación para ensamblaje. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-10">
+<td>1978</td>
+<td>Concepto SCARA de Hiroshi Makino</td>
+<td>Disposición de articulaciones orientada a tareas de ensamblaje. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-11">
+<td>1981</td>
+<td>Lanzamientos industriales de SCARA</td>
+<td>IFR registra equipos de Sankyo Seiki y Hirata. <a aria-label="Fuente 1" class="citation" href="#fuente-1">[1]</a></td>
+</tr>
+<tr id="hito-12">
+<td>1985</td>
+<td>Memorando de Brooks sobre control por capas</td>
+<td>Módulos asíncronos y comportamientos; resultados del memo en simulación detallada. <a aria-label="Fuente 5" class="citation" href="#fuente-5">[5]</a></td>
+</tr>
+<tr id="hito-13">
+<td>1986</td>
+<td>Discusiones sobre mapas probabilísticos conjuntos</td>
+<td>El tutorial de SLAM describe el encuentro de investigadores y el problema de correlaciones. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-14">
+<td>1995</td>
+<td>Formulación y nombre SLAM en una revisión</td>
+<td>El tutorial sitúa ese episodio en el International Symposium on Robotics Research. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-15">
+<td>2002</td>
+<td>Taller y escuela de SLAM</td>
+<td>Crece la comunidad que estudia cálculo, asociación y aplicaciones. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-16">
+<td>2006</td>
+<td>Tutorial de Durrant-Whyte y Bailey</td>
+<td>Expone formulación probabilística, EKF-SLAM, FastSLAM y límites prácticos. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></td>
+</tr>
+<tr id="hito-17">
+<td>2015</td>
+<td>Publicación de CoBots</td>
+<td>Veloso, Biswas, Coltin y Rosenthal integran navegación, tareas y petición de ayuda. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></td>
+</tr>
+<tr id="hito-18">
+<td>2015</td>
+<td>Revisión de robótica blanda de Rus y Tolley</td>
+<td>Relaciona diseño, fabricación y control de cuerpos deformables. <a aria-label="Fuente 14" class="citation" href="#fuente-14">[14]</a></td>
+</tr>
+<tr id="hito-19">
+<td>2017</td>
+<td>Modern Robotics de Lynch y Park</td>
+<td>El texto reúne mecánica, planificación y control en una exposición técnica. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></td>
+</tr>
+<tr id="hito-20">
+<td>2023</td>
+<td>RT-2 en CoRL</td>
+<td>Estudia transferencia de visión y lenguaje hacia acciones aprendidas de un robot. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="20-glosario-de-mecanismos-y-representaciones">20. Glosario de mecanismos y representaciones</h2>
+<p><strong>Actuador.</strong> Elemento que convierte energía en esfuerzo mecánico. Su capacidad de par, fuerza y velocidad condiciona el movimiento. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Configuración.</strong> Conjunto de variables que describe una disposición del sistema, como los ángulos de un brazo. El espacio de configuraciones reúne las disposiciones posibles. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Pose.</strong> Posición y orientación respecto de un marco. En un modelo plano puede expresarse como <code>(x, y, θ)</code>. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Cinemática directa e inversa.</strong> La directa obtiene la pose a partir de una configuración. La inversa busca configuraciones para una pose o posición deseada. Puede tener varias soluciones o ninguna. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Jacobiano.</strong> Relación local entre velocidades de configuración y de tarea. Permite identificar pérdidas de capacidad de movimiento en singularidades. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Odometría.</strong> Estimación de movimiento incremental. Puede ofrecer continuidad local y acumular deriva respecto del entorno. <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<p><strong>SLAM.</strong> Estimación conjunta de localización y mapa a partir de movimiento y observaciones. Sus errores están relacionados. <a aria-label="Fuente 9" class="citation" href="#fuente-9">[9]</a></p>
+<p><strong>Camino y trayectoria.</strong> El camino describe una sucesión geométrica. La trayectoria especifica también su evolución temporal. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a></p>
+<p><strong>Realimentación.</strong> Uso de información sobre el estado para corregir una orden. El control proporcional del ejemplo usa el error de posición. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p><strong>Saturación.</strong> Límite de la entrada o salida que impide ejecutar la orden calculada. Cambia la respuesta del modelo de control. <a aria-label="Fuente 12" class="citation" href="#fuente-12">[12]</a></p>
+<p><strong>Autonomía simbiótica.</strong> En CoBots, organización de tareas que incluye pedir ayuda para superar limitaciones del robot. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<p><strong>Modelo de visión, lenguaje y acción.</strong> Modelo que relaciona observaciones e instrucciones con acciones representadas para un robot; RT-2 es un caso publicado. <a aria-label="Fuente 7" class="citation" href="#fuente-7">[7]</a></p>
+<h2 id="21-actividades-seguras-sobre-papel">21. Actividades seguras sobre papel</h2>
+<h3 id="reconstruir-un-arco-de-movimiento">Reconstruir un arco de movimiento</h3>
+<p>Usa las dimensiones de la base diferencial. Calcula las velocidades para ruedas a <code>6 rad/s</code> y <code>2 rad/s</code>. Dibuja el círculo ideal de radio <code>0,30 m</code> y marca la pose después de un segundo. Compara el desplazamiento del centro con la distancia recorrida sobre el arco. Explica por qué son magnitudes diferentes.</p>
+<p>Después cambia ambas velocidades a <code>4 rad/s</code>. La velocidad de avance se conserva, pero desaparece el giro. El ejercicio muestra que una misma rapidez puede corresponder a recorridos distintos. No hace falta construir ni conducir un vehículo.</p>
+<h3 id="encontrar-dos-posiciones-del-codo">Encontrar dos posiciones del codo</h3>
+<p>Dibuja los dos eslabones a escala y el objetivo <code>(0,40 m, 0,30 m)</code>. Construye las dos soluciones indicadas. Añade un obstáculo de papel y comprueba si afecta a una solución, a las dos o al recorrido entre ellas. Considera el grosor del brazo, no sólo el punto del extremo.</p>
+<p>Prueba después el objetivo <code>(0,80 m, 0)</code>. Decide su alcanzabilidad usando las longitudes antes de introducir ángulos. Así separas una imposibilidad geométrica de un fallo numérico del algoritmo.</p>
+<h3 id="cambiar-la-ganancia-y-el-muestreo">Cambiar la ganancia y el muestreo</h3>
+<p>Escribe la recurrencia del control proporcional en una hoja de cálculo, sin macros ni conexiones a equipos. Mantén <code>T = 0,20 s</code> y prueba ganancias de <code>1</code>, <code>6</code> y <code>11 s⁻¹</code>. Observa el multiplicador del error y clasifica convergencia sin cambio de signo, convergencia alternante o crecimiento.</p>
+<p>Añade un límite de velocidad de <code>0,40 m/s</code> y vuelve a calcular desde cero. Compara la primera posición con la tabla sin saturación. Identifica qué supuesto cambió; no atribuyas la diferencia a una medición real.</p>
+<h3 id="describir-una-peticion-de-ayuda">Describir una petición de ayuda</h3>
+<p>Diseña una tarea ficticia para un carro con bandeja y sin manos. Indica qué parte puede realizar, qué ayuda necesita y qué hará si nadie responde. Registra la espera como parte del tiempo de tarea. El propósito es describir autonomía por capacidades, siguiendo el problema estudiado por CoBots, no presentar una conducta humana como un recurso ilimitado. <a aria-label="Fuente 13" class="citation" href="#fuente-13">[13]</a></p>
+<h3 id="identificar-un-dato-fuera-de-contexto">Identificar un dato fuera de contexto</h3>
+<p>Escribe una medición como «objeto a un metro delante». Añade marco, momento y sensor. Gira en el dibujo la base 90 grados y transforma la posición al marco global. Comprueba cómo cambia la interpretación si el dato pertenece al instante anterior al giro. Esta actividad conecta geometría y tiempo sin usar sensores reales. <a aria-label="Fuente 4" class="citation" href="#fuente-4">[4]</a> <a aria-label="Fuente 6" class="citation" href="#fuente-6">[6]</a></p>
+<h2 id="22-conexiones-con-otras-lecturas">22. Conexiones con otras lecturas</h2>
+<p>La <a href="historia-inteligencia-artificial.html">historia de la inteligencia artificial</a> desarrolla búsqueda, representación y aprendizaje. La robótica añade un cuerpo, sensores, energía y contacto a esas preguntas. El capítulo de <a href="computacion-analogica-modelos-continuos.html">computación analógica</a> explica integradores y realimentación en modelos continuos, conceptos relacionados con las ecuaciones de movimiento y control.</p>
+<p>La lectura de <a href="lenguajes-sistemas-operativos-unix-linux.html">lenguajes, sistemas operativos, Unix y Linux</a> sitúa las herramientas de software. El capítulo de <a href="supercomputacion-datos-arquitecturas.html">supercomputación</a> ayuda a comprender costes de cálculo y arquitecturas paralelas. La <a href="computacion-nube-historia-arquitectura.html">computación en la nube</a> permite estudiar decisiones sobre servicios remotos sin confundirlos con los lazos físicos del robot.</p>
+<p>El <a href="computacion-espacial-apollo-soyuz.html">cómputo espacial</a> trata navegación, software de vuelo y operación humana en su contexto histórico. Los laboratorios en https://lab.computo.org/ y https://lab.computo.org/linux/ mantienen sus tutoriales y motores. La nueva lectura amplía el portal; no modifica esos sistemas ni añade un simulador robótico.</p>
+<h2 id="referencias">Referencias</h2><ol class="references-list"><li id="fuente-1" value="1"><a href="https://ifr.org/robot-history">International Federation of Robotics — Robot History</a><span class="source-url">https://ifr.org/robot-history</span><span class="source-meta">Institución: International Federation of Robotics; cronología con aportes de asociaciones y fabricantes · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-2" value="2"><a href="https://www.sri.com/hoi/shakey-the-robot/">SRI International — Shakey the Robot</a><span class="source-url">https://www.sri.com/hoi/shakey-the-robot/</span><span class="source-meta">Institución: SRI International, historia institucional · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-3" value="3"><a href="https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/General%20Essays/Shakey-aimag-17.pdf">Benjamin Kuipers, Edward Feigenbaum, Peter Hart y Nils Nilsson — Shakey: From Conception to History</a><span class="source-url">https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/General%20Essays/Shakey-aimag-17.pdf</span><span class="source-meta">Institución: Benjamin Kuipers, Edward Feigenbaum, Peter Hart y Nils Nilsson; AI Magazine / Association for the Advancement of Artificial Intelligence, copia académica en Stanford · Idioma: en · Publicación: 2017 · Consulta: 2026-12-12</span></li><li id="fuente-4" value="4"><a href="https://hades.mech.northwestern.edu/images/7/7f/MR.pdf">Kevin M. Lynch y Frank C. Park — Modern Robotics: Mechanics, Planning, and Control</a><span class="source-url">https://hades.mech.northwestern.edu/images/7/7f/MR.pdf</span><span class="source-meta">Institución: Kevin M. Lynch y Frank C. Park / Northwestern University y Seoul National University; preprint de Cambridge University Press · Idioma: en · Publicación: 2017-05 · Consulta: 2026-12-12</span></li><li id="fuente-5" value="5"><a href="https://people.csail.mit.edu/brooks/papers/AIM-864.pdf">Rodney A. Brooks — A Robust Layered Control System for a Mobile Robot</a><span class="source-url">https://people.csail.mit.edu/brooks/papers/AIM-864.pdf</span><span class="source-meta">Institución: Rodney A. Brooks / MIT Artificial Intelligence Laboratory, AI Memo864 · Idioma: en · Publicación: 1985-09 · Consulta: 2026-12-12</span></li><li id="fuente-6" value="6"><a href="https://docs.nav2.org/concepts/index.html">Nav2 — Navigation Concepts</a><span class="source-url">https://docs.nav2.org/concepts/index.html</span><span class="source-meta">Institución: Proyecto Nav2, documentación oficial de Navigation2 · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-7" value="7"><a href="https://proceedings.mlr.press/v229/zitkovich23a/zitkovich23a.pdf">Equipo RT-2 — Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a><span class="source-url">https://proceedings.mlr.press/v229/zitkovich23a/zitkovich23a.pdf</span><span class="source-meta">Institución: Anthony Brohan y equipo de autores listados alfabéticamente, hasta Brianna Zitkovich; Google DeepMind / CoRL2023, Proceedings of Machine Learning Research229 · Idioma: en · Publicación: 2023 · Consulta: 2026-12-12</span></li><li id="fuente-8" value="8"><a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html">ROS 2 Jazzy — Understanding nodes</a><span class="source-url">https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html</span><span class="source-meta">Institución: ROS2, documentación oficial de la distribución Jazzy · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-9" value="9"><a href="https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf">Hugh Durrant-Whyte y Tim Bailey — Simultaneous Localisation and Mapping: Part I The Essential Algorithms</a><span class="source-url">https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf</span><span class="source-meta">Institución: Hugh Durrant-Whyte y Tim Bailey / Australian Centre for Field Robotics, University of Sydney; IEEE Robotics &amp; Automation Magazine, copia docente en UC Berkeley · Idioma: en · Publicación: 2006 · Consulta: 2026-12-12</span></li><li id="fuente-10" value="10"><a href="https://www.osha.gov/otm/section-4-safety-hazards/chapter-4">OSHA Technical Manual — Industrial Robot Systems and Industrial Robot System Safety</a><span class="source-url">https://www.osha.gov/otm/section-4-safety-hazards/chapter-4</span><span class="source-meta">Institución: Occupational Safety and Health Administration / United States Department of Labor, Technical Manual secciónIV capítulo4 · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-11" value="11"><a href="https://www.csail.mit.edu/person/daniela-rus">MIT CSAIL — Daniela Rus</a><span class="source-url">https://www.csail.mit.edu/person/daniela-rus</span><span class="source-meta">Institución: Massachusetts Institute of Technology, Computer Science and Artificial Intelligence Laboratory · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-12" value="12"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/">Modern Robotics — 11.3. Motion Control with Velocity Inputs, Part 1 of 3</a><span class="source-url">https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/</span><span class="source-meta">Institución: Kevin M. Lynch y Frank C. Park / Northwestern University, suplemento oficial de Modern Robotics · Idioma: en · Consulta: 2026-12-12</span></li><li id="fuente-13" value="13"><a href="https://ijcai.org/proceedings/2015/0656.pdf">Manuela Veloso, Joydeep Biswas, Brian Coltin y Stephanie Rosenthal — CoBots: Robust Symbiotic Autonomous Mobile Service Robots</a><span class="source-url">https://ijcai.org/proceedings/2015/0656.pdf</span><span class="source-meta">Institución: Manuela Veloso, Joydeep Biswas, Brian Coltin y Stephanie Rosenthal / Carnegie Mellon University; IJCAI2015 · Idioma: en · Publicación: 2015 · Consulta: 2026-12-12</span></li><li id="fuente-14" value="14"><a href="https://www.nature.com/articles/nature14543">Daniela Rus y Michael T. Tolley — Design, fabrication and control of soft robots</a><span class="source-url">https://www.nature.com/articles/nature14543</span><span class="source-meta">Institución: Daniela Rus / MIT CSAIL y Michael T. Tolley / University of California San Diego; Nature521, pp.467–475 · Idioma: en · Publicación: 2015-05-27 · Consulta: 2026-12-12</span></li></ol>
+<p>Las fuentes respaldan los episodios y mecanismos indicados junto a cada cita. Las fórmulas trabajadas, tablas numéricas, figura y actividades son desarrollos originales. El caso de robótica blanda utiliza el resumen público y los metadatos de la revisión de Rus y Tolley. La bibliografía descargable conserva institución, idioma, fechas disponibles y alcance de cada fuente.</p><nav class="chapter-navigation" aria-label="Navegación entre capítulos"><a href="index.html">Todos los capítulos</a><a href="computacion-analogica-modelos-continuos.html">Anterior: Computación analógica: modelos, integradores y sistemas híbridos</a></nav></article></div><section class="section"><h2>Lecturas conectadas</h2><ul><li><a href="transistores-circuitos-integrados-microprocesadores.html">Transistores, circuitos integrados y microprocesadores</a></li><li><a href="historia-inteligencia-artificial.html">Historia de la inteligencia artificial</a></li><li><a href="historia-computacion-cuantica.html">Historia de la computación cuántica</a></li></ul></section></main>
+  <!-- Componente: pie / método y estado editorial -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
+        <div><h2>RECORRIDOS</h2><ul><li><a href="../temas/index.html">Explorar por temas</a></li><li><a href="../por-anos/index.html">Explorar por años</a></li><li><a href="index.html">Leer los capítulos</a></li><li><a href="../../referencias/index.html">Consultar las referencias</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="../../index.html#derechos">Derechos y reutilización</a></li><li><a href="../../plantillas/articulo.html">Plantilla de artículo</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

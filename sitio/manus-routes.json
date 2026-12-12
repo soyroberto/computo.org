@@ -103,6 +103,10 @@
     {
       "path": "/historia/articulos/computacion-analogica-modelos-continuos.html",
       "title": "Computación analógica: máquinas que calculan con magnitudes continuas"
+    },
+    {
+      "path": "/historia/articulos/robotica-historia-percepcion-control.html",
+      "title": "Robótica: historia, percepción, planificación y control"
     }
   ]
 }

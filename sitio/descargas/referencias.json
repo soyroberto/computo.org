@@ -250,6 +250,28 @@
     ]
   },
   {
+    "id": 7,
+    "url": "https://proceedings.mlr.press/v229/zitkovich23a/zitkovich23a.pdf",
+    "title": "Equipo RT-2 — Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "institution": "Anthony Brohan y equipo de autores listados alfabéticamente, hasta Brianna Zitkovich; Google DeepMind / CoRL2023, Proceedings of Machine Learning Research229",
+    "language": "en",
+    "published": "2023",
+    "accessed": "2026-12-12",
+    "source_type": "primary-research-paper",
+    "supports": "Ajuste conjunto visión/lenguaje y datos robóticos, acciones discretizadas como tokens, transferencia semántica; limitaciones sección5: no añade movimientos fuera de habilidades de datos del robot y coste de inferencia limita alta frecuencia. Servicio remoto para modelos grandes; no confundir inferencia con lazo servo ni llamar al trabajo estado máximo2026.",
+    "rights": "Artículo público consultado para síntesis original. No se reproducen figuras, ejemplos de evaluación ni prosa.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Ajuste conjunto visión/lenguaje y datos robóticos, acciones discretizadas como tokens, transferencia semántica; limitaciones sección5: no añade movimientos fuera de habilidades de datos del robot y coste de inferencia limita alta frecuencia. Servicio remoto para modelos grandes; no confundir inferencia con lazo servo ni llamar al trabajo estado máximo2026."
+      }
+    ]
+  },
+  {
     "id": 14,
     "url": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
     "title": "Apple — Apple Launches iPad",
@@ -746,6 +768,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Demostración pública de Clang/LLD en navegador con entorno de ejecución; sólo viabilidad, no implementación del portal."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/General%20Essays/Shakey-aimag-17.pdf",
+    "title": "Benjamin Kuipers, Edward Feigenbaum, Peter Hart y Nils Nilsson — Shakey: From Conception to History",
+    "institution": "Benjamin Kuipers, Edward Feigenbaum, Peter Hart y Nils Nilsson; AI Magazine / Association for the Advancement of Artificial Intelligence, copia académica en Stanford",
+    "language": "en",
+    "published": "2017",
+    "accessed": "2026-12-12",
+    "source_type": "primary-team-retrospective",
+    "supports": "Propuesta Rosen, entorno y sensores, robot sin brazo, SDS940 y PDP10 externos; A* Hart/Nilsson/Raphael1968, STRIPS Fikes/Nilsson1971 y PLANEX Fikes/Hart/Nilsson1972; integración y replanificación. No se copian tareas ni se formula optimalidad sin condiciones.",
+    "rights": "PDF académico abierto consultado para síntesis original. No se reproducen sus fotografías, figuras o prosa.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Propuesta Rosen, entorno y sensores, robot sin brazo, SDS940 y PDP10 externos; A* Hart/Nilsson/Raphael1968, STRIPS Fikes/Nilsson1971 y PLANEX Fikes/Hart/Nilsson1972; integración y replanificación. No se copian tareas ni se formula optimalidad sin condiciones."
       }
     ]
   },
@@ -1754,6 +1798,28 @@
     ]
   },
   {
+    "id": 14,
+    "url": "https://www.nature.com/articles/nature14543",
+    "title": "Daniela Rus y Michael T. Tolley — Design, fabrication and control of soft robots",
+    "institution": "Daniela Rus / MIT CSAIL y Michael T. Tolley / University of California San Diego; Nature521, pp.467–475",
+    "language": "en",
+    "published": "2015-05-27",
+    "accessed": "2026-12-12",
+    "source_type": "academic-review-public-abstract-and-metadata",
+    "supports": "Resumen público y metadatos: cuerpos de materiales deformables frente eslabones rígidos y articulaciones discretas, diseño/control bioinspirado y autoría Rus/Tolley. No se afirma lectura del cuerpo bajo suscripción ni se trasladan sus figuras o métricas.",
+    "rights": "Artículo con derechos de Springer Nature. Sólo síntesis de hechos del resumen y metadatos accesibles; no se copia texto, figuras ni tablas.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Resumen público y metadatos: cuerpos de materiales deformables frente eslabones rígidos y articulaciones discretas, diseño/control bioinspirado y autoría Rus/Tolley. No se afirma lectura del cuerpo bajo suscripción ni se trasladan sus figuras o métricas."
+      }
+    ]
+  },
+  {
     "id": 1,
     "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.pdf",
     "title": "Dennis M. Ritchie — The Development of the C Language",
@@ -2556,6 +2622,28 @@
     ]
   },
   {
+    "id": 9,
+    "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/Durrant-Whyte_Bailey_SLAM-tutorial-I.pdf",
+    "title": "Hugh Durrant-Whyte y Tim Bailey — Simultaneous Localisation and Mapping: Part I The Essential Algorithms",
+    "institution": "Hugh Durrant-Whyte y Tim Bailey / Australian Centre for Field Robotics, University of Sydney; IEEE Robotics & Automation Magazine, copia docente en UC Berkeley",
+    "language": "en",
+    "published": "2006",
+    "accessed": "2026-12-12",
+    "source_type": "academic-tutorial",
+    "supports": "Distribución conjunta pose/mapa, predicción y corrección, covarianzas y correlaciones; EKF-SLAM y FastSLAM, asociación, cierre de bucle y linealización. Historia1986/1995/2002. Las garantías teóricas lineales gaussianas no se universalizan. Fusión escalar del capítulo es un ejemplo propio.",
+    "rights": "PDF académico público consultado. No se copian figuras, tablas, analogías ni prosa del tutorial.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Distribución conjunta pose/mapa, predicción y corrección, covarianzas y correlaciones; EKF-SLAM y FastSLAM, asociación, cierre de bucle y linealización. Historia1986/1995/2002. Las garantías teóricas lineales gaussianas no se universalizan. Fusión escalar del capítulo es un ejemplo propio."
+      }
+    ]
+  },
+  {
     "id": 10,
     "url": "https://www.ibm.com/history/dram",
     "title": "IBM Heritage — Dynamic random-access memory DRAM",
@@ -3062,6 +3150,28 @@
     ]
   },
   {
+    "id": 1,
+    "url": "https://ifr.org/robot-history",
+    "title": "International Federation of Robotics — Robot History",
+    "institution": "International Federation of Robotics; cronología con aportes de asociaciones y fabricantes",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-industry-history",
+    "supports": "Desarrollo Devol/Engelberger1959, instalación Unimate1961 y programa en tambor; Vicarm1973, IRB6 muestra1973/entrada1974, PUMA1978, concepto SCARA Makino1978 y lanzamientos1981. No se adoptan prioridades mundiales, precisión o seguridad promocionales de fichas de fabricantes.",
+    "rights": "Consulta pública y síntesis original en español. No se reproducen fotografías, diseños, textos ni marcas de fabricantes.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Desarrollo Devol/Engelberger1959, instalación Unimate1961 y programa en tambor; Vicarm1973, IRB6 muestra1973/entrada1974, PUMA1978, concepto SCARA Makino1978 y lanzamientos1981. No se adoptan prioridades mundiales, precisión o seguridad promocionales de fichas de fabricantes."
+      }
+    ]
+  },
+  {
     "id": 4,
     "url": "https://www.iso.org/standard/82075.html",
     "title": "ISO — ISO/IEC 9899:2024, Information technology — Programming languages — C",
@@ -3216,6 +3326,50 @@
     ]
   },
   {
+    "id": 4,
+    "url": "https://hades.mech.northwestern.edu/images/7/7f/MR.pdf",
+    "title": "Kevin M. Lynch y Frank C. Park — Modern Robotics: Mechanics, Planning, and Control",
+    "institution": "Kevin M. Lynch y Frank C. Park / Northwestern University y Seoul National University; preprint de Cambridge University Press",
+    "language": "en",
+    "published": "2017-05",
+    "accessed": "2026-12-12",
+    "source_type": "academic-textbook-preprint",
+    "supports": "Extracto abierto de200000caracteres: configuración, grados de libertad, marcos, cinemática directa/inversa y jacobiano, restricciones noholonómicas, sensores, actuadores y transmisiones. El control específico se respalda además con la transcripción oficial11.3. Los modelos numéricos y ejercicios del portal son propios.",
+    "rights": "Texto académico consultado. No se copian ejercicios, figuras, tablas ni prosa del libro; ecuaciones y ejemplos se explican originalmente.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Extracto abierto de200000caracteres: configuración, grados de libertad, marcos, cinemática directa/inversa y jacobiano, restricciones noholonómicas, sensores, actuadores y transmisiones. El control específico se respalda además con la transcripción oficial11.3. Los modelos numéricos y ejercicios del portal son propios."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/",
+    "title": "Modern Robotics — 11.3. Motion Control with Velocity Inputs, Part 1 of 3",
+    "institution": "Kevin M. Lynch y Frank C. Park / Northwestern University, suplemento oficial de Modern Robotics",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "official-academic-teaching-transcript",
+    "supports": "Modelo con velocidad como entrada y control inferior supuesto; P sobre error, Kp positivo, respuesta exponencial, límites y vibración, error estacionario ante referencia móvil. Recurrencia muestreada y tabla del capítulo calculadas originalmente, no tomadas del vídeo.",
+    "rights": "Transcripción pública consultada para redacción y ejemplo originales. No se reproduce vídeo, imágenes ni texto.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Modelo con velocidad como entrada y control inferior supuesto; P sobre error, Kp positivo, respuesta exponencial, límites y vibración, error estacionario ante referencia móvil. Recurrencia muestreada y tabla del capítulo calculadas originalmente, no tomadas del vídeo."
+      }
+    ]
+  },
+  {
     "id": 10,
     "url": "https://www.kioxia.com/en-jp/rd/technology/history.html",
     "title": "Kioxia — Technology Development History",
@@ -3348,6 +3502,28 @@
     ]
   },
   {
+    "id": 13,
+    "url": "https://ijcai.org/proceedings/2015/0656.pdf",
+    "title": "Manuela Veloso, Joydeep Biswas, Brian Coltin y Stephanie Rosenthal — CoBots: Robust Symbiotic Autonomous Mobile Service Robots",
+    "institution": "Manuela Veloso, Joydeep Biswas, Brian Coltin y Stephanie Rosenthal / Carnegie Mellon University; IJCAI2015",
+    "language": "en",
+    "published": "2015",
+    "accessed": "2026-12-12",
+    "source_type": "primary-team-research-paper",
+    "supports": "Robots móviles con bandeja y sin manos, localización con objetos de larga/corta duración y dinámicos; programación y transferencias, pedir ayuda para acciones como ascensores, ausencia o ayuda equivocada, planificación centrada en personas y aportes Rosenthal/Veloso. Métricas de despliegue contextualizadas no usadas como benchmark universal.",
+    "rights": "Artículo público consultado para síntesis propia. No se reproducen fotografías, algoritmos, figuras, tablas ni prosa.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Robots móviles con bandeja y sin manos, localización con objetos de larga/corta duración y dinámicos; programación y transferencias, pedir ayuda para acciones como ascensores, ausencia o ayuda equivocada, planificación centrada en personas y aportes Rosenthal/Veloso. Métricas de despliegue contextualizadas no usadas como benchmark universal."
+      }
+    ]
+  },
+  {
     "id": 4,
     "url": "https://news.mit.edu/2019/behind-scenes-apollo-mission-0718",
     "title": "MIT News — Behind the scenes of the Apollo mission at MIT",
@@ -3432,6 +3608,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Abstracción digital y márgenes de ruido; modelos NFET y PFET; inversor, NAND y NOR CMOS; retardos, biestables, segmentación; arquitectura de procesador y jerarquía de memoria."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://www.csail.mit.edu/person/daniela-rus",
+    "title": "MIT CSAIL — Daniela Rus",
+    "institution": "Massachusetts Institute of Technology, Computer Science and Artificial Intelligence Laboratory",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-researcher-profile",
+    "supports": "Líneas de robótica, computación móvil y ciencia de datos; proyectos de demostración, interacción y robótica distribuida; revisión con Tolley2015. Actualización de perfil13ene2026, no fecha original de publicación.",
+    "rights": "Perfil institucional consultado y sintetizado, sin copiar retrato, textos o diseño.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Líneas de robótica, computación móvil y ciencia de datos; proyectos de demostración, interacción y robótica distribuida; revisión con Tolley2015. Actualización de perfil13ene2026, no fecha original de publicación."
       }
     ]
   },
@@ -4632,6 +4830,28 @@
     ]
   },
   {
+    "id": 10,
+    "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
+    "title": "OSHA Technical Manual — Industrial Robot Systems and Industrial Robot System Safety",
+    "institution": "Occupational Safety and Health Administration / United States Department of Labor, Technical Manual secciónIV capítulo4",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "official-technical-safety-guidance",
+    "supports": "Evaluación de riesgos por aplicación y tarea, integración/programación/operación/mantenimiento, herramientas y cargas, medidas protectoras, validación y formación; contactos transitorios y atrapamientos. Página con estándares de distintas fechas: no se presenta como inventario normativo universal vigente ni como certificación. Frenado ideal propio no prescribe distancia de protección.",
+    "rights": "Guía pública consultada para explicación educativa propia. No se reutilizan figuras, tablas ni instrucciones de instalación.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Evaluación de riesgos por aplicación y tarea, integración/programación/operación/mantenimiento, herramientas y cargas, medidas protectoras, validación y formación; contactos transitorios y atrapamientos. Página con estándares de distintas fechas: no se presenta como inventario normativo universal vigente ni como certificación. Frenado ideal propio no prescribe distancia de protección."
+      }
+    ]
+  },
+  {
     "id": 15,
     "url": "https://openai.com/index/chatgpt/",
     "title": "OpenAI — Introducing ChatGPT",
@@ -4918,6 +5138,28 @@
     ]
   },
   {
+    "id": 6,
+    "url": "https://docs.nav2.org/concepts/index.html",
+    "title": "Nav2 — Navigation Concepts",
+    "institution": "Proyecto Nav2, documentación oficial de Navigation2",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "official-software-documentation",
+    "supports": "Planificador, controlador, suavizado, comportamientos y coordinación con BT; mapas de costes y huella; marcos map/odom/base_link/sensores, localización AMCL frente SLAM y estados de ciclo de vida. No exige lidar único ni implica seguridad funcional certificada.",
+    "rights": "Documentación pública consultada y sintetizada. No se copian diagramas, fragmentos de software ni texto.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Planificador, controlador, suavizado, comportamientos y coordinación con BT; mapas de costes y huella; marcos map/odom/base_link/sensores, localización AMCL frente SLAM y estados de ciclo de vida. No exige lidar único ni implica seguridad funcional certificada."
+      }
+    ]
+  },
+  {
     "id": 5,
     "url": "https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf",
     "title": "Frank Rosenblatt — The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
@@ -5192,6 +5434,50 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Operacionales, sumador/integrador inversores, coeficientes, realimentación, condiciones iniciales, paso de ecuaciones a conexiones, escalado de amplitud/tiempo y límites de GP-6. La carpeta sp2025 no se interpreta como fecha original del manual."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "url": "https://people.csail.mit.edu/brooks/papers/AIM-864.pdf",
+    "title": "Rodney A. Brooks — A Robust Layered Control System for a Mobile Robot",
+    "institution": "Rodney A. Brooks / MIT Artificial Intelligence Laboratory, AI Memo864",
+    "language": "en",
+    "published": "1985-09",
+    "accessed": "2026-12-12",
+    "source_type": "primary-research-memo",
+    "supports": "Capas de comportamientos, módulos asíncronos y supresión; capas inferiores activas. Este memorando utiliza simulación detallada: no se atribuyen pruebas físicas de publicaciones posteriores ni fecha IEEE1986 al memo.",
+    "rights": "Memorando público consultado para redacción propia, sin reproducir diagramas, código ni prosa.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Capas de comportamientos, módulos asíncronos y supresión; capas inferiores activas. Este memorando utiliza simulación detallada: no se atribuyen pruebas físicas de publicaciones posteriores ni fecha IEEE1986 al memo."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html",
+    "title": "ROS 2 Jazzy — Understanding nodes",
+    "institution": "ROS2, documentación oficial de la distribución Jazzy",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "official-software-documentation",
+    "supports": "Nodos como unidades lógicas, distribución en procesos y máquinas; topics, services, actions, parameters y descubrimiento. Jazzy se nombra como distribución soportada, no como versión actual. No se instala ROS en el portal.",
+    "rights": "Documentación pública consultada para explicación propia, sin copiar ejemplos, diagramas ni prosa.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Nodos como unidades lógicas, distribución en procesos y máquinas; topics, services, actions, parameters y descubrimiento. Jazzy se nombra como distribución soportada, no como versión actual. No se instala ROS en el portal."
       }
     ]
   },
@@ -5610,6 +5896,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "JOIN y LEFT JOIN, extensión con NULL, ON frente a WHERE, filtrado verdadero, GROUP BY, DISTINCT y necesidad de ORDER BY para secuencia definida."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "url": "https://www.sri.com/hoi/shakey-the-robot/",
+    "title": "SRI International — Shakey the Robot",
+    "institution": "SRI International, historia institucional",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-history",
+    "supports": "Proyecto Shakey1966–1972 y combinación de percepción, planificación y movimiento en un entorno preparado. La fecha superior del hito no se interpreta como fecha editorial del texto.",
+    "rights": "Consulta institucional y redacción propia. No se reutilizan fotografías, vídeo ni prosa de SRI.",
+    "usages": [
+      {
+        "key": "robotica",
+        "article": "Robótica: historia, percepción, planificación y control",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Proyecto Shakey1966–1972 y combinación de percepción, planificación y movimiento en un entorno preparado. La fecha superior del hito no se interpreta como fecha editorial del texto."
       }
     ]
   },

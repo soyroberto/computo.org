@@ -253,5 +253,26 @@
     "sha256": "a867de16e2591e3931f48986d284546687153195c269b7072fa59e99e4964d04",
     "visual_verification": "approved",
     "status": "complete"
+  },
+  {
+    "id": "robotica-ciclo-percepcion-control",
+    "title": "Percepción, estimación, planificación y control",
+    "article_key": "robotica",
+    "local_filename": "ciclo-robotico-percepcion-control.webp",
+    "managed_url": "",
+    "placement": "9. Planificar tareas, caminos y trayectorias",
+    "source_refs": [4, 6],
+    "kind": "Diagrama de relaciones original determinista en Mermaid",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Tinta azul oscuro y paneles crema, menta, violeta y melocotón; flujo vertical sobre fondo blanco.",
+    "rights": "Fuente Mermaid original de computo.org. No reproduce diagramas ajenos ni utiliza generación de IA. Supervisión didáctica, no circuito de seguridad certificado.",
+    "local_path": "sitio/assets/img/ciclo-robotico-percepcion-control.webp",
+    "editable_source": "diseno/robotica/ciclo-robotico.mmd",
+    "bytes": 134990,
+    "dimensions": [3040, 3400],
+    "sha256": "730acfbb8c368102c90d394eac9a112efc24affaef8467bce23fcd3117ff916d",
+    "visual_verification": "approved",
+    "status": "complete"
   }
 ]

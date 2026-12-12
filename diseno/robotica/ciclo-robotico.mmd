@@ -1,0 +1,37 @@
+%% Diagrama original para computo.org. Robot y entorno se agrupan para reducir cruces.
+%% Las únicas entradas a los actuadores proceden del control, nunca de los sensores.
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "20px", "primaryTextColor": "#17324D", "lineColor": "#17324D", "edgeLabelBackground": "#FFFFFF", "background": "#FFFFFF"}, "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 48, "padding": 18, "htmlLabels": true, "useMaxWidth": false}}}%%
+flowchart TB
+    O["Objetivo / tarea"]
+    P["Planificación"]
+    R["Referencia deseada"]
+    C["Control"]
+    B["Actuadores / robot y entorno<br/>Acción física e interacción"]
+    S["Sensores<br/>Observan el robot y el entorno"]
+    E["Estimación de estado"]
+    M["Mapa / restricciones"]
+    L["Límites / supervisión<br/>Supervisión didáctica;<br/>no circuito de seguridad certificado"]
+
+    O --> P
+    P --> R
+    R --> C
+    C -->|órdenes de actuación| B
+    B --> S
+    S -->|mediciones| E
+    E -->|estado e incertidumbre| P
+    E -->|estado e incertidumbre| C
+    M --> P
+    L -.-> P
+    L -.-> C
+
+    classDef crema fill:#FFF5DC,stroke:#17324D,stroke-width:2px,color:#17324D;
+    classDef menta fill:#DDF2E7,stroke:#17324D,stroke-width:2px,color:#17324D;
+    classDef violeta fill:#ECE4FA,stroke:#17324D,stroke-width:2px,color:#17324D;
+    classDef melocoton fill:#FFE4D4,stroke:#17324D,stroke-width:2px,color:#17324D;
+    classDef supervision fill:#FFE4D4,stroke:#17324D,stroke-width:2px,stroke-dasharray:6 4,color:#17324D;
+    class O,R crema;
+    class M,S,E menta;
+    class P,C violeta;
+    class B melocoton;
+    class L supervision;
+    linkStyle default stroke:#17324D,stroke-width:2px;

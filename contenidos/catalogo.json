@@ -249,5 +249,20 @@
       "Aplicaciones de la computación"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "robotica",
+    "file": "robotica-historia-percepcion-control.md",
+    "number": "19",
+    "label": "Robótica: historia, percepción, planificación y control",
+    "period": "1959–2023 · mecanismos y documentación técnica",
+    "short_period": "Del programa almacenado al movimiento físico",
+    "summary": "Unimate, Shakey, brazos y robots de servicio. Sensores, estimación, SLAM, cinemática, planificación y control con modelos originales; aprendizaje, colaboración humana y seguridad por aplicación.",
+    "themes": [
+      "Inteligencia artificial y robótica",
+      "Componentes y arquitectura",
+      "Aplicaciones de la computación"
+    ],
+    "date": "2026-12-12"
   }
 ]
