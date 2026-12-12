@@ -83,6 +83,10 @@
     {
       "path": "/historia/articulos/lenguaje-c-historia-practica.html",
       "title": "Lenguaje C: historia, memoria y práctica"
+    },
+    {
+      "path": "/historia/articulos/bases-datos-modelos-informacion.html",
+      "title": "Bases de datos: modelos, consultas y transacciones"
     }
   ]
 }

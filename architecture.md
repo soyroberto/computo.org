@@ -48,3 +48,9 @@ La ampliación visual posterior añade un cómic estático original y una fuente
 La solicitud directa añade el capítulo 14 de C mediante el catálogo existente, con bibliografía propia e hitos enlazados. Conserva íntegros los trece capítulos previos. Los ejemplos se extraen de bloques C identificados por archivo y se comprueban localmente con GCC y -std=c17; no se ejecuta código enviado por visitantes. El compilador interactivo sigue en fase de propuesta.
 
 diseno/animacion-memoria/ conserva el guion técnico y el manifiesto de dos series ilustradas originales. El guion se exporta a descargas/animacion-memoria/ junto a las viñetas y es accesible como documento desde C. Sus doce escenas describen transiciones, copias de trabajo y durables, cachés, movimiento, accesibilidad y aceptación. No se añade una nueva aplicación, animación funcional ni ruta HTML ficticia; el número de páginas crece sólo con el capítulo C.
+
+## Bases de datos y modelos de información
+
+El capítulo 15 amplía la historia de la gestión de datos, sin habilitar una base de datos para el portal. Reutiliza el catálogo, los temas, la cronología y las descargas existentes. Las tres tablas de biblioteca son un ejemplo original. Sus once bloques SQL se extraen del propio Markdown y se ejecutan con SQLite en una conexión :memory:, sin archivos de datos ni servidor. La prueba comprueba resultados, NULL, integridad, unicidad condicionada y cancelación/confirmación; no demuestra durabilidad ni aislamiento distribuido.
+
+El esquema de relaciones se escribe en Mermaid y se renderiza determinísticamente. La fuente y la procedencia se conservan en diseno/bases-datos/ y la imagen local en sitio/assets/img/. No utiliza generación de IA para representar claves o cardinalidades. Los catorce capítulos anteriores y prototipos/ permanecen íntegros.

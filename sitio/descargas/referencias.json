@@ -1,5 +1,27 @@
 [
   {
+    "id": 16,
+    "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    "title": "Giuseppe DeCandia y colaboradores — Dynamo: Amazon’s Highly Available Key-value Store",
+    "institution": "Amazon / ACM SOSP 2007; copia del autor Werner Vogels",
+    "language": "en",
+    "published": "2007",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper",
+    "supports": "Disponibilidad y almacén clave–valor, versiones divergentes, relojes vectoriales, reconciliación semántica y decisiones de replicación en fallos y particiones.",
+    "rights": "PDF del autor consultado para redacción propia; sin reproducir figuras, ejemplos ni texto protegido.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 16,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Disponibilidad y almacén clave–valor, versiones divergentes, relojes vectoriales, reconciliación semántica y decisiones de replicación en fallos y particiones."
+      }
+    ]
+  },
+  {
     "id": 14,
     "url": "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/",
     "title": "Apple — Apple Launches iPad",
@@ -1277,6 +1299,28 @@
   },
   {
     "id": 1,
+    "url": "https://cacm.acm.org/research/50-years-of-queries/",
+    "title": "Donald Chamberlin — 50 Years of Queries",
+    "institution": "Donald Chamberlin / Association for Computing Machinery",
+    "language": "en",
+    "published": "2024-07-26",
+    "accessed": "2026-12-12",
+    "source_type": "primary-retrospective",
+    "supports": "IDS y Bachman, DBTG 1969–1971, System R e INGRES 1973, SEQUEL 1974 y 1976, nombre SQL 1977, productos 1979–1983, contribuciones Selinger/Reisner, estándares 1986/1987/2023, SQLite 2000 y distinciones NULL/duplicados/NoSQL.",
+    "rights": "Consulta abierta y síntesis original en español. No se reproducen prosa, ejemplos ni figuras de la fuente; conserva sus derechos.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 1,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "IDS y Bachman, DBTG 1969–1971, System R e INGRES 1973, SEQUEL 1974 y 1976, nombre SQL 1977, productos 1979–1983, contribuciones Selinger/Reisner, estándares 1986/1987/2023, SQLite 2000 y distinciones NULL/duplicados/NoSQL."
+      }
+    ]
+  },
+  {
+    "id": 1,
     "url": "https://www.dougengelbart.org/mousesite/1968Demo.html",
     "title": "Doug Engelbart Institute — Doug Engelbart 1968 Demo",
     "institution": "Doug Engelbart Institute",
@@ -1294,6 +1338,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Demostración de NLS el 9 de diciembre de 1968; duración de noventa minutos; edición estructurada, hipervínculos, ratón, teclado de acordes, infraestructura compartida y colaboración remota; contribuciones de Jeff Rulifson, Bill Paxton y equipo de ARC."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "url": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+    "title": "E. F. Codd — A Relational Model of Data for Large Shared Data Banks",
+    "institution": "E. F. Codd / IBM Research; copia académica University of Pennsylvania",
+    "language": "en",
+    "published": "1970-06",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper",
+    "supports": "Independencia respecto a orden, índices y caminos; relaciones, tuplas, dominios, claves y normalización de grupos repetidos; redundancia y consistencia. No se atribuyen todas las formas normales posteriores al artículo.",
+    "rights": "PDF abierto consultado para síntesis propia. No se reproducen tablas, ejemplos, prosa ni diagramas del artículo; mantiene sus derechos.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 3,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Independencia respecto a orden, índices y caminos; relaciones, tuplas, dominios, claves y normalización de grupos repetidos; redundancia y consistencia. No se atribuyen todas las formas normales posteriores al artículo."
       }
     ]
   },
@@ -1646,6 +1712,50 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Componentes de un sistema de tipo Unix; GNU hacia 1990 salvo núcleo; Linux desarrollado por Torvalds en 1991 y convertido en software libre en 1992; combinación GNU/Linux y concepto de distribución. Página actualizada el 27 de octubre de 2025."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "url": "https://research.google.com/archive/bigtable-osdi06.pdf",
+    "title": "Fay Chang y colaboradores — Bigtable: A Distributed Storage System for Structured Data",
+    "institution": "Google / USENIX OSDI 2006",
+    "language": "en",
+    "published": "2006",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper",
+    "supports": "Mapa ordenado disperso con filas/columnas/versiones temporales, tablets como rangos, localidad por claves, atomicidad por fila y ausencia de transacciones generales entre filas en el diseño publicado.",
+    "rights": "PDF abierto consultado y sintetizado; no se reutilizan tablas, figuras, código ni prosa.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 15,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Mapa ordenado disperso con filas/columnas/versiones temporales, tablets como rangos, localidad por claves, atomicidad por fila y ausencia de transacciones generales entre filas en el diseño publicado."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "url": "https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf",
+    "title": "James C. Corbett y colaboradores — Spanner: Google’s Globally-Distributed Database",
+    "institution": "Google / USENIX OSDI 2012",
+    "language": "en",
+    "published": "2012",
+    "accessed": "2026-12-12",
+    "source_type": "primary-paper",
+    "supports": "Particionamiento y replicación síncrona global, tablas con esquema, lenguaje basado en SQL, consistencia externa, TrueTime e incertidumbre, Paxos por grupo y confirmación en dos fases entre grupos.",
+    "rights": "Artículo abierto consultado y sintetizado en español; no se reproducen gráficos, código ni prosa.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 17,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Particionamiento y replicación síncrona global, tablas con esquema, lenguaje basado en SQL, consistencia externa, TrueTime e incertidumbre, Paxos por grupo y confirmación en dos fases entre grupos."
       }
     ]
   },
@@ -2024,6 +2134,50 @@
     ]
   },
   {
+    "id": 2,
+    "url": "https://www.ibm.com/history/information-management-system",
+    "title": "IBM — Information Management Systems",
+    "institution": "IBM Heritage",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-history",
+    "supports": "Antecedente ICS/DL/I, mensaje READY del 14 de agosto de 1968, listas de materiales y cambios de ingeniería en Apollo, equipos IBM/Rockwell/Caterpillar y modelo jerárquico de IMS.",
+    "rights": "Consulta y síntesis original; no se reutilizan fotografías, diseño ni texto institucional. La fuente conserva sus derechos.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 2,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Antecedente ICS/DL/I, mensaje READY del 14 de agosto de 1968, listas de materiales y cambios de ingeniería en Apollo, equipos IBM/Rockwell/Caterpillar y modelo jerárquico de IMS."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "url": "https://www.ibm.com/history/relational-database",
+    "title": "IBM — The relational database",
+    "institution": "IBM Heritage",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "institutional-history",
+    "supports": "System R iniciado en 1973, optimización de Patricia Selinger, planes de Raymond Lorie y distribución de DB2 en 1983. Se omite la afirmación conflictiva de prioridad comercial de 1977.",
+    "rights": "Consulta y síntesis propia en español; no se reproduce material visual ni textual de IBM.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 4,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "System R iniciado en 1973, optimización de Patricia Selinger, planes de Raymond Lorie y distribución de DB2 en 1983. Se omite la afirmación conflictiva de prioridad comercial de 1977."
+      }
+    ]
+  },
+  {
     "id": 5,
     "url": "https://research.ibm.com/blog/bob-dennard-in-memoriam",
     "title": "IBM Research — Remembering Bob Dennard, inventor of the chip that changed the world",
@@ -2042,6 +2196,28 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Idea de celda DRAM de Dennard de 1966 y un transistor con condensador; no se utiliza la cronología imprecisa de patente del obituario."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "url": "https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging",
+    "title": "C. Mohan y colaboradores — ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging",
+    "institution": "IBM Research / ACM Transactions on Database Systems",
+    "language": "en",
+    "published": "1992",
+    "accessed": "2026-12-12",
+    "source_type": "primary-publication-record",
+    "supports": "Ficha bibliográfica de ARIES, año y autores C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh y Peter Schwarz; alcance de recuperación según el título. No se describen fases internas no verificadas en esta ficha.",
+    "rights": "Consulta de ficha abierta y síntesis del alcance bibliográfico; no se reproduce el artículo ni material de ACM.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 14,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Ficha bibliográfica de ARIES, año y autores C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh y Peter Schwarz; alcance de recuperación según el título. No se describen fases internas no verificadas en esta ficha."
       }
     ]
   },
@@ -3344,6 +3520,138 @@
     ]
   },
   {
+    "id": 5,
+    "url": "https://www.postgresql.org/docs/current/history.html",
+    "title": "PostgreSQL — A Brief History of PostgreSQL",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "project-history",
+    "supports": "Implementación POSTGRES desde 1986; Andrew Yu y Jolly Chen añaden SQL en 1994; Postgres95 y elección de PostgreSQL en 1996.",
+    "rights": "Documentación pública consultada; síntesis original sin copiar código, texto ni diseño.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 5,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Implementación POSTGRES desde 1986; Andrew Yu y Jolly Chen añaden SQL en 1994; Postgres95 y elección de PostgreSQL en 1996."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "title": "PostgreSQL — Constraints",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Claves primarias, externas y compuestas, integridad referencial, unicidad, ausencia, NOT NULL y diferencia entre declarar referencias y todas las reglas del dominio.",
+    "rights": "Documentación abierta consultada; el esquema de biblioteca y sus programas son originales, no copias de los ejemplos de la fuente.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 6,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Claves primarias, externas y compuestas, integridad referencial, unicidad, ausencia, NOT NULL y diferencia entre declarar referencias y todas las reglas del dominio."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+    "title": "PostgreSQL — Introduction to Indexes",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Finalidad de índices, coste de actualización y espacio, usos en uniones y filtros, elección del planificador y estadísticas.",
+    "rights": "Consulta abierta y explicación propia; no se copian ejemplos ni prosa.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 10,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Finalidad de índices, coste de actualización y espacio, usos en uniones y filtros, elección del planificador y estadísticas."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "title": "PostgreSQL — Transaction Isolation",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Lecturas sucias/no repetibles/fantasmas y anomalías de serialización; semántica serializable y reintentos; comportamiento específico Read Committed, Repeatable Read y Serializable de PostgreSQL.",
+    "rights": "Consulta y explicación propia en español; no se reproducen tablas ni ejemplos de la documentación.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 12,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Lecturas sucias/no repetibles/fantasmas y anomalías de serialización; semántica serializable y reintentos; comportamiento específico Read Committed, Repeatable Read y Serializable de PostgreSQL."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+    "title": "PostgreSQL — Transactions",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Atomicidad, durabilidad, visibilidad, BEGIN/COMMIT/ROLLBACK y transacciones implícitas del cliente. Ejemplos de biblioteca ejecutados por separado en SQLite.",
+    "rights": "Consulta y síntesis original; sin reutilizar el ejemplo bancario ni el código de la fuente.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 11,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Atomicidad, durabilidad, visibilidad, BEGIN/COMMIT/ROLLBACK y transacciones implícitas del cliente. Ejemplos de biblioteca ejecutados por separado en SQLite."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+    "title": "PostgreSQL — Write-Ahead Logging",
+    "institution": "PostgreSQL Global Development Group",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Registro durable antes de páginas modificadas, redo, confirmación sin volcar todas las páginas y recuperación a un momento mediante copia física y registros archivados.",
+    "rights": "Documentación pública consultada; explicación original, sin copiar prosa ni imágenes.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 13,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Registro durable antes de páginas modificadas, redo, confirmación sin volcar todas las páginas y recuperación a un momento mediante copia física y registros archivados."
+      }
+    ]
+  },
+  {
     "id": 7,
     "url": "https://www.planalto.gov.br/ccivil_03/leis/l7232.htm",
     "title": "Presidência da República do Brasil — Lei nº 7.232 de 29 de outubro de 1984",
@@ -3978,6 +4286,94 @@
         "accessed": "2026-12-12",
         "language": "en",
         "supports": "Regla MEM35-C: tamaño de objetos frente a punteros, cálculo de reservas y desbordamiento del tamaño."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "title": "SQLite — Built-in Aggregate Functions",
+    "institution": "SQLite Project",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "COUNT de filas frente a COUNT de valores no NULL y agregación por grupos; interpretación de conteos con unión externa.",
+    "rights": "Consulta y síntesis propia; sin reproducción de ejemplos ajenos.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 9,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "COUNT de filas frente a COUNT de valores no NULL y agregación por grupos; interpretación de conteos con unión externa."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "url": "https://www.sqlite.org/foreignkeys.html",
+    "title": "SQLite — Foreign Key Support",
+    "institution": "SQLite Project",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Activar foreign_keys por conexión fuera de transacción; NOT NULL y referencias; rechazos por integridad; índices en columnas referenciadoras; versión 3.6.19 de 2009.",
+    "rights": "Consulta de documentación pública y síntesis propia; los ejemplos editoriales de biblioteca son originales.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 7,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Activar foreign_keys por conexión fuera de transacción; NOT NULL y referencias; rechazos por integridad; índices en columnas referenciadoras; versión 3.6.19 de 2009."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "url": "https://www.sqlite.org/partialindex.html",
+    "title": "SQLite — Partial Indexes",
+    "institution": "SQLite Project",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "Índice parcial con WHERE, unicidad sobre un subconjunto de filas y disponibilidad desde SQLite 3.8.0 de 2013; ejemplo original de un solo préstamo abierto por ejemplar.",
+    "rights": "Consulta de documentación abierta; el índice y el esquema del capítulo son originales.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 18,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "Índice parcial con WHERE, unicidad sobre un subconjunto de filas y disponibilidad desde SQLite 3.8.0 de 2013; ejemplo original de un solo préstamo abierto por ejemplar."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "url": "https://www.sqlite.org/lang_select.html",
+    "title": "SQLite — SELECT",
+    "institution": "SQLite Project",
+    "language": "en",
+    "published": "",
+    "accessed": "2026-12-12",
+    "source_type": "documentation",
+    "supports": "JOIN y LEFT JOIN, extensión con NULL, ON frente a WHERE, filtrado verdadero, GROUP BY, DISTINCT y necesidad de ORDER BY para secuencia definida.",
+    "rights": "Documentación consultada y sintetizada en español. Las consultas del capítulo son originales.",
+    "usages": [
+      {
+        "key": "datos",
+        "article": "Bases de datos: modelos, consultas y transacciones",
+        "id": 8,
+        "accessed": "2026-12-12",
+        "language": "en",
+        "supports": "JOIN y LEFT JOIN, extensión con NULL, ON frente a WHERE, filtrado verdadero, GROUP BY, DISTINCT y necesidad de ORDER BY para secuencia definida."
       }
     ]
   },

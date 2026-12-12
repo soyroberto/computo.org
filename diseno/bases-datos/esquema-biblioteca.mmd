@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#fff8e9","primaryTextColor":"#192e38","lineColor":"#192e38"}}}%%
+flowchart TB
+  O["obras<br/>obra_id INTEGER PK NOT NULL<br/>titulo TEXT NOT NULL"]
+  E["ejemplares<br/>ejemplar_id INTEGER PK NOT NULL<br/>obra_id INTEGER FK NOT NULL<br/>signatura TEXT UNIQUE NOT NULL"]
+  P["prestamos<br/>prestamo_id INTEGER PK NOT NULL<br/>ejemplar_id INTEGER FK NOT NULL<br/>salida TEXT NOT NULL<br/>devolucion TEXT nullable"]
+
+  E -->|"cada ejemplar: 1 obra / obra: 0..N ejemplares"| O
+  P -->|"cada préstamo: 1 ejemplar / ejemplar: 0..N préstamos históricos"| E
+
+  classDef mint fill:#d8f1e7,stroke:#24745d,color:#192e38,stroke-width:2px;
+  classDef violet fill:#e9e0f5,stroke:#71548e,color:#192e38,stroke-width:2px;
+  classDef peach fill:#f8dfce,stroke:#b56e4b,color:#192e38,stroke-width:2px;
+  class O mint;
+  class E violet;
+  class P peach;

@@ -12,6 +12,7 @@ from herramientas.generar import CHAPTERS, TOPICS
 from herramientas.contenido import REF_RE, load_chapter
 from .bibliografia import collect_sources, metadata_for
 from herramientas.comprobar_c import check_examples
+from herramientas.comprobar_sql import check_examples as check_sql_examples
 
 
 def prose_citations(raw):
@@ -245,6 +246,15 @@ class StaticSiteTests(unittest.TestCase):
         self.assertEqual(result['programs'], 11)
         self.assertEqual(result['execution_cases'], 23)
         self.assertEqual(result['warnings'], 0)
+
+    def test_sql_examples_run_in_memory_with_real_constraints(self):
+        result = check_sql_examples()
+        self.assertEqual(result['source_blocks'], 11)
+        self.assertGreaterEqual(result['execution_cases'], 25)
+        self.assertEqual(result['storage'], ':memory:')
+        self.assertIn('prestamo abierto duplicado', result['cases'])
+        self.assertIn('ROLLBACK conserva abiertos', result['cases'])
+        self.assertIn('COMMIT libera ejemplar', result['cases'])
 
     def test_ram_hdd_design_downloads_are_complete_and_portable(self):
         source = ROOT / 'diseno/animacion-memoria'

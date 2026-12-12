@@ -189,5 +189,19 @@
       "Software y programación"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "datos",
+    "file": "bases-datos-modelos-informacion.md",
+    "number": "15",
+    "label": "Bases de datos: modelos, consultas y transacciones",
+    "period": "Década de 1960–2023 · prácticas SQL",
+    "short_period": "Compartir hechos y conservar garantías",
+    "summary": "De IMS y el modelo de Codd a SQL y las transacciones distribuidas. Claves, normalización, consultas, índices y recuperación con una biblioteca ficticia y ejemplos comprobados.",
+    "themes": [
+      "Software y programación",
+      "Aplicaciones de la computación"
+    ],
+    "date": "2026-12-12"
   }
 ]

@@ -164,5 +164,33 @@
       1920
     ],
     "sha256": "9213c3d05630b009b70b7b41cda031837bbc3b380f5b79df3949c8514d92cd87"
+  },
+  {
+    "id": "biblioteca-relacional",
+    "title": "Obras, ejemplares y préstamos",
+    "article_key": "datos",
+    "local_filename": "esquema-biblioteca-relacional.webp",
+    "managed_url": "",
+    "placement": "6. Diseñar una biblioteca: obra, ejemplar y préstamo",
+    "source_refs": [
+      3,
+      6,
+      18
+    ],
+    "kind": "Esquema relacional determinista en Mermaid",
+    "character": false,
+    "created": "2026-12-12",
+    "style": "Tinta azul oscuro; paneles menta, violeta y melocotón; fondo blanco del renderizador.",
+    "rights": "Esquema original de computo.org, renderizado desde fuente Mermaid propia; no es una imagen generada por IA ni reproduce diagramas ajenos.",
+    "local_path": "sitio/assets/img/esquema-biblioteca-relacional.webp",
+    "editable_source": "diseno/bases-datos/esquema-biblioteca.mmd",
+    "bytes": 66622,
+    "dimensions": [
+      1880,
+      1988
+    ],
+    "sha256": "43aa37d91ec75ca884fd6004cddddfc94457f253a8f7100666fec5d0816e9885",
+    "visual_verification": "approved",
+    "status": "complete"
   }
 ]
