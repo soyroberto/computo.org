@@ -57,7 +57,7 @@ def topic_cards(page, chapters):
 
 
 def lab_cards(page):
-    return f'''<div class="chapter-grid lab-grid"><article class="note-panel"><p class="eyebrow">Laboratorio espacial</p><h3>El teclado del Apollo. Las decisiones de una nave.</h3><p>Prueba el DSKY con Virtual AGC y Luminary099. El vuelo docente y el panel Neptun son modelos educativos separados.</p><a class="button" href="https://lab.computo.org/">Abrir el laboratorio espacial <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-violet"><p class="eyebrow">Laboratorio Linux</p><h3>Una terminal verde. Un Linux real.</h3><p>Aprende con el tutorial, explora los comandos y prueba imágenes y gráficas CSV. La sesión vive en RAM y se descarta al reiniciar.</p><a class="button" href="https://lab.computo.org/linux/">Abrir el laboratorio Linux <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-peach"><p class="eyebrow">Juego integrado · Respuesta inmediata</p><h3>Sala de claves. Descifra y comprueba.</h3><p>Tres misiones de César, sustitución y huellas SHA-256. Pistas, tutorial y práctica sin límite de tiempo; sin cuentas ni envío de mensajes.</p><a class="button" href="{link(page, 'juego_cripto')}">Jugar a Sala de claves <span aria-hidden="true">→</span></a></article></div>'''
+    return f'''<div class="chapter-grid lab-grid"><article class="note-panel"><p class="eyebrow">Laboratorio espacial</p><h3>El teclado del Apollo. Las decisiones de una nave.</h3><p>Prueba el DSKY con Virtual AGC y Luminary099. El vuelo docente y el panel Neptun son modelos educativos separados.</p><a class="button" href="https://lab.computo.org/">Abrir el laboratorio espacial <span aria-hidden="true">↗</span></a></article><article class="note-panel tint-violet"><p class="eyebrow">Laboratorio Linux</p><h3>Una terminal verde. Un Linux real.</h3><p>Aprende con el tutorial, explora los comandos y prueba imágenes y gráficas CSV. La sesión vive en RAM y se descarta al reiniciar.</p><a class="button" href="{relative(page, 'linux/')}">Abrir Linux <span aria-hidden="true">→</span></a><p><a class="text-link" href="https://lab.computo.org/linux/">Acceso directo al laboratorio Linux ↗</a></p></article><article class="note-panel tint-peach"><p class="eyebrow">Juego integrado · Respuesta inmediata</p><h3>Sala de claves. Descifra y comprueba.</h3><p>Tres misiones de César, sustitución y huellas SHA-256. Pistas, tutorial y práctica sin límite de tiempo; sin cuentas ni envío de mensajes.</p><a class="button" href="{link(page, 'juego_cripto')}">Jugar a Sala de claves <span aria-hidden="true">→</span></a></article></div>'''
 
 
 def home(chapters, sources):
@@ -221,6 +221,13 @@ def template_page():
     save_page('plantilla', 'Plantilla editorial del portal', 'Guía de estructura, referencias, derechos y generación de capítulos del portal estático.', breadcrumbs(page, 'Plantilla de artículo') + '<main id="contenido" class="page-main container">' + body + '</main>')
 
 
+def linux_entry():
+    page = PAGES['linux']
+    body = intro('Laboratorio Linux', 'Abriendo la terminal Linux.', 'El laboratorio se abre en lab.computo.org/linux/. Si tu navegador no cambia de página, utiliza el enlace siguiente.')
+    body += '<p><a class="button" href="https://lab.computo.org/linux/">Continuar al laboratorio Linux ↗</a></p><p>La sesión se ejecuta en RAM y se descarta al reiniciar. Este acceso no modifica el laboratorio.</p>'
+    save_page('linux', 'Abrir el laboratorio Linux', 'Acceso a la terminal Linux educativa publicada en lab.computo.org/linux/.', breadcrumbs(page, 'Linux') + '<main id="contenido" class="page-main container">' + body + '</main>', page_assets='  <meta http-equiv="refresh" content="0; url=https://lab.computo.org/linux/">')
+
+
 def main():
     chapters = {}
     (SITE / 'descargas').mkdir(parents=True, exist_ok=True)
@@ -247,7 +254,8 @@ def main():
     laboratories(chapters)
     template_page()
     generate_game()
-    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía'}
+    linux_entry()
+    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía', 'linux': 'Abrir Linux'}
     routes = [{'path': '/' if key == 'inicio' else '/' + PAGES[key], 'title': title} for key, title in base.items()]
     routes += [{'path': '/' + PAGES[key], 'title': chapter['title']} for key, chapter in chapters.items()]
     (SITE / 'manus-routes.json').write_text(json.dumps({'routes': routes}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -42,9 +42,9 @@ class StaticSiteTests(unittest.TestCase):
         cls.catalog = [info for info in CHAPTERS if (ROOT / 'contenidos' / info['file']).is_file()]
 
     def test_pages_and_manifest(self):
-        self.assertEqual(len(self.pages), 8 + len(self.catalog))
+        self.assertEqual(len(self.pages), 9 + len(self.catalog))
         manifest = json.loads((SITE / 'manus-routes.json').read_text())
-        self.assertEqual(len(manifest['routes']), 8 + len(self.catalog))
+        self.assertEqual(len(manifest['routes']), 9 + len(self.catalog))
         self.assertEqual(len({item['path'] for item in manifest['routes']}), len(manifest['routes']))
         for item in manifest['routes']:
             path = item['path'].lstrip('/') or 'index.html'
@@ -208,6 +208,24 @@ class StaticSiteTests(unittest.TestCase):
         text = self.pages[SITE / PAGES['laboratorios']].get_text(' ', strip=True)
         for term in ('RAM', 'apagada por defecto', 'Neptun', 'Luminary099', 'cuatro hosts'):
             self.assertIn(term, text)
+
+    def test_linux_short_entry_redirects_without_scripts(self):
+        target = SITE / PAGES['linux']
+        soup = self.pages[target]
+        refresh = soup.find('meta', attrs={'http-equiv': 'refresh'})
+        self.assertIsNotNone(refresh)
+        if refresh is not None:
+            self.assertEqual(refresh.get('content'), '0; url=https://lab.computo.org/linux/')
+        self.assertIsNotNone(soup.select_one('main a[href="https://lab.computo.org/linux/"]'))
+        self.assertIsNone(soup.find('script'))
+        self.assertIsNone(soup.find('iframe'))
+        for path, page in self.pages.items():
+            links = page.select('.main-nav a[href]')
+            self.assertTrue(any((path.parent / str(a['href'])).resolve() == target.parent for a in links), str(path))
+        for key in ('inicio', 'laboratorios'):
+            path = SITE / PAGES[key]
+            links = self.pages[path].select('main a[href]')
+            self.assertTrue(any((path.parent / str(a['href'])).resolve() == target.parent for a in links), key)
 
     def test_original_editorial_sources_are_unchanged(self):
         expected = {

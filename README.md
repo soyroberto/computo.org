@@ -28,6 +28,12 @@ Las secciones siguientes documentan también la entrega inicial de dos capítulo
 
 El [estado editorial del 12 de diciembre](estado-editorial-2026-12-12.md) reúne el inventario final, las comprobaciones y los pendientes de lanzamiento. El portal contiene 118.259 palabras en veinte capítulos. El programa de continuaciones quedó deshabilitado y confirmado pausado; no se dejó trabajo para después de la autorización. La edición permanece sin publicar, con auto_publish desactivado. Una ampliación o publicación futura requiere un encargo nuevo.
 
+## Solicitud de publicación · 16 de diciembre de 2026
+
+El propietario autorizó publicar el portal en computo.org y mostrar accesos a /linux y lab.computo.org. La navegación incorpora Linux y la portada conserva ambos laboratorios. La nueva página linux/index.html redirige mediante HTML a https://lab.computo.org/linux/ y contiene un enlace manual; no copia ni modifica el Linux emulado. El portal genera 29 páginas y mantiene los veinte capítulos, las 322 fuentes y los 353 hitos anteriores.
+
+La conexión de computo.org en el panel Dominios de Manus requiere una acción del propietario. Hasta confirmarla se conserva noindex y no se afirma que el dominio principal sirva esta edición. Se mantiene auto_publish=false; la publicación se solicita explícitamente desde el checkpoint guardado. Los registros de correo y lab.computo.org no se cambian.
+
 ## Abrir la maqueta
 
 Descomprime el paquete y abre `sitio/index.html` con un navegador. Los enlaces usan rutas relativas explícitas; funcionan también desde el sistema de archivos. Las hojas de estilo y las imágenes son locales. No se utilizan Google Fonts, bibliotecas JavaScript, CDNs ni servicios externos para mostrar las páginas.

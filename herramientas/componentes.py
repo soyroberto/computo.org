@@ -16,6 +16,7 @@ PAGES = {
     'referencias': 'referencias/index.html',
     'laboratorios': 'laboratorios/index.html',
     'juego_cripto': 'laboratorios/criptografia/index.html',
+    'linux': 'linux/index.html',
     'plantilla': 'plantillas/articulo.html',
 }
 PAGES.update({item['key']: 'historia/articulos/' + Path(item['file']).stem + '.html' for item in CATALOG})
@@ -31,10 +32,10 @@ def link(page, key, fragment=''):
 
 
 def header(page, active):
-    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos'), ('referencias', 'Referencias'), ('laboratorios', 'Laboratorios')]
+    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos'), ('referencias', 'Referencias'), ('laboratorios', 'Laboratorios'), ('linux', 'Linux')]
     nav = []
     for key, label in labels:
-        href = link(page, key)
+        href = relative(page, 'linux/') if key == 'linux' else link(page, key)
         current = ' aria-current="page"' if key == active else ''
         nav.append(f'        <a href="{href}"{current}>{label}</a>')
     return f'''  <!-- Componente: cabecera / navegación principal -->

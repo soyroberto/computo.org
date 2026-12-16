@@ -31,7 +31,9 @@ Las ilustraciones de conceptos usan el estilo aportado el 12 de diciembre: conto
 
 Una página canónica por capítulo dentro de historia/articulos/. Un capítulo puede pertenecer a varios temas sin duplicación. La cronología se deriva de tablas documentadas en los artículos y enlaza a sus secciones. La sección referencias/ reúne fuentes únicas por URL, sus metadatos y enlaces de vuelta a cada cita bibliográfica de los artículos. Las referencias por artículo se conservan completas y se descargan junto con sus textos.
 
-El origen público de esta ampliación aún no está elegido. Se conserva noindex para esta edición de trabajo y se omiten canonicals, og:url y sitemap absolutos hasta configurar el origen real. No se presenta computo.org como dominio ya conectado. Guardar un checkpoint y publicar son operaciones distintas; auto_publish permanece desactivado. No cambiar apex, www, correo, DNS o Worker del laboratorio.
+La solicitud directa del 16 de diciembre elige computo.org y autoriza publicar y conectar el portal, sustituyendo la restricción anterior para el dominio principal. La conexión en el panel Dominios corresponde al propietario; los registros DNS web se ajustan sólo después, conservando correo y laboratorio. Mientras la conexión no esté confirmada, la edición mantiene noindex, omite canonicals y no declara un dominio conectado. Guardar un checkpoint y publicar son operaciones distintas; auto_publish permanece desactivado. El programa editorial permanece deshabilitado.
+
+linux/index.html proporciona la entrada /linux y /linux/ con redirección HTML inmediata hacia https://lab.computo.org/linux/ y un enlace manual equivalente. No requiere JavaScript, iframe, servidor, proxy ni una copia del sistema emulado. Los enlaces directos al laboratorio siguen disponibles. La navegación y el manifiesto se generan desde las mismas fuentes y la ruta se comprueba como una página adicional, sin añadir un capítulo.
 
 ## Ampliación del día
 
@@ -65,7 +67,7 @@ El motor puro de JavaScript implementa César A–Z, sustitución monoalfabétic
 
 La interfaz conserva crema/pastel y contornos oscuros. Presenta un expediente por vez, controles etiquetados de 44 píxeles como mínimo, lectura del descifrado en vivo, frecuencias textuales y barras deterministas. Las pistas, errores y victorias usan mensajes accesibles. El modo por defecto no tiene límite; el contrarreloj opcional ofrece pausa y se pausa cuando la pestaña pierde visibilidad. El reinicio borra sólo el estado en memoria. Las pruebas persistentes de Node verifican reglas y transiciones; las del portal limitan recursos ejecutables y comprueban enlaces de integración.
 
-Las fuentes externas de los capítulos nuevos usan URLs completas, conforme a la preferencia del propietario. La navegación interna y los recursos locales siguen calculándose con rutas relativas portables: aún no se ha elegido ni conectado el origen público de esta edición. No se inventan enlaces absolutos de computo.org ni se envía al visitante a una nueva ruta todavía no publicada.
+Las fuentes externas de los capítulos nuevos usan URLs completas, conforme a la preferencia del propietario. La navegación interna y los recursos locales siguen calculándose con rutas relativas portables. El 16 de diciembre se eligió computo.org, cuya conexión requiere confirmación; no se inventan enlaces absolutos ni se afirma que una ruta esté publicada sin comprobarla.
 
 ## Computación analógica y modelos continuos
 

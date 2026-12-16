@@ -24,13 +24,15 @@ El juego es una ruta separada y opcional dentro del portal existente. Sólo esa 
 
 La portada y la navegación deben mostrar los accesos a https://lab.computo.org/ y https://lab.computo.org/linux/. Una página de laboratorios explica qué es emulación real y qué es un modelo educativo. No atribuir al Neptun funciones de la computadora Argon-16 ni presentar la simulación de vuelo docente como vuelo cerrado por Luminary.
 
+La solicitud del 16 de diciembre autoriza publicar el portal en computo.org y ofrecer el acceso corto /linux hacia https://lab.computo.org/linux/, además del enlace visible a https://lab.computo.org/. /linux es una puerta de entrada al laboratorio existente, no una copia ni un cambio de su origen, motor o sesión.
+
 ## Laboratorios preservados
 
 No modificar DSKY Virtual AGC/Luminary099, vuelo docente ni Neptun educativo, sus motores ni la publicación Cloudflare. Linux real emulado conserva pantalla verde, tutorial, comandos ampliados y sesión en RAM sin persistencia. Acceso web educativo opcional apagado por defecto con cuatro hosts exactos; no añadir sitios, Internet general, SSH, entrantes o servicios de pago. Visor de imágenes y CSV adjunto conserva límites y exportación manual. No modificar las 156 pruebas o artefactos publicados salvo un encargo posterior específico.
 
 ## Publicación y mantenimiento
 
-Mantener fuentes Markdown/JSON y generador como única verdad, no editar sólo salida HTML. Guardar HTML estático y descargas en sitio/. No activar CMS, cuentas, búsqueda simulada, base de datos o seguimiento. Mantener auto_publish apagado. No migrar computo.org ni tocar apex/www/correo/DNS. Hasta elegir el origen real, la nueva edición es de trabajo, sin canonicals inventados y con noindex.
+Mantener fuentes Markdown/JSON y generador como única verdad, no editar sólo salida HTML. Guardar HTML estático y descargas en sitio/. No activar CMS, cuentas, búsqueda simulada, base de datos o seguimiento. Mantener auto_publish apagado; la solicitud directa del 16 de diciembre autoriza una publicación explícita y sustituye la prohibición anterior de conectar computo.org. La vinculación del dominio en Manus requiere una acción del propietario. Cambiar únicamente los registros web necesarios del dominio principal tras esa vinculación, conservando correo, subdominios ajenos y lab.computo.org. Hasta confirmar la conexión efectiva, conservar noindex y no afirmar que computo.org sirve el portal.
 
 Ejecutar pruebas afectadas de integridad, citas, referencias, enlaces, rutas, cronología y metadatos; verificar HTTP de páginas generadas y manifiesto. Guardar el resultado en un checkpoint main, integrar cambios remotos sin sobrescribir y push sin force.
 
