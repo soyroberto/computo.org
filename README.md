@@ -34,6 +34,8 @@ El propietario autorizó publicar el portal en computo.org y mostrar accesos a /
 
 La conexión de computo.org en el panel Dominios de Manus requiere una acción del propietario. Hasta confirmarla se conserva noindex y no se afirma que el dominio principal sirva esta edición. Se mantiene auto_publish=false; la publicación se solicita explícitamente desde el checkpoint guardado. Los registros de correo y lab.computo.org no se cambian.
 
+Publicación confirmada con visibilidad pública: https://computo-5jjeoqj7.manus.space. Se verificaron por HTTP la portada, las tres variantes de acceso Linux, el capítulo C, las referencias y el manifiesto. computo.org todavía no figura entre los dominios vinculados; conectar el dominio es un paso distinto de publicar el portal. La versión publicada corresponde al checkpoint de preparación, y este registro posterior sólo cambia documentación.
+
 ## Abrir la maqueta
 
 Descomprime el paquete y abre `sitio/index.html` con un navegador. Los enlaces usan rutas relativas explícitas; funcionan también desde el sistema de archivos. Las hojas de estilo y las imágenes son locales. No se utilizan Google Fonts, bibliotecas JavaScript, CDNs ni servicios externos para mostrar las páginas.
