@@ -15,6 +15,10 @@ computo.org es un portal independiente de historia de la computación en españo
 
 Dependencias editoriales fijadas en requirements-edicion.txt. La lectura no depende de Python, JavaScript, CDNs ni una API. La vista de desarrollo sirve sitio/ en el puerto 3000. El build gestionado utiliza los HTML generados y versionados; build.command=true y outputDirectory=sitio. No se activa servidor de aplicación ni base de datos.
 
+## Respaldo versionado
+
+Desde el 17 de diciembre, https://github.com/soyroberto/computo.org es el respaldo solicitado del código, contenido, recursos y cambios posteriores. github-backup es un remoto adicional; origin y el repositorio canónico del proyecto siguen gestionados por Manus. Ambas ramas main deben conservar las entregas autorizadas con historial integrado, sin force push. La configuración local de remotos no viaja dentro de Git; README registra cómo recuperar ese destino sin añadir credenciales al código. No hay sincronizador desatendido, Actions ni cambio de alojamiento. El respaldo incluye los prototipos versionados, no exporta el estado vivo de Cloudflare ni sesiones de los laboratorios.
+
 ## Identidad y diseño conservados
 
 Movimiento: ilustración editorial didáctica con contornos de tinta y colores pastel. Principios: lectura larga tranquila, evidencia a la vista, navegación nativa y distinción explícita entre documentos y demostraciones. Fondo crema #fff8e9; tinta azul oscura #192e38; menta, violeta, azul y melocotón para diferenciar recorridos. Color de marca: verde petróleo #086a62.

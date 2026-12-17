@@ -1,5 +1,7 @@
 # computo.org · Portal estático en ampliación
 
+computo.org Website / La historia de las computadoras
+
 El portal se genera desde artículos originales en español y un catálogo editorial JSON. Conserva los dos capítulos iniciales completos y amplía las lecturas, los ocho temas y la cronología. Una sección dedicada reúne las fuentes por institución o autor y enlaza a cada artículo que las utiliza. Funciona con archivos locales y no requiere JavaScript para leer o navegar.
 
 Los laboratorios espacial y Linux están publicados por separado en https://lab.computo.org/ y https://lab.computo.org/linux/. La ampliación editorial conserva sus motores, sus límites y su alojamiento. El portal sigue sin CMS, base de datos, cuentas ni búsqueda de servidor. Guardar esta edición no migra el dominio computo.org ni publica automáticamente sus cambios.
@@ -35,6 +37,14 @@ El propietario autorizó publicar el portal en computo.org y mostrar accesos a /
 El 17 de diciembre el propietario completó la vinculación en Dominios y pulsó Verify DNS. Manus confirmó active para computo.org y www.computo.org. El portal está disponible en https://computo.org/; www redirige al dominio principal. Se mantiene auto_publish=false. Los registros de correo y lab.computo.org no se cambiaron.
 
 La publicación inicial con visibilidad pública permanece en https://computo-5jjeoqj7.manus.space. Tras conectar el dominio se verificaron por HTTPS las29rutas de computo.org y el manifiesto, además de www y ambos laboratorios. El enlace Linux desde la navegación pública alcanzó https://lab.computo.org/linux/ en Chromium. La versión servida corresponde al checkpoint de preparación; este registro posterior sólo cambia documentación. La edición conserva noindex, nofollow y el bloqueo de rastreo: habilitar su descubrimiento en buscadores queda como ajuste separado del dominio, sin impedir las visitas directas.
+
+## Respaldo y cambios en GitHub
+
+Repositorio autorizado: https://github.com/soyroberto/computo.org, rama main. El respaldo conserva el historial del portal y el commit inicial del repositorio, incluida su descripción original. Incluye sitio/, artículos, referencias, gráficos, herramientas, documentación y los prototipos versionados. No incluye credenciales, archivos ignorados ni el estado externo de DNS o de los servicios publicados.
+
+Los cambios futuros realizados en este proyecto deben guardarse también allí al cerrar cada entrega autorizada. El remoto github-backup apunta a ese repositorio; origin conserva el repositorio gestionado por Manus. Antes de avanzar cualquiera de las dos ramas main, obtener ambas puntas y conservar los cambios remotos mediante integración normal; nunca usar force push ni borrar historial. Guardar un checkpoint en origin/main y subir la misma punta comprobada a github-backup/main. Verificar que ambos destinos contienen el commit de cierre.
+
+Si se recupera este proyecto en otro entorno, volver a añadir el remoto github-backup con la URL anterior si falta, sin sustituir origin ni guardar tokens en archivos. Usar el conector GitHub autorizado. Esta regla se aplica al trabajo realizado por el agente; no se instaló un servicio desatendido, hook ni GitHub Action de sincronización. El respaldo no cambia alojamiento, dominios, laboratorios ni publicación automática, que sigue desactivada.
 
 ## Abrir la maqueta
 

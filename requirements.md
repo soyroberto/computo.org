@@ -36,6 +36,8 @@ Mantener fuentes Markdown/JSON y generador como única verdad, no editar sólo s
 
 Ejecutar pruebas afectadas de integridad, citas, referencias, enlaces, rutas, cronología y metadatos; verificar HTTP de páginas generadas y manifiesto. Guardar el resultado en un checkpoint main, integrar cambios remotos sin sobrescribir y push sin force.
 
+El 17 de diciembre el usuario solicita respaldar el sitio y conservar los cambios siguientes en https://github.com/soyroberto/computo.org. Mantener main de ese repositorio como respaldo versionado del proyecto completo y de sus entregas futuras, preservando su historial y obteniendo ambas puntas antes de integrar o subir cambios. Conservar origin gestionado por Manus y el alojamiento vigente; github-backup es un remoto adicional, no un cambio de repositorio canónico ni una publicación. No subir credenciales, ignorados o recursos ajenos al proyecto. No afirmar sincronización desatendida: el agente realiza y comprueba el respaldo al cerrar cada cambio autorizado.
+
 ## Autorización de trabajo de hoy
 
 El usuario autorizó continuar ampliando el sitio durante el 12 de diciembre de 2026, zona +11. La primera tanda se trabaja ahora como job finito. Las continuaciones programadas deben ejecutar en esta misma tarea, sin tareas nuevas, cada dos horas y con expiración al final del día. No se promete ejecución continua sin límite. Cada tanda conserva avances y pendientes en investigacion/registro-editorial.md; no reprogramar más allá de la autorización.
