@@ -1,3 +1,6 @@
 Markdown==3.11.4
 beautifulsoup4==4.15.0
 Pillow==13.0.0
+pagefind[extended]==1.6.0
+# El extra extended usa un rango: fijar también el ejecutable real.
+pagefind-bin-extended==1.6.0

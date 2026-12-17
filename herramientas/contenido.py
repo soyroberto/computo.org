@@ -67,6 +67,8 @@ def load_chapter(path, page):
             a.string = '[' + text + ']'
         elif href.startswith('/home/ubuntu/'):
             a['href'] = relative(page, 'descargas/' + Path(href).name)
+    for citation in soup.select('a.citation'):
+        citation['data-pagefind-ignore'] = 'all'
     for image in list(soup.find_all('img')):
         source = str(image.get('src', ''))
         managed = source.startswith('/manus-storage/public/')
@@ -107,6 +109,7 @@ def load_chapter(path, page):
     first = soup.find('p')
     if first and ('Autor' in first.get_text() or 'computo.org' in first.get_text()):
         note = soup.new_tag('details', attrs={'class': 'editorial-note'})
+        note['data-pagefind-ignore'] = 'all'
         summary = soup.new_tag('summary')
         summary.string = 'Ficha editorial y estado del contenido'
         note.append(summary)
@@ -120,10 +123,12 @@ def load_chapter(path, page):
         headings.append({'id': 'referencias', 'text': 'Referencias'})
     old_identity = reference_heading.get('id')
     reference_heading['id'] = 'referencias'
+    reference_heading['data-pagefind-ignore'] = 'all'
     for heading in headings:
         if heading['id'] == old_identity:
             heading['id'] = 'referencias'
     ol = soup.new_tag('ol', attrs={'class': 'references-list'})
+    ol['data-pagefind-ignore'] = 'all'
     for number, url, ref_title in refs:
         li = soup.new_tag('li', id='fuente-' + number, value=number)
         a = soup.new_tag('a', href=url)

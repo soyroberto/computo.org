@@ -18,9 +18,9 @@ La primera tanda incorporó cuatro ilustraciones originales de compilación, sup
 
 `diseno/animacion-memoria/guion-tecnico.md` describe doce escenas y sus estados, controles, preguntas y criterios de aceptación. Lo acompañan dos series originales de seis viñetas cada una, WebP de 1280×1920, y un manifiesto con fuentes, hashes y revisión visual. El generador conserva copias portables en `sitio/descargas/animacion-memoria/`; C enlaza al guion. Es diseño, no animación funcional ni compilador web instalado.
 
-La suite editorial actual tiene 22 pruebas. Incluye bibliografías, navegación, conservación de originales, índices C sin falsas citas, recursos del guion, ejemplos SQL y aislamiento del JavaScript del juego. `herramientas/comprobar_c.py` extrae los 13 bloques identificados del artículo, compila 11 programas con GCC 13.3.0 y C17 explícito, y ejecuta 23 casos incluyendo entrada inválida y enlace por objetos. No hubo advertencias. Trabaja en un directorio temporal, sin código de visitantes ni pruebas destructivas. `herramientas/comprobar_sql.py` extrae once bloques del capítulo 15 y verifica treinta casos con SQLite 3.45.1 en memoria: uniones, NULL, conteos, claves, unicidad parcial, planes y cancelación/confirmación. No crea archivos de datos ni demuestra durabilidad o aislamiento distribuido.
+La suite editorial actual tiene 25 pruebas. Incluye bibliografías, navegación, conservación de originales, índices C sin falsas citas, recursos del guion, ejemplos SQL y aislamiento del JavaScript del juego y del buscador opcional. `herramientas/comprobar_c.py` extrae los 13 bloques identificados del artículo, compila 11 programas con GCC 13.3.0 y C17 explícito, y ejecuta 23 casos incluyendo entrada inválida y enlace por objetos. No hubo advertencias. Trabaja en un directorio temporal, sin código de visitantes ni pruebas destructivas. `herramientas/comprobar_sql.py` extrae once bloques del capítulo 15 y verifica treinta casos con SQLite 3.45.1 en memoria: uniones, NULL, conteos, claves, unicidad parcial, planes y cancelación/confirmación. No crea archivos de datos ni demuestra durabilidad o aislamiento distribuido.
 
-Sala de claves se integra en `sitio/laboratorios/criptografia/index.html` y tiene accesos desde portada, laboratorios y criptografía. Es la única página que carga módulos JavaScript locales. Ofrece César, sustitución monoalfabética y SHA-256 real de Web Crypto, con respuesta inmediata, tutorial, pistas, puntuación y reinicio. La práctica sin límite es predeterminada; el contrarreloj opcional tiene pausa. No hay IA remota, multijugador, cuentas, persistencia ni envío de mensajes. Romper sus cifrados clásicos no rompe AES/RSA/TLS.
+Sala de claves se integra en `sitio/laboratorios/criptografia/index.html` y tiene accesos desde portada, laboratorios y criptografía. Sólo esta página y Buscar cargan módulos JavaScript locales; los artículos siguen sin scripts. Ofrece César, sustitución monoalfabética y SHA-256 real de Web Crypto, con respuesta inmediata, tutorial, pistas, puntuación y reinicio. La práctica sin límite es predeterminada; el contrarreloj opcional tiene pausa. No hay IA remota, multijugador, cuentas, persistencia ni envío de mensajes. Romper sus cifrados clásicos no rompe AES/RSA/TLS.
 
 `node --test herramientas/cripto-motor.test.mjs` ejecuta diez pruebas del motor, incluyendo vectores conocidos, 105 desplazamientos de ida y vuelta, tres variantes, mapas inválidos, puntuación, pausa y expiración. Con el servidor estático activo, `python3 -m herramientas.comprobar_juego_ui` comprueba las tres misiones reales en 1280×900 y 390×844, una partida de 275 puntos, pistas/errores, huellas UTF-8, reinicio y recursos locales; también comprueba lectura sin JavaScript. El juego requiere servir archivos por HTTP local o HTTPS: los módulos y Web Crypto no se garantizan al abrir un archivo con file://. Las páginas de lectura sí conservan su uso como archivos locales.
 
@@ -38,6 +38,27 @@ El 17 de diciembre el propietario completó la vinculación en Dominios y pulsó
 
 La publicación inicial con visibilidad pública permanece en https://computo-5jjeoqj7.manus.space. Tras conectar el dominio se verificaron por HTTPS las29rutas de computo.org y el manifiesto, además de www y ambos laboratorios. El enlace Linux desde la navegación pública alcanzó https://lab.computo.org/linux/ en Chromium. La versión servida corresponde al checkpoint de preparación; este registro posterior sólo cambia documentación. La edición conserva noindex, nofollow y el bloqueo de rastreo: habilitar su descubrimiento en buscadores queda como ajuste separado del dominio, sin impedir las visitas directas.
 
+## Búsqueda Pagefind · 17 de diciembre de 2026
+
+La implementación añade `buscar/index.html` y «Buscar» a la navegación compartida: el portal genera ahora 30 páginas. El buscador consulta los veinte capítulos completos y muestra títulos, fragmentos resaltados y hasta tres secciones enlazadas por lectura, en lotes de cinco capítulos. Se excluyen menús, fichas editoriales, citas numéricas y bibliografía repetida del índice; todos esos contenidos siguen íntegros en los artículos. No indexa prototipos ni contenido interno de los laboratorios externos.
+
+`herramientas/busqueda.py` genera la página, `sitio/assets/js/busqueda.mjs` controla la interfaz y `herramientas/indexar_busqueda.py` construye el bundle al final de `python3 -m herramientas.generar`. Se fijan el wrapper `pagefind[extended]==1.6.0` y su ejecutable `pagefind-bin-extended==1.6.0` en las dependencias editoriales. Tras instalar `requirements-edicion.txt`, el mismo comando de generación actualiza HTML e índice; no hay un paso manual que recordar. Si falla la indexación, el comando falla y conserva el bundle previo. La reconstrucción correcta sustituye el directorio `sitio/pagefind/` completo para retirar fragmentos huérfanos. Se versiona todo el bundle; no guardar ahí archivos manuales.
+
+La primera consulta carga el runtime JS/WASM local y verifica los pequeños bloques del índice mediante `computo-assets.json`, generado junto al bundle. Se predescargan esos bloques para distinguir un fallo de red de cero coincidencias; los textos de resultados se cargan por lotes. No hay un servicio de búsqueda, IA, cuentas, cookies ni almacenamiento persistente de consultas. `?q=` permite recuperar o compartir la búsqueda: no introducir información sensible, porque una visita con esa URL puede figurar en los registros normales del alojamiento. Los términos sin comillas pueden coincidir con variantes o prefijos de Pagefind; las comillas fuerzan una palabra o frase exacta.
+
+Buscar requiere HTTP/HTTPS y JavaScript. Sin JavaScript se muestran alternativas por capítulos y temas; la lectura principal sigue funcionando incluso como archivos locales. Se conservan `build.command=true`, `outputDirectory=sitio`, `auto_publish=false`, `noindex` y los laboratorios. La implementación queda guardada para revisión; una nueva publicación requiere un encargo explícito.
+
+Comprobaciones reproducibles adicionales:
+
+```bash
+python3 -m unittest herramientas.test_indexar_busqueda -v
+node --test herramientas/busqueda.test.mjs
+# Con el servidor estático en el puerto3000:
+python3 -m herramientas.comprobar_busqueda_ui
+```
+
+El indexador tiene cinco pruebas aisladas con el binario real: exclusiones, metadatos, reconstrucción/retirada, conservación ante fallo y seguridad de la ruta de salida. La interfaz se verifica con Chromium en escritorio/móvil: consultas con y sin tildes, término C, paginación, teclado, anclas, estado vacío, recuperación tras errores de recursos y lectura sin JavaScript. Estas comprobaciones no son una certificación de accesibilidad.
+
 ## Respaldo y cambios en GitHub
 
 Repositorio autorizado: https://github.com/soyroberto/computo.org, rama main. El respaldo conserva el historial del portal y el commit inicial del repositorio, incluida su descripción original. Incluye sitio/, artículos, referencias, gráficos, herramientas, documentación y los prototipos versionados. No incluye credenciales, archivos ignorados ni el estado externo de DNS o de los servicios publicados.
@@ -48,7 +69,7 @@ Si se recupera este proyecto en otro entorno, volver a añadir el remoto github-
 
 ## Abrir la maqueta
 
-Descomprime el paquete y abre `sitio/index.html` con un navegador. Los enlaces usan rutas relativas explícitas; funcionan también desde el sistema de archivos. Las hojas de estilo y las imágenes son locales. No se utilizan Google Fonts, bibliotecas JavaScript, CDNs ni servicios externos para mostrar las páginas.
+Descomprime el paquete y abre `sitio/index.html` con un navegador. Los enlaces usan rutas relativas explícitas; funcionan también desde el sistema de archivos. Las hojas de estilo y las imágenes son locales. No se utilizan Google Fonts, CDNs ni servicios externos para mostrar las páginas. Pagefind es una biblioteca JavaScript local y opcional; junto al juego requiere servir el sitio por HTTP/HTTPS.
 
 También puedes servir la carpeta con cualquier servidor estático. Para una prueba local opcional:
 
@@ -63,6 +84,8 @@ Abre `http://localhost:8000`. Este comando sirve archivos: no añade un backend 
 ```text
 computo/
 ├── sitio/                         Entrega final que abre el navegador
+│   ├── buscar/index.html          Buscador local opcional
+│   ├── pagefind/                  Índice y runtime generados; no editar
 │   ├── index.html                 Inicio
 │   ├── historia/
 │   │   ├── temas/index.html        Ocho áreas y estado del contenido
@@ -137,7 +160,7 @@ El primer capítulo se conserva íntegro. El segundo continúa desde la tabulaci
 
 Los textos son originales; no son traducciones de prosa de museos. Las fuentes históricas se enlazan para consulta y no se incorporan sus fotografías. Roberto y las infografías reutilizan los materiales originales preparados para este proyecto. La licencia general del portal permanece pendiente de decisión del propietario. Las fotografías localizadas como referencias visuales no se han reproducido.
 
-Los temas sin artículos están marcados como pendientes y no conducen a páginas vacías. No se añade una caja de búsqueda ficticia ni formularios sin destino. Para localizar texto se utiliza la búsqueda nativa del navegador.
+Los temas sin artículos están marcados como pendientes y no conducen a páginas vacías. La búsqueda real de texto completo está en Buscar; para localizar texto dentro de una lectura también se puede utilizar la función nativa del navegador.
 
 ## Diferencia respecto de la arquitectura de producción
 

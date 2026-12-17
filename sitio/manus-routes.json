@@ -37,6 +37,10 @@
       "title": "Abrir Linux"
     },
     {
+      "path": "/buscar/index.html",
+      "title": "Buscar en los capítulos"
+    },
+    {
       "path": "/historia/articulos/origenes-computacion-mecanica.html",
       "title": "De contar a programar: los orígenes de la computación mecánica"
     },

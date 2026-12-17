@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "pagefind_version": "1.6.0",
+  "core": [
+    "pagefind-entry.json",
+    "pagefind.es_554d9c6817.pf_meta",
+    "wasm.es.pagefind"
+  ],
+  "indexes": [
+    "index/es_2a74fcb.pf_index",
+    "index/es_6e705c9.pf_index",
+    "index/es_85919ba.pf_index",
+    "index/es_99babec.pf_index",
+    "index/es_9fb73c1.pf_index",
+    "index/es_cdefc1e.pf_index",
+    "index/es_f9491ff.pf_index",
+    "index/es_fdea7bc.pf_index"
+  ]
+}

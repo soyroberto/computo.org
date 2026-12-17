@@ -1,0 +1,2 @@
+# Bundle generado: conservar los bytes de Pagefind, incluidos literales JS.
+sitio/pagefind/** -whitespace linguist-generated=true

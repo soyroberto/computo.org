@@ -42,9 +42,9 @@ class StaticSiteTests(unittest.TestCase):
         cls.catalog = [info for info in CHAPTERS if (ROOT / 'contenidos' / info['file']).is_file()]
 
     def test_pages_and_manifest(self):
-        self.assertEqual(len(self.pages), 9 + len(self.catalog))
+        self.assertEqual(len(self.pages), 10 + len(self.catalog))
         manifest = json.loads((SITE / 'manus-routes.json').read_text())
-        self.assertEqual(len(manifest['routes']), 9 + len(self.catalog))
+        self.assertEqual(len(manifest['routes']), 10 + len(self.catalog))
         self.assertEqual(len({item['path'] for item in manifest['routes']}), len(manifest['routes']))
         for item in manifest['routes']:
             path = item['path'].lstrip('/') or 'index.html'
@@ -68,6 +68,12 @@ class StaticSiteTests(unittest.TestCase):
                     self.assertEqual(len(scripts), 1)
                     self.assertEqual(scripts[0].get('type'), 'module')
                     self.assertEqual(scripts[0].get('src'), '../../assets/js/cripto-juego.mjs')
+                    self.assertFalse(scripts[0].get_text(strip=True))
+                elif path == SITE / PAGES['buscar']:
+                    scripts = soup.find_all('script')
+                    self.assertEqual(len(scripts), 1)
+                    self.assertEqual(scripts[0].get('type'), 'module')
+                    self.assertEqual(scripts[0].get('src'), '../assets/js/busqueda.mjs')
                     self.assertFalse(scripts[0].get_text(strip=True))
                 else:
                     self.assertIsNone(soup.find('script'))
@@ -336,6 +342,44 @@ class StaticSiteTests(unittest.TestCase):
             self.assertNotIn('innerHTML', raw)
         for target in re.findall(r"from ['\"]([^'\"]+)['\"]", (SITE / 'assets/js/cripto-juego.mjs').read_text()):
             self.assertTrue((SITE / 'assets/js' / target).resolve().is_file())
+
+    def test_search_is_optional_accessible_and_linked_from_every_page(self):
+        target = SITE / PAGES['buscar']
+        soup = self.pages[target]
+        self.assertIsNotNone(soup.find('noscript'))
+        self.assertIsNotNone(soup.select_one('form[role="search"] label[for="search-query"]'))
+        self.assertIsNotNone(soup.select_one('input[type="search"][name="q"][maxlength="160"]'))
+        self.assertIsNotNone(soup.select_one('#search-status[role="status"][aria-live="polite"]'))
+        self.assertIsNotNone(soup.select_one('#search-results[aria-busy="false"]'))
+        self.assertIsNotNone(soup.select_one('#search-more[hidden]'))
+        for path, page in self.pages.items():
+            links = page.select('.main-nav a[href]')
+            matches = [a for a in links if (path.parent / str(a['href'])).resolve() == target]
+            self.assertEqual(len(matches), 1, str(path))
+            self.assertEqual(matches[0].get_text(strip=True), 'Buscar')
+            if path == target:
+                self.assertEqual(matches[0].get('aria-current'), 'page')
+        raw = (SITE / 'assets/js/busqueda.mjs').read_text()
+        self.assertNotRegex(raw, r'\b(?:XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB)\b')
+        self.assertNotIn('innerHTML', raw)
+
+    def test_search_indexes_only_chapters_without_duplicate_bibliography(self):
+        expected = {SITE / PAGES[info['key']] for info in self.catalog}
+        actual = {path for path, soup in self.pages.items() if soup.select('[data-pagefind-body]')}
+        self.assertEqual(actual, expected)
+        for path in expected:
+            soup = self.pages[path]
+            self.assertIsNotNone(soup.select_one('h1[data-pagefind-body][data-pagefind-meta="title"]'))
+            self.assertIsNotNone(soup.select_one('article.article-prose[data-pagefind-body]'))
+            self.assertIsNotNone(soup.select_one('.references-list[data-pagefind-ignore="all"]'))
+            self.assertTrue(all(a.get('data-pagefind-ignore') == 'all' for a in soup.select('a.citation')))
+        bundle = SITE / 'pagefind'
+        for filename in ('pagefind.js', 'pagefind-entry.json'):
+            self.assertTrue((bundle / filename).is_file(), filename)
+        self.assertTrue((bundle / 'wasm.es.pagefind').is_file())
+        entry = json.loads((bundle / 'pagefind-entry.json').read_text())
+        self.assertEqual(set(entry['languages']), {'es'})
+        self.assertEqual(entry['languages']['es']['page_count'], len(self.catalog))
 
     def test_draft_not_indexable(self):
         for soup in self.pages.values():

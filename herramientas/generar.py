@@ -8,6 +8,8 @@ from herramientas.componentes import ROOT, SITE, PAGES, CATALOG, breadcrumbs, li
 from herramientas.contenido import load_chapter, slug, toc
 from .bibliografia import collect_sources, metadata_for
 from .juego_criptografia import generate_game
+from .busqueda import generate_search
+from .indexar_busqueda import build_index
 
 CHAPTERS = CATALOG
 TOPICS = [
@@ -68,7 +70,7 @@ def home(chapters, sources):
     featured = [key for key in ('mecanica', 'valvulas', 'ia', 'cuantica', 'nube', 'criptografia') if key in chapters]
     readings = section('Del cálculo mecánico a los nuevos modelos.', f'<p><a class="text-link" href="{link(page, "lecturas")}">Ver las {len(chapters)} lecturas →</a></p>' + chapter_cards(page, chapters, featured), 'capitulos')
     themes_body = section('Elige una pregunta.', topic_cards(page, chapters))
-    method = section('Las afirmaciones tienen una historia detrás.', f'<div class="split"><div><p>La redacción es original. Cada artículo enlaza sus afirmaciones con documentos institucionales, académicos y especializados. Las fuentes extranjeras se leen y se sintetizan en español; no se reproducen sus textos.</p><p>Una publicación, un prototipo y un producto comercial son acontecimientos distintos. Las explicaciones conservan esas diferencias y los aportes de personas y equipos.</p><a class="button button-secondary" href="{link(page, "referencias")}">Abrir el índice general de referencias</a></div><aside class="note-panel"><h3>Lee, compara y vuelve a preguntar.</h3><p>Los capítulos incluyen índices, cronologías, glosarios y actividades. Los temas reúnen artículos sin duplicarlos. Para encontrar una palabra, usa «Buscar en la página» del navegador.</p><p>Las tablas se pueden desplazar y las infografías abrir a tamaño completo. No hay cuentas ni búsqueda simulada.</p></aside></div>', 'metodo')
+    method = section('Las afirmaciones tienen una historia detrás.', f'<div class="split"><div><p>La redacción es original. Cada artículo enlaza sus afirmaciones con documentos institucionales, académicos y especializados. Las fuentes extranjeras se leen y se sintetizan en español; no se reproducen sus textos.</p><p>Una publicación, un prototipo y un producto comercial son acontecimientos distintos. Las explicaciones conservan esas diferencias y los aportes de personas y equipos.</p><a class="button button-secondary" href="{link(page, "referencias")}">Abrir el índice general de referencias</a></div><aside class="note-panel"><h3>Lee, compara y vuelve a preguntar.</h3><p>Los capítulos incluyen índices, cronologías, glosarios y actividades. Los temas reúnen artículos sin duplicarlos. <a href="{link(page, "buscar")}">Busca palabras en todos los capítulos</a> para encontrar su explicación y saltar a una sección.</p><p>Las tablas se pueden desplazar y las infografías abrir a tamaño completo. No hay cuentas ni servicios de IA en el buscador.</p></aside></div>', 'metodo')
     rights = section('Consultar una fuente no es copiarla.', '<p>Este proyecto es independiente y no está afiliado a los museos citados. No reproduce sus textos, fotografías ni diseños editoriales. Las infografías son originales; Roberto procede del personaje aportado por el propietario.</p><p>Una referencia bibliográfica no concede permiso para reutilizar un recurso. Las condiciones de las fuentes se mantienen. La licencia general del portal deberá decidirse antes del lanzamiento definitivo.</p><p>Esta es una edición de trabajo del portal estático. El dominio principal aún no se ha migrado; los laboratorios públicos continúan en lab.computo.org.</p>', 'derechos')
     save_page('inicio', 'Historia del cómputo en español', 'Historia del cómputo: capítulos originales, cronología, referencias y acceso a los laboratorios espacial y Linux.', '<main id="contenido" class="page-main container">' + hero + stats + labs + readings + themes_body + method + rights + '</main>')
 
@@ -172,7 +174,8 @@ def articles(chapters):
         body = f'<header class="article-header"><p class="eyebrow">Capítulo {info["number"]} · {escape(" / ".join(info["themes"]))}</p><h1>{escape(chapter["title"])}</h1><p class="article-deck">{escape(info["summary"])}</p><div class="article-meta"><span>{escape(info["period"])}</span><span>{number(chapter["word_count"])} palabras · {len(chapter["refs"])} fuentes</span><span>Manus AI · {info["date"]}</span></div><div class="button-row"><a class="text-link" href="{download}" download>Descargar el texto Markdown</a><a class="text-link" href="{relative(page, "descargas/" + ref_name)}" download>Descargar sus referencias</a><a class="text-link" href="{link(page, "referencias")}">Índice general de fuentes</a><a class="text-link" href="{link(page, "cronologia")}">Situar en la cronología</a></div></header>'
         if key == 'criptografia':
             body += f'<aside class="note-panel tint-peach"><h2>Prueba los mecanismos con mensajes ficticios.</h2><p>Sala de claves responde al instante en tu navegador. Sus cifrados clásicos son ejercicios; no ejecuta una IA ni rompe criptografía moderna. La actividad es opcional y este capítulo sigue disponible sin JavaScript.</p><a class="button" href="{link(page, "juego_cripto")}">Abrir el juego de criptografía →</a></aside>'
-        body += f'<div class="article-layout">{toc(chapter)}<article class="article-prose" aria-label="Texto completo del capítulo">{chapter["html"]}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div>'
+        body = body.replace('<h1>', '<h1 data-pagefind-body data-pagefind-meta="title">', 1)
+        body += f'<div class="article-layout">{toc(chapter)}<article class="article-prose" data-pagefind-body aria-label="Texto completo del capítulo">{chapter["html"]}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div>'
         related = [other for other in available if other['key'] != key and set(other['themes']) & set(info['themes'])][:3]
         connected = {'nube': ('redes', 'datos', 'memoria'), 'criptografia': ('ia', 'cuantica', 'redes')}
         if key in connected:
@@ -255,11 +258,13 @@ def main():
     template_page()
     generate_game()
     linux_entry()
-    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía', 'linux': 'Abrir Linux'}
+    generate_search(len(chapters))
+    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía', 'linux': 'Abrir Linux', 'buscar': 'Buscar en los capítulos'}
     routes = [{'path': '/' if key == 'inicio' else '/' + PAGES[key], 'title': title} for key, title in base.items()]
     routes += [{'path': '/' + PAGES[key], 'title': chapter['title']} for key, chapter in chapters.items()]
     (SITE / 'manus-routes.json').write_text(json.dumps({'routes': routes}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (SITE / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
+    build_index()
     print(f'Generadas {len(routes)} páginas, {len(chapters)} capítulos, {len(sources)} fuentes únicas y {len(dated_rows(chapters))} hitos.')
     for key, chapter in chapters.items():
         print(f'  {key}: {chapter["word_count"]} palabras, {len(chapter["headings"])} secciones, {len(chapter["refs"])} fuentes, {len(chapter["chronology"])} hitos')
