@@ -32,9 +32,9 @@ El [estado editorial del 12 de diciembre](estado-editorial-2026-12-12.md) reúne
 
 El propietario autorizó publicar el portal en computo.org y mostrar accesos a /linux y lab.computo.org. La navegación incorpora Linux y la portada conserva ambos laboratorios. La nueva página linux/index.html redirige mediante HTML a https://lab.computo.org/linux/ y contiene un enlace manual; no copia ni modifica el Linux emulado. El portal genera 29 páginas y mantiene los veinte capítulos, las 322 fuentes y los 353 hitos anteriores.
 
-La conexión de computo.org en el panel Dominios de Manus requiere una acción del propietario. Hasta confirmarla se conserva noindex y no se afirma que el dominio principal sirva esta edición. Se mantiene auto_publish=false; la publicación se solicita explícitamente desde el checkpoint guardado. Los registros de correo y lab.computo.org no se cambian.
+El 17 de diciembre el propietario completó la vinculación en Dominios y pulsó Verify DNS. Manus confirmó active para computo.org y www.computo.org. El portal está disponible en https://computo.org/; www redirige al dominio principal. Se mantiene auto_publish=false. Los registros de correo y lab.computo.org no se cambiaron.
 
-Publicación confirmada con visibilidad pública: https://computo-5jjeoqj7.manus.space. Se verificaron por HTTP la portada, las tres variantes de acceso Linux, el capítulo C, las referencias y el manifiesto. computo.org todavía no figura entre los dominios vinculados; conectar el dominio es un paso distinto de publicar el portal. La versión publicada corresponde al checkpoint de preparación, y este registro posterior sólo cambia documentación.
+La publicación inicial con visibilidad pública permanece en https://computo-5jjeoqj7.manus.space. Tras conectar el dominio se verificaron por HTTPS las29rutas de computo.org y el manifiesto, además de www y ambos laboratorios. El enlace Linux desde la navegación pública alcanzó https://lab.computo.org/linux/ en Chromium. La versión servida corresponde al checkpoint de preparación; este registro posterior sólo cambia documentación. La edición conserva noindex, nofollow y el bloqueo de rastreo: habilitar su descubrimiento en buscadores queda como ajuste separado del dominio, sin impedir las visitas directas.
 
 ## Abrir la maqueta
 
