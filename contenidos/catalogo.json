@@ -279,5 +279,21 @@
       "Computación y sociedad"
     ],
     "date": "2026-12-12"
+  },
+  {
+    "key": "videojuegos",
+    "file": "videojuegos-historia-tecnologia.md",
+    "number": "21",
+    "label": "Videojuegos: historia, máquinas e interacción",
+    "period": "1958–2025 · mecanismos y preservación",
+    "short_period": "Del osciloscopio a los mundos en red",
+    "summary": "Tennis for Two, Spacewar!, Pong, arcades, consolas y computadoras. Personas, gráficos, sonido, bucles de simulación y redes; ejemplos originales y preservación de videojuegos con fuentes documentadas.",
+    "themes": [
+      "Aplicaciones de la computación",
+      "Software y programación",
+      "Computación y sociedad",
+      "Componentes y arquitectura"
+    ],
+    "date": "2026-12-17"
   }
 ]

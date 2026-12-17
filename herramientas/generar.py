@@ -177,7 +177,7 @@ def articles(chapters):
         body = body.replace('<h1>', '<h1 data-pagefind-body data-pagefind-meta="title">', 1)
         body += f'<div class="article-layout">{toc(chapter)}<article class="article-prose" data-pagefind-body aria-label="Texto completo del capítulo">{chapter["html"]}<nav class="chapter-navigation" aria-label="Navegación entre capítulos">{navigation}</nav></article></div>'
         related = [other for other in available if other['key'] != key and set(other['themes']) & set(info['themes'])][:3]
-        connected = {'nube': ('redes', 'datos', 'memoria'), 'criptografia': ('ia', 'cuantica', 'redes')}
+        connected = {'nube': ('redes', 'datos', 'memoria'), 'criptografia': ('ia', 'cuantica', 'redes'), 'videojuegos': ('personales', 'software', 'memoria')}
         if key in connected:
             related = [other for target in connected[key] for other in available if other['key'] == target]
         if related:

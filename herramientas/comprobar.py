@@ -205,7 +205,7 @@ class StaticSiteTests(unittest.TestCase):
                 for item in metadata:
                     for field in ('url', 'title', 'institution', 'language', 'accessed', 'source_type', 'supports', 'rights'):
                         self.assertTrue(item.get(field), (info['key'], field))
-                    self.assertEqual(item['accessed'], '2026-12-12')
+                    self.assertEqual(item['accessed'], info['date'])
 
     def test_laboratory_links_and_limitations(self):
         for key in ('inicio', 'laboratorios'):

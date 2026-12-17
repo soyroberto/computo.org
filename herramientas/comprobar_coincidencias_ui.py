@@ -27,14 +27,22 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = 30_000
 VIEWPORTS = ((1280, 900), (390, 844))
-# El orden es deliberado: video se prueba también después de consultas válidas.
+# El orden es deliberado: los términos inexistentes se prueban antes y después
+# de búsquedas válidas para detectar resultados residuales o contaminación.
 CASES = (
-    ('video inicial', 'video', ('video',), None),
-    ('videojuego inexistente', 'videojuego', ('videojuego',), None),
+    ('video inexistente', 'videoxyzq', ('videoxyzq',), None),
+    ('video juego inexistente', 'videojuegoxyzq', ('videojuegoxyzq',), None),
+    ('video', 'video', ('video',), 'videojuegos'),
+    ('videojuego', 'videojuego', ('videojuego',), 'videojuegos'),
+    ('videojuegos', 'videojuegos', ('videojuegos',), 'videojuegos'),
+    ('Atari', 'Atari', ('Atari',), 'videojuegos'),
+    ('Pong', 'Pong', ('Pong',), 'videojuegos'),
+    ('AND videojuegos Atari', 'videojuegos Atari', ('videojuegos', 'Atari'), 'videojuegos'),
     ('vida no es video', 'vida', ('vida',), None),
-    ('video después de vida', 'video', ('video',), None),
+    ('videoxyzq después de vida', 'videoxyzq', ('videoxyzq',), None),
     ('memoria antes del vacío', 'memoria', ('memoria',), 'memoria'),
-    ('video después de memoria', 'video', ('video',), None),
+    ('memoria videoxyzq', 'memoria videoxyzq', ('memoria', 'videoxyzq'), None),
+    ('video después de memoria', 'video', ('video',), 'videojuegos'),
     ('DRAM sigue válido', 'DRAM', ('DRAM',), 'memoria'),
     ('criptografia sin tilde', 'criptografia', ('criptografia',), 'criptografia'),
     ('AND memoria DRAM', 'memoria DRAM', ('memoria', 'DRAM'), 'memoria'),
@@ -43,10 +51,10 @@ CASES = (
     ('frase no es AND no adyacente', '"DRAM refresco"', ('DRAM refresco',), None),
     ('frase exacta', '"Alan Turing"', ('Alan Turing',), None),
     ('frase y palabra con AND', '"Alan Turing" inteligencia', ('Alan Turing', 'inteligencia'), 'ia'),
-    ('AND no ignora video', 'memoria video', ('memoria', 'video'), None),
+    ('AND no ignora término inexistente', 'memoria videoxyzq', ('memoria', 'videoxyzq'), None),
     ('C no puede ser solamente ASM', 'C', ('C',), 'c'),
 )
-EMPTY_QUERIES = {'video', 'videojuego', 'memoria video', '"DRAM refresco"'}
+EMPTY_QUERIES = {'videoxyzq', 'videojuegoxyzq', 'memoria videoxyzq', '"DRAM refresco"'}
 
 
 def require(condition, message):
@@ -163,6 +171,10 @@ def validate(page, query, terms, known_key, cards, corpus, paths, base):
     # pero no el stemming español: el propio engine real resalta memorias.
     if 'memoria' in allowed_marks:
         allowed_marks.add('memorias')
+    if 'videojuego' in allowed_marks:
+        allowed_marks.add('videojuegos')
+    if 'videojuegos' in allowed_marks:
+        allowed_marks.add('videojuego')
     for card in cards:
         target = urlsplit(card['href'])
         require((target.scheme, target.netloc) == (urlsplit(base).scheme, urlsplit(base).netloc),
@@ -248,10 +260,11 @@ def inspect_export(page):
                 }
                 // Observación de stopwords: asesoría, sin fijar una política nueva al sitio.
                 const counts = {};
-                for (const query of ['de', 'memoria', 'memoria de', 'de memoria', 'video']) {
+                for (const query of ['de', 'memoria', 'memoria de', 'de memoria', 'video', 'videoxyzq']) {
                     counts[query] = (await searchExactTerms(engine, query)).results.length;
                 }
-                check(counts.video === 0, `${mode}: el export directo volvió a aceptar video`);
+                check(counts.video > 0, `${mode}: el export directo no encontró video en el corpus`);
+                check(counts.videoxyzq === 0, `${mode}: el export directo aceptó videoxyzq`);
                 check(counts['memoria de'] === counts['de memoria'],
                     `${mode}: el orden de memoria/de cambió el conjunto AND`);
                 summaries.push({modo: mode, repeticiones: 6, consultas: counts});
@@ -306,7 +319,7 @@ def run(base='http://localhost:3000'):
                     corpus = load_corpus(page, paths)
                     observed = {}
                     cases = list(CASES) + [
-                        ('cambio rápido memoria → video', 'video', ('video',), None)]
+                            ('cambio rápido memoria → videoxyzq', 'videoxyzq', ('videoxyzq',), None)]
                     for index, (label, query, terms, known_key) in enumerate(cases):
                         try:
                             cards = search_ui(page, query, rapid=index == len(CASES))

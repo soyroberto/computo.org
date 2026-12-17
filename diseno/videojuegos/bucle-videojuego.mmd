@@ -1,0 +1,28 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "20px", "primaryTextColor": "#192e38", "lineColor": "#192e38", "primaryBorderColor": "#192e38", "background": "#fff8e9"}, "flowchart": {"curve": "basis", "nodeSpacing": 35, "rankSpacing": 48}}}%%
+flowchart TB
+    Persona(["Persona<br/>observa y decide"])
+    Entrada["Entrada<br/>controles y acciones"]
+    Reglas["Actualización<br/>reglas y simulación"]
+    Estado["Estado de la partida<br/>posiciones, modos y datos"]
+    Tiempo["Paso de tiempo"]
+    Imagen["Representación visual<br/>imagen en pantalla"]
+    Sonido["Respuesta sonora<br/>eventos y música"]
+    Persona -->|acción| Entrada
+    Entrada --> Reglas
+    Tiempo --> Reglas
+    Reglas -->|nuevo estado| Estado
+    Estado -.->|siguiente actualización| Reglas
+    Estado --> Imagen
+    Estado --> Sonido
+    Imagen -->|información| Persona
+    Sonido -->|información| Persona
+    classDef crema fill:#fff8e9,stroke:#192e38,stroke-width:2px,color:#192e38
+    classDef menta fill:#cdeedb,stroke:#192e38,stroke-width:2px,color:#192e38
+    classDef violeta fill:#e8d9fb,stroke:#192e38,stroke-width:2px,color:#192e38
+    classDef azul fill:#d8eafa,stroke:#192e38,stroke-width:2px,color:#192e38
+    classDef melocoton fill:#ffe0c8,stroke:#192e38,stroke-width:2px,color:#192e38
+    class Persona crema
+    class Entrada menta
+    class Reglas,Tiempo violeta
+    class Estado melocoton
+    class Imagen,Sonido azul

@@ -295,5 +295,26 @@
     "sha256": "3b147447117aed9f98efb596eb5ce7ace349da323b1868805c9ee429f98b648d",
     "visual_verification": "approved",
     "status": "complete"
+  },
+  {
+    "id": "videojuegos-bucle-interaccion",
+    "title": "Entrada, estado y respuesta de un videojuego",
+    "article_key": "videojuegos",
+    "local_filename": "videojuegos-bucle-interaccion.webp",
+    "managed_url": "",
+    "placement": "11. El bucle de interacción de un videojuego",
+    "source_refs": [15],
+    "kind": "Diagrama de relaciones original determinista en Mermaid",
+    "character": false,
+    "created": "2026-12-17",
+    "style": "Tinta azul oscuro y paneles crema, menta, violeta, azul y melocotón; relaciones entre persona, entradas, simulación, estado, imagen y sonido.",
+    "rights": "Fuente Mermaid original de computo.org. No reproduce figuras, código, sprites ni videojuegos ajenos; no utiliza generación de IA. Modelo educativo, no especificación del cableado de una consola.",
+    "local_path": "sitio/assets/img/videojuegos-bucle-interaccion.webp",
+    "editable_source": "diseno/videojuegos/bucle-videojuego.mmd",
+    "bytes": 180646,
+    "dimensions": [2872, 2572],
+    "sha256": "682c13d652fa806545cae0e593324947d0af1717c7af5139969150cd65a86f92",
+    "visual_verification": "approved",
+    "status": "complete"
   }
 ]

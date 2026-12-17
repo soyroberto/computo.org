@@ -6,6 +6,16 @@ El portal se genera desde artículos originales en español y un catálogo edito
 
 Los laboratorios espacial y Linux están publicados por separado en https://lab.computo.org/ y https://lab.computo.org/linux/. La ampliación editorial conserva sus motores, sus límites y su alojamiento. El portal sigue sin CMS, base de datos, cuentas ni búsqueda de servidor. Guardar esta edición no migra el dominio computo.org ni publica automáticamente sus cambios.
 
+## Capítulo 21: videojuegos · 17 de diciembre de 2026
+
+La nueva lectura `contenidos/videojuegos-historia-tecnologia.md` incorpora historia de videojuegos y sus mecanismos: Tennis for Two, Spacewar!, Odyssey, Pong, arcades, cartuchos, computadoras, creadoras, La abadía del crimen, gráficos 3D, motores, tiempo, memoria, sonido, redes, móviles y preservación. Tiene 6.587 palabras según el contador editorial, 20 fuentes verificadas y 31 hitos. Una figura original explica el bucle entrada–estado–respuesta; su fuente Mermaid y PNG están en `diseno/videojuegos/`, y el WebP local está registrado en el manifiesto de ilustraciones. No incorpora ROM, recursos comerciales, un juego ejecutable ni otro emulador.
+
+La edición integrada genera 31 páginas, 21 capítulos, 342 fuentes únicas, 384 hitos y 124.846 palabras. El capítulo pertenece a cuatro de las ocho áreas existentes. La ruta es `historia/articulos/videojuegos-historia-tecnologia.html`; las referencias por artículo y centrales, cronología, descargas y Pagefind se regeneran con el mismo comando. El índice español contiene 21 capítulos. Los veinte artículos anteriores y sus fuentes permanecen intactos; sólo su navegación enlaza la nueva lectura.
+
+Pasaron 25 pruebas editoriales, cinco del indexador real, 14 Node, la UI completa de búsqueda y 50 comprobaciones de coincidencias en escritorio/móvil. «video», «videojuego», «videojuegos», «Atari», «Pong» y «videojuegos Atari» encuentran el capítulo; los términos inventados siguen vacíos y «vida» sólo resalta vida. La corrección del buscador no se modifica. La lectura sin JavaScript, figura, citas, cuatro temas y 31 hitos se verificaron en ambos tamaños; las 31 rutas y manifiesto dieron HTTP 200, al igual que ambos laboratorios. Pyright, compileall, node --check y git diff --check sin errores.
+
+El propietario autorizó explícitamente añadir, publicar y respaldar el capítulo. La versión comprobada se prepara para un checkpoint main y el respaldo en GitHub antes de publicación. `auto_publish` permanece apagado; este encargo no reanuda el programa editorial pausado. El recibo de publicación y las verificaciones del dominio se registrarán en `investigacion/registro-editorial.md`.
+
 ## Edición del 12 de diciembre de 2026
 
 La arquitectura vigente se describe en `architecture.md` y los requisitos reconciliados en `requirements.md`. `contenidos/catalogo.json` mantiene títulos, temas, fechas y rutas. `referencias/` conserva los metadatos por artículo; `investigacion/` guarda hallazgos documentados y el registro editorial para las continuaciones de hoy. Las descargas incluyen Markdown completo y bibliografía JSON por artículo, además del catálogo general.
