@@ -73,7 +73,8 @@ class StaticSiteTests(unittest.TestCase):
                     scripts = soup.find_all('script')
                     self.assertEqual(len(scripts), 1)
                     self.assertEqual(scripts[0].get('type'), 'module')
-                    self.assertEqual(scripts[0].get('src'), '../assets/js/busqueda.mjs')
+                    version = hashlib.sha256((SITE / 'assets/js/busqueda.mjs').read_bytes()).hexdigest()[:12]
+                    self.assertEqual(scripts[0].get('src'), '../assets/js/busqueda.mjs?v=' + version)
                     self.assertFalse(scripts[0].get_text(strip=True))
                 else:
                     self.assertIsNone(soup.find('script'))

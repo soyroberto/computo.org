@@ -10,7 +10,7 @@
   <link rel="icon" type="image/webp" href="../assets/img/roberto-guia.webp">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/busqueda.css">
-  <script type="module" src="../assets/js/busqueda.mjs"></script>
+  <script type="module" src="../assets/js/busqueda.mjs?v=680eaadf94cc"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -36,7 +36,7 @@
       <form id="search-form" role="search" action="index.html" method="get">
         <label for="search-query">¿Qué quieres encontrar?</label>
         <div class="search-controls"><input id="search-query" name="q" type="search" maxlength="160" placeholder="Por ejemplo: memoria, Turing o Apollo" aria-describedby="search-help" autocomplete="off" spellcheck="false"><button class="button" type="submit">Buscar</button><button class="button button-secondary" id="search-clear" type="button" hidden>Limpiar</button></div>
-        <p id="search-help">Escribe una o varias palabras; pueden aparecer variantes o prefijos relacionados. Usa comillas para una palabra o frase exacta. Esta búsqueda encuentra texto; no es un asistente de IA.</p>
+        <p id="search-help">Busca palabras completas, con o sin tilde. Si escribes varias, el capítulo debe contenerlas todas. Usa comillas para una frase en ese orden. No se sustituyen palabras que no existen por otras parecidas; no es un asistente de IA.</p>
       </form>
       <div class="search-examples" id="search-examples" hidden><span>Prueba con:</span><button type="button" data-query="memoria">memoria</button><button type="button" data-query="Turing">Turing</button><button type="button" data-query="Apollo">Apollo</button><button type="button" data-query="criptografía">criptografía</button></div>
       <p id="search-status" role="status" aria-live="polite" aria-atomic="true">Escribe una palabra para empezar.</p>

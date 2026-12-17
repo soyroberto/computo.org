@@ -6,6 +6,69 @@ export function normalizeQuery(value) {
   return String(value ?? '').normalize('NFKC').replace(/\s+/gu, ' ').trim().slice(0, MAX_QUERY_LENGTH);
 }
 
+export function exactTerms(query) {
+  const normalized = normalizeQuery(query).replace(/[“”«»]/gu, '"');
+  const parts = normalized.match(/"[^"]*"|[^\s"]+/gu) || [];
+  const unique = new Map();
+  for (const part of parts) {
+    const term = part.replace(/^"|"$/gu, '').trim();
+    if (term) unique.set(term.toLocaleLowerCase('es'), `"${term}"`);
+  }
+  return [...unique.values()];
+}
+
+const fragmentQueues = new WeakMap();
+
+function exactFragment(engine, result) {
+  let queues = fragmentQueues.get(engine);
+  if (!queues) fragmentQueues.set(engine, queues = new Map());
+  // Pagefind reutiliza y muta el mismo fragmento para cada consulta. Serializar
+  // por documento y copiar antes del siguiente acceso evita mezclar resaltados.
+  const pending = (queues.get(result.id) || Promise.resolve()).catch(() => {}).then(async () => {
+    const data = await result.data();
+    return { ...data, sub_results: data.sub_results?.map(part => ({ ...part })) || [] };
+  });
+  queues.set(result.id, pending);
+  return pending.finally(() => {
+    if (queues.get(result.id) === pending) queues.delete(result.id);
+  });
+}
+
+/* El modo normal de Pagefind recorta palabras desconocidas (video → vida).
+   Consultar cada término en modo exacto evita esa sustitución. La intersección
+   conserva búsquedas de varias palabras, sin convertirlas en una sola frase. */
+export async function searchExactTerms(engine, query) {
+  const terms = exactTerms(query);
+  if (!terms.length) return { results: [] };
+  const groups = await Promise.all(terms.map(term => engine.search(term)));
+  if (groups.some(group => !group.results.length)) return { results: [] };
+  const maps = groups.map(group => new Map(group.results.map(result => [result.id, result])));
+  const matches = groups[0].results.filter(result => maps.every(map => map.has(result.id)));
+  if (!matches.length) return { results: [] };
+  // Pagefind conserva la relevancia habitual, pero nunca decide qué documentos
+  // pasan el filtro exacto ni de dónde se obtienen los fragmentos.
+  const ranked = terms.length === 1 && normalizeQuery(query) === terms[0]
+    ? groups[0] : await engine.search(query);
+  const order = new Map(ranked.results.map((result, index) => [result.id, index]));
+  matches.sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
+  return {
+    results: matches.map(result => ({
+      ...result,
+      data: async () => {
+        const fragments = await Promise.all(maps.map(map => exactFragment(engine, map.get(result.id))));
+        const sections = new Map();
+        for (const data of fragments) {
+          const parts = data.sub_results?.length ? data.sub_results : [data];
+          for (const part of parts) {
+            if (!sections.has(part.url)) sections.set(part.url, part);
+          }
+        }
+        return { ...fragments[0], sub_results: [...sections.values()] };
+      }
+    }))
+  };
+}
+
 export function chapterUrl(value, base) {
   try {
     const url = new URL(value, base);
@@ -205,7 +268,7 @@ export function startSearch() {
     try {
       const engine = await loadEngine();
       if (token !== generation) return;
-      const found = await engine.search(query);
+      const found = await searchExactTerms(engine, query);
       if (token !== generation) return;
       results = found.results;
       activeQuery = query;

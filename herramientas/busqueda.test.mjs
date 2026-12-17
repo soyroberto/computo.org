@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeQuery, chapterUrl, sectionMatches, MAX_QUERY_LENGTH } from '../sitio/assets/js/busqueda.mjs';
+import { normalizeQuery, exactTerms, chapterUrl, sectionMatches, MAX_QUERY_LENGTH } from '../sitio/assets/js/busqueda.mjs';
 
 const base = 'https://computo.org/buscar/index.html';
 
@@ -11,6 +11,17 @@ test('normaliza espacios, texto Unicode y consultas vacías sin exigir dos carac
   assert.equal(normalizeQuery('C'), 'C');
   assert.equal(normalizeQuery('"Alan Turing"'), '"Alan Turing"');
   assert.equal(normalizeQuery('a'.repeat(400)).length, MAX_QUERY_LENGTH);
+});
+
+test('consulta términos completos y conserva frases sin forzar una frase para todas las palabras', () => {
+  assert.deepEqual(exactTerms('video'), ['"video"']);
+  assert.deepEqual(exactTerms('memoria DRAM'), ['"memoria"', '"DRAM"']);
+  assert.deepEqual(exactTerms('"Alan Turing" inteligencia'), ['"Alan Turing"', '"inteligencia"']);
+  assert.deepEqual(exactTerms('«Alan Turing» inteligencia'), ['"Alan Turing"', '"inteligencia"']);
+  assert.deepEqual(exactTerms('MEMORIA memoria'), ['"memoria"']);
+  assert.deepEqual(exactTerms('"Alan Turing'), ['"Alan"', '"Turing"']);
+  assert.deepEqual(exactTerms('""   '), []);
+  assert.deepEqual(exactTerms('C'), ['"C"']);
 });
 
 test('acepta sólo enlaces internos a capítulos y conserva sus anclas', () => {
