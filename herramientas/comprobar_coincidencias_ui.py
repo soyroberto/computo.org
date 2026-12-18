@@ -191,7 +191,13 @@ def validate(page, query, terms, known_key, cards, corpus, paths, base):
             # Pagefind incluye a veces el delimitador: <mark>vida.</mark>.
             # Quitar sólo puntuación exterior conserva la distinción vida/video.
             marked_term = re.sub(r'^\W+|\W+$', '', fold(mark))
-            require(marked_term in allowed_marks,
+            # El tokenizador también puede resaltar una URL entera al buscar
+            # una palabra de su hostname. Exigir URL absoluta y límites exactos:
+            # pong sí aparece en https://pong.computo.org/, vida no es video.
+            marked_url = urlsplit(mark.strip())
+            exact_url = (marked_url.scheme in {'http', 'https'} and bool(marked_url.netloc)
+                         and any(contains(fold(mark), term) for term in allowed_marks))
+            require(marked_term in allowed_marks or exact_url,
                     f'{query!r}: resaltado no exacto {mark!r} en {path}; '
                     f'se admiten {sorted(allowed_marks)!r}')
         for phrase in (term for term in terms if ' ' in term):

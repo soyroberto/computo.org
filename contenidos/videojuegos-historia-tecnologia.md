@@ -38,6 +38,14 @@ Nolan Bushnell y Ted Dabney fundaron Atari en 1972. Bushnell encargó a Al Alcor
 
 Pong ofrecía una relación visible entre el control y el movimiento de la paleta. Las posiciones de los elementos y el resultado del intercambio podían entenderse sin conocer la electrónica. Su versión doméstica llegó en 1975. La historia reúne aportaciones diferentes: la televisión interactiva de Baer, la iniciativa empresarial de Bushnell y Dabney y el trabajo de Alcorn en Atari. [3] [4]
 
+### Juega al Pong de Roberto
+
+Roberto creó con Manus una versión de Pong que puedes probar en el navegador. Ofrece partidas contra un oponente controlado por el programa, un modo de demostración entre dos oponentes automáticos y tres niveles de dificultad. Para mover la paleta utiliza las flechas arriba y abajo. Es una recreación contemporánea, no una emulación de la máquina de Atari de 1972.
+
+[Jugar al Pong de Roberto: https://pong.computo.org/](https://pong.computo.org/)
+
+Crédito del juego: Roberto + Manus. Se abre como una aplicación separada; no necesitas iniciarla para continuar leyendo el capítulo. También puedes utilizar el [acceso alternativo: https://sgqstfcb.manus.space/](https://sgqstfcb.manus.space/).
+
 ## 4. Cartuchos: una máquina para muchos programas
 
 Atari lanzó su sistema 2600 en 1977. Los juegos se distribuían en cartuchos intercambiables, de modo que el programa de una actividad podía sustituirse sin cambiar toda la consola. El Smithsonian describe esa separación entre el código contenido en el cartucho y la máquina que lo ejecuta. [4]

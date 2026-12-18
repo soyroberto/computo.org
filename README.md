@@ -195,3 +195,9 @@ Los temas sin artículos están marcados como pendientes y no conducen a página
 Las páginas incluyen `noindex, nofollow` y `robots.txt` restrictivo porque son una maqueta. No se han añadido canonicals que hagan pasar estas rutas locales por páginas ya publicadas de computo.org. Al autorizar una implementación de producción habrá que revisar estos metadatos, configurar el dominio y los permisos y aplicar los controles de publicación previstos.
 
 Edición: 11 de diciembre de 2026.
+
+## Enlace al Pong de Roberto · preparación del 18 de diciembre de 2026
+
+El capítulo de videojuegos añade un acceso a la recreación de Pong del propietario, con crédito Roberto + Manus y URL completa prevista https://pong.computo.org/. Se conserva https://sgqstfcb.manus.space/ como alternativa verificada. La aplicación sigue separada: no se copia su código ni se incrusta en el artículo.
+
+El subdominio requiere que el propietario lo añada en Settings → Domains del proyecto del juego; después podrá configurarse únicamente su registro DNS y comprobar HTTPS. No hay cambios DNS ni conexión de pong completados en esta preparación. La publicación del enlace queda pendiente de esa vinculación y de la respuesta del propietario. El portal público mantiene la versión anterior y `auto_publish` sigue apagado.
