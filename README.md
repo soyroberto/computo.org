@@ -198,13 +198,13 @@ Edición: 11 de diciembre de 2026.
 
 ## Catálogo Juegos · 21 de diciembre de 2026
 
-El catálogo `sitio/juegos/index.html`, accesible en https://computo.org/juegos/ tras publicar, reúne tres fichas separadas de juegos de Roberto + Manus: Catmine (https://catmine-kvkjcu.manus.space/), Pong clásico (https://sgqstfcb.manus.space/) y muPong (https://pong-invite-multiplayer.roberto-9c5.workers.dev/). Cada ficha describe controles y compatibilidad y abre la aplicación completa mediante un enlace normal. No hay iframe, scripts de juegos, copia de código ni migración.
+El catálogo `sitio/juegos/index.html`, publicado y verificado en https://computo.org/juegos/, reúne tres fichas separadas de juegos de Roberto + Manus: Catmine (https://catmine-kvkjcu.manus.space/), Pong clásico (https://sgqstfcb.manus.space/) y muPong (https://pong-invite-multiplayer.roberto-9c5.workers.dev/). Cada ficha describe controles y compatibilidad y abre la aplicación completa mediante un enlace normal. No hay iframe, scripts de juegos, copia de código ni migración.
 
 `herramientas/catalogo_juegos.py` mantiene las fichas; componentes y generador incorporan Juegos en el menú, pie, portada y manifiesto. El capítulo 21 enlaza el catálogo y el Pong clásico vigente, retirando la preparación del 18 de diciembre a pong.computo.org, que no llegó a conectarse ni publicarse. El nuevo encargo no requiere ese dominio y no modifica DNS. El portal genera 32 páginas, conserva 21 capítulos, 342 fuentes y 384 hitos. El catálogo no se añade al índice de capítulos de Pagefind; Sala de claves y laboratorios se conservan.
 
 Catmine se recomienda con ratón; no se afirma soporte móvil. Pong clásico usa flechas según su interfaz. muPong se etiqueta escritorio por ahora, con K/J/P en online y apodo sin cuenta. La adaptación móvil pertenece al catálogo, no a los juegos. Sus URLs no incluyen salas ni tokens. No se modifican alojamientos, Workers, Durable Objects, WebSockets, juegos o repositorios externos, licenciamiento ni el programa editorial pausado.
 
-El propietario confirmó guardar, respaldar y publicar explícitamente este catálogo desde el proyecto original de computo.org. `auto_publish` permanece apagado. El recibo y las comprobaciones finales de publicación se registran en `investigacion/registro-editorial.md`; preparar o guardar no equivale a publicar.
+La versión `191383049c505fd3ec3811bc262b8c23e145bba0` se guardó, respaldó y publicó desde este proyecto original el 21 de diciembre a las 15:57 +11; el recibo confirma visibilidad pública. `auto_publish` permanece apagado. Pasaron 28 pruebas editoriales, catorce Node y 50 comprobaciones de búsqueda tanto locales como públicas. El catálogo funciona sin JS en escritorio y móviles de 390 y 320 píxeles; sus 32 rutas, manifiesto, tres juegos y laboratorios responden HTTP 200. Los recursos modificados y descarga coinciden con el respaldo. El recibo completo está en `investigacion/registro-editorial.md`. Este cierre documental no vuelve a publicar.
 
 Verificación reproducible del catálogo, sin iniciar partidas ni crear salas:
 

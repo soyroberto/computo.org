@@ -31,3 +31,13 @@ Se inspeccionaron capturas reales de escritorio y móvil. Se corrigió la preced
 Importaciones reales de todos los módulos y compileall correctos; git diff --check correcto. El diagnóstico del editor no resuelve tres módulos presentes, pero la importación y ejecución real del generador confirman que funcionan. No se modifica la configuración de diagnóstico para encubrirlo.
 
 Los resultados finales del buscador y el recibo de publicación se registran en `investigacion/registro-editorial.md`. Guardar o respaldar no equivale a publicar. `auto_publish` continúa apagado; no se cambian DNS, correo, dominios de juegos, Workers, Durable Objects, WebSockets, laboratorios, licencias ni el programa editorial pausado.
+
+## Publicado y verificado
+
+El catálogo está disponible en https://computo.org/juegos/. Manus confirmó publicación pública de la versión `191383049c505fd3ec3811bc262b8c23e145bba0` el 21 de diciembre a las 15:57:22 +11, operación `wdo_429c1b7ffcd14e2daf956230`, despliegue `72957959`. Esa misma versión quedó guardada en Manus y en https://github.com/soyroberto/computo.org. No se publicó desde el proyecto del juego.
+
+La comprobación UI también pasó sobre el dominio público en escritorio y ambos tamaños móviles, con JavaScript desactivado. Las rutas /juegos/ y /juegos/index.html muestran el catálogo real. El menú, la portada y el capítulo 21 lo enlazan; los tres botones conservan sus destinos exactos. Las 32 rutas y el manifiesto del portal respondieron HTTP 200, al igual que los tres juegos y los dos laboratorios. El CSS modificado, descarga Markdown y recursos del buscador publicados coinciden byte por byte con la versión respaldada.
+
+Las 50 comprobaciones del buscador pasaron en local y en público, sin fallos; las catorce pruebas Node también pasan. La prueba sólo se adaptó al resaltado real del nombre muPong al consultar Pong. El motor de búsqueda y la distinción video/vida no se modificaron. No se ha probado una partida online de muPong en esta entrega: se comprobó su disponibilidad y código de controles sin crear salas.
+
+Este cierre se conserva como documentación posterior en ambos repositorios, sin repetir la publicación ni cambiar el sitio publicado. No queda pendiente el paso de Domains para este catálogo; el encargo usa las direcciones vigentes de los juegos y no requiere el subdominio Pong.
