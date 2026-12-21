@@ -8,8 +8,9 @@ from herramientas.componentes import ROOT, SITE, PAGES, CATALOG, breadcrumbs, li
 from herramientas.contenido import load_chapter, slug, toc
 from .bibliografia import collect_sources, metadata_for
 from .juego_criptografia import generate_game
-from .busqueda import generate_search
-from .indexar_busqueda import build_index
+from herramientas.busqueda import generate_search
+from herramientas.indexar_busqueda import build_index
+from herramientas.catalogo_juegos import generate_catalog
 
 CHAPTERS = CATALOG
 TOPICS = [
@@ -67,12 +68,13 @@ def home(chapters, sources):
     hero = f'''<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow">Historia de la computación, en español</p><h1 id="hero-title">Antes de la pantalla,<br><span class="highlight">muchas ideas.</span></h1><p>Máquinas, personas y procedimientos. Un recorrido para entender cómo funciona el cómputo, de dónde viene y qué preguntas siguen abiertas.</p><div class="button-row"><a class="button" href="{link(page, 'lecturas')}">Explorar los capítulos <span aria-hidden="true">→</span></a><a class="text-link" href="{link(page, 'cronologia')}">Recorrer los años</a></div></div><figure class="hero-art"><img src="assets/img/roberto-guia.webp" alt="Roberto, nuestro guía, con gorra verde y una R roja en una nube blanca" width="640" height="640" fetchpriority="high"><figcaption class="hero-caption"><span>Roberto, tu guía</span><span>Una pregunta a la vez.</span></figcaption></figure></section>'''
     stats = f'<div class="fact-strip" aria-label="Estado de esta edición"><div><strong>{len(chapters):02d} capítulos</strong><span>Lecturas completas en español</span></div><div><strong>{len(sources)} fuentes únicas</strong><span>Referencias por artículo y en un índice general</span></div><div><strong>2 laboratorios</strong><span>Espacio y Linux, ya disponibles</span></div></div>'
     labs = section('La historia también se puede explorar.', lab_cards(page), 'laboratorios')
+    games = section('Tres juegos. Distintas maneras de pensar.', f'<div class="note-panel tint-violet games-entry"><div><p class="eyebrow">Juegos de Roberto + Manus</p><h3>Catmine, Pong clásico y muPong.</h3><p>Resuelve un buscaminas con gatos, juega contra la IA o invita a un amigo. El catálogo explica los controles y abre cada juego en su aplicación original, sin incrustarlo en el portal.</p></div><a class="button" href="{link(page, "juegos")}">Explorar los juegos <span aria-hidden="true">→</span></a></div>', 'juegos')
     featured = [key for key in ('mecanica', 'valvulas', 'ia', 'cuantica', 'nube', 'criptografia') if key in chapters]
     readings = section('Del cálculo mecánico a los nuevos modelos.', f'<p><a class="text-link" href="{link(page, "lecturas")}">Ver las {len(chapters)} lecturas →</a></p>' + chapter_cards(page, chapters, featured), 'capitulos')
     themes_body = section('Elige una pregunta.', topic_cards(page, chapters))
     method = section('Las afirmaciones tienen una historia detrás.', f'<div class="split"><div><p>La redacción es original. Cada artículo enlaza sus afirmaciones con documentos institucionales, académicos y especializados. Las fuentes extranjeras se leen y se sintetizan en español; no se reproducen sus textos.</p><p>Una publicación, un prototipo y un producto comercial son acontecimientos distintos. Las explicaciones conservan esas diferencias y los aportes de personas y equipos.</p><a class="button button-secondary" href="{link(page, "referencias")}">Abrir el índice general de referencias</a></div><aside class="note-panel"><h3>Lee, compara y vuelve a preguntar.</h3><p>Los capítulos incluyen índices, cronologías, glosarios y actividades. Los temas reúnen artículos sin duplicarlos. <a href="{link(page, "buscar")}">Busca palabras en todos los capítulos</a> para encontrar su explicación y saltar a una sección.</p><p>Las tablas se pueden desplazar y las infografías abrir a tamaño completo. No hay cuentas ni servicios de IA en el buscador.</p></aside></div>', 'metodo')
     rights = section('Consultar una fuente no es copiarla.', '<p>Este proyecto es independiente y no está afiliado a los museos citados. No reproduce sus textos, fotografías ni diseños editoriales. Las infografías son originales; Roberto procede del personaje aportado por el propietario.</p><p>Una referencia bibliográfica no concede permiso para reutilizar un recurso. Las condiciones de las fuentes se mantienen. La licencia general del portal deberá decidirse antes del lanzamiento definitivo.</p><p>Esta es una edición de trabajo del portal estático. El dominio principal aún no se ha migrado; los laboratorios públicos continúan en lab.computo.org.</p>', 'derechos')
-    save_page('inicio', 'Historia del cómputo en español', 'Historia del cómputo: capítulos originales, cronología, referencias y acceso a los laboratorios espacial y Linux.', '<main id="contenido" class="page-main container">' + hero + stats + labs + readings + themes_body + method + rights + '</main>')
+    save_page('inicio', 'Historia del cómputo en español', 'Historia del cómputo: capítulos originales, cronología, referencias, juegos y acceso a los laboratorios espacial y Linux.', '<main id="contenido" class="page-main container">' + hero + stats + labs + games + readings + themes_body + method + rights + '</main>')
 
 
 def themes(chapters):
@@ -259,7 +261,8 @@ def main():
     generate_game()
     linux_entry()
     generate_search(len(chapters))
-    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía', 'linux': 'Abrir Linux', 'buscar': 'Buscar en los capítulos'}
+    generate_catalog()
+    base = {'inicio': 'Inicio', 'temas': 'Historia por temas', 'cronologia': 'Historia por años', 'lecturas': 'Capítulos', 'referencias': 'Referencias', 'laboratorios': 'Laboratorios', 'plantilla': 'Plantilla editorial', 'juego_cripto': 'Sala de claves · Juego de criptografía', 'linux': 'Abrir Linux', 'buscar': 'Buscar en los capítulos', 'juegos': 'Juegos: Catmine, Pong clásico y muPong'}
     routes = [{'path': '/' if key == 'inicio' else '/' + PAGES[key], 'title': title} for key, title in base.items()]
     routes += [{'path': '/' + PAGES[key], 'title': chapter['title']} for key, chapter in chapters.items()]
     (SITE / 'manus-routes.json').write_text(json.dumps({'routes': routes}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

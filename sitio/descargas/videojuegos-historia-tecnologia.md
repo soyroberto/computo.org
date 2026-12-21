@@ -42,9 +42,9 @@ Pong ofrecía una relación visible entre el control y el movimiento de la palet
 
 Roberto creó con Manus una versión de Pong que puedes probar en el navegador. Ofrece partidas contra un oponente controlado por el programa, un modo de demostración entre dos oponentes automáticos y tres niveles de dificultad. Para mover la paleta utiliza las flechas arriba y abajo. Es una recreación contemporánea, no una emulación de la máquina de Atari de 1972.
 
-[Jugar al Pong de Roberto: https://pong.computo.org/](https://pong.computo.org/)
+[Jugar al Pong clásico de Roberto: https://sgqstfcb.manus.space/](https://sgqstfcb.manus.space/)
 
-Crédito del juego: Roberto + Manus. Se abre como una aplicación separada; no necesitas iniciarla para continuar leyendo el capítulo. También puedes utilizar el [acceso alternativo: https://sgqstfcb.manus.space/](https://sgqstfcb.manus.space/).
+Crédito del juego: Roberto + Manus. Se abre como una aplicación separada; no necesitas iniciarla para continuar leyendo el capítulo. El [catálogo de juegos: https://computo.org/juegos/](https://computo.org/juegos/) reúne Catmine, Pong clásico y muPong, con sus controles y enlaces a las aplicaciones completas.
 
 ## 4. Cartuchos: una máquina para muchos programas
 

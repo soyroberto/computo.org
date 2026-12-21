@@ -41,6 +41,10 @@
       "title": "Buscar en los capítulos"
     },
     {
+      "path": "/juegos/index.html",
+      "title": "Juegos: Catmine, Pong clásico y muPong"
+    },
+    {
       "path": "/historia/articulos/origenes-computacion-mecanica.html",
       "title": "De contar a programar: los orígenes de la computación mecánica"
     },

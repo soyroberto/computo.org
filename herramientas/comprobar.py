@@ -42,13 +42,71 @@ class StaticSiteTests(unittest.TestCase):
         cls.catalog = [info for info in CHAPTERS if (ROOT / 'contenidos' / info['file']).is_file()]
 
     def test_pages_and_manifest(self):
-        self.assertEqual(len(self.pages), 10 + len(self.catalog))
+        self.assertEqual(len(self.pages), len(PAGES))
         manifest = json.loads((SITE / 'manus-routes.json').read_text())
-        self.assertEqual(len(manifest['routes']), 10 + len(self.catalog))
+        self.assertEqual(len(manifest['routes']), len(PAGES))
         self.assertEqual(len({item['path'] for item in manifest['routes']}), len(manifest['routes']))
         for item in manifest['routes']:
             path = item['path'].lstrip('/') or 'index.html'
             self.assertTrue((SITE / path).is_file(), path)
+
+    def test_games_catalog_has_three_independent_exact_destinations(self):
+        soup = self.pages[SITE / PAGES['juegos']]
+        expected = [
+            ('Catmine', 'https://catmine-kvkjcu.manus.space/'),
+            ('Pong clásico', 'https://sgqstfcb.manus.space/'),
+            ('muPong', 'https://pong-invite-multiplayer.roberto-9c5.workers.dev/'),
+        ]
+        cards = soup.select('main article.game-card')
+        self.assertEqual(len(cards), 3)
+        for card, (title, url) in zip(cards, expected):
+            heading = card.h2
+            self.assertIsNotNone(heading)
+            if heading is not None:
+                self.assertEqual(heading.get_text(strip=True), title)
+            buttons = card.select('a.button')
+            self.assertEqual(len(buttons), 1)
+            self.assertEqual(buttons[0].get('href'), url)
+            self.assertEqual(buttons[0].get('aria-label'), 'Jugar a ' + title)
+            self.assertNotIn('target', buttons[0].attrs)
+            self.assertIn(url, card.get_text())
+            self.assertEqual([item.get_text(strip=True) for item in card.select('dt')],
+                             ['Controles', 'Compatibilidad'])
+        self.assertIn('clic derecho', cards[0].get_text().lower())
+        self.assertIn('no está verificado', cards[0].get_text())
+        self.assertIn('↑ / ↓', cards[1].get_text())
+        for phrase in ('K para subir', 'J para bajar', 'P para pausar', 'Escritorio por ahora'):
+            self.assertIn(phrase, cards[2].get_text())
+        self.assertIsNone(soup.find(['script', 'iframe', 'form', 'canvas']))
+        self.assertFalse(soup.select('[data-pagefind-body]'))
+        routes = json.loads((SITE / 'manus-routes.json').read_text())['routes']
+        self.assertEqual(sum(item['path'] == '/juegos/index.html' for item in routes), 1)
+
+    def test_games_catalog_is_linked_from_navigation_home_and_chapter(self):
+        target = SITE / PAGES['juegos']
+        for path, soup in self.pages.items():
+            matches = [a for a in soup.select('.main-nav a[href]')
+                       if (path.parent / str(a['href'])).resolve() == target]
+            self.assertEqual(len(matches), 1, str(path))
+            self.assertEqual(matches[0].get_text(strip=True), 'Juegos')
+            if path == target:
+                self.assertEqual(matches[0].get('aria-current'), 'page')
+        home = SITE / PAGES['inicio']
+        links = self.pages[home].select('main #juegos a[href]')
+        self.assertTrue(any((home.parent / str(a['href'])).resolve() == target for a in links))
+        chapter = self.pages[SITE / PAGES['videojuegos']]
+        self.assertIsNotNone(chapter.select_one('.article-prose a[href="https://computo.org/juegos/"]'))
+        self.assertIsNotNone(chapter.select_one('.article-prose a[href="https://sgqstfcb.manus.space/"]'))
+        download = (SITE / 'descargas/videojuegos-historia-tecnologia.md').read_text()
+        self.assertIn('https://computo.org/juegos/', download)
+
+    def test_unconnected_pong_hostname_is_not_published(self):
+        for path, soup in self.pages.items():
+            for element in soup.select('[href], [src]'):
+                value = str(element.get('href') or element.get('src') or '')
+                self.assertNotIn('pong.computo.org', value, str(path))
+                self.assertNotIn('juegos.computo.org', value, str(path))
+        self.assertNotIn('pong.computo.org', (SITE / 'descargas/videojuegos-historia-tecnologia.md').read_text())
 
     def test_semantics_and_unique_ids(self):
         for path, soup in self.pages.items():

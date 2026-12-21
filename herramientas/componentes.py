@@ -16,6 +16,7 @@ PAGES = {
     'referencias': 'referencias/index.html',
     'laboratorios': 'laboratorios/index.html',
     'juego_cripto': 'laboratorios/criptografia/index.html',
+    'juegos': 'juegos/index.html',
     'linux': 'linux/index.html',
     'plantilla': 'plantillas/articulo.html',
     'buscar': 'buscar/index.html',
@@ -33,7 +34,7 @@ def link(page, key, fragment=''):
 
 
 def header(page, active):
-    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos'), ('referencias', 'Referencias'), ('laboratorios', 'Laboratorios'), ('linux', 'Linux'), ('buscar', 'Buscar')]
+    labels = [('inicio', 'Inicio'), ('temas', 'Por temas'), ('cronologia', 'Por años'), ('lecturas', 'Capítulos'), ('referencias', 'Referencias'), ('laboratorios', 'Laboratorios'), ('juegos', 'Juegos'), ('linux', 'Linux'), ('buscar', 'Buscar')]
     nav = []
     for key, label in labels:
         href = relative(page, 'linux/') if key == 'linux' else link(page, key)
@@ -57,7 +58,7 @@ def footer(page):
       <div class="footer-grid">
         <div><h2>COMPUTO.ORG</h2><p>Historia de la computación en español.<br>Explicaciones claras. Fuentes a la vista.</p><p><span class="status">Edición de trabajo · portal en ampliación</span></p></div>
         <div><h2>RECORRIDOS</h2><ul><li><a href="{link(page, 'temas')}">Explorar por temas</a></li><li><a href="{link(page, 'cronologia')}">Explorar por años</a></li><li><a href="{link(page, 'lecturas')}">Leer los capítulos</a></li><li><a href="{link(page, 'referencias')}">Consultar las referencias</a></li></ul></div>
-        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="{link(page, 'inicio', 'derechos')}">Derechos y reutilización</a></li><li><a href="{link(page, 'plantilla')}">Plantilla de artículo</a></li></ul></div>
+        <div><h2>LEER Y EXPERIMENTAR</h2><ul><li><a href="https://lab.computo.org/">Laboratorio espacial</a></li><li><a href="https://lab.computo.org/linux/">Laboratorio Linux</a></li><li><a href="{link(page, 'juegos')}">Juegos de Roberto + Manus</a></li><li><a href="{link(page, 'inicio', 'derechos')}">Derechos y reutilización</a></li><li><a href="{link(page, 'plantilla')}">Plantilla de artículo</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span>Edición: 12 de diciembre de 2026 · Redacción: Manus AI</span><span>Sin CMS, cuentas ni seguimiento en el código entregado.</span></div>
     </div>

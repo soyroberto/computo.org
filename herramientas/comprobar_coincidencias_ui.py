@@ -175,6 +175,11 @@ def validate(page, query, terms, known_key, cards, corpus, paths, base):
         allowed_marks.add('videojuegos')
     if 'videojuegos' in allowed_marks:
         allowed_marks.add('videojuego')
+    # El motor real resalta muPong al consultar Pong (nombre con camelCase).
+    # Admitir sólo este nombre conocido, no prefijos o sufijos arbitrarios.
+    # El oráculo del corpus sigue exigiendo también la palabra Pong completa.
+    if 'pong' in allowed_marks:
+        allowed_marks.add('mupong')
     for card in cards:
         target = urlsplit(card['href'])
         require((target.scheme, target.netloc) == (urlsplit(base).scheme, urlsplit(base).netloc),

@@ -3,18 +3,18 @@
   "pagefind_version": "1.6.0",
   "core": [
     "pagefind-entry.json",
-    "pagefind.es_3ac5fb493c.pf_meta",
+    "pagefind.es_16b3ffea2b.pf_meta",
     "wasm.es.pagefind"
   ],
   "indexes": [
-    "index/es_56cb63c.pf_index",
-    "index/es_7854bc9.pf_index",
-    "index/es_ae945ff.pf_index",
-    "index/es_b7ac708.pf_index",
-    "index/es_b9ccc2b.pf_index",
-    "index/es_d2d7363.pf_index",
-    "index/es_d3d2fc8.pf_index",
-    "index/es_dc57a98.pf_index",
-    "index/es_f51581f.pf_index"
+    "index/es_4992a72.pf_index",
+    "index/es_604ee07.pf_index",
+    "index/es_615957c.pf_index",
+    "index/es_838113f.pf_index",
+    "index/es_ac9aee8.pf_index",
+    "index/es_b4729fd.pf_index",
+    "index/es_d367da1.pf_index",
+    "index/es_e7a3fc1.pf_index",
+    "index/es_ed69b5d.pf_index"
   ]
 }

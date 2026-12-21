@@ -81,3 +81,21 @@
 .lab-grid h3 { font-size: 1.5rem; line-height: 1.25; }
 .lab-grid .button { margin-top: .75rem; }
 @media (max-width: 1100px) { .header-inner { flex-wrap: wrap; } .main-nav { justify-content: flex-start; } }
+
+/* Catálogo: sólo tarjetas y enlaces, ningún motor de juego. */
+.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.game-card { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; box-shadow: var(--shadow); }
+.game-card.tint-peach { background: var(--peach); }
+.game-card.tint-violet, .games-entry.tint-violet { background: var(--violet); }
+.game-card .chapter-top { flex-wrap: wrap; }
+.game-card .eyebrow { margin-top: 1.5rem; margin-bottom: .75rem; }
+.game-card h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.game-details { margin: .25rem 0 1.5rem; }
+.game-details dt { font-weight: 700; margin-top: 1rem; }
+.game-details dd { margin: .35rem 0 0; }
+.game-action { margin-top: auto; }
+.game-url { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .75rem; margin-top: 1rem; }
+.games-entry { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.games-entry > div { max-width: 46rem; }
+.games-entry .button { flex-shrink: 0; }
+@media (max-width: 1050px) { .game-grid { grid-template-columns: 1fr; } .games-entry { flex-direction: column; align-items: flex-start; } }
