@@ -1,0 +1,22 @@
+flowchart TB
+  P["computo.org y catálogo actual<br/>Sin cambios en esta fase"]
+  P -. "Enlace futuro, tras pruebas y autorización" .-> F
+  F["Juego independiente<br/>HTML, CSS, Canvas 2D y TypeScript<br/>Cloudflare Workers Static Assets"]
+  F --> L["Individual tradicional<br/>Simulación e IA en el navegador<br/>Sin salas ni backend"]
+  F --> C["Multijugador privado<br/>2 a 5 personas · teclado"]
+  C -- "HTTPS: crear o entrar" --> W["Worker de acceso<br/>Origen, tamaño, versión y límites"]
+  C -- "WSS: entradas y estado" --> W
+  W --> R["Durable Object SQLite por sala<br/>Servidor decide movimiento, contactos,<br/>puntos, poderes y resultados"]
+  W -- "Admisión de sala" --> G["Durable Object de cupos<br/>Reservas diarias y plazas simultáneas<br/>Sin directorio público"]
+  R --> S["SQLite temporal de la sala<br/>Personajes, secretos cifrados o hashes,<br/>checkpoint y expiración"]
+  R -- "Entrada confirmada y snapshot" --> C
+  R -- "Pausa o sala vacía" --> H["Detener temporizadores de simulación<br/>Guardar estado · permitir hibernación<br/>Alarma de expiración, sin bucle de juego"]
+  style P fill:#fff8e8,stroke:#24354b,color:#24354b
+  style F fill:#f6dfb5,stroke:#24354b,color:#24354b
+  style L fill:#cfe9dc,stroke:#24354b,color:#24354b
+  style C fill:#ddd9f2,stroke:#24354b,color:#24354b
+  style W fill:#d5e6f5,stroke:#24354b,color:#24354b
+  style R fill:#f2d2cd,stroke:#24354b,color:#24354b
+  style G fill:#f6dfb5,stroke:#24354b,color:#24354b
+  style S fill:#fff8e8,stroke:#24354b,color:#24354b
+  style H fill:#cfe9dc,stroke:#24354b,color:#24354b
