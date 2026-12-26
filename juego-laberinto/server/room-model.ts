@@ -1,0 +1,430 @@
+import type { CharacterId } from '../shared/types.js';
+
+const CHARACTERS: readonly CharacterId[] = ['miga', 'bruma', 'eco', 'nimbo', 'lumbre'];
+
+export const ROOM_LIMITS = Object.freeze({
+  humans: 5,
+  minimumHumans: 2,
+  ghostTakeoverMs: 3_000,
+  reservationMs: 60_000,
+  lobbyMs: 15 * 60_000,
+  roomMs: 60 * 60_000,
+  matchMs: 30 * 60_000,
+  activeMs: 20 * 60_000,
+});
+
+export type RoomPhase = 'lobby' | 'playing' | 'paused' | 'closed';
+export type RoomController = 'human' | 'waiting' | 'ai' | 'none';
+export type RoomPauseReason = 'protagonist_offline' | 'all_offline';
+export type TechnicalCloseReason =
+  | 'lobby_expired'
+  | 'room_expired'
+  | 'match_expired'
+  | 'active_expired'
+  | 'protagonist_timeout';
+export type RoomErrorCode =
+  | 'INVALID_ARGUMENT'
+  | 'INVALID_TIME'
+  | 'ROOM_CLOSED'
+  | 'ROOM_STARTED'
+  | 'ROOM_FULL'
+  | 'PLAYER_EXISTS'
+  | 'PLAYER_NOT_FOUND'
+  | 'PLAYER_OFFLINE'
+  | 'CHARACTER_INVALID'
+  | 'CHARACTER_TAKEN'
+  | 'CHARACTER_REQUIRED'
+  | 'ROLES_LOCKED'
+  | 'HOST_ONLY'
+  | 'NOT_ENOUGH_HUMANS'
+  | 'PROTAGONIST_REQUIRED'
+  | 'NOT_ALL_READY'
+  | 'INVALID_RESUME_SECRET'
+  | 'RESUME_EXPIRED';
+
+export class RoomError extends Error {
+  constructor(public readonly code: RoomErrorCode, message: string) {
+    super(message);
+    this.name = 'RoomError';
+  }
+}
+
+export interface RoomPlayerSnapshot {
+  playerId: string;
+  nickname: string;
+  character: CharacterId | null;
+  ready: boolean;
+  connected: boolean;
+  controller: RoomController;
+  /** Primera ausencia de esta plaza; nunca se renueva al reconectar. */
+  disconnectedAt: number | null;
+  reservationExpiresAt: number | null;
+  reservationExpired: boolean;
+}
+
+export interface RoomRoleSnapshot {
+  character: CharacterId;
+  playerId: string | null;
+  controller: RoomController;
+}
+
+export interface TechnicalClosure {
+  kind: 'technical';
+  reason: TechnicalCloseReason;
+  at: number;
+  winner: null;
+}
+
+export interface RoomSnapshot {
+  phase: RoomPhase;
+  createdAt: number;
+  startedAt: number | null;
+  hostPlayerId: string | null;
+  players: RoomPlayerSnapshot[];
+  roles: RoomRoleSnapshot[];
+  pauseReasons: RoomPauseReason[];
+  activeMs: number;
+  closure: TechnicalClosure | null;
+  /** Este modelo no calcula resultados del motor ni adjudica victorias. */
+  winner: null;
+}
+
+interface RoomPlayer {
+  playerId: string;
+  nickname: string;
+  resumeSecretHash: string | null;
+  character: CharacterId | null;
+  ready: boolean;
+  connected: boolean;
+  disconnectedAt: number | null;
+  reservationExpiresAt: number | null;
+  reservationExpired: boolean;
+}
+
+/**
+ * Estado puro, sin motor, reloj de pared, sockets ni autenticación de transporte.
+ * El adaptador debe generar y hashear secretos reales, validar la invitación,
+ * autorizar playerId y llamar update con tiempo monótono antes de cada tick.
+ * resume compara únicamente el hash opaco recibido: no genera credenciales.
+ * Los plazos de ausencia son por plaza: reconectar no abre otra ventana de 60 s.
+ */
+export class RoomModel {
+  private readonly createdAt: number;
+  private now: number;
+  private phase: RoomPhase = 'lobby';
+  private startedAt: number | null = null;
+  private hostPlayerId: string | null = null;
+  private readonly players = new Map<string, RoomPlayer>();
+  private pauseReasons: RoomPauseReason[] = [];
+  private activeMs = 0;
+  private closure: TechnicalClosure | null = null;
+
+  constructor(options: { invitationId: string; createdAt: number }) {
+    if (!options || !nonempty(options.invitationId)) {
+      throw new RoomError('INVALID_ARGUMENT', 'La invitación debe tener un identificador.');
+    }
+    if (!Number.isFinite(options.createdAt) || options.createdAt < 0) {
+      throw new RoomError('INVALID_TIME', 'La fecha de creación debe ser finita y no negativa.');
+    }
+    // La invitación no es un secreto de recuperación y no se conserva en snapshots.
+    this.createdAt = options.createdAt;
+    this.now = options.createdAt;
+  }
+
+  join(input: { playerId: string; nickname: string; resumeSecretHash: string }, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireLobby();
+    if (!input || !nonempty(input.playerId) || !nonempty(input.nickname) || !nonempty(input.resumeSecretHash)) {
+      throw new RoomError('INVALID_ARGUMENT', 'Se requieren jugador, apodo y hash de recuperación.');
+    }
+    if (this.players.has(input.playerId)) {
+      throw new RoomError('PLAYER_EXISTS', 'Esta plaza ya existe; utiliza la recuperación.');
+    }
+    if (this.players.size >= ROOM_LIMITS.humans) {
+      throw new RoomError('ROOM_FULL', 'La sala admite como máximo cinco personas.');
+    }
+    this.players.set(input.playerId, {
+      playerId: input.playerId,
+      nickname: input.nickname.trim(),
+      resumeSecretHash: input.resumeSecretHash,
+      character: null,
+      ready: false,
+      connected: true,
+      disconnectedAt: null,
+      reservationExpiresAt: null,
+      reservationExpired: false,
+    });
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  select(playerId: string, character: CharacterId, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireOpen();
+    if (this.startedAt !== null) {
+      throw new RoomError('ROLES_LOCKED', 'Los personajes quedan bloqueados al iniciar.');
+    }
+    const player = this.requireConnected(playerId);
+    if (!CHARACTERS.includes(character)) {
+      throw new RoomError('CHARACTER_INVALID', 'El personaje no existe.');
+    }
+    const occupant = [...this.players.values()].find((other) => other.character === character);
+    if (occupant && occupant !== player) {
+      throw new RoomError('CHARACTER_TAKEN', 'Otra persona ya ocupa este personaje.');
+    }
+    // Validar antes de liberar la plaza anterior mantiene la selección atómica.
+    if (player.character !== character) {
+      player.character = character;
+      player.ready = false;
+    }
+    return this.snapshot();
+  }
+
+  /** Sin reloj implícito: el adaptador puede llamar update(now) antes de marcar listo. */
+  setReady(playerId: string, ready: boolean): RoomSnapshot {
+    this.requireLobby();
+    const player = this.requireConnected(playerId);
+    if (typeof ready !== 'boolean') {
+      throw new RoomError('INVALID_ARGUMENT', 'El estado listo debe ser booleano.');
+    }
+    if (ready && player.character === null) {
+      throw new RoomError('CHARACTER_REQUIRED', 'Elige un personaje antes de marcarte listo.');
+    }
+    player.ready = ready;
+    return this.snapshot();
+  }
+
+  start(playerId: string, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireLobby();
+    this.requireConnected(playerId);
+    if (playerId !== this.hostPlayerId) {
+      throw new RoomError('HOST_ONLY', 'Sólo el anfitrión puede iniciar la partida.');
+    }
+    const people = [...this.players.values()];
+    if (people.filter((player) => player.connected).length < ROOM_LIMITS.minimumHumans) {
+      throw new RoomError('NOT_ENOUGH_HUMANS', 'Se necesitan al menos dos personas conectadas.');
+    }
+    if (!people.some((player) => player.character === 'miga' && player.connected)) {
+      throw new RoomError('PROTAGONIST_REQUIRED', 'Miga debe estar controlada por una persona conectada.');
+    }
+    if (people.some((player) => !player.connected)) {
+      throw new RoomError('PLAYER_OFFLINE', 'Todas las plazas humanas deben estar conectadas al iniciar.');
+    }
+    if (people.some((player) => player.character === null)) {
+      throw new RoomError('CHARACTER_REQUIRED', 'Todas las personas deben elegir personaje.');
+    }
+    if (people.some((player) => !player.ready)) {
+      throw new RoomError('NOT_ALL_READY', 'Todas las personas deben estar listas.');
+    }
+    this.startedAt = now;
+    this.phase = 'playing';
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  disconnect(playerId: string, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireOpen();
+    const player = this.requirePlayer(playerId);
+    if (player.connected) {
+      player.connected = false;
+      if (this.startedAt === null) player.ready = false;
+      if (player.disconnectedAt === null) {
+        player.disconnectedAt = now;
+        player.reservationExpiresAt = now + ROOM_LIMITS.reservationMs;
+      }
+    }
+    this.reconcile();
+    // Si estaba conectada al vencer su reserva, el cierre ocurre en la nueva ausencia,
+    // no retroactivamente durante el intervalo que sí estuvo jugando.
+    if (this.startedAt !== null && player.character === 'miga' && player.reservationExpired) {
+      this.finishTechnical('protagonist_timeout', now);
+      return this.snapshot();
+    }
+    return this.update(now);
+  }
+
+  resume(playerId: string, secretHash: string, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireOpen();
+    const player = this.requirePlayer(playerId);
+    if (player.reservationExpired) {
+      throw new RoomError('RESUME_EXPIRED', 'El plazo original de recuperación terminó.');
+    }
+    if (!nonempty(secretHash) || player.resumeSecretHash !== secretHash) {
+      throw new RoomError('INVALID_RESUME_SECRET', 'El secreto de recuperación no coincide.');
+    }
+    player.connected = true;
+    // No se cambia personaje ni se renueva disconnectedAt/reservationExpiresAt.
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  leave(playerId: string, now: number): RoomSnapshot {
+    this.update(now);
+    this.requireOpen();
+    this.requirePlayer(playerId);
+    if (this.startedAt !== null) {
+      // En partida abandonar equivale a ausencia, nunca a expulsión o cambio de rol.
+      return this.disconnect(playerId, now);
+    }
+    this.players.delete(playerId);
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  update(now: number): RoomSnapshot {
+    this.validateTime(now);
+    this.now = now;
+    if (this.phase === 'closed') return this.snapshot();
+
+    // Elegir el primer vencimiento real, incluso si el adaptador llega tarde.
+    const deadlines: { at: number; reason: TechnicalCloseReason }[] = [
+      { at: this.createdAt + ROOM_LIMITS.roomMs, reason: 'room_expired' },
+    ];
+    if (this.startedAt === null) {
+      deadlines.push({ at: this.createdAt + ROOM_LIMITS.lobbyMs, reason: 'lobby_expired' });
+    } else {
+      deadlines.push({ at: this.startedAt + ROOM_LIMITS.matchMs, reason: 'match_expired' });
+      const protagonist = [...this.players.values()].find((player) => player.character === 'miga');
+      if (protagonist && !protagonist.connected && protagonist.reservationExpiresAt !== null) {
+        deadlines.push({ at: protagonist.reservationExpiresAt, reason: 'protagonist_timeout' });
+      }
+    }
+
+    for (const [id, player] of this.players) {
+      if (player.reservationExpiresAt !== null && now >= player.reservationExpiresAt) {
+        player.reservationExpired = true;
+        player.resumeSecretHash = null;
+        if (this.startedAt === null && !player.connected) this.players.delete(id);
+      }
+    }
+    const due = deadlines.filter((deadline) => now >= deadline.at).sort((a, b) => a.at - b.at)[0];
+    if (due) {
+      this.finishTechnical(due.reason, due.at);
+    } else {
+      this.reconcile();
+    }
+    return this.snapshot();
+  }
+
+  /** Tiempo activo suministrado por el futuro adaptador; no avanza simulación alguna. */
+  accumulateActive(delta: number): RoomSnapshot {
+    if (!Number.isFinite(delta) || delta < 0) {
+      throw new RoomError('INVALID_TIME', 'El tiempo activo debe ser finito y no negativo.');
+    }
+    if (this.phase === 'playing') {
+      this.activeMs = Math.min(ROOM_LIMITS.activeMs, this.activeMs + delta);
+      if (this.activeMs >= ROOM_LIMITS.activeMs) this.finishTechnical('active_expired', this.now);
+    }
+    return this.snapshot();
+  }
+
+  /** Sólo cierre técnico: no debe usarse para representar victoria ni derrota del motor. */
+  closeTechnical(reason: TechnicalCloseReason, now: number): RoomSnapshot {
+    this.update(now);
+    if (!['lobby_expired', 'room_expired', 'match_expired', 'active_expired', 'protagonist_timeout'].includes(reason)) {
+      throw new RoomError('INVALID_ARGUMENT', 'El motivo de cierre técnico no existe.');
+    }
+    if (this.phase !== 'closed') this.finishTechnical(reason, now);
+    return this.snapshot();
+  }
+
+  /** Copias nuevas y explícitas: nunca devuelve invitación, hashes ni objetos internos. */
+  snapshot(): RoomSnapshot {
+    const players: RoomPlayerSnapshot[] = [...this.players.values()].map((player) => ({
+      playerId: player.playerId,
+      nickname: player.nickname,
+      character: player.character,
+      ready: player.ready,
+      connected: player.connected,
+      controller: this.controller(player),
+      disconnectedAt: player.disconnectedAt,
+      reservationExpiresAt: player.reservationExpiresAt,
+      reservationExpired: player.reservationExpired,
+    }));
+    const roles: RoomRoleSnapshot[] = CHARACTERS.map((character) => {
+      const occupant = [...this.players.values()].find((player) => player.character === character);
+      return {
+        character,
+        playerId: occupant?.playerId ?? null,
+        controller: occupant ? this.controller(occupant) : (this.startedAt !== null && character !== 'miga' ? 'ai' : 'none'),
+      };
+    });
+    return {
+      phase: this.phase,
+      createdAt: this.createdAt,
+      startedAt: this.startedAt,
+      hostPlayerId: this.hostPlayerId,
+      players,
+      roles,
+      pauseReasons: [...this.pauseReasons],
+      activeMs: this.activeMs,
+      closure: this.closure ? { ...this.closure } : null,
+      winner: null,
+    };
+  }
+
+  private controller(player: RoomPlayer): RoomController {
+    if (player.character === null) return 'none';
+    if (player.connected) return 'human';
+    if (this.startedAt === null || player.character === 'miga') return 'waiting';
+    return player.reservationExpired || (player.disconnectedAt !== null && this.now >= player.disconnectedAt + ROOM_LIMITS.ghostTakeoverMs)
+      ? 'ai' : 'waiting';
+  }
+
+  private reconcile(): void {
+    if (this.phase === 'closed') return;
+    const currentHost = this.hostPlayerId === null ? undefined : this.players.get(this.hostPlayerId);
+    if (!currentHost?.connected) {
+      this.hostPlayerId = [...this.players.values()].find((player) => player.connected)?.playerId ?? null;
+    }
+    this.pauseReasons = [];
+    if (this.startedAt !== null) {
+      const people = [...this.players.values()];
+      if (people.some((player) => player.character === 'miga' && !player.connected)) {
+        this.pauseReasons.push('protagonist_offline');
+      }
+      if (!people.some((player) => player.connected)) this.pauseReasons.push('all_offline');
+      this.phase = this.pauseReasons.length > 0 ? 'paused' : 'playing';
+    }
+  }
+
+  private finishTechnical(reason: TechnicalCloseReason, at: number): void {
+    this.phase = 'closed';
+    this.pauseReasons = [];
+    this.closure = { kind: 'technical', reason, at, winner: null };
+  }
+
+  private validateTime(now: number): void {
+    if (!Number.isFinite(now) || now < this.now) {
+      throw new RoomError('INVALID_TIME', 'El tiempo debe ser finito y no retroceder.');
+    }
+  }
+
+  private requireOpen(): void {
+    if (this.phase === 'closed') throw new RoomError('ROOM_CLOSED', 'La sala está cerrada.');
+  }
+
+  private requireLobby(): void {
+    this.requireOpen();
+    if (this.startedAt !== null) throw new RoomError('ROOM_STARTED', 'La partida ya comenzó.');
+  }
+
+  private requirePlayer(playerId: string): RoomPlayer {
+    const player = this.players.get(playerId);
+    if (!player) throw new RoomError('PLAYER_NOT_FOUND', 'La plaza no existe.');
+    return player;
+  }
+
+  private requireConnected(playerId: string): RoomPlayer {
+    const player = this.requirePlayer(playerId);
+    if (!player.connected) throw new RoomError('PLAYER_OFFLINE', 'La persona no está conectada.');
+    return player;
+  }
+}
+
+function nonempty(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "laberinto-c",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "pnpm check && node tools/build.mjs",
+    "test": "pnpm check && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "esbuild": "0.27.2",
+    "typescript": "5.9.3"
+  }
+}

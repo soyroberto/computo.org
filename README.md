@@ -214,3 +214,10 @@ python3 -m herramientas.comprobar
 python3 -m herramientas.comprobar_juegos_ui
 python3 -m herramientas.comprobar_coincidencias_ui
 ```
+
+
+## Laberinto [c] · primera implementación · 26 de diciembre de 2026
+
+`juego-laberinto/` contiene el prototipo individual independiente basado en el diseño aprobado. Sus requisitos, arquitectura e instrucciones están en ese directorio. Se compila con `pnpm --dir juego-laberinto build` y sus pruebas con `pnpm --dir juego-laberinto test`, tras instalar con el lockfile. El modo individual usa el navegador, sin API; el modelo puro de salas todavía no está conectado por WebSockets.
+
+Sólo en Preview, `node juego-laberinto/preview-server.mjs` sirve `/prototipos/laberinto/` y mantiene las demás rutas desde `sitio/`. El manifiesto ampliado se entrega en memoria. `dist/`, `.build/` y `node_modules/` se regeneran y no se versionan. El comando de desarrollo gestionado instala, compila y sirve esta vista sin cambiar `build=true/sitio` ni `auto_publish=false`. El portal y las tres fichas públicas no cambian; el nuevo juego no está publicado ni desplegado en Cloudflare. Las salas, su consumo real y el juego entre computadoras requieren la siguiente etapa.

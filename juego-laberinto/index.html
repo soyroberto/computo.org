@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#192e38">
+  <title>Laberinto [c] · Prototipo individual</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="https://computo.org/juegos/" aria-label="Volver al catálogo de juegos de computo.org"><span class="brand-mark">[c]</span><span>cómputo<span class="brand-dot">.</span></span></a>
+    <div class="header-title"><strong>Laberinto [c]</strong><span class="edition">PROTOTIPO INDIVIDUAL</span></div>
+    <button id="help-button" class="button secondary" type="button">Cómo jugar <span aria-hidden="true">?</span></button>
+  </header>
+  <main class="workspace">
+    <section class="play-column" aria-label="Laberinto y controles">
+      <div class="board-top"><span id="map-name">Tres laberintos, una aventura.</span><span class="keyboard-note">COMPUTADORA + TECLADO</span></div>
+      <div id="board-shell" class="board-shell">
+        <canvas id="game" width="648" height="552" tabindex="0" aria-label="Laberinto. Muévete con flechas o WASD. P pausa. Los puntos, vidas y nivel aparecen en el panel de estado.">Tu navegador necesita Canvas 2D para jugar.</canvas>
+        <div id="menu" class="overlay">
+          <div class="intro-panel">
+            <span class="eyebrow">UN ARCADE ORIGINAL DE COMPUTO.ORG</span>
+            <h1>Un punto más.<br>Un giro a tiempo.</h1>
+            <p>Guía a <strong>Miga</strong> por el laberinto. Recoge los puntos y cambia las tornas con los poderes.</p>
+            <label class="difficulty-label" for="difficulty">Dificultad de los fantasmas</label>
+            <select id="difficulty"><option value="easy">Fácil · para conocer los pasillos</option><option value="normal" selected>Normal · el reto clásico</option><option value="hard">Difícil · no te quedes quieto</option></select>
+            <button id="play-button" class="button primary large" type="button">Jugar individual <span aria-hidden="true">→</span></button>
+            <div class="intro-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>o WASD</span></div>
+            <p class="small muted">La partida vive en tu navegador. Sin cuentas ni llamadas al servidor.</p>
+          </div>
+        </div>
+        <div id="pause-panel" class="overlay hidden" aria-hidden="true">
+          <div class="compact-panel"><span class="eyebrow">RESPIRA. EL RELOJ SE DETIENE.</span><h2>En pausa</h2><p id="pause-reason">Tómate un momento y vuelve al laberinto.</p><button id="resume-button" class="button primary" type="button">Seguir jugando</button><button id="pause-restart" class="button secondary" type="button">Nueva partida</button></div>
+        </div>
+        <div id="result-panel" class="overlay hidden" aria-hidden="true">
+          <div class="compact-panel"><span class="eyebrow">CADA RECORRIDO CUENTA</span><h2 id="result-title">Fin de la partida</h2><p id="result-copy"></p><div class="result-number" id="result-score">0</div><span class="small">puntos</span><button id="again-button" class="button primary" type="button">Volver a intentarlo</button><button id="menu-button" class="button secondary" type="button">Elegir dificultad</button></div>
+        </div>
+        <div id="phase-note" class="phase-note hidden" aria-live="polite"></div>
+      </div>
+      <div class="board-bottom"><span><kbd>Flechas</kbd> / <kbd>WASD</kbd> mover</span><span><kbd>P</kbd> pausa</span><span><kbd>M</kbd> sonido</span><button id="fullscreen-button" type="button" class="text-button">Ampliar</button></div>
+    </section>
+    <aside class="side-panel" aria-label="Estado de la partida">
+      <div class="score-card"><span class="label">TU PUNTUACIÓN</span><strong id="score">000000</strong><div class="stats-row"><div><span class="label">NIVEL</span><strong id="level">01</strong></div><div><span class="label">VIDAS</span><strong id="lives" aria-label="3 vidas">3 <span aria-hidden="true">◆</span></strong></div></div></div>
+      <div class="progress-card"><div class="progress-title"><span class="label">PUNTOS POR RECOGER</span><strong id="remaining">—</strong></div><div class="progress-track"><div id="progress-fill"></div></div><div id="power-status" class="power-status">Busca los cuatro poderes del mapa.</div></div>
+      <section class="cast-card"><h2>Los habitantes</h2><div class="cast"><span class="cast-symbol miga">M</span><div><strong>Miga</strong><span>Tú · recoge y escapa</span></div></div><div class="cast"><span class="cast-symbol bruma">B</span><div><strong>Bruma</strong><span>Te sigue de cerca</span></div></div><div class="cast"><span class="cast-symbol eco">E</span><div><strong>Eco</strong><span>Busca tu próximo giro</span></div></div><div class="cast"><span class="cast-symbol nimbo">N</span><div><strong>Nimbo</strong><span>Intenta cortar tu camino</span></div></div><div class="cast"><span class="cast-symbol lumbre">L</span><div><strong>Lumbre</strong><span>Alterna patrulla y caza</span></div></div></section>
+      <div class="utility-row"><button id="pause-button" class="button secondary" type="button" disabled>Pausar</button><button id="sound-button" class="button secondary" type="button" aria-pressed="false">Sonido: no</button></div>
+      <section class="online-note"><span class="label">SALAS PRIVADAS · SIGUIENTE ETAPA</span><p>Protagonista o fantasma, cada quien con su personaje. La conexión en línea todavía no está habilitada.</p></section>
+    </aside>
+  </main>
+  <footer class="footer"><span>Hecho por <strong>Roberto + Manus</strong></span><span>Personajes y laberintos originales · inspirado en los clásicos arcade</span><a href="https://computo.org/juegos/">Volver a Juegos →</a></footer>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><span class="eyebrow">ANTES DEL PRIMER GIRO</span><button id="close-help" class="text-button" type="button" aria-label="Cerrar ayuda">Cerrar ×</button></div>
+    <h2 id="help-title">Cómo recorrer el laberinto</h2>
+    <ol class="tutorial"><li><strong>Muévete y anticipa el giro.</strong><p>Usa flechas o WASD. Pulsa la siguiente dirección antes de llegar al cruce: Miga girará cuando encuentre un pasillo libre. Puedes dar media vuelta.</p></li><li><strong>Recoge todos los puntos.</strong><p>Cada punto vale 10. Los cuatro poderes grandes valen 50 y permiten capturar fantasmas durante unos segundos. Mira el contador del panel.</p></li><li><strong>Aprovecha el poder.</strong><p>Las capturas encadenadas valen 200, 400, 800 y 1.600 puntos. Los fantasmas capturados vuelven a su base; no desaparecen del juego.</p></li><li><strong>Busca fruta y rutas de escape.</strong><p>La fruta aparece dos veces por nivel y dura 10 segundos. Los túneles laterales conectan los extremos del mapa.</p></li><li><strong>Cuida tus tres vidas.</strong><p>Un contacto sin poder te quita una vida. Conservas los puntos ya recogidos. Hay una vida extra al alcanzar 10.000 puntos.</p></li><li><strong>Pausa cuando lo necesites.</strong><p>P o Escape detiene la partida. Cambiar de pestaña también la pausa. M activa o silencia el sonido. Tu partida no se guarda al cerrar la página.</p></li></ol>
+    <p class="help-limit">Diseñado para computadora con teclado. El laberinto visual no ofrece una experiencia equivalente con lector de pantalla.</p><button id="help-done" class="button primary" type="button">Entendido</button>
+  </dialog>
+  <noscript><p class="noscript">Este juego necesita JavaScript. El catálogo y los capítulos de computo.org se pueden leer sin él.</p></noscript>
+  <script type="module" src="./assets/game.js"></script>
+</body>
+</html>
