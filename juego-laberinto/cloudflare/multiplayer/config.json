@@ -1,0 +1,29 @@
+{
+  "worker_name": "laberinto-c",
+  "workers_dev_subdomain": "roberto-9c5",
+  "expected_previous_version": "e36cbfe4-c9a8-4081-9095-d50862242210",
+  "compatibility_date": "2026-12-27",
+  "migration_tag": "laberinto-online-v1",
+  "classes": ["LaberintoRoom", "LaberintoQuota"],
+  "bindings": [
+    { "name": "ASSETS", "type": "assets" },
+    { "name": "ROOMS", "type": "durable_object_namespace", "class_name": "LaberintoRoom" },
+    { "name": "QUOTA", "type": "durable_object_namespace", "class_name": "LaberintoQuota" },
+    { "name": "ALLOWED_ORIGINS", "type": "plain_text", "text": "https://laberinto-c.roberto-9c5.workers.dev" }
+  ],
+  "assets_config": {
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*", "/ws"]
+  },
+  "files": [
+    { "path": "/index.html", "mime": "text/html; charset=utf-8" },
+    { "path": "/assets/game.js", "mime": "text/javascript; charset=utf-8" },
+    { "path": "/assets/style.css", "mime": "text/css; charset=utf-8" }
+  ],
+  "main_module": "worker.js",
+  "module_file": ".worker/worker.js",
+  "pilot": { "daily_rooms": 3, "concurrent_rooms": 1, "players": 5, "room_message_limit": 27000, "active_minutes": 20 },
+  "workers_dev_enabled": true,
+  "previews_enabled": false
+}

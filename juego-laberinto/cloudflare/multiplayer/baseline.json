@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-27T12:00:49Z",
+  "date_utc": "2026-12-27",
+  "source": "Cloudflare GraphQL Analytics API",
+  "invocations": [],
+  "periodic": [],
+  "sql_storage_max_bytes": 0,
+  "note": "Observación agregada actual con muestreo/demora; no certifica plan de facturación ni disponibilidad futura de cuotas compartidas.",
+  "worker_account_default_usage_model": "standard",
+  "subscription_modified": false
+}

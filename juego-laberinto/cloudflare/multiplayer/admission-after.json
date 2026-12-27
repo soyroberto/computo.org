@@ -1,0 +1,13 @@
+{
+  "source": "HTTPS público /api/status",
+  "all_test_players_left": true,
+  "admission": {
+    "version": "laberinto-online-v1",
+    "available": true,
+    "dailyRemaining": 2,
+    "concurrent": 0,
+    "dailyLimit": 3,
+    "concurrentLimit": 1,
+    "resetsAt": 1798416000000
+  }
+}

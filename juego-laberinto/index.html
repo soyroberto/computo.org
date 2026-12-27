@@ -4,57 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#192e38">
-  <title>Laberinto [c] · Prototipo individual</title>
+  <title>Laberinto [c] · Individual y salas privadas</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <header class="header">
     <a class="brand" href="https://computo.org/juegos/" aria-label="Volver al catálogo de juegos de computo.org"><span class="brand-mark">[c]</span><span>cómputo<span class="brand-dot">.</span></span></a>
-    <div class="header-title"><strong>Laberinto [c]</strong><span class="edition">PROTOTIPO INDIVIDUAL</span></div>
-    <button id="help-button" class="button secondary" type="button">Cómo jugar <span aria-hidden="true">?</span></button>
+    <div class="header-title"><strong>Laberinto [c]</strong><span class="edition">ARCADE ORIGINAL · SALAS PRIVADAS</span></div>
+    <button id="help-button" class="button secondary" type="button">Cómo jugar <span class="help-key" aria-hidden="true">?</span></button>
   </header>
   <main class="workspace">
     <section class="play-column" aria-label="Laberinto y controles">
       <div class="board-top"><span id="map-name">Tres laberintos, una aventura.</span><span class="keyboard-note">COMPUTADORA + TECLADO</span></div>
       <div id="board-shell" class="board-shell">
-        <canvas id="game" width="648" height="552" tabindex="0" aria-label="Laberinto. Muévete con flechas o WASD. P pausa. Los puntos, vidas y nivel aparecen en el panel de estado.">Tu navegador necesita Canvas 2D para jugar.</canvas>
+        <canvas id="game" width="648" height="552" tabindex="0" aria-label="Laberinto. Muévete con flechas o WASD. P solicita pausa. Los puntos, vidas y nivel aparecen en el panel de estado.">Tu navegador necesita Canvas 2D para jugar.</canvas>
         <div id="menu" class="overlay">
           <div class="intro-panel">
-            <span class="eyebrow">UN ARCADE ORIGINAL DE COMPUTO.ORG</span>
+            <div class="intro-heading"><span class="eyebrow">COMPUTO.ORG / ARCADE ORIGINAL</span><span class="console-mark" aria-hidden="true">[c]</span></div>
+            <div class="hero-cast" aria-hidden="true"><span class="hero-track"></span><span class="cast-symbol miga">M</span><span class="cast-symbol bruma">B</span><span class="cast-symbol eco">E</span><span class="cast-symbol nimbo">N</span><span class="cast-symbol lumbre">L</span></div>
             <h1>Un punto más.<br>Un giro a tiempo.</h1>
-            <p>Guía a <strong>Miga</strong> por el laberinto. Recoge los puntos y cambia las tornas con los poderes.</p>
-            <label class="difficulty-label" for="difficulty">Dificultad de los fantasmas</label>
-            <select id="difficulty"><option value="easy">Fácil · para conocer los pasillos</option><option value="normal" selected>Normal · el reto clásico</option><option value="hard">Difícil · no te quedes quieto</option></select>
-            <button id="play-button" class="button primary large" type="button">Jugar individual <span aria-hidden="true">→</span></button>
-            <div class="intro-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>o WASD</span></div>
-            <p class="small muted">La partida vive en tu navegador. Sin cuentas ni llamadas al servidor.</p>
+            <p class="intro-copy">Tres mapas originales. Cinco personajes.<br>Tu personaje, tu próxima jugada.</p>
+            <div class="solo-controls">
+              <label class="difficulty-label" for="difficulty">INDIVIDUAL <span>· tú como Miga, cuatro fantasmas IA</span></label>
+              <select id="difficulty"><option value="easy">Fácil · para conocer los pasillos</option><option value="normal" selected>Normal · el reto clásico</option><option value="hard">Difícil · no te quedes quieto</option></select>
+              <button id="play-button" class="button primary large" type="button">Jugar individual <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="mode-divider"><span>SALAS PRIVADAS</span><span>2–5 personas</span></div>
+            <div class="menu-online-actions"><button id="create-room-button" class="button room-create" type="button">Crear sala <span aria-hidden="true">+</span></button><button id="join-room-button" class="button secondary" type="button">Unirme con enlace <span aria-hidden="true">↗</span></button></div>
+            <p class="small muted intro-privacy">Individual sin conexión. En sala, invita por enlace y elige Miga o un fantasma. Sin cuentas ni chat.</p>
+            <div class="intro-keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>o WASD · jugar requiere teclado</span></div>
           </div>
+        </div>
+        <div id="online-panel" class="overlay hidden" aria-hidden="true">
+          <section class="online-dialog" role="dialog" aria-modal="true" aria-labelledby="online-title" aria-describedby="online-status">
+            <div class="online-heading"><div><span class="eyebrow">CONEXIÓN PRIVADA / [c]</span><h2 id="online-title">Tu sala, tu equipo.</h2></div><button id="online-close" class="text-button" type="button" aria-label="Cerrar salas privadas">Cerrar ×</button></div>
+            <p id="online-status" class="connection-banner" role="status" aria-live="polite">Copia la invitación. El resto se une aquí.</p>
+            <div id="online-entry" class="online-entry">
+              <p class="online-intro">De dos a cinco personas: una guía a Miga y las demás juegan como fantasmas. Las plazas libres de fantasma las lleva la IA.</p>
+              <label class="field-label" for="nickname">Tu apodo <span>2–20 caracteres</span></label>
+              <input id="nickname" name="nickname" type="text" minlength="2" maxlength="20" autocomplete="off" spellcheck="false" placeholder="¿Cómo te llamamos?" required>
+              <label class="field-label" for="invite-link">Enlace de invitación <span>para unirte</span></label>
+              <input id="invite-link" name="invite-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Pega aquí el enlace privado">
+              <div class="entry-actions"><button id="online-create" class="button primary" type="button">Crear mi sala</button><button id="online-join" class="button secondary" type="button">Unirme a la sala</button></div>
+              <p class="pilot-note">Piloto acotado: 1 sala simultánea y hasta 3 salas nuevas al día UTC. La admisión depende de disponibilidad; el individual sigue accesible.</p>
+            </div>
+            <div id="online-lobby" class="online-lobby hidden" aria-hidden="true">
+              <div class="room-meta"><p id="room-info" class="room-info"></p><button id="copy-invite" class="button secondary" type="button">Copiar invitación <span aria-hidden="true">↗</span></button></div>
+              <div class="lobby-section-heading"><h3>Elige tu personaje</h3><span>Una persona por plaza</span></div>
+              <div id="character-choices" class="character-choices" role="group" aria-label="Personaje para esta sala">
+                <button class="character-choice" data-character="miga" type="button" aria-pressed="false"><span class="cast-symbol miga" aria-hidden="true">M</span><strong>Miga</strong><span>Recoge y escapa</span></button>
+                <button class="character-choice" data-character="bruma" type="button" aria-pressed="false"><span class="cast-symbol bruma" aria-hidden="true">B</span><strong>Bruma</strong><span>Fantasma</span></button>
+                <button class="character-choice" data-character="eco" type="button" aria-pressed="false"><span class="cast-symbol eco" aria-hidden="true">E</span><strong>Eco</strong><span>Fantasma</span></button>
+                <button class="character-choice" data-character="nimbo" type="button" aria-pressed="false"><span class="cast-symbol nimbo" aria-hidden="true">N</span><strong>Nimbo</strong><span>Fantasma</span></button>
+                <button class="character-choice" data-character="lumbre" type="button" aria-pressed="false"><span class="cast-symbol lumbre" aria-hidden="true">L</span><strong>Lumbre</strong><span>Fantasma</span></button>
+              </div>
+              <div class="lobby-section-heading"><h3>En esta sala</h3><span>Personajes y preparación</span></div>
+              <div id="room-players" class="room-players" aria-label="Participantes de la sala"></div>
+              <p class="lobby-hint">Hace falta Miga, al menos un fantasma humano y todas las personas preparadas. Tu personaje se conserva en la revancha.</p>
+              <div class="lobby-actions"><button id="ready-button" class="button primary" type="button" aria-pressed="false">Estoy preparado</button><button id="start-room" class="button room-create" type="button" disabled>Iniciar partida</button><button id="leave-room" class="text-button" type="button">Salir de la sala</button></div>
+            </div>
+          </section>
         </div>
         <div id="pause-panel" class="overlay hidden" aria-hidden="true">
           <div class="compact-panel"><span class="eyebrow">RESPIRA. EL RELOJ SE DETIENE.</span><h2>En pausa</h2><p id="pause-reason">Tómate un momento y vuelve al laberinto.</p><button id="resume-button" class="button primary" type="button">Seguir jugando</button><button id="pause-restart" class="button secondary" type="button">Nueva partida</button></div>
         </div>
         <div id="result-panel" class="overlay hidden" aria-hidden="true">
-          <div class="compact-panel"><span class="eyebrow">CADA RECORRIDO CUENTA</span><h2 id="result-title">Fin de la partida</h2><p id="result-copy"></p><div class="result-number" id="result-score">0</div><span class="small">puntos</span><button id="again-button" class="button primary" type="button">Volver a intentarlo</button><button id="menu-button" class="button secondary" type="button">Elegir dificultad</button></div>
+          <div class="compact-panel"><span class="eyebrow">CADA RECORRIDO CUENTA</span><h2 id="result-title">Fin de la partida</h2><p id="result-copy"></p><div class="result-number" id="result-score">0</div><span class="small">puntos</span><button id="again-button" class="button primary" type="button">Volver a intentarlo</button><button id="menu-button" class="button secondary" type="button">Volver al menú</button></div>
         </div>
         <div id="phase-note" class="phase-note hidden" aria-live="polite"></div>
       </div>
       <div class="board-bottom"><span><kbd>Flechas</kbd> / <kbd>WASD</kbd> mover</span><span><kbd>P</kbd> pausa</span><span><kbd>M</kbd> sonido</span><button id="fullscreen-button" type="button" class="text-button">Ampliar</button></div>
+      <p class="mobile-keyboard-note">Puedes consultar el menú aquí. Para jugar necesitas una computadora con teclado.</p>
     </section>
     <aside class="side-panel" aria-label="Estado de la partida">
-      <div class="score-card"><span class="label">TU PUNTUACIÓN</span><strong id="score">000000</strong><div class="stats-row"><div><span class="label">NIVEL</span><strong id="level">01</strong></div><div><span class="label">VIDAS</span><strong id="lives" aria-label="3 vidas">3 <span aria-hidden="true">◆</span></strong></div></div></div>
+      <div class="score-card"><div class="score-heading"><span class="label">PUNTUACIÓN DE MIGA</span><span class="console-light" aria-hidden="true"></span></div><strong id="score">000000</strong><div class="stats-row"><div><span class="label">NIVEL</span><strong id="level">01</strong></div><div><span class="label">VIDAS</span><strong id="lives" aria-label="3 vidas">3 <span aria-hidden="true">◆</span></strong></div></div></div>
       <div class="progress-card"><div class="progress-title"><span class="label">PUNTOS POR RECOGER</span><strong id="remaining">—</strong></div><div class="progress-track"><div id="progress-fill"></div></div><div id="power-status" class="power-status">Busca los cuatro poderes del mapa.</div></div>
-      <section class="cast-card"><h2>Los habitantes</h2><div class="cast"><span class="cast-symbol miga">M</span><div><strong>Miga</strong><span>Tú · recoge y escapa</span></div></div><div class="cast"><span class="cast-symbol bruma">B</span><div><strong>Bruma</strong><span>Te sigue de cerca</span></div></div><div class="cast"><span class="cast-symbol eco">E</span><div><strong>Eco</strong><span>Busca tu próximo giro</span></div></div><div class="cast"><span class="cast-symbol nimbo">N</span><div><strong>Nimbo</strong><span>Intenta cortar tu camino</span></div></div><div class="cast"><span class="cast-symbol lumbre">L</span><div><strong>Lumbre</strong><span>Alterna patrulla y caza</span></div></div></section>
-      <div class="utility-row"><button id="pause-button" class="button secondary" type="button" disabled>Pausar</button><button id="sound-button" class="button secondary" type="button" aria-pressed="false">Sonido: no</button></div>
-      <section class="online-note"><span class="label">SALAS PRIVADAS · SIGUIENTE ETAPA</span><p>Protagonista o fantasma, cada quien con su personaje. La conexión en línea todavía no está habilitada.</p></section>
+      <section class="cast-card"><h2>Los habitantes <span>/ cinco siluetas</span></h2><div class="cast"><span class="cast-symbol miga">M</span><div><strong>Miga</strong><span>Recoge y escapa</span></div></div><div class="cast"><span class="cast-symbol bruma">B</span><div><strong>Bruma</strong><span>Te sigue de cerca</span></div></div><div class="cast"><span class="cast-symbol eco">E</span><div><strong>Eco</strong><span>Busca tu próximo giro</span></div></div><div class="cast"><span class="cast-symbol nimbo">N</span><div><strong>Nimbo</strong><span>Corta tu camino</span></div></div><div class="cast"><span class="cast-symbol lumbre">L</span><div><strong>Lumbre</strong><span>Patrulla y caza</span></div></div></section>
+      <section class="audio-controls" aria-label="Pausa y sonido"><div class="utility-row"><button id="pause-button" class="button secondary" type="button" disabled>Pausar</button><button id="sound-button" class="button secondary" type="button" aria-pressed="false">Sonido: no</button></div><label class="volume-label" for="volume"><span>Volumen</span><input id="volume" type="range" min="0" max="100" value="45" aria-label="Volumen del sonido"></label></section>
+      <section class="connection-card" aria-label="Conexión y personaje"><span class="label">TU CONEXIÓN</span><p id="connection-status" class="connection-state" role="status" aria-live="polite">Individual · sin conexión</p><p class="own-character-line">Tu personaje <strong id="own-character">Miga</strong></p><p class="connection-limits">Salas privadas · 2–5 personas<br>Piloto: 1 simultánea · 3 nuevas/día UTC</p></section>
     </aside>
   </main>
   <footer class="footer"><span>Hecho por <strong>Roberto + Manus</strong></span><span>Personajes y laberintos originales · inspirado en los clásicos arcade</span><a href="https://computo.org/juegos/">Volver a Juegos →</a></footer>
   <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><span class="eyebrow">ANTES DEL PRIMER GIRO</span><button id="close-help" class="text-button" type="button" aria-label="Cerrar ayuda">Cerrar ×</button></div>
     <h2 id="help-title">Cómo recorrer el laberinto</h2>
-    <ol class="tutorial"><li><strong>Muévete y anticipa el giro.</strong><p>Usa flechas o WASD. Pulsa la siguiente dirección antes de llegar al cruce: Miga girará cuando encuentre un pasillo libre. Puedes dar media vuelta.</p></li><li><strong>Recoge todos los puntos.</strong><p>Cada punto vale 10. Los cuatro poderes grandes valen 50 y permiten capturar fantasmas durante unos segundos. Mira el contador del panel.</p></li><li><strong>Aprovecha el poder.</strong><p>Las capturas encadenadas valen 200, 400, 800 y 1.600 puntos. Los fantasmas capturados vuelven a su base; no desaparecen del juego.</p></li><li><strong>Busca fruta y rutas de escape.</strong><p>La fruta aparece dos veces por nivel y dura 10 segundos. Los túneles laterales conectan los extremos del mapa.</p></li><li><strong>Cuida tus tres vidas.</strong><p>Un contacto sin poder te quita una vida. Conservas los puntos ya recogidos. Hay una vida extra al alcanzar 10.000 puntos.</p></li><li><strong>Pausa cuando lo necesites.</strong><p>P o Escape detiene la partida. Cambiar de pestaña también la pausa. M activa o silencia el sonido. Tu partida no se guarda al cerrar la página.</p></li></ol>
-    <p class="help-limit">Diseñado para computadora con teclado. El laberinto visual no ofrece una experiencia equivalente con lector de pantalla.</p><button id="help-done" class="button primary" type="button">Entendido</button>
+    <div class="help-modes"><section><h3>Individual</h3><p>Tú eres Miga; los cuatro fantasmas son IA. Elige dificultad y juega sin conexión. Tres mapas, tres vidas y una vida extra a los 10.000 puntos, sólo en individual.</p></section><section><h3>Sala privada</h3><p>Crea una sala o pega una invitación. Elige personaje y marca «Estoy preparado». De 2 a 5 personas, con Miga y al menos un fantasma humano. Tres niveles, tres vidas y sin vida extra.</p></section></div>
+    <ol class="tutorial"><li><strong>Muévete y anticipa el giro.</strong><p>Usa flechas o WASD para tu personaje. Pulsa la siguiente dirección antes de llegar al cruce: girará cuando encuentre un pasillo libre. Puedes dar media vuelta.</p></li><li><strong>Recoge puntos y cambia las tornas.</strong><p>Miga suma 10 por punto. Los cuatro poderes grandes valen 50 y permiten capturar fantasmas unos segundos: 200, 400, 800 y 1.600 puntos por capturas encadenadas. Los vulnerables conservan su silueta y marca de color; los capturados regresan a la base.</p></li><li><strong>Busca fruta y rutas de escape.</strong><p>La fruta aparece dos veces por nivel y dura 10 segundos. Los túneles laterales conectan los extremos del mapa. El halo identifica tu personaje; el anillo de poder rodea a Miga.</p></li><li><strong>Cuida las vidas de Miga.</strong><p>Un contacto sin poder quita una vida y conserva los puntos recogidos. Como fantasma humano, busca interceptarla; las plazas de fantasma sin humano las controla la IA.</p></li><li><strong>La pausa depende del modo.</strong><p>En individual, P o Escape pausa; cambiar de pestaña también. En línea, la pausa necesita unanimidad de las personas conectadas: como máximo dos pausas de 30 segundos. Un fantasma no pausa por cambiar de pestaña.</p></li><li><strong>Vuelve a tu personaje.</strong><p>En línea hay una ventana de recuperación de 60 segundos, sin perder tu personaje y sin renovar el plazo. Si falta Miga, la sala se detiene; un fantasma ausente pasa a IA tras 3 segundos. La revancha conserva personajes y los límites de la sala.</p></li><li><strong>El sonido es opcional.</strong><p>M activa o silencia los efectos originales; ajusta el volumen en el panel. El sonido comienza apagado. En individual, la partida no se guarda al cerrar la página. La sala tiene límites de tiempo y puede cerrar sin vencedor por desconexión o agotamiento del piloto.</p></li></ol>
+    <p class="help-limit">Piloto: 1 sala simultánea, hasta 3 nuevas por día UTC y 2–5 personas por sala; no es una cuota ilimitada. Diseñado para computadora con teclado. El laberinto visual no ofrece una experiencia equivalente con lector de pantalla.</p><button id="help-done" class="button primary" type="button">Entendido</button>
   </dialog>
   <noscript><p class="noscript">Este juego necesita JavaScript. El catálogo y los capítulos de computo.org se pueden leer sin él.</p></noscript>
   <script type="module" src="./assets/game.js"></script>

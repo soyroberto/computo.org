@@ -1,17 +1,23 @@
 {
   "name": "laberinto-c",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "check": "tsc -p tsconfig.json",
-    "build": "pnpm check && node tools/build.mjs",
-    "test": "pnpm check && node --test tests/*.test.mjs"
+    "check:worker": "tsc -p tsconfig.worker.json",
+    "build": "pnpm check && pnpm check:worker && node tools/build.mjs",
+    "test": "pnpm check && pnpm check:worker && node --test tests/*.test.mjs",
+    "dev:worker": "WRANGLER_SEND_METRICS=false wrangler dev --local --env local --ip 127.0.0.1 --port 8787 --persist-to .test-state/preview"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
     "@types/node": "22.19.3",
     "esbuild": "0.27.2",
-    "typescript": "5.9.3"
+    "miniflare": "5.20261217.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0",
+    "ws": "8.23.4"
   }
 }

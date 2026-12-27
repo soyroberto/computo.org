@@ -1,0 +1,21 @@
+{
+  "base": "http://127.0.0.1:3000/prototipos/laberinto/",
+  "steps": [
+    "sonido apagado inicialmente",
+    "individual sin API ni WebSocket",
+    "sonido, volumen y pausa individual operables",
+    "invitación privada sólo en fragmento",
+    "plaza exclusiva reflejada en UI",
+    "anfitrión fantasma e invitado Miga",
+    "recuperación conserva Miga",
+    "puntuación común durante pausa",
+    "nivel y vidas autoritativos comunes",
+    "sin errores JavaScript",
+    "salida explícita de ambos participantes"
+  ],
+  "javascript_errors": [],
+  "network_calls": 5,
+  "physical_computers_tested": false,
+  "audio_heard": false,
+  "network": "HTTP/WebSocket local vía proxy Preview"
+}

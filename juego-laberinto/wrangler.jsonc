@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "laberinto-c",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/ws"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "LaberintoRoom" },
+      { "name": "QUOTA", "class_name": "LaberintoQuota" }
+    ]
+  },
+  "migrations": [{ "tag": "laberinto-online-v1", "new_sqlite_classes": ["LaberintoRoom", "LaberintoQuota"] }],
+  "vars": { "ALLOWED_ORIGINS": "https://laberinto-c.roberto-9c5.workers.dev" },
+  "dev": { "ip": "127.0.0.1", "port": 8787, "local_protocol": "http" },
+  "env": {
+    "local": {
+      "vars": { "ALLOWED_ORIGINS": "http://127.0.0.1:8787,http://localhost:8787,http://127.0.0.1:3000,http://localhost:3000,https://8328-itpte00uunvrckls39swb-8c8b5abe.sg1.manus.computer" },
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LaberintoRoom" }, { "name": "QUOTA", "class_name": "LaberintoQuota" }] }
+    }
+  }
+}

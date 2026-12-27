@@ -25,7 +25,8 @@ test('El prototipo entrega HTML y recursos JavaScript/CSS reales', async () => {
     assert.equal(html.status, 200);
     const body = await html.text();
     assert.match(body, /Jugar individual/);
-    assert.match(body, /todavía no está habilitada/);
+    assert.match(body, /create-room-button/);
+    assert.match(body, /character-choices/);
     assert.match(body, /lang="es"/);
     const js = await fetch(origin + '/prototipos/laberinto/assets/game.js');
     assert.equal(js.status, 200);
@@ -50,7 +51,7 @@ test('El manifiesto de Preview añade una ruta sin reescribir el original', asyn
   });
 });
 
-test('Preview no expone fuentes, credenciales ni inventa endpoints online', async () => {
+test('Preview no expone fuentes o credenciales ni captura APIs ajenas al juego', async () => {
   await withServer(async (origin) => {
     for (const path of ['/prototipos/laberinto/src/main.ts', '/prototipos/laberinto/.env', '/juego-laberinto/package.json', '/api/rooms', '/ws']) {
       assert.equal((await fetch(origin + path)).status, 404, path);

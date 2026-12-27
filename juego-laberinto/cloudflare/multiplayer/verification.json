@@ -1,0 +1,56 @@
+{
+  "verified_at": "2026-12-27T12:25:36.073Z",
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "size": 15193,
+      "sha256": "ddb1c5fc39ddb3a823a13a8d5921dec262c859edfbb02a20d2fec647149a56b5",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/game.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "size": 56157,
+      "sha256": "30d959858d6bd94a17587b661d93a60d5ab0b13aababafce607b007c2c6454a7",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "size": 22750,
+      "sha256": "8bbd7dbfd3d0ab311b2a8319d3e92584545468c09083cb3aa51e193b1f8d5191",
+      "matches_build": true
+    },
+    {
+      "path": "/manus-routes.json",
+      "status": 404
+    },
+    {
+      "path": "/server/worker.ts",
+      "status": 404
+    },
+    {
+      "path": "/archivo-inexistente",
+      "status": 404
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    }
+  ],
+  "admission": {
+    "version": "laberinto-online-v1",
+    "available": true,
+    "dailyRemaining": 2,
+    "concurrent": 0,
+    "dailyLimit": 3,
+    "concurrentLimit": 1,
+    "resetsAt": 1798416000000
+  },
+  "manual_physical_gameplay_performed": false
+}

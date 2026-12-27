@@ -1,0 +1,36 @@
+{
+  "assets": [
+    {
+      "path": "/index.html",
+      "mime": "text/html; charset=utf-8",
+      "size": 15193,
+      "upload_hash": "448b1c88e07b103bdd487274b873111d",
+      "sha256": "ddb1c5fc39ddb3a823a13a8d5921dec262c859edfbb02a20d2fec647149a56b5"
+    },
+    {
+      "path": "/assets/game.js",
+      "mime": "text/javascript; charset=utf-8",
+      "size": 56157,
+      "upload_hash": "616bce1d10b7184b12564b3db31c27f6",
+      "sha256": "30d959858d6bd94a17587b661d93a60d5ab0b13aababafce607b007c2c6454a7"
+    },
+    {
+      "path": "/assets/style.css",
+      "mime": "text/css; charset=utf-8",
+      "size": 22750,
+      "upload_hash": "1aec23829fd5ed724c4344fbcffedd20",
+      "sha256": "8bbd7dbfd3d0ab311b2a8319d3e92584545468c09083cb3aa51e193b1f8d5191"
+    }
+  ],
+  "worker": {
+    "file": ".worker/worker.js",
+    "size": 46385,
+    "sha256": "e779a300a987b1a3bdb0ea52c6fe4c0ec63c78eac00eb78621363a8e7c40bb66"
+  },
+  "excluded": [
+    "manus-routes.json",
+    "server/",
+    "src/"
+  ],
+  "protocol": "laberinto-online-v1"
+}

@@ -138,9 +138,10 @@ export function moveActor(state: GameState, actor: Actor, distance: number, auto
 }
 
 function makeRules(state: Pick<GameState, 'difficulty' | 'mode' | 'level'>): Rules {
+  if (state.mode === 'online') return { heroSpeed: 5.2, ghostSpeed: 4.5, frightenedSpeed: 3.1, returnSpeed: 8, powerMs: 8000, protectionMs: 2000 };
   const base = state.difficulty === 'easy' ? [5.2, 4.1] : state.difficulty === 'hard' ? [6.3, 5.7] : [5.8, 5.0];
   const increase = Math.min(0.8, (state.level - 1) * 0.08);
-  return { heroSpeed: base[0] + increase, ghostSpeed: base[1] + increase, frightenedSpeed: 3.1, returnSpeed: 8, powerMs: state.mode === 'online' ? 8000 : 6000, protectionMs: 2000 };
+  return { heroSpeed: base[0] + increase, ghostSpeed: base[1] + increase, frightenedSpeed: 3.1, returnSpeed: 8, powerMs: 6000, protectionMs: 2000 };
 }
 function cloneMap(map: MapDefinition): MapDefinition {
   return { ...map, rows: [...map.rows], heroSpawn: { ...map.heroSpawn }, ghostSpawns: map.ghostSpawns.map(point => ({ ...point })), home: { ...map.home }, fruitSpawn: { ...map.fruitSpawn } };
@@ -310,7 +311,7 @@ function updateTimers(state: GameState, dt: number): void {
 }
 
 /** Paso acotado a 100 ms; no recupera tiempo perdido y no usa DOM ni reloj de pared. */
-export function stepGame(state: GameState, inputs: Inputs = {}, dtMs = 1000 / 30, humanGhosts: CharacterId[] = []): void {
+export function stepGame(state: GameState, inputs: Inputs = {}, dtMs = 1000 / 30, humanGhosts: CharacterId[] = [], handoff: { stopAtCenter?: CharacterId[]; humanAtCenter?: CharacterId[]; onHumanControl?: (id: CharacterId) => void } = {}): void {
   state.events = [];
   if (state.phase === 'paused' || state.phase === 'won' || state.phase === 'game_over') return;
   let remaining = Number.isFinite(dtMs) ? Math.min(100, Math.max(0, dtMs)) : 0;
@@ -318,7 +319,7 @@ export function stepGame(state: GameState, inputs: Inputs = {}, dtMs = 1000 / 30
   state.tick++;
   for (const actor of state.actors) {
     const input = inputs[actor.id];
-    if (input && input !== 'none' && (actor.id === 'miga' || humanGhosts.includes(actor.id)) && actor.state !== 'returning') actor.nextDir = input;
+    if (input && input !== 'none' && (actor.id === 'miga' || humanGhosts.includes(actor.id)) && actor.state !== 'returning' && (!handoff.humanAtCenter?.includes(actor.id) || centered(actor))) actor.nextDir = input;
   }
   while (remaining > EPSILON) {
     if (state.phase !== 'playing') {
@@ -340,9 +341,24 @@ export function stepGame(state: GameState, inputs: Inputs = {}, dtMs = 1000 / 30
     if (state.phase !== 'playing') return;
     updateTimers(state, dt);
     for (const actor of state.actors) {
+      const waiting = actor.state !== 'returning' && handoff.stopAtCenter?.includes(actor.id);
+      const recovering = actor.state !== 'returning' && handoff.humanAtCenter?.includes(actor.id);
+      if (waiting && centered(actor)) { actor.dir = 'none'; actor.nextDir = 'none'; continue; }
+      if (recovering && centered(actor)) {
+        handoff.humanAtCenter!.splice(handoff.humanAtCenter!.indexOf(actor.id), 1);
+        handoff.onHumanControl?.(actor.id);
+        if (inputs[actor.id] && inputs[actor.id] !== 'none') actor.nextDir = inputs[actor.id]!;
+      }
       const automatic = actor.id !== 'miga' && (actor.state === 'returning' || !humanGhosts.includes(actor.id));
       const speed = actor.id === 'miga' ? state.rules.heroSpeed : actor.state === 'returning' ? state.rules.returnSpeed : actor.state === 'frightened' ? state.rules.frightenedSpeed : state.rules.ghostSpeed;
-      moveActor(state, actor, speed * dt / 1000, automatic);
+      let distance = speed * dt / 1000;
+      if ((waiting || recovering) && !centered(actor) && actor.dir !== 'none') {
+        const coordinate = actor.dir === 'left' || actor.dir === 'right' ? actor.x : actor.y;
+        const positive = actor.dir === 'right' || actor.dir === 'down';
+        distance = Math.min(distance, Math.abs((positive ? Math.floor(coordinate + EPSILON) + 1 : Math.ceil(coordinate - EPSILON) - 1) - coordinate));
+        actor.nextDir = actor.dir;
+      }
+      moveActor(state, actor, distance, automatic);
     }
     collect(state);
     contacts(state, before);

@@ -1,6 +1,9 @@
 node_modules/
 .build/
 dist/
+.worker/
+.wrangler/
+.test-state/
 *.log
 .env
 .env.*

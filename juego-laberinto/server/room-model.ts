@@ -21,7 +21,9 @@ export type TechnicalCloseReason =
   | 'room_expired'
   | 'match_expired'
   | 'active_expired'
-  | 'protagonist_timeout';
+  | 'protagonist_timeout'
+  | 'message_limit'
+  | 'runtime_error';
 export type RoomErrorCode =
   | 'INVALID_ARGUMENT'
   | 'INVALID_TIME'
@@ -40,7 +42,10 @@ export type RoomErrorCode =
   | 'PROTAGONIST_REQUIRED'
   | 'NOT_ALL_READY'
   | 'INVALID_RESUME_SECRET'
-  | 'RESUME_EXPIRED';
+  | 'RESUME_EXPIRED'
+  | 'PAUSE_LIMIT'
+  | 'NOT_PLAYING'
+  | 'RESULT_REQUIRED';
 
 export class RoomError extends Error {
   constructor(public readonly code: RoomErrorCode, message: string) {
@@ -101,6 +106,23 @@ interface RoomPlayer {
   reservationExpired: boolean;
 }
 
+/** Sólo storage del servidor: jamás usar como snapshot o payload del cliente. */
+export interface PrivateRoomCheckpoint {
+  format: 1;
+  createdAt: number;
+  now: number;
+  phase: RoomPhase;
+  startedAt: number | null;
+  hostPlayerId: string | null;
+  players: RoomPlayer[];
+  activeMs: number;
+  closure: TechnicalClosure | null;
+  pauseUsed: number;
+  pauseUntil: number | null;
+  pauseVotes: string[];
+  result: boolean;
+}
+
 /**
  * Estado puro, sin motor, reloj de pared, sockets ni autenticación de transporte.
  * El adaptador debe generar y hashear secretos reales, validar la invitación,
@@ -118,6 +140,10 @@ export class RoomModel {
   private pauseReasons: RoomPauseReason[] = [];
   private activeMs = 0;
   private closure: TechnicalClosure | null = null;
+  private pauseUsed = 0;
+  private pauseUntil: number | null = null;
+  private readonly pauseVotes = new Set<string>();
+  private result = false;
 
   constructor(options: { invitationId: string; createdAt: number }) {
     if (!options || !nonempty(options.invitationId)) {
@@ -129,6 +155,57 @@ export class RoomModel {
     // La invitación no es un secreto de recuperación y no se conserva en snapshots.
     this.createdAt = options.createdAt;
     this.now = options.createdAt;
+  }
+
+  exportPrivate(): PrivateRoomCheckpoint {
+    return { format: 1, createdAt: this.createdAt, now: this.now, phase: this.phase,
+      startedAt: this.startedAt, hostPlayerId: this.hostPlayerId,
+      players: [...this.players.values()].map(p => ({ ...p })), activeMs: this.activeMs,
+      closure: this.closure ? { ...this.closure } : null, pauseUsed: this.pauseUsed,
+      pauseUntil: this.pauseUntil, pauseVotes: [...this.pauseVotes], result: this.result };
+  }
+
+  static restorePrivate(data: PrivateRoomCheckpoint): RoomModel {
+    if (data.format !== 1 || data.players.length > ROOM_LIMITS.humans) throw new Error('Checkpoint de sala incompatible.');
+    const model = new RoomModel({ invitationId: 'storage-private', createdAt: data.createdAt });
+    model.now = data.now; model.phase = data.phase; model.startedAt = data.startedAt;
+    model.hostPlayerId = data.hostPlayerId; model.activeMs = data.activeMs;
+    model.closure = data.closure ? { ...data.closure } : null;
+    model.pauseUsed = data.pauseUsed; model.pauseUntil = data.pauseUntil; model.result = data.result;
+    for (const p of data.players) model.players.set(p.playerId, { ...p });
+    for (const id of data.pauseVotes) model.pauseVotes.add(id);
+    model.reconcile();
+    return model;
+  }
+
+  pauseState(): { votes: string[]; used: number; until: number | null } {
+    return { votes: [...this.pauseVotes], used: this.pauseUsed, until: this.pauseUntil };
+  }
+
+  requestPause(playerId: string, now: number): RoomSnapshot {
+    this.update(now); this.requireOpen(); this.requireConnected(playerId);
+    if (this.startedAt === null || this.result) throw new RoomError('NOT_PLAYING', 'La pausa requiere una partida en curso.');
+    if (this.pauseUntil !== null) throw new RoomError('NOT_PLAYING', 'Ya existe una pausa acordada.');
+    if (this.pauseUsed >= 2) throw new RoomError('PAUSE_LIMIT', 'Esta sala ya utilizó sus dos pausas.');
+    this.pauseVotes.add(playerId);
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  finishMatch(now: number): void {
+    this.update(now); this.requireOpen(); this.result = true;
+    this.pauseUntil = null; this.pauseVotes.clear(); this.reconcile();
+  }
+
+  rematch(playerId: string, now: number): RoomSnapshot {
+    this.update(now); this.requireOpen(); this.requireConnected(playerId);
+    if (playerId !== this.hostPlayerId) throw new RoomError('HOST_ONLY', 'Sólo el anfitrión puede pedir revancha.');
+    if (!this.result) throw new RoomError('RESULT_REQUIRED', 'La revancha sólo está disponible después del resultado.');
+    const connected = [...this.players.values()].filter(p => p.connected);
+    if (connected.length < 2) throw new RoomError('NOT_ENOUGH_HUMANS', 'Se necesitan al menos dos personas conectadas.');
+    if (!connected.some(p => p.character === 'miga')) throw new RoomError('PROTAGONIST_REQUIRED', 'Miga debe estar conectada.');
+    this.result = false; this.pauseVotes.clear(); this.pauseUntil = null; this.reconcile();
+    return this.snapshot();
   }
 
   join(input: { playerId: string; nickname: string; resumeSecretHash: string }, now: number): RoomSnapshot {
@@ -238,7 +315,7 @@ export class RoomModel {
     this.reconcile();
     // Si estaba conectada al vencer su reserva, el cierre ocurre en la nueva ausencia,
     // no retroactivamente durante el intervalo que sí estuvo jugando.
-    if (this.startedAt !== null && player.character === 'miga' && player.reservationExpired) {
+    if (this.startedAt !== null && !this.result && player.character === 'miga' && player.reservationExpired) {
       this.finishTechnical('protagonist_timeout', now);
       return this.snapshot();
     }
@@ -278,6 +355,9 @@ export class RoomModel {
     this.validateTime(now);
     this.now = now;
     if (this.phase === 'closed') return this.snapshot();
+    if (this.pauseUntil !== null && now >= this.pauseUntil) {
+      this.pauseUntil = null; this.pauseVotes.clear();
+    }
 
     // Elegir el primer vencimiento real, incluso si el adaptador llega tarde.
     const deadlines: { at: number; reason: TechnicalCloseReason }[] = [
@@ -288,7 +368,7 @@ export class RoomModel {
     } else {
       deadlines.push({ at: this.startedAt + ROOM_LIMITS.matchMs, reason: 'match_expired' });
       const protagonist = [...this.players.values()].find((player) => player.character === 'miga');
-      if (protagonist && !protagonist.connected && protagonist.reservationExpiresAt !== null) {
+      if (!this.result && protagonist && !protagonist.connected && protagonist.reservationExpiresAt !== null) {
         deadlines.push({ at: protagonist.reservationExpiresAt, reason: 'protagonist_timeout' });
       }
     }
@@ -314,7 +394,7 @@ export class RoomModel {
     if (!Number.isFinite(delta) || delta < 0) {
       throw new RoomError('INVALID_TIME', 'El tiempo activo debe ser finito y no negativo.');
     }
-    if (this.phase === 'playing') {
+    if (this.phase === 'playing' && !this.result) {
       this.activeMs = Math.min(ROOM_LIMITS.activeMs, this.activeMs + delta);
       if (this.activeMs >= ROOM_LIMITS.activeMs) this.finishTechnical('active_expired', this.now);
     }
@@ -324,7 +404,7 @@ export class RoomModel {
   /** Sólo cierre técnico: no debe usarse para representar victoria ni derrota del motor. */
   closeTechnical(reason: TechnicalCloseReason, now: number): RoomSnapshot {
     this.update(now);
-    if (!['lobby_expired', 'room_expired', 'match_expired', 'active_expired', 'protagonist_timeout'].includes(reason)) {
+    if (!['lobby_expired', 'room_expired', 'match_expired', 'active_expired', 'protagonist_timeout', 'message_limit', 'runtime_error'].includes(reason)) {
       throw new RoomError('INVALID_ARGUMENT', 'El motivo de cierre técnico no existe.');
     }
     if (this.phase !== 'closed') this.finishTechnical(reason, now);
@@ -380,14 +460,19 @@ export class RoomModel {
     if (!currentHost?.connected) {
       this.hostPlayerId = [...this.players.values()].find((player) => player.connected)?.playerId ?? null;
     }
+    for (const id of this.pauseVotes) if (!this.players.get(id)?.connected) this.pauseVotes.delete(id);
+    const connected = [...this.players.values()].filter(p => p.connected);
+    if (!this.result && this.startedAt !== null && this.pauseUntil === null && connected.length > 0 && this.pauseUsed < 2 && connected.every(p => this.pauseVotes.has(p.playerId))) {
+      this.pauseUsed++; this.pauseUntil = this.now + 30_000; this.pauseVotes.clear();
+    }
     this.pauseReasons = [];
     if (this.startedAt !== null) {
       const people = [...this.players.values()];
-      if (people.some((player) => player.character === 'miga' && !player.connected)) {
+      if (!this.result && people.some((player) => player.character === 'miga' && !player.connected)) {
         this.pauseReasons.push('protagonist_offline');
       }
       if (!people.some((player) => player.connected)) this.pauseReasons.push('all_offline');
-      this.phase = this.pauseReasons.length > 0 ? 'paused' : 'playing';
+      this.phase = this.pauseReasons.length > 0 || this.pauseUntil !== null ? 'paused' : 'playing';
     }
   }
 
@@ -428,3 +513,7 @@ export class RoomModel {
 function nonempty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
+
+/** Helpers privados del backend; no se reexportan desde el protocolo. */
+export const exportRoomModel = (model: RoomModel): PrivateRoomCheckpoint => model.exportPrivate();
+export const restoreRoomModel = (data: PrivateRoomCheckpoint): RoomModel => RoomModel.restorePrivate(data);

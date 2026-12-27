@@ -1,0 +1,24 @@
+{
+  "base": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "participants": 5,
+  "steps": [
+    "sonido apagado inicialmente",
+    "individual sin API ni WebSocket",
+    "sonido, volumen y pausa individual operables",
+    "invitación privada sólo en fragmento",
+    "plaza exclusiva reflejada en UI",
+    "anfitrión fantasma e invitado Miga",
+    "recuperación conserva Miga",
+    "puntuación común durante pausa",
+    "nivel y vidas autoritativos comunes",
+    "estado común para participante adicional",
+    "estado común para participante adicional",
+    "estado común para participante adicional",
+    "sin errores JavaScript",
+    "salida explícita de todos los participantes"
+  ],
+  "javascript_errors": [],
+  "network_calls": 8,
+  "physical_computers_tested": false,
+  "audio_heard": false
+}

@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-27T12:22:23Z",
+  "scripts": [
+    {
+      "id": "computo-laboratorio",
+      "etag": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531",
+      "modified_on": "2026-12-11T07:42:24.079606Z"
+    },
+    {
+      "id": "pong-invite-multiplayer",
+      "etag": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864",
+      "modified_on": "2026-12-18T04:13:38.720727Z",
+      "migration_tag": "v1"
+    }
+  ],
+  "unchanged": true,
+  "site_output_unchanged": true,
+  "dns_domains_subscriptions_modified": false,
+  "game_namespaces": {
+    "ROOMS": "34235fa3f0e94733bb4826a256b8a093",
+    "QUOTA": "340447b75f0d45e9bc4a734124d6a4b8"
+  }
+}

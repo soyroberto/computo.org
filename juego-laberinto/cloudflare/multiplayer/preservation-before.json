@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-27T12:13:46Z",
+  "scripts": [
+    {
+      "id": "computo-laboratorio",
+      "etag": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531",
+      "modified_on": "2026-12-11T07:42:24.079606Z"
+    },
+    {
+      "id": "pong-invite-multiplayer",
+      "etag": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864",
+      "modified_on": "2026-12-18T04:13:38.720727Z",
+      "migration_tag": "v1"
+    }
+  ],
+  "site_output_unchanged": true,
+  "dns_or_subscription_changes": false
+}

@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-27T12:23:42.270Z",
+  "scope": "account-wide",
+  "source": "Cloudflare GraphQL Analytics API",
+  "invocations": [],
+  "periodic": [],
+  "sql_storage_max_bytes": 0,
+  "errors": null,
+  "interpretation": "La consulta aún no expone invocaciones/duración del juego; hay muestreo y demora. No interpretar arrays vacíos o 0 bytes como consumo real cero ni certificar cuotas o plan."
+}
