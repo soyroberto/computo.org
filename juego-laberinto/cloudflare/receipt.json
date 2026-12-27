@@ -1,0 +1,42 @@
+{
+  "status": "deployed",
+  "worker_name": "laberinto-c",
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "script": {
+    "created_on": "2026-12-27T03:19:30.815932Z",
+    "deployment_id": "e36cbfe4c9a840819095d50862242210",
+    "etag": "",
+    "handlers": [
+      "fetch"
+    ],
+    "has_assets": true,
+    "has_modules": false,
+    "id": "laberinto-c",
+    "modified_on": "2026-12-27T03:19:35.394396Z"
+  },
+  "subdomain": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "deployments": [
+    {
+      "id": "d84f88a3-cde6-4f62-94f1-3ca6355d86d7",
+      "created_on": "2026-12-27T03:19:35.394396Z",
+      "source": "api",
+      "strategy": "percentage",
+      "versions": [
+        {
+          "percentage": 100,
+          "version_id": "e36cbfe4-c9a8-4081-9095-d50862242210"
+        }
+      ]
+    }
+  ],
+  "authorization": "Despliégalo en Cloudflare y avísame cuando esté listo",
+  "scope": "Modo individual; aplicación nueva de assets estáticos; salas pendientes",
+  "subscriptions_modified": false,
+  "dns_modified": false,
+  "portal_published": false,
+  "billing_plan_checked": false,
+  "billing_read_note": "El conector devolvió 403 por falta de Billing Read. No se cambió suscripción ni se activó Paid. La tarifa oficial de assets estáticos no cobra solicitudes."
+}

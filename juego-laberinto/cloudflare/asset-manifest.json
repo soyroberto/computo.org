@@ -1,0 +1,31 @@
+{
+  "build_source": "6759ac6a67c3469382ebd844672ce4f9f3fff97c",
+  "assets": [
+    {
+      "path": "/index.html",
+      "mime": "text/html; charset=utf-8",
+      "size": 7846,
+      "upload_hash": "825249e646f5527ef936a5932d6cbca0",
+      "sha256": "56221131263e1377e11825f3d8e541f0c666e798b3fb42e80bf8c4ba7bd79946"
+    },
+    {
+      "path": "/assets/game.js",
+      "mime": "text/javascript; charset=utf-8",
+      "size": 19211,
+      "upload_hash": "de2392ad090379e0e44c42eafcee00e2",
+      "sha256": "ede3fb55b40d0ba52176d6d4e60b6eb805b891950919e4f1a81443c81538825e"
+    },
+    {
+      "path": "/assets/style.css",
+      "mime": "text/css; charset=utf-8",
+      "size": 12058,
+      "upload_hash": "b42305fa2a20add8993c82e28699e58c",
+      "sha256": "70d602c12402924806c540df2d25ffd1712e71ccff28aefc99afd6b42fd14374"
+    }
+  ],
+  "excluded": [
+    "manus-routes.json"
+  ],
+  "upload_hash_algorithm": "sha256(base64(bytes) + extension).slice(0, 32)",
+  "verification_hash_algorithm": "sha256(bytes)"
+}

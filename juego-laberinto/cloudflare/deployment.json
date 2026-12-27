@@ -1,0 +1,18 @@
+{
+  "worker_name": "laberinto-c",
+  "workers_dev_subdomain": "roberto-9c5",
+  "compatibility_date": "2026-12-27",
+  "assets_config": {
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "files": [
+    { "path": "/index.html", "mime": "text/html; charset=utf-8" },
+    { "path": "/assets/game.js", "mime": "text/javascript; charset=utf-8" },
+    { "path": "/assets/style.css", "mime": "text/css; charset=utf-8" }
+  ],
+  "workers_dev_enabled": true,
+  "previews_enabled": false,
+  "deployment_kind": "assets-only",
+  "new_worker_only": true
+}

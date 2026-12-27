@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-12-27T03:20:24Z",
+  "workers_dev_subdomain_before": "roberto-9c5",
+  "workers_dev_subdomain_after": "roberto-9c5",
+  "existing_workers": [
+    {
+      "id": "computo-laboratorio",
+      "etag_before": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531",
+      "etag_after": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531",
+      "modified_on_before": "2026-12-11T07:42:24.079606Z",
+      "modified_on_after": "2026-12-11T07:42:24.079606Z"
+    },
+    {
+      "id": "pong-invite-multiplayer",
+      "etag_before": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864",
+      "etag_after": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864",
+      "modified_on_before": "2026-12-18T04:13:38.720727Z",
+      "modified_on_after": "2026-12-18T04:13:38.720727Z"
+    }
+  ],
+  "repository_paths_unchanged": ["sitio", "contenidos", "herramientas"],
+  "repository_check": "git diff --exit-code -- sitio contenidos herramientas",
+  "source_commit": "6759ac6a67c3469382ebd844672ce4f9f3fff97c",
+  "portal_publication_requested": false,
+  "dns_mutation_requested": false,
+  "existing_worker_mutation_requested": false,
+  "subscription_mutation_requested": false
+}

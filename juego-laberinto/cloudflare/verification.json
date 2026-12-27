@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-12-27T03:21:01.701Z",
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "size": 7846,
+      "sha256": "56221131263e1377e11825f3d8e541f0c666e798b3fb42e80bf8c4ba7bd79946",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/game.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "size": 19211,
+      "sha256": "ede3fb55b40d0ba52176d6d4e60b6eb805b891950919e4f1a81443c81538825e",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "size": 12058,
+      "sha256": "70d602c12402924806c540df2d25ffd1712e71ccff28aefc99afd6b42fd14374",
+      "matches_build": true
+    },
+    {
+      "path": "/manus-routes.json",
+      "status": 404
+    },
+    {
+      "path": "/server/room-model.ts",
+      "status": 404
+    },
+    {
+      "path": "/archivo-inexistente",
+      "status": 404
+    }
+  ],
+  "static_assets_only": true,
+  "private_rooms_pending": true,
+  "automatic_tests": {
+    "total": 87,
+    "passed": 87,
+    "failed": 0
+  },
+  "manual_gameplay_performed": false,
+  "browser_visual_review_performed": false,
+  "multiplayer_tested": false
+}
