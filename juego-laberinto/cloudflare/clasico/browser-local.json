@@ -1,0 +1,22 @@
+{
+  "base": "http://127.0.0.1:3000/prototipos/laberinto/",
+  "steps": [
+    "cinco símbolos del menú sin letras sobre el cuerpo",
+    "Miga circular amarillo en menú",
+    "boca animada en el Canvas real",
+    "individual sigue sin API ni WebSocket",
+    "Canvas estable durante pausa una vez terminan partículas",
+    "pausa y reanudación operables",
+    "cinco roles originales en vestíbulo real",
+    "símbolos del vestíbulo sin letras",
+    "salida explícita del vestíbulo local",
+    "sin excepciones JavaScript",
+    "movimiento reducido mantiene boca estable al desplazarse",
+    "sin errores JavaScript también con movimiento reducido"
+  ],
+  "javascript_errors": [],
+  "public_rooms_created": 0,
+  "local_lobby_tested": true,
+  "physical_computers_tested": false,
+  "audio_heard": false
+}

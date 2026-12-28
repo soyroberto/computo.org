@@ -1,0 +1,57 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const folder = resolve(root, 'cloudflare/clasico');
+const receipt = JSON.parse(await readFile(resolve(folder, 'receipt.json'), 'utf8'));
+const manifest = JSON.parse(await readFile(resolve(folder, 'asset-manifest.json'), 'utf8'));
+assert.equal(receipt.status, 'deployed');
+assert.equal(receipt.worker_name, 'laberinto-c');
+assert.equal(receipt.migrations_sent, false);
+assert.equal(manifest.worker.identical_to_multiplayer, true);
+assert.equal(receipt.worker_sha256, manifest.worker.sha256);
+for (const key of ['bindings', 'migration_tag', 'other_workers']) assert.equal(receipt.preservation[key], true, key);
+const checks = [];
+for (const asset of manifest.assets) {
+  const path = asset.path === '/index.html' ? '/' : asset.path;
+  const response = await fetch(new URL(path, receipt.url), {signal:AbortSignal.timeout(20000),cache:'no-store'});
+  assert.equal(response.status, 200, path);
+  const mime = response.headers.get('content-type');
+  assert.equal(mime?.split(';')[0], asset.mime.split(';')[0]);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const hash = createHash('sha256').update(bytes).digest('hex');
+  assert.equal(hash, asset.sha256, path + ' no coincide con el build');
+  assert.equal(bytes.length, asset.size);
+  if (path === '/') {
+    const html = bytes.toString('utf8');
+    assert.match(html, /Jugar individual/);
+    assert.match(html, /Crear sala/);
+    for (const character of ['miga','bruma','eco','nimbo','lumbre']) assert.match(html, new RegExp('data-character="' + character + '"'));
+    assert.match(html, /assets\/game\.js\?v=[a-f0-9]{16}/);
+    assert.match(html, /assets\/style\.css\?v=[a-f0-9]{16}/);
+    assert.doesNotMatch(html, /manus\.computer|localhost|127\.0\.0\.1/);
+  }
+  checks.push({path,status:response.status,mime,size:bytes.length,sha256:hash,matches_build:true});
+}
+for (const path of ['/manus-routes.json','/server/worker.ts','/archivo-inexistente']) {
+  const response = await fetch(new URL(path, receipt.url), {signal:AbortSignal.timeout(20000)});
+  assert.equal(response.status, 404, path);
+  await response.arrayBuffer();
+  checks.push({path,status:404});
+}
+const health = await fetch(new URL('/api/health', receipt.url), {signal:AbortSignal.timeout(20000)});
+assert.equal(health.status, 200);
+assert.equal((await health.json()).version, 'laberinto-online-v1');
+checks.push({path:'/api/health',status:200,protocol_unchanged:true});
+const status = await fetch(new URL('/api/status', receipt.url), {signal:AbortSignal.timeout(20000)});
+assert.equal(status.status, 200);
+const admission = await status.json();
+assert.equal(admission.dailyLimit, 3);
+assert.equal(admission.concurrentLimit, 1);
+checks.push({path:'/api/status',status:200,pilot_unchanged:true});
+const evidence = {verified_at:new Date().toISOString(),url:receipt.url,checks,admission,worker_sha256:manifest.worker.sha256,backend_identical_to_multiplayer:true,bindings_preserved:true,migrations_sent:false,public_rooms_created:0,manual_physical_gameplay_performed:false};
+await writeFile(resolve(folder, 'verification.json'), JSON.stringify(evidence, null, 2) + '\n');
+console.log('HTTPS, MIME, tres hashes y piloto verificados. Backend/bindings preservados; cero salas creadas.');

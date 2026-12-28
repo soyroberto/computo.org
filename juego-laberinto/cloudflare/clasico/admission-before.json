@@ -1,0 +1,13 @@
+{
+  "read_at": "2026-12-28T00:01:32.861Z",
+  "admission": {
+    "version": "laberinto-online-v1",
+    "available": true,
+    "dailyRemaining": 3,
+    "concurrent": 0,
+    "dailyLimit": 3,
+    "concurrentLimit": 1,
+    "resetsAt": 1798502400000
+  },
+  "public_rooms_created": 0
+}

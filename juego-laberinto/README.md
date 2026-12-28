@@ -12,7 +12,9 @@ Hay recuperación de la misma plaza durante la ventana original de 60 segundos, 
 
 ## Diseño y sonido
 
-Arcade editorial crema/pastel y tablero oscuro, con cinco siluetas propias, halo del personaje, poderes y partículas acotadas. Menú y vestíbulo adaptables; jugar requiere teclado de computadora. Movimiento reducido elimina efectos decorativos. Efectos originales sintetizados localmente para recogida, poder, captura, fruta, vida, nivel y resultado; apagados inicialmente, volumen ajustable y silencio inmediato. No se descargan sonidos, fuentes ni recursos comerciales. El audio no sustituye los estados visibles.
+Arcade editorial crema/pastel y tablero oscuro conservados. Miga es circular amarillo con boca triangular animada y orientada al movimiento; los cuatro fantasmas tienen cabeza redondeada, faldón dentado y ojos blancos grandes con pupilas azules direccionales. Bruma/Eco/Nimbo/Lumbre conservan sus colores turquesa/lila/coral/verde y todos mantienen nombres/roles. Los símbolos de menú, vestíbulo y panel lateral siguen las mismas formas. Vulnerables: cuerpo azul y boca preocupada; retorno: sólo ojos. Boca y faldón dependen del tiempo de simulación existente, sin desplazar cuerpos ni alterar la partida; pausa los detiene y movimiento reducido los mantiene estables. Halo propio, anillos de poderes/protección, muros, frutas y partículas se conservan.
+
+Menú y vestíbulo adaptables; jugar requiere teclado de computadora. Efectos originales sintetizados localmente para recogida, poder, captura, fruta, vida, nivel y resultado; apagados inicialmente, volumen ajustable y silencio inmediato. Los sonidos y el ritmo no cambian por esta actualización visual. No se descargan sonidos, fuentes ni recursos comerciales. El audio no sustituye los estados visibles.
 
 ## Piloto conservador
 
@@ -43,7 +45,26 @@ El build regenera dist/ y .worker/, con hashes en las URLs JS/CSS. El módulo pr
 
 shared/ contiene motor, mapas y protocolo común; server/room-model.ts es el modelo puro, server/worker.ts adapta Worker + LaberintoRoom/LaberintoQuota SQLite. Cliente, transporte, predicción, render y sonido están separados. Simulación a 30 Hz, snapshots a 10 Hz, predicción visual propia hasta 150 ms, eventos deduplicados por época/partida/ID. Checkpoints cada quince segundos activos y en transiciones; hibernación en fases inactivas y alarmas de limpieza. Reinicio puede retroceder hasta el checkpoint y se avisa: no se garantiza cada último fotograma.
 
-El build estricto y 146 pruebas pasan. Incluyen servidor real en workerd/Miniflare, dos y cinco clientes, exclusividad, autoridad, rechazo de puntuación cliente, origen, versiones, tamaños, tasas, cuotas persistentes, recuperación, pausa, hibernación, reinicio y retirada de sockets vencidos. Los plazos largos se verifican con reloj puro; una regresión de vencimiento usa una ventana acelerada únicamente en un namespace local aislado. El flujo de navegador comprobó individual sin red, sonido/volumen/pausa y una sala con dos contextos locales de Chromium. Las capturas gestionadas se inspeccionaron a 1280×720 y 390×844. No se ha jugado manualmente en dos computadoras físicas ni se ha escuchado el audio para certificar su calidad perceptiva.
+El build estricto y 171 pruebas pasan. Incluyen las 146 anteriores de motor, red y servidor real workerd/Miniflare con dos/cinco clientes, más 21 de Renderer real y cuatro de símbolos/contratos HTML. Se verifican orientación de boca/ojos, tiempo visual, pausa, movimiento reducido, inmutabilidad/RNG, vulnerabilidad/retorno, deduplicación y caché. Los plazos largos siguen verificados con reloj puro; una regresión de vencimiento usa una ventana acelerada sólo en un namespace local aislado. La primera suite de esta actualización cruzó medianoche UTC en una prueba de cuota diaria: se registra el fallo de borde, la prueba aislada posterior y la suite completa 171/171 sin modificar código.
+
+La entrega multijugador anterior comprobó individual, sonido/volumen/pausa y salas reales de Chromium. En esta actualización, tests/browser-visual.py añade doce comprobaciones locales de símbolos, boca real, pausa/reanudación, movimiento reducido, vestíbulo y salida, y nueve públicas del individual sin crear salas. Se inspeccionaron menú 1280×720 y 390×844, vestíbulo local y Canvas real sin superposición. No se ha jugado manualmente en dos computadoras físicas ni se ha escuchado el audio para certificar su calidad perceptiva.
+
+## Actualización visual clásica · 28 de diciembre de 2026
+
+Publicada exclusivamente en laberinto-c a las 11:03 +11: deployment 47af4bdd-3c47-4e23-a874-1c547fc26c89, versión 9e4b05bd-aeb1-4c97-8c4d-10cddedc54d7 al 100%. Recibos, SHA-256, pruebas, preservación y capturas en cloudflare/clasico/. Se conservan los recibos anteriores. Tres assets nuevos; worker.js sigue byte idéntico al publicado con multijugador (SHA-256 e779a300a987b1a3bdb0ea52c6fe4c0ec63c78eac00eb78621363a8e7c40bb66), mismos bindings/namespaces SQLite y migration_tag laberinto-online-v1, sin enviar migraciones.
+
+No cambiaron motor, mapas, reglas, velocidades, ritmo, IA, sonidos, protocolo, servidor o predicción. El portal, catálogo, Pagefind, otros juegos, laboratorios y sus Workers siguen intactos; no se publicó computo.org. HTTPS, MIME, hashes de HTML/JS/CSS, salud y admisión verificadas. Cero reservas públicas consumidas para esta actualización; tras verificar quedaban las tres del día UTC y ninguna sala simultánea. Los límites del piloto siguen iguales.
+
+```bash
+# Desde juego-laberinto/, comprobación de lectura sin crear salas:
+node tools/check-classic.mjs
+# Con Preview local activo, prueba visual y un vestíbulo únicamente local:
+VISUAL_LOCAL_LOBBY=1 python3 tests/browser-visual.py
+# Prueba pública sólo individual, sin gastar reservas:
+VISUAL_BASE=https://laberinto-c.roberto-9c5.workers.dev/ python3 tests/browser-visual.py
+```
+
+tools/prepare-classic.mjs prepara un input MCP privado en /tmp/, comprueba backend idéntico, versión anterior, bindings, migración y Workers ajenos, y no publica por sí mismo. Su ejecución MCP publica y conserva SQLite sin crear clases. Después de esta actualización la guarda de versión anterior debe rechazar otra carga: revisar y actualizar el objetivo conscientemente antes de un encargo futuro. Nunca repetir el preparador histórico de creación de multijugador.
 
 ## Publicación de multijugador · 27 de diciembre de 2026
 
@@ -57,4 +78,4 @@ El 27 de diciembre a las 14:19 +11 se publicó assets-only: deployment d84f88a3-
 
 ## Autoría
 
-Hecho por Roberto + Manus. Personajes, mapas, sprites de código y efectos originales; inspirado en reglas generales de persecución arcade, sin sprites, ROM, melodías o mapas de Pac-Man.
+Hecho por Roberto + Manus. Nombres, mapas, código de dibujo y efectos propios; formas clásicas inspiradas en la referencia indicada por Roberto. No se incorporan sprites, ROM, código, imágenes, melodías o mapas de Pac-Man ni del juego de referencia. Observaciones y fuentes visuales en diseno-clasico/referencia.md.

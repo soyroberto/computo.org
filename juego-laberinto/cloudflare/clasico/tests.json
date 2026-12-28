@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-28T00:01:56.915913+00:00",
+  "build_strict_passed": true,
+  "first_run": {
+    "tests": 171,
+    "pass": 170,
+    "fail": 1,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "first_run_note": "La prueba de cuota por día UTC cruzó el cambio de día a las 00:00Z; recibió tres reservas del día nuevo en lugar de las dos del anterior. La misma prueba aislada pasó tras medianoche, sin modificar código.",
+  "final_run": {
+    "tests": 171,
+    "pass": 171,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "backend_source_unchanged": true
+}

@@ -1,0 +1,36 @@
+{
+  "baseline_commit": "ac45bbbb126ae86587fcf6e2cac684581792c52e",
+  "verified_at": "2026-12-27T23:59:54.299257+00:00",
+  "groups": {
+    "portal": {
+      "tracked_files": 221,
+      "changed_files": [],
+      "identical_to_baseline": true
+    },
+    "simulacion": {
+      "tracked_files": 4,
+      "changed_files": [],
+      "identical_to_baseline": true
+    },
+    "servidor": {
+      "tracked_files": 4,
+      "changed_files": [],
+      "identical_to_baseline": true
+    },
+    "cliente_no_visual": {
+      "tracked_files": 4,
+      "changed_files": [],
+      "identical_to_baseline": true
+    },
+    "build_y_proxy": {
+      "tracked_files": 2,
+      "changed_files": [],
+      "identical_to_baseline": true
+    }
+  },
+  "worker": {
+    "sha256": "e779a300a987b1a3bdb0ea52c6fe4c0ec63c78eac00eb78621363a8e7c40bb66",
+    "size": 46385,
+    "identical_to_multiplayer": true
+  }
+}

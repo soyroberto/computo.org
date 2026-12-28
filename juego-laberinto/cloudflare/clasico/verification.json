@@ -1,0 +1,67 @@
+{
+  "verified_at": "2026-12-28T00:03:58.780Z",
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "size": 15368,
+      "sha256": "11f4a2f37d0efa4a23fbac020a85cff323d7b363d76a173e2ee5cf44c94d1f56",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/game.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "size": 54571,
+      "sha256": "c8a5d13bcd37dbb8d1aafc479ada41a8cb20429edbc8d378f7d1e79f107e88c9",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "size": 22715,
+      "sha256": "febb8d3c67ceb3f0e439ade51a16ad574a4d961596e1acf392e5c1d9d7fbb5c5",
+      "matches_build": true
+    },
+    {
+      "path": "/manus-routes.json",
+      "status": 404
+    },
+    {
+      "path": "/server/worker.ts",
+      "status": 404
+    },
+    {
+      "path": "/archivo-inexistente",
+      "status": 404
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "protocol_unchanged": true
+    },
+    {
+      "path": "/api/status",
+      "status": 200,
+      "pilot_unchanged": true
+    }
+  ],
+  "admission": {
+    "version": "laberinto-online-v1",
+    "available": true,
+    "dailyRemaining": 3,
+    "concurrent": 0,
+    "dailyLimit": 3,
+    "concurrentLimit": 1,
+    "resetsAt": 1798502400000
+  },
+  "worker_sha256": "e779a300a987b1a3bdb0ea52c6fe4c0ec63c78eac00eb78621363a8e7c40bb66",
+  "backend_identical_to_multiplayer": true,
+  "bindings_preserved": true,
+  "migrations_sent": false,
+  "public_rooms_created": 0,
+  "manual_physical_gameplay_performed": false
+}

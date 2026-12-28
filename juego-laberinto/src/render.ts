@@ -1,4 +1,4 @@
-import type { Actor, CharacterId, GameEvent, GameState, MapDefinition } from '../shared/types.js';
+import type { Actor, CharacterId, Direction, GameEvent, GameState, MapDefinition } from '../shared/types.js';
 
 const CELL = 24;
 const WIDTH = 648;
@@ -6,9 +6,8 @@ const HEIGHT = 552;
 const INK = '#0d202b';
 const CREAM = '#fff8e9';
 const COLORS: Record<CharacterId, string> = {
-  miga: '#df925b', bruma: '#72ccbe', eco: '#b4a4df', nimbo: '#e89c8d', lumbre: '#a4cf74',
+  miga: '#ffd84a', bruma: '#72ccbe', eco: '#b4a4df', nimbo: '#e89c8d', lumbre: '#a4cf74',
 };
-const MARKS: Record<CharacterId, string> = { miga: 'M', bruma: 'B', eco: 'E', nimbo: 'N', lumbre: 'L' };
 
 type Effect = {
   id: number;
@@ -170,12 +169,10 @@ export class Renderer {
     c.save();
     c.translate((actor.x + .5) * CELL, (actor.y + .5) * CELL);
     if (actor.state === 'returning') {
-      this.eyes(actor, CREAM);
-      this.mark(actor.id, 6, true);
+      this.eyes(actor);
       c.restore();
       return;
     }
-    const bob = this.reduced ? 0 : Math.sin(state.elapsedMs / 260) * .35;
     // Power and protection are constant outlines: no blinking, even at expiry.
     if (actor.id === 'miga' && state.powerRemainingMs > 0) {
       c.strokeStyle = '#b5e7d0'; c.lineWidth = 1.3;
@@ -191,98 +188,57 @@ export class Renderer {
       c.strokeStyle = CREAM; c.lineWidth = 1; c.setLineDash([2, 3]);
       c.beginPath(); c.arc(0, 0, 11.5, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
     }
-    c.translate(0, bob);
-    const frightened = actor.state === 'frightened';
-    c.fillStyle = frightened ? '#f0e8cb' : COLORS[actor.id];
-    c.strokeStyle = frightened ? COLORS[actor.id] : '#081c25';
-    c.lineWidth = frightened ? 1.8 : 1.1;
-    this.silhouette(actor.id);
+    const frightened = actor.id !== 'miga' && actor.state === 'frightened';
+    c.fillStyle = frightened ? '#3054c7' : COLORS[actor.id];
+    c.strokeStyle = '#081c25';
+    c.lineWidth = 1.1;
+    this.silhouette(actor, state.elapsedMs);
     c.fill(); c.stroke();
-    if (actor.id === 'miga') {
-      c.strokeStyle = '#f8c394'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(-5, -7); c.lineTo(4, -7); c.quadraticCurveTo(7, -7, 7, -4); c.stroke();
-      c.strokeStyle = '#b57545'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(-5, 7); c.lineTo(-6, 10); c.moveTo(5, 7); c.lineTo(6, 10); c.stroke();
-      this.eyes(actor, '#243c49');
-    } else {
-      // Eco's aerials and Lumbre's leaf vein remain identifiable when vulnerable.
-      c.strokeStyle = frightened ? COLORS[actor.id] : '#192e3870'; c.lineWidth = 1;
-      if (actor.id === 'eco') {
-        for (const x of [-5, 5]) {
-          c.beginPath(); c.moveTo(x, -7); c.lineTo(x, -10); c.stroke();
-          c.fillStyle = COLORS.eco; c.beginPath(); c.arc(x, -10, 1.5, 0, Math.PI * 2); c.fill();
-        }
-      } else if (actor.id === 'lumbre') {
-        c.beginPath(); c.moveTo(5, -9); c.lineTo(1, -5); c.moveTo(7, 3); c.lineTo(4, 5); c.stroke();
-      }
-      this.eyes(actor, frightened ? '#44576a' : CREAM);
+    if (actor.id !== 'miga') {
+      this.eyes(actor);
       if (frightened) {
-        c.strokeStyle = '#44576a'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(-3, 2); c.lineTo(-1.5, 1); c.lineTo(0, 2); c.lineTo(1.5, 1); c.lineTo(3, 2); c.stroke();
+        // A steady blue body and pale worried mouth distinguish vulnerability.
+        c.strokeStyle = CREAM; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(-4, 4.5); c.lineTo(-2, 3); c.lineTo(0, 4.5); c.lineTo(2, 3); c.lineTo(4, 4.5); c.stroke();
       }
     }
-    this.mark(actor.id, 6, frightened);
     c.restore();
   }
 
-  private silhouette(id: CharacterId): void {
+  private facing(actor: Actor): Exclude<Direction, 'none'> {
+    return actor.dir !== 'none' ? actor.dir : actor.nextDir !== 'none' ? actor.nextDir : 'right';
+  }
+
+  private silhouette(actor: Actor, elapsedMs: number): void {
     const c = this.ctx;
     c.beginPath();
-    switch (id) {
-      case 'miga':
-        // A little copper loaf: flat base, raised crust, never a circular mouth.
-        c.moveTo(-8, 6); c.lineTo(-8, -4); c.quadraticCurveTo(-9, -9, -4, -9);
-        c.lineTo(4, -9); c.quadraticCurveTo(9, -9, 8, -4); c.lineTo(8, 6);
-        c.quadraticCurveTo(8, 8, 5, 8); c.lineTo(-5, 8); c.quadraticCurveTo(-8, 8, -8, 6);
-        break;
-      case 'bruma':
-        // Asymmetric curl of mist with a swept tail, no scalloped ghost hem.
-        c.moveTo(3, -10); c.bezierCurveTo(-2, -11, -10, -6, -9, 1);
-        c.bezierCurveTo(-10, 8, -3, 10, 2, 8); c.quadraticCurveTo(6, 10, 9, 6);
-        c.quadraticCurveTo(5, 6, 7, 2); c.bezierCurveTo(11, -4, 7, -8, 3, -10);
-        break;
-      case 'eco':
-        // A compact sound capsule: bevelled shoulders and two aerials.
-        c.moveTo(-5, -8); c.lineTo(5, -8); c.lineTo(9, -4); c.lineTo(9, 4);
-        c.lineTo(5, 9); c.lineTo(-5, 9); c.lineTo(-9, 4); c.lineTo(-9, -4);
-        break;
-      case 'nimbo':
-        // Coral kite with two pointed ears and a tapered shield base.
-        c.moveTo(-9, -9); c.lineTo(-3, -6); c.quadraticCurveTo(0, -9, 3, -6);
-        c.lineTo(9, -9); c.lineTo(8, 3); c.quadraticCurveTo(7, 7, 0, 10);
-        c.quadraticCurveTo(-7, 7, -8, 3); c.lineTo(-9, -9);
-        break;
-      case 'lumbre':
-        // A leaf-flame: one tall tip and a short side shoot.
-        c.moveTo(5, -11); c.quadraticCurveTo(4, -7, 7, -3);
-        c.quadraticCurveTo(10, 0, 7, 3); c.lineTo(10, 6); c.lineTo(6, 7);
-        c.quadraticCurveTo(3, 10, -3, 8); c.quadraticCurveTo(-10, 6, -8, -1);
-        c.quadraticCurveTo(-8, -5, -3, -7); c.quadraticCurveTo(-4, -3, -1, -3);
-        c.quadraticCurveTo(0, -8, 5, -11);
-        break;
+    if (actor.id === 'miga') {
+      const angle = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 }[this.facing(actor)];
+      // Only simulation time advances the mouth; stopped/reduced sprites stay still.
+      const mouth = this.reduced || actor.dir === 'none' ? .28 : .3 + Math.sin(elapsedMs / 95) * .14;
+      c.moveTo(0, 0);
+      c.arc(0, 0, 9, angle + mouth, angle + Math.PI * 2 - mouth);
+    } else {
+      // The dome never moves; only the small notches in the hem vary with state time.
+      const hem = this.reduced ? 0 : Math.sin(elapsedMs / 160) * .35;
+      c.moveTo(-9, -1);
+      c.arc(0, -1, 9, Math.PI, Math.PI * 2);
+      c.lineTo(9, 8); c.lineTo(6, 6 + hem); c.lineTo(3, 8);
+      c.lineTo(0, 6 - hem); c.lineTo(-3, 8); c.lineTo(-6, 6 + hem); c.lineTo(-9, 8);
     }
     c.closePath();
   }
 
-  private mark(id: CharacterId, y: number, outlined: boolean): void {
+  private eyes(actor: Actor): void {
     const c = this.ctx;
-    c.fillStyle = outlined ? COLORS[id] : '#192e38d9';
-    c.beginPath(); c.roundRect(-3.5, y - 3, 7, 5.5, 1.2); c.fill();
-    c.fillStyle = outlined ? '#192e38' : CREAM;
-    c.font = 'bold 5px "Courier New", monospace';
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(MARKS[id], 0, y);
-  }
-
-  private eyes(actor: Actor, color: string): void {
-    const c = this.ctx;
-    const dx = actor.dir === 'left' ? -1 : actor.dir === 'right' ? 1 : 0;
-    const dy = actor.dir === 'up' ? -.8 : actor.dir === 'down' ? .8 : 0;
-    const dark = color === '#243c49' || color === '#44576a';
-    for (const x of [-3.5, 3.5]) {
-      c.fillStyle = color;
-      c.beginPath(); c.ellipse(x, -2, 2.2, 2.7, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = dark ? CREAM : '#243c49';
-      c.beginPath(); c.arc(x + dx, -2 + dy, 1, 0, Math.PI * 2); c.fill();
+    const direction = this.facing(actor);
+    const dx = direction === 'left' ? -1 : direction === 'right' ? 1 : 0;
+    const dy = direction === 'up' ? -1.3 : direction === 'down' ? 1.3 : 0;
+    for (const x of [-3.8, 3.8]) {
+      c.fillStyle = '#ffffff';
+      c.beginPath(); c.ellipse(x, -2, 2.8, 3.5, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#224ab2';
+      c.beginPath(); c.arc(x + dx, -2 + dy, 1.35, 0, Math.PI * 2); c.fill();
     }
   }
 
