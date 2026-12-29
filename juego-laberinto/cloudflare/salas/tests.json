@@ -1,0 +1,26 @@
+{
+  "build": "pnpm --dir juego-laberinto build: passed; client and Worker strict typechecks",
+  "runs": [
+    {
+      "run": "initial",
+      "tests": 212,
+      "pass": 211,
+      "fail": 1
+    },
+    {
+      "run": "final_full",
+      "tests": 212,
+      "pass": 212,
+      "fail": 0
+    },
+    {
+      "run": "empty_alarm_corrected",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    }
+  ],
+  "initial_failure": "La prueba de alarma vacía esperaba sólo 700 ms de despacho bajo carga; se amplió la espera del arnés a 5 s. Los 120000 ms exactos se prueban con reloj puro.",
+  "public_rooms_created": 0,
+  "manual_physical_gameplay_performed": false
+}

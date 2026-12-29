@@ -228,3 +228,36 @@ test('GET de disponibilidad rechazado por Origin no sustituye la admisión del P
   await unavailable.client.create('normal', 'Persona');
   assert.equal(requests, 1); assert.equal(unavailable.sockets.length, 0); assert.equal(unavailable.errors.at(-1)[1], true);
 });
+
+test('upgrade rechazado consulta sólo la invitación y muestra sala caducada sin repetir acceso', async () => {
+  const calls = [];
+  const h = harness({ fetcher: async (url, init) => {
+    calls.push([String(url), init]);
+    return { ok: false, status: 404, json: async () => ({ message: 'La sala no existe o ya venció. Pide una invitación vigente.' }) };
+  } });
+  h.client.join(invitationText(INVITE, BASE), 'Persona'); h.sockets[0].drop();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(calls.length, 1); assert.equal(calls[0][0], `${BASE}api/rooms/check`);
+  assert.deepEqual(JSON.parse(calls[0][1].body), { version: PROTOCOL_VERSION, roomId: INVITE.roomId, invitation: INVITE.invitation });
+  assert.match(h.errors.at(-1)[0], /venció/); assert.equal(h.errors.at(-1)[1], true);
+  h.clock.advance(120000); assert.equal(h.sockets.length, 1);
+});
+
+test('cancelar un diagnóstico pendiente impide mensajes tardíos y no crea otra plaza', async () => {
+  let resolve;
+  const h = harness({ fetcher: () => new Promise(r => { resolve = r; }) });
+  h.client.join(invitationText(INVITE, BASE), 'Persona'); h.sockets[0].drop();
+  h.client.leave(); resolve({ ok: false, status: 404, json: async () => ({ message: 'Vieja sala vencida' }) });
+  await new Promise(r => setImmediate(r)); h.clock.advance(120000);
+  assert.equal(h.errors.length, 0); assert.equal(h.sockets.length, 1); assert.equal(h.client.connected, false);
+});
+
+test('snapshot de cierre conserva motivo del anfitrión o de inactividad, no lo sustituye por error genérico', () => {
+  for (const reason of ['host_closed', 'lobby_inactive', 'room_empty', 'lobby_expired']) {
+    const h = harness(); h.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(h);
+    const closed = snapshot({ revision: 2 }); closed.room.phase = 'closed'; closed.room.closure = { kind: 'technical', reason, at: 10, winner: null };
+    socket.server({ type: 'snapshot', snapshot: closed });
+    assert.doesNotMatch(h.errors.at(-1)[0], /problema técnico/); assert.equal(h.client.connected, false);
+    h.clock.advance(120000); assert.equal(h.sockets.length, 1);
+  }
+});

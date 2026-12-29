@@ -1,0 +1,38 @@
+{
+  "compared_to": "b576f5fffdebd87163b694c5a21cd67478213091",
+  "files": [
+    {
+      "path": "juego-laberinto/shared/engine.ts",
+      "sha256": "bfb834ac57859767a811419311fec2a9383e7f0c05b6f31a2709233681e63de2",
+      "unchanged": true
+    },
+    {
+      "path": "juego-laberinto/shared/maps.ts",
+      "sha256": "adb1b1e9f7860b719c9c1ff068f086091863cde0c554dd6fd0c3a1ce3b51cfaa",
+      "unchanged": true
+    },
+    {
+      "path": "juego-laberinto/shared/types.ts",
+      "sha256": "b0d43048e161d4a11685d60e835d7acf86c01c03e24a7ba314c8cc4fd7956e03",
+      "unchanged": true
+    },
+    {
+      "path": "juego-laberinto/src/render.ts",
+      "sha256": "5c4e4bd2224f4d30f844c772ff3e2787e9b6c100ce8081f0201b431f555c1ca7",
+      "unchanged": true
+    },
+    {
+      "path": "juego-laberinto/src/prediction.ts",
+      "sha256": "2dd9ad91264a47f1d5d6502fe74fe7b8cd02af9bb643a4948b74d9721a23c611",
+      "unchanged": true
+    },
+    {
+      "path": "juego-laberinto/src/sound.ts",
+      "sha256": "b4f1518a80897bfdf7fed5800fb45867b7a526d4bb3d02f193886fd68cb40869",
+      "unchanged": true
+    }
+  ],
+  "portal_tree_unchanged": true,
+  "portal_rebuilt": false,
+  "portal_published": false
+}

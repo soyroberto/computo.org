@@ -127,6 +127,16 @@ class HttpError extends Error {
   constructor(message: string, readonly status: number) { super(message); }
 }
 
+export function roomClosureMessage(reason?: string): string {
+  const messages: Record<string, string> = {
+    host_closed: 'El anfitrión cerró la sala para todos. Se libera el cupo simultáneo; la reserva diaria no se devuelve.',
+    room_empty: 'La sala se cerró tras dos minutos sin participantes conectados. Se liberó el cupo simultáneo.',
+    lobby_inactive: 'La sala se cerró tras cinco minutos sin actividad en el vestíbulo. Se liberó el cupo simultáneo.',
+    lobby_expired: 'El vestíbulo alcanzó su límite de quince minutos. Se liberó el cupo simultáneo.',
+  };
+  return messages[reason ?? ''] ?? 'La sala se cerró por un límite o un problema técnico, sin adjudicar derrota.';
+}
+
 export class OnlineClient {
   private generation = 0;
   private abort: AbortController | null = null;
@@ -226,7 +236,9 @@ export class OnlineClient {
       }
       if (!this.live(generation)) return;
       if (status && status.version !== PROTOCOL_VERSION) throw new Error('La versión del servicio no coincide. Recarga el juego.');
-      if (status && !status.available) throw new Error(`El piloto no admite otra sala ahora. Reservas restantes hoy: ${status.dailyRemaining}. El individual sigue disponible.`);
+      if (status && !status.available) throw new Error(status.dailyRemaining === 0
+        ? 'Se agotaron las tres reservas diarias del piloto. Se renuevan a las 00:00 UTC; cerrar una sala no devuelve una reserva. El individual sigue disponible.'
+        : `El único cupo simultáneo está ocupado. Entra con la invitación vigente o pide al anfitrión que cierre su sala; también caduca automáticamente. Quedan ${status.dailyRemaining} reservas hoy. El individual sigue disponible.`);
       const ticket = await this.request('./api/rooms', generation, { version: PROTOCOL_VERSION, difficulty }) as RoomTicket;
       if (!this.live(generation)) return;
       if (ticket.version !== PROTOCOL_VERSION || !TOKEN.test(ticket.roomId) || !TOKEN.test(ticket.invitation)) throw new Error('La respuesta de creación no es válida.');
@@ -282,7 +294,7 @@ export class OnlineClient {
       try { data = JSON.parse(event.data) as typeof data; } catch { this.terminal('El servicio envió un mensaje no válido.'); return; }
       if (!data || typeof data !== 'object' || Array.isArray(data)) { this.terminal('El servicio envió un mensaje no válido.'); return; }
       if (data.type === 'error') {
-        const terminalCode = ['RESUME_EXPIRED', 'INVALID_RESUME_SECRET', 'ROOM_CLOSED', 'SOCKET_REPLACED', 'VERSION_MISMATCH', 'QUOTA_EXPIRED'].includes(data.code);
+        const terminalCode = ['RESUME_EXPIRED', 'INVALID_RESUME_SECRET', 'ROOM_CLOSED', 'SOCKET_REPLACED', 'VERSION_MISMATCH', 'QUOTA_EXPIRED', 'PLAYER_REMOVED'].includes(data.code);
         if (data.fatal || !this.online || terminalCode) this.terminal(data.message); else this.callbacks.error(data.message, false);
         return;
       }
@@ -317,7 +329,7 @@ export class OnlineClient {
         this.store.save(this.recovery);
       }
       this.callbacks.snapshot(snapshot, fresh);
-      if (snapshot.room.phase === 'closed') this.terminal('La sala se cerró por un límite o un problema técnico, sin adjudicar derrota.');
+      if (snapshot.room.phase === 'closed') this.terminal(roomClosureMessage(snapshot.room.closure?.reason));
     };
     socket.onclose = () => { if (this.live(generation) && this.socket === socket) this.lost(generation); };
     socket.onerror = () => { if (this.live(generation) && this.socket === socket) this.lost(generation); };
@@ -333,7 +345,7 @@ export class OnlineClient {
   private lost(generation: number): void {
     if (!this.live(generation)) return;
     this.cleanConnection(); this.gate.reset(); this.callbacks.reset();
-    if (!this.recovery) { this.terminal('No se pudo confirmar tu entrada. No se repetirá automáticamente para evitar ocupar otra plaza. El individual sigue disponible.'); return; }
+    if (!this.recovery) { void this.diagnoseEntry(generation); return; }
     if (this.deadline === null) this.deadline = this.now() + 60_000;
     this.recovery.deadline = this.deadline; this.recovery.seq = this.sequence; this.store.save(this.recovery);
     const remaining = this.deadline - this.now();
@@ -347,6 +359,23 @@ export class OnlineClient {
     }, delay);
     // A connecting socket cannot extend the deadline by its handshake timeout.
     this.timer(() => { if (this.live(generation) && !this.online) this.terminal('Terminó el plazo original de recuperación.'); }, remaining);
+  }
+  private async diagnoseEntry(generation: number): Promise<void> {
+    // Browsers hide the HTTP error that rejected a WebSocket upgrade. Check the
+    // same invitation once without reserving, opening another socket or joining.
+    const fallback = 'No se pudo confirmar tu entrada. No repetimos el acceso automáticamente para evitar duplicar tu plaza. Espera un minuto y vuelve a intentarlo en esta pestaña; no necesitas crear otra sala. El individual sigue disponible.';
+    if (!this.ticket) { this.terminal(fallback); return; }
+    this.callbacks.status('checking', 'Comprobando si la invitación sigue abierta, sin crear otra plaza…');
+    const timeout = this.timer(() => { if (this.live(generation)) this.terminal(fallback); }, 10_000);
+    try {
+      const result = await this.request('./api/rooms/check', generation, { version: PROTOCOL_VERSION, roomId: this.ticket.roomId, invitation: this.ticket.invitation }) as { version: string; phase: string };
+      if (!this.live(generation)) return;
+      this.terminal(result.version === PROTOCOL_VERSION && result.phase !== 'lobby'
+        ? 'La partida de esta invitación ya empezó. Sólo una plaza guardada en su pestaña original puede recuperarse; pide al anfitrión que espere a todos antes de iniciar.'
+        : fallback);
+    } catch (error) {
+      if (this.live(generation)) this.terminal(error instanceof HttpError && [400, 403, 404, 410].includes(error.status) ? error.message : fallback);
+    } finally { this.untimer(timeout); }
   }
   action(action: RoomAction): number | null {
     if (!this.connected) { this.callbacks.error('Espera a recuperar la conexión antes de enviar acciones.', false); return null; }

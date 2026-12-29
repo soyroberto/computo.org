@@ -64,9 +64,9 @@ export default {
     const dynamic = url.pathname === '/ws' || url.pathname === '/api' || url.pathname.startsWith('/api/');
     if (!dynamic) return env.ASSETS.fetch(request);
     try {
-      if (!['/api/health', '/api/status', '/api/rooms', '/ws'].includes(url.pathname)) fail('NOT_FOUND', 'La ruta no existe.', 404);
+      if (!['/api/health', '/api/status', '/api/rooms', '/api/rooms/check', '/ws'].includes(url.pathname)) fail('NOT_FOUND', 'La ruta no existe.', 404);
       if (!originAllowed(request, env)) fail('ORIGIN_FORBIDDEN', 'El origen no está autorizado.', 403);
-      const method = url.pathname === '/api/rooms' ? 'POST' : 'GET';
+      const method = ['/api/rooms', '/api/rooms/check'].includes(url.pathname) ? 'POST' : 'GET';
       if (request.method === 'OPTIONS' && url.pathname !== '/ws') {
         if (url.search) fail('INVALID_QUERY', 'La ruta no acepta parámetros.');
         const requested = request.headers.get('access-control-request-method');
@@ -79,6 +79,14 @@ export default {
       if (url.pathname !== '/ws' && url.search) fail('INVALID_QUERY', 'La ruta no acepta parámetros.');
       if (url.pathname === '/api/health') return cors(json({ version: PROTOCOL_VERSION, status: 'ok', online: 'piloto-limitado' }), request);
       if (url.pathname === '/api/status') return cors(await internal(quota(env), '/status'), request);
+      if (url.pathname === '/api/rooms/check') {
+        // Diagnóstico tras un upgrade fallido: no reserva ni crea jugadores u objetos aleatorios.
+        const body = await smallJSON(request) as Record<string, unknown>;
+        if (!exact(body, ['version', 'roomId', 'invitation']) || body.version !== PROTOCOL_VERSION || typeof body.roomId !== 'string' || !/^[a-f0-9]{32}$/.test(body.roomId) || typeof body.invitation !== 'string' || !/^[A-Za-z0-9_-]{43,128}$/.test(body.invitation)) fail('INVALID_INVITATION', 'La invitación o la versión no es válida. Copia de nuevo el enlace de la sala.');
+        const admitted = await internal(quota(env), '/lookup', { roomId: body.roomId });
+        if (!admitted.ok) return cors(admitted, request);
+        return cors(await internal(env.ROOMS.get(env.ROOMS.idFromName(body.roomId)), '/check', { invitation: body.invitation }), request);
+      }
       if (url.pathname === '/api/rooms') {
         const input = parseCreate(await smallJSON(request));
         const roomId = randomHex(); const invitation = randomSecret(); const createdAt = Date.now();
@@ -193,7 +201,7 @@ export class LaberintoRoom {
       if (saved.format !== 1) throw new Error('Checkpoint incompatible.');
       this.roomId = saved.roomId; this.invitationHash = saved.invitationHash; this.difficulty = saved.difficulty;
       this.model = restoreRoomModel(saved.model); this.game = saved.game; this.matchId = saved.matchId;
-      this.revision = saved.revision; this.restored = true; this.messages = saved.messages;
+      this.revision = saved.revision; this.restored = saved.game !== null; this.messages = saved.messages;
       const usage = await state.storage.get<number>('messages'); this.messages = Math.max(this.messages, usage ?? 0);
       this.wires = saved.wires; this.recoverAtCenter = new Set(saved.recoverAtCenter); this.events = saved.events;
       const now = Date.now(); this.model.update(now);
@@ -203,7 +211,7 @@ export class LaberintoRoom {
       }
       for (const player of this.model.snapshot().players) {
         const socket = this.authorities.get(player.playerId);
-        if (player.connected && (!socket || !this.attachment(socket)?.visible)) this.model.disconnect(player.playerId, now);
+        if (this.model.snapshot().phase !== 'closed' && player.connected && (!socket || (this.model.snapshot().startedAt !== null && !this.attachment(socket)?.visible))) this.model.disconnect(player.playerId, now);
       }
       this.checkpointAt = now;
       this.syncGamePause(); await this.checkpoint(); await this.schedule(); this.manageTimer();
@@ -233,11 +241,7 @@ export class LaberintoRoom {
     else if (this.model.snapshot().phase === 'playing') resumeGame(this.game);
   }
   private closesAt(): number {
-    const room = this.model!.snapshot();
-    const deadlines = [room.createdAt + ROOM_LIMITS.roomMs, room.startedAt === null ? room.createdAt + ROOM_LIMITS.lobbyMs : room.startedAt + ROOM_LIMITS.matchMs];
-    const hero = room.players.find(p => p.character === 'miga');
-    if (room.startedAt !== null && !['won', 'game_over'].includes(this.game?.phase ?? '') && hero && !hero.connected && hero.reservationExpiresAt !== null) deadlines.push(hero.reservationExpiresAt);
-    return Math.min(...deadlines);
+    return this.model!.snapshot().expiresAt;
   }
   private snapshot(): OnlineSnapshot {
     const room = this.model!.snapshot();
@@ -294,6 +298,8 @@ export class LaberintoRoom {
     const room = this.model.snapshot();
     if (room.phase === 'closed') { await this.finishClosed(); return; }
     const now = Date.now(); const deadlines = [this.closesAt()];
+    const warningAt = this.closesAt() - ROOM_LIMITS.warningMs;
+    if (warningAt > now) deadlines.push(warningAt);
     const pause = this.model.pauseState(); if (pause.until !== null) deadlines.push(pause.until);
     for (const p of room.players) {
       if (p.reservationExpiresAt !== null && p.reservationExpiresAt > now) deadlines.push(p.reservationExpiresAt);
@@ -317,6 +323,16 @@ export class LaberintoRoom {
           this.roomId = body.roomId; this.invitationHash = body.invitationHash; this.difficulty = body.difficulty;
           this.model = new RoomModel({ invitationId: 'private', createdAt: body.createdAt });
           await this.checkpoint(); await this.schedule(); return json({ ok: true });
+        }
+        if (path === '/check' && request.method === 'POST') {
+          const body = await smallJSON(request) as Record<string, unknown>;
+          if (!exact(body, ['invitation']) || typeof body.invitation !== 'string') fail('INVALID_INVITATION', 'La invitación no es válida.');
+          if (!this.model || this.closed) fail('ROOM_NOT_FOUND', 'La sala no existe o ya terminó. Pide una invitación de una sala abierta.', 404);
+          if (!equalHash(await secretHash('invitation', body.invitation), this.invitationHash)) fail('INVALID_INVITATION', 'La invitación no corresponde a esta sala. Copia de nuevo el enlace completo.', 403);
+          this.model.update(Date.now());
+          if (this.model.snapshot().phase === 'closed') { await this.finishClosed(); fail('ROOM_CLOSED', 'La sala ya caducó o fue cerrada. Pide una invitación de una sala abierta.', 410); }
+          await this.schedule();
+          return json({ version: PROTOCOL_VERSION, phase: this.model.snapshot().phase });
         }
         if (path !== '/ws' || request.method !== 'GET') fail('NOT_FOUND', 'La ruta interna no existe.', 404);
         if (!originAllowed(request, this.env)) fail('ORIGIN_FORBIDDEN', 'El origen no está autorizado.', 403);
@@ -390,7 +406,7 @@ export class LaberintoRoom {
         // Incluso las acciones rechazadas consumen secuencia, sin alterar el estado autoritativo.
         if (message.type === 'presence') {
           a.visible = message.visible; ws.serializeAttachment(a);
-          if (message.visible) {
+          if (message.visible || this.model.snapshot().startedAt === null) {
             const p = this.model.snapshot().players.find(p => p.playerId === a.playerId);
             if (!p?.connected) {
               const privatePlayer = exportRoomModel(this.model).players.find(p => p.playerId === a.playerId);
@@ -400,10 +416,24 @@ export class LaberintoRoom {
           } else { this.model.disconnect(a.playerId, now); wire.direction = 'none'; wire.pendingSeq = 0; }
         } else {
           const p = this.model.snapshot().players.find(p => p.playerId === a.playerId);
-          if (!p?.connected || !a.visible) fail('PLAYER_OFFLINE', 'La pestaña ausente no puede controlar el juego.');
+          if (!p?.connected || (this.model.snapshot().startedAt !== null && !a.visible)) fail('PLAYER_OFFLINE', 'La pestaña ausente no puede controlar el juego.');
           switch (message.type) {
             case 'select': this.model.select(a.playerId, message.character, now); break;
             case 'ready': this.model.setReady(a.playerId, message.ready); break;
+            case 'keep_waiting': this.model.keepWaiting(a.playerId, now); break;
+            case 'close_room': this.model.closeRoom(a.playerId, now); break;
+            case 'remove_player': {
+              this.model.removePlayer(a.playerId, message.playerId, now);
+              const removed = this.authorities.get(message.playerId);
+              if (removed) {
+                this.authorities.delete(message.playerId);
+                const old = this.attachment(removed); if (old) { old.replaced = true; old.playerId = null; removed.serializeAttachment(old); }
+                this.send(removed, { type: 'error', code: 'PLAYER_REMOVED', message: 'El anfitrión retiró tu plaza ausente del vestíbulo.', fatal: true });
+                removed.close(1000, 'Plaza retirada por el anfitrión.');
+              }
+              delete this.wires[message.playerId];
+              break;
+            }
             case 'start': {
               this.model.start(a.playerId, now);
               this.game = createGame({ mode: 'online', difficulty: this.difficulty, seed: crypto.getRandomValues(new Uint32Array(1))[0] });
@@ -508,7 +538,13 @@ export class LaberintoRoom {
     const reason = this.model.snapshot().closure?.reason ?? 'runtime_error';
     this.broadcast(); this.closed = true;
     if (this.timer !== null) { clearInterval(this.timer); this.timer = null; }
-    for (const ws of this.state.getWebSockets()) { this.send(ws, { type: 'closed', code: reason.toUpperCase(), message: 'La sala terminó por un límite técnico, sin adjudicar victoria. Puedes jugar individual.' }); try { ws.close(1000, 'Sala cerrada.'); } catch {} }
+    const messages: Record<string, string> = {
+      host_closed: 'El anfitrión cerró la sala para todos. Se libera el cupo simultáneo; la reserva diaria no se devuelve.',
+      room_empty: 'La sala se cerró tras dos minutos sin participantes conectados. Se liberó el cupo simultáneo.',
+      lobby_inactive: 'La sala se cerró tras cinco minutos sin actividad en el vestíbulo. Se liberó el cupo simultáneo.',
+      lobby_expired: 'El vestíbulo alcanzó su límite de quince minutos. Se liberó el cupo simultáneo.',
+    };
+    for (const ws of this.state.getWebSockets()) { this.send(ws, { type: 'closed', code: reason.toUpperCase(), message: messages[reason] ?? 'La sala terminó por un límite técnico, sin adjudicar victoria. Puedes jugar individual.' }); try { ws.close(1000, 'Sala cerrada.'); } catch {} }
     this.authorities.clear();
     try { await internal(quota(this.env), '/release', { roomId: this.roomId }); } finally {
       await this.state.storage.deleteAlarm(); await this.state.storage.deleteAll();

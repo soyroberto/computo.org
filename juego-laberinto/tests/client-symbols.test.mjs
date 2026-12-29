@@ -86,6 +86,10 @@ test('símbolos: se preservan todos los IDs y los enlaces accesibles de controle
     'menu-button', 'phase-note', 'fullscreen-button', 'score', 'level', 'lives', 'remaining',
     'progress-fill', 'power-status', 'pause-button', 'sound-button', 'volume',
     'connection-status', 'own-character', 'help-dialog', 'close-help', 'help-title', 'help-done',
+    'lobby-content', 'room-expiry', 'room-countdown', 'room-expiry-warning', 'own-lobby-state',
+    'room-role-summary', 'start-conditions-title', 'start-requirements', 'host-instruction',
+    'keep-waiting', 'close-room-button', 'connection-expiry', 'connection-close-room',
+    'close-room-dialog', 'close-room-title', 'close-room-description', 'cancel-close-room', 'confirm-close-room',
   ];
   const tags = [...html.matchAll(/<[a-z][\w-]*\b([^>]*)>/g)].map((match) => attributes(match[1]));
   const actualIds = tags.filter((tag) => tag.id).map((tag) => tag.id);

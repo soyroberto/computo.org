@@ -408,6 +408,9 @@ test('el vestíbulo vence a los 15 min desde createdAt sin renovación por activ
   const createdAt = 123;
   const model = room(createdAt);
   add(model, 'a', 'miga', createdAt);
+  // La nueva inactividad de 5 min vence antes: mantener actividad explícita prueba
+  // el techo absoluto sin presuponer que un vestíbulo inactivo siga abierto.
+  for (const elapsed of [240_000, 480_000, 720_000]) model.keepWaiting('a', createdAt + elapsed);
   model.select('a', 'eco', createdAt + ROOM_LIMITS.lobbyMs - 1);
   assert.equal(model.snapshot().phase, 'lobby');
   model.update(createdAt + ROOM_LIMITS.lobbyMs);
@@ -427,7 +430,11 @@ test('límite de partida es startedAt + 30 min aunque el tiempo activo sea cero'
 test('salto hasta createdAt + 60 min cierra en el primer plazo, no renueva la sala ni la partida', () => {
   const createdAt = 5_000;
   const startedAt = createdAt + ROOM_LIMITS.lobbyMs - 1;
-  const model = prepared(true, startedAt, createdAt);
+  // Las plazas entran antes de la caducidad por vacío; la espera explícita evita
+  // sólo la inactividad, sin modificar el techo del vestíbulo ni el de partida.
+  const model = prepared(false, createdAt, createdAt);
+  for (const elapsed of [240_000, 480_000, 720_000]) model.keepWaiting('host', createdAt + elapsed);
+  model.start('host', startedAt);
   model.update(createdAt + ROOM_LIMITS.roomMs);
   technical(model, 'match_expired', startedAt + ROOM_LIMITS.matchMs);
   assert.equal(model.snapshot().createdAt, createdAt);

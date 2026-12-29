@@ -8,6 +8,8 @@ Abrir en una computadora con teclado. «Jugar individual» conserva tres mapas, 
 
 Para multijugador, elegir «Crear sala», escribir apodo y compartir «Copiar invitación». Quienes reciben el enlace escriben su apodo y se unen explícitamente. Cada persona elige una plaza exclusiva: Miga, Bruma, Eco, Nimbo o Lumbre. Hace falta Miga, al menos un fantasma humano y todas las personas preparadas; el anfitrión puede ser fantasma. Los otros fantasmas son IA. El servidor decide puntos, vidas, posiciones y resultado. La partida online dura tres niveles, sin vida extra; la revancha conserva personajes y presupuesto.
 
+En el vestíbulo se puede cambiar de ventana o pestaña sin perder preparación, personaje ni anfitrión. La lista distingue personas conectadas, plazas y preparación, y explica qué falta para iniciar. «Salir sólo yo» abandona únicamente tu plaza; el anfitrión dispone de «Cerrar para todos», con confirmación, también durante partida. Antes de iniciar puede quitar plazas realmente ausentes, nunca expulsar personas conectadas ni modificar personajes de una partida comenzada. La política de ausencia durante partida se conserva: cambiar de ventana durante el juego sí deja tu personaje ausente.
+
 Hay recuperación de la misma plaza durante la ventana original de 60 segundos, con una credencial por pestaña en sessionStorage. La invitación no contiene esa credencial. El cliente no se reincorpora después de una salida explícita. Miga ausente pausa; fantasmas ausentes pasan a IA tras tres segundos. Las pausas acordadas requieren unanimidad de conectados y son como máximo dos de treinta segundos. Con cinco conexiones vivas se rechaza una sexta, incluso si pretende recuperar una plaza: primero debe cerrarse la anterior. Una conexión semia­bierta puede demorar la recuperación; no se promete recuperación instantánea a capacidad completa. Las plazas vencidas pierden autoridad y sus sockets se cierran.
 
 ## Diseño y sonido
@@ -19,6 +21,8 @@ Menú y vestíbulo adaptables; jugar requiere teclado de computadora. Efectos or
 ## Piloto conservador
 
 Una sala simultánea, hasta tres reservas nuevas por día UTC y cinco participantes. Las reservas consumidas no se reembolsan. Límites acumulados: 27.000 mensajes/eventos por sala, veinte minutos activos, treinta desde el inicio y sesenta desde creación; vestíbulo máximo quince minutos. Tamaños, tasa, ráfaga y cola acotados. Un límite técnico cierra sin vencedor y deja accesible el individual.
+
+La sala cierra tras dos minutos sin participantes conectados o cinco minutos sin actividad humana en el vestíbulo, según el primer límite aplicable. La cuenta atrás muestra motivo y último minuto. «Seguir esperando» renueva la inactividad por gesto explícito, no el máximo de quince minutos; ping/pong, foco, snapshots y restauración no la renuevan. Cerrar o caducar libera el cupo simultáneo, sin devolver reservas diarias. Una entrada no confirmada consulta una sola vez si la invitación continúa abierta, sin crear otra plaza ni repetir automáticamente el acceso.
 
 Los límites propios no certifican disponibilidad de las cuotas compartidas de Cloudflare ni gratuidad ilimitada. Billing Read no está autorizado; usage_model=standard no demuestra el plan de facturación. No se activó Paid, Workers Caching ni ninguna suscripción. Fuentes y métricas observadas en cloudflare/multiplayer/.
 
@@ -45,9 +49,26 @@ El build regenera dist/ y .worker/, con hashes en las URLs JS/CSS. El módulo pr
 
 shared/ contiene motor, mapas y protocolo común; server/room-model.ts es el modelo puro, server/worker.ts adapta Worker + LaberintoRoom/LaberintoQuota SQLite. Cliente, transporte, predicción, render y sonido están separados. Simulación a 30 Hz, snapshots a 10 Hz, predicción visual propia hasta 150 ms, eventos deduplicados por época/partida/ID. Checkpoints cada quince segundos activos y en transiciones; hibernación en fases inactivas y alarmas de limpieza. Reinicio puede retroceder hasta el checkpoint y se avisa: no se garantiza cada último fotograma.
 
-El build estricto y 171 pruebas pasan. Incluyen las 146 anteriores de motor, red y servidor real workerd/Miniflare con dos/cinco clientes, más 21 de Renderer real y cuatro de símbolos/contratos HTML. Se verifican orientación de boca/ojos, tiempo visual, pausa, movimiento reducido, inmutabilidad/RNG, vulnerabilidad/retorno, deduplicación y caché. Los plazos largos siguen verificados con reloj puro; una regresión de vencimiento usa una ventana acelerada sólo en un namespace local aislado. La primera suite de esta actualización cruzó medianoche UTC en una prueba de cuota diaria: se registra el fallo de borde, la prueba aislada posterior y la suite completa 171/171 sin modificar código.
+El build estricto de cliente y Worker y las 212 pruebas pasan. Se conservan las regresiones de motor, red real workerd/Miniflare, Renderer, predicción, sonido y símbolos; se añaden administración, preparación, presencia del vestíbulo, diagnóstico de entrada, restauración y plazos. Los tiempos exactos se verifican con reloj puro y las alarmas con un namespace local aislado. Una primera ejecución dio 211/212 porque la nueva prueba de alarma esperaba sólo 700 ms de despacho bajo carga; el arnés ahora espera hasta cinco segundos, sin cambiar la caducidad del producto. La regresión aislada corregida y la suite completa posterior pasan. Evidencia en cloudflare/salas/tests.json; los resultados anteriores se conservan como historia en sus carpetas.
 
-La entrega multijugador anterior comprobó individual, sonido/volumen/pausa y salas reales de Chromium. En esta actualización, tests/browser-visual.py añade doce comprobaciones locales de símbolos, boca real, pausa/reanudación, movimiento reducido, vestíbulo y salida, y nueve públicas del individual sin crear salas. Se inspeccionaron menú 1280×720 y 390×844, vestíbulo local y Canvas real sin superposición. No se ha jugado manualmente en dos computadoras físicas ni se ha escuchado el audio para certificar su calidad perceptiva.
+tests/browser-rooms.py verifica 18 condiciones locales con dos procesos Chromium visibles y foco X11 real: salas de dos y cinco participantes, personas sin personaje, retirada de ausentes, preparación y anfitrión estables ante blur, acciones visibles a 1280×720, seguir esperando, inicio, confirmación/cancelación de cierre y mensajes de invitación inexistente. Playwright vuelve a activar la emulación de foco al navegar; el arnés la desactiva después de cada navegación. Este Chromium automatizado mantiene document.hidden=false al cambiar de página: esa rama está cubierta por pruebas puras, no por una ocultación nativa demostrada en este navegador. No se simulan propiedades DOM para afirmar lo contrario. Capturas de ambos vestíbulos, partida y entrada vencida inspeccionadas.
+
+La regresión individual tests/browser-visual.py aprobó nueve condiciones locales y nueve públicas, sin crear salas ni abrir API/WebSockets durante el individual. El cliente público rechazó una invitación sintética inexistente con un único diagnóstico y ningún alta de sala. No se hizo una nueva partida multijugador pública, una partida manual en dos computadoras físicas, una validación específica Firefox/Brave ni una evaluación auditiva.
+
+## Corrección de salas vigente · 29 de diciembre de 2026
+
+Publicada exclusivamente en laberinto-c a las 14:52 +11: deployment 70d3403e-6fd5-4f30-a8b2-0918ea5718ea, versión cc95b202-cec1-4389-a874-78ae086bdd15 al 100%. Recibo sin credenciales, hashes, pruebas y capturas en cloudflare/salas/. Tres assets y Worker actualizado (SHA-256 796ccb207d773c93a8ad538a456176a333d6c019dd48fb3046136818c0361434). Se mantienen bindings, namespaces SQLite, migration_tag laberinto-online-v1 y protocolo compatible; ninguna migración enviada ni reserva pública creada para esta corrección.
+
+Motor, mapas, tipos de juego, Renderer, predicción y sonido son byte idénticos al commit b576f5fffdebd87163b694c5a21cd67478213091: no cambia el ritmo ni el diseño clásico. Se corrigió la presencia sólo antes de iniciar, la administración y caducidad de salas y el diagnóstico de entradas no confirmadas. HTTPS, MIME y bytes de HTML/JS/CSS coinciden con el build; salud, límites del piloto y diagnóstico público comprobados. computo.org, su salida sitio/, catálogo, buscador, capítulos, muPong y laboratorios permanecen intactos; no se publicó el portal ni se cambiaron DNS, dominios o suscripciones.
+
+```bash
+# Desde juego-laberinto/, verificación pública sin reservar sala:
+node tools/check-rooms.mjs
+# Desde la raíz, con Preview y Worker local aislado activos:
+ROOMS_REPORT_DIR=/tmp/laberinto-rooms-browser xvfb-run -a python3 juego-laberinto/tests/browser-rooms.py
+```
+
+La aceptación local crea dos salas: usar un almacenamiento --persist-to nuevo y sólo local si se necesita repetirla sin la cuota de ensayos anteriores. tools/prepare-rooms.mjs prepara un input MCP privado y comprueba la versión anterior, configuración, Workers ajenos y componentes preservados antes de permitir publicar. Su guarda debe rechazar repetir la carga ya aplicada; no reejecutar preparadores históricos. Recargar el juego en todos los navegadores antes de probar la corrección para obtener el cliente nuevo.
 
 ## Actualización visual clásica · 28 de diciembre de 2026
 

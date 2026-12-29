@@ -30,13 +30,14 @@ export function parseMessage(text: string): ClientMessage {
     } else if (typeof v.playerId !== 'string' || !/^[a-f0-9]{32}$/.test(v.playerId) || typeof v.resumeSecret !== 'string' || !/^[A-Za-z0-9_-]{43,128}$/.test(v.resumeSecret)) fail('INVALID_RESUME_SECRET', 'La credencial de recuperación no es válida.', 400, true);
     return v as unknown as ClientMessage;
   }
-  const extra: Record<string, string[]> = { select: ['character'], ready: ['ready'], start: [], input: ['direction'], pause_request: [], rematch: [], leave: [], presence: ['visible'] };
+  const extra: Record<string, string[]> = { select: ['character'], ready: ['ready'], start: [], input: ['direction'], pause_request: [], rematch: [], leave: [], presence: ['visible'], close_room: [], remove_player: ['playerId'], keep_waiting: [] };
   if (typeof v.type !== 'string' || !Object.hasOwn(extra, v.type) || !exact(v, ['type', 'seq', ...extra[v.type]])) fail('INVALID_MESSAGE', 'La acción contiene campos o tipo no permitidos.');
   if (!Number.isSafeInteger(v.seq) || (v.seq as number) < 1) fail('INVALID_SEQUENCE', 'La secuencia debe ser un entero positivo.');
   if (v.type === 'select' && !CHARACTER_CHOICES.includes(v.character as never)) fail('CHARACTER_INVALID', 'El personaje no existe.');
   if (v.type === 'input' && !['up', 'down', 'left', 'right', 'none'].includes(v.direction as string)) fail('INVALID_DIRECTION', 'La dirección no existe.');
   if (v.type === 'ready' && typeof v.ready !== 'boolean') fail('INVALID_MESSAGE', 'La preparación debe ser booleana.');
   if (v.type === 'presence' && typeof v.visible !== 'boolean') fail('INVALID_MESSAGE', 'La visibilidad debe ser booleana.');
+  if (v.type === 'remove_player' && (typeof v.playerId !== 'string' || !/^[a-f0-9]{32}$/.test(v.playerId))) fail('INVALID_MESSAGE', 'El identificador de participante no es válido.');
   return v as unknown as ClientMessage;
 }
 export function randomHex(bytes = 16): string { return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), x => x.toString(16).padStart(2, '0')).join(''); }

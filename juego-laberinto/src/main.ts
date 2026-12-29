@@ -7,6 +7,7 @@ import { OnlineClient, parseInvitation } from './online.js';
 import type { ConnectionStatus, RoomAction } from './online.js';
 import { MovementPrediction } from './prediction.js';
 import { LocalSound } from './sound.js';
+import { canAdministerRoom, canRemovePlayer, isWaitingLobby, lobbyReadiness, ownLobbyState, roomExpiry, roomPresence } from './lobby.js';
 
 function element<T extends HTMLElement>(id: string): T {
   const found = document.getElementById(id);
@@ -45,6 +46,12 @@ const roomStartButton = element<HTMLButtonElement>('start-room');
 const againButton = element<HTMLButtonElement>('again-button');
 const resumeButton = element<HTMLButtonElement>('resume-button');
 const restartButton = element<HTMLButtonElement>('pause-restart');
+const keepWaitingButton = element<HTMLButtonElement>('keep-waiting');
+const closeRoomButton = element<HTMLButtonElement>('close-room-button');
+const connectionCloseRoomButton = element<HTMLButtonElement>('connection-close-room');
+const closeRoomDialog = element<HTMLDialogElement>('close-room-dialog');
+const confirmCloseRoomButton = element<HTMLButtonElement>('confirm-close-room');
+const cancelCloseRoomButton = element<HTMLButtonElement>('cancel-close-room');
 const characterButtons = Array.from(element('character-choices').querySelectorAll<HTMLButtonElement>('[data-character]'));
 const renderer = new Renderer(canvas);
 const prediction = new MovementPrediction();
@@ -69,6 +76,10 @@ let pendingControl = 0;
 let pendingRevision = -1;
 let rematchRequested = false;
 let lastPresence: boolean | null = null;
+let phaseKnown = false;
+let snapshotReceivedAt = 0;
+let lastExpiry = '';
+let restorationWarning = '';
 let warning = '';
 let statusText = '';
 let errorText = '';
@@ -82,9 +93,9 @@ function visibility(node: HTMLElement, visible: boolean): void {
   node.setAttribute('aria-hidden', String(!visible));
 }
 function updateOnlineStatus(): void {
-  onlineStatus.textContent = [statusText, errorText, warning].filter(Boolean).join(' ');
+  onlineStatus.textContent = [statusText, errorText, warning, restorationWarning].filter(Boolean).join(' ');
   onlineStatus.setAttribute('role', errorText ? 'alert' : 'status');
-  if (mode === 'online' && started && warning) connectionStatus.textContent = [statusText, errorText, warning].filter(Boolean).join(' ');
+  if (mode === 'online' && started && (warning || restorationWarning)) connectionStatus.textContent = onlineStatus.textContent;
 }
 const online = new OnlineClient({
   status(status, message) {
@@ -95,7 +106,7 @@ const online = new OnlineClient({
     updateOnlineStatus(); updateOnlineControls();
   },
   identity(id) { playerId = id; lastPresence = null; syncPresence(); },
-  reset() { prediction.reset(); lastPresence = null; pendingControl = 0; },
+  reset() { prediction.reset(); lastPresence = null; phaseKnown = false; pendingControl = 0; },
   warning(message) { warning = message; updateOnlineStatus(); },
   error(message, terminal) {
     errorText = message; pendingControl = 0; rematchRequested = false; updateOnlineStatus(); updateOnlineControls();
@@ -115,8 +126,12 @@ const online = new OnlineClient({
   },
   snapshot(next, events) {
     if (mode !== 'online') return;
+    const previous = snapshot;
     const newMatch = snapshot?.matchId !== next.matchId;
-    snapshot = next;
+    snapshot = next; phaseKnown = true; snapshotReceivedAt = performance.now();
+    if (!next.game || newMatch) restorationWarning = '';
+    if (next.game && next.restored && (!previous || previous.epoch !== next.epoch)) restorationWarning = 'El servidor recuperó un punto de control; puede haber un pequeño retroceso de la partida.';
+    updateOnlineStatus();
     const me = next.room.players.find(player => player.playerId === playerId);
     own = me?.character ?? undefined;
     ownCharacter.textContent = own ? CHARACTER_NAMES[own] : 'Elige en el vestíbulo';
@@ -146,10 +161,9 @@ const online = new OnlineClient({
     if (!errorText) {
       const present = next.room.players.filter(player => player.connected).length;
       const ai = next.room.roles.filter(role => role.controller === 'ai').length;
-      connectionStatus.textContent = `En línea · ${present}/${next.room.players.length} personas presentes · ${ai} fantasmas IA.${warning ? ' ' + warning : ''}`;
+      connectionStatus.textContent = `En línea · ${present}/${next.room.players.length} personas conectadas · ${ai} fantasmas IA.${warning ? ' ' + warning : ''}${restorationWarning ? ' ' + restorationWarning : ''}`;
     }
-    if (next.restored) { warning = 'El servidor recuperó un punto de control; puede haber un pequeño retroceso de la partida.'; updateOnlineStatus(); connectionStatus.textContent = warning; }
-    updateLobby(); updateOnlineControls(); syncPresence();
+    updateLobby(); updateOnlineControls(); updateRoomExpiry(performance.now()); syncPresence();
   },
 }, { locationHref: location.href });
 
@@ -276,15 +290,15 @@ function frame(time: number): void {
   } else accumulator = 0;
   const view = mode === 'online' ? prediction.project(time) ?? state : state;
   renderer.render(view, { ownCharacter: mode === 'online' ? own : 'miga', eventScope: mode === 'online' ? `${snapshot?.epoch ?? 'disconnected'}:${snapshot?.matchId ?? 0}` : `solo:${state.seed}` });
-  updateHud(); updatePhase(); requestAnimationFrame(frame);
+  updateHud(); updatePhase(); updateRoomExpiry(time); requestAnimationFrame(frame);
 }
 function updateOnlineControls(): void {
   const busy = connection === 'checking' || connection === 'connecting' || connection === 'reconnecting' || connection === 'connected';
   nickname.disabled = busy; inviteLink.disabled = busy;
   createButton.disabled = busy || onlineEntryMode !== 'create'; joinButton.disabled = busy || onlineEntryMode !== 'join';
   const me = snapshot?.room.players.find(player => player.playerId === playerId);
-  const lobby = snapshot?.room.phase === 'lobby' && snapshot.room.startedAt === null;
-  const available = online.connected && !!lobby && pendingControl === 0;
+  const lobby = snapshot && isWaitingLobby(snapshot.room);
+  const available = online.connected && phaseKnown && !!lobby && !!me?.connected && pendingControl === 0;
   for (const button of characterButtons) {
     const character = button.dataset.character as CharacterId;
     const taken = snapshot?.room.players.some(player => player.character === character && player.playerId !== playerId) ?? false;
@@ -295,10 +309,20 @@ function updateOnlineControls(): void {
   readyButton.disabled = !available || !me?.character;
   readyButton.textContent = me?.ready ? 'Retirar preparación' : 'Estoy preparado';
   readyButton.setAttribute('aria-pressed', String(me?.ready ?? false));
-  const players = snapshot?.room.players ?? [];
-  const canStart = players.length >= 2 && players.every(player => player.connected && player.ready && player.character) && players.some(player => player.character === 'miga' && player.connected);
+  const canStart = snapshot ? lobbyReadiness(snapshot.room, playerId).canStart : false;
   roomStartButton.disabled = !available || snapshot?.room.hostPlayerId !== playerId || !canStart;
   roomStartButton.textContent = snapshot?.room.hostPlayerId === playerId ? 'Iniciar partida' : 'Inicia el anfitrión';
+  keepWaitingButton.disabled = !available;
+  visibility(keepWaitingButton, !!lobby);
+  const host = mode === 'online' && !!snapshot && phaseKnown && canAdministerRoom(snapshot.room, playerId, online.connected);
+  visibility(closeRoomButton, host && !!lobby);
+  visibility(connectionCloseRoomButton, host && !lobby);
+  closeRoomButton.disabled = connectionCloseRoomButton.disabled = confirmCloseRoomButton.disabled = !host || pendingControl !== 0;
+  if (!host && closeRoomDialog.open) closeRoomDialog.close();
+  for (const button of Array.from(element('room-players').querySelectorAll<HTMLButtonElement>('[data-remove-player]'))) button.disabled = !host || pendingControl !== 0;
+  const leaveLabel = snapshot && online.connected ? 'Salir sólo yo ×' : 'Volver al menú ×';
+  element('online-close').textContent = leaveLabel;
+  element('online-close').setAttribute('aria-label', snapshot && online.connected ? 'Salir de la sala sólo para ti y volver al menú' : 'Volver al menú');
   element<HTMLButtonElement>('copy-invite').disabled = !online.invite;
   if (mode === 'online') {
     pauseButton.disabled = !started || ended || !online.connected || state.phase === 'paused' || snapshot?.room.phase === 'paused' || !!snapshot?.pause.votes.includes(playerId) || (snapshot?.pause.used ?? 0) >= 2;
@@ -311,21 +335,60 @@ function updateOnlineControls(): void {
 }
 function updateLobby(): void {
   if (!snapshot) return;
-  const key = JSON.stringify([snapshot.room, own, playerId]);
+  const key = JSON.stringify([snapshot.room, own, playerId, online.connected, phaseKnown]);
   if (key === lastLobby) return; lastLobby = key;
   const host = snapshot.room.players.find(player => player.playerId === snapshot!.room.hostPlayerId);
-  element('room-info').textContent = `Sala privada · ${snapshot.room.players.length}/5 personas · anfitrión: ${host?.nickname ?? 'esperando'}${snapshot.game ? ' · ' + snapshot.game.difficulty : ''}. Se necesitan Miga, un fantasma y todas las personas preparadas.`;
+  const people = snapshot.room.players;
+  element('room-info').textContent = `${people.length}/5 plazas registradas · ${people.filter(person => person.connected).length} conectadas · ${people.filter(person => person.ready).length} preparadas. Anfitrión: ${host?.nickname ?? 'esperando'}.`;
   const list = element('room-players'); list.replaceChildren();
-  for (const role of snapshot.room.roles) {
-    const person = snapshot.room.players.find(player => player.playerId === role.playerId);
+  for (const person of people) {
     const row = document.createElement('li');
-    const controller = role.controller === 'ai' ? 'IA' : role.controller === 'waiting' ? 'ausente · plaza reservada' : role.controller === 'human' ? 'conectado' : 'libre';
-    row.textContent = `${CHARACTER_NAMES[role.character]} · ${person?.nickname ?? (role.controller === 'ai' ? 'control automático' : 'sin ocupar')} · ${controller}${person?.ready ? ' · preparado' : ''}${person?.playerId === playerId ? ' · tú' : ''}${person?.playerId === snapshot.room.hostPlayerId ? ' · anfitrión' : ''}`;
+    row.classList.toggle('room-player', true);
+    row.classList.toggle('disconnected', !person.connected);
+    row.classList.toggle('own-player', person.playerId === playerId);
+    const detail = document.createElement('span');
+    detail.textContent = `${person.nickname}${person.playerId === playerId ? ' (tú)' : ''}${person.playerId === snapshot.room.hostPlayerId ? ' · anfitrión' : ''} · ${person.character ? CHARACTER_NAMES[person.character] : 'sin personaje'} · ${person.connected ? 'conectado' : 'ausente'} · ${person.ready ? 'preparado' : 'sin preparar'}`;
+    row.append(detail);
+    if (phaseKnown && canRemovePlayer(snapshot.room, playerId, person, online.connected)) {
+      const remove = document.createElement('button'); remove.type = 'button';
+      remove.classList.toggle('text-button', true); remove.classList.toggle('danger', true);
+      remove.dataset.removePlayer = person.playerId; remove.textContent = 'Quitar ausente';
+      remove.setAttribute('aria-label', `Quitar a ${person.nickname}, participante ausente`);
+      remove.addEventListener('click', () => {
+        const target = snapshot?.room.players.find(player => player.playerId === person.playerId);
+        if (snapshot && target && phaseKnown && pendingControl === 0 && canRemovePlayer(snapshot.room, playerId, target, online.connected)) sendControl({ type: 'remove_player', playerId: target.playerId });
+      });
+      row.append(remove);
+    }
     list.append(row);
   }
-  for (const person of snapshot.room.players.filter(player => !player.character)) {
-    const row = document.createElement('li'); row.textContent = `${person.nickname} · eligiendo personaje${person.playerId === playerId ? ' · tú' : ''}${person.playerId === snapshot.room.hostPlayerId ? ' · anfitrión' : ''}`; list.append(row);
+  element('own-lobby-state').textContent = ownLobbyState(snapshot.room, playerId);
+  const ai = snapshot.room.roles.filter(role => role.controller === 'ai').map(role => CHARACTER_NAMES[role.character]);
+  const free = snapshot.room.roles.filter(role => !role.playerId && role.controller !== 'ai').map(role => CHARACTER_NAMES[role.character]);
+  element('room-role-summary').textContent = [ai.length ? `Fantasmas IA: ${ai.join(', ')}.` : '', free.length ? `Sin ocupar: ${free.join(', ')}.` : '', 'Tu personaje se conserva en la revancha.'].filter(Boolean).join(' ');
+  const readiness = lobbyReadiness(snapshot.room, playerId);
+  const requirements = element('start-requirements'); requirements.replaceChildren();
+  for (const text of readiness.blockers.length ? readiness.blockers : ['Todo listo: Miga, fantasma humano y todas las personas conectadas, con personaje y preparadas.']) {
+    const item = document.createElement('li'); item.textContent = text; requirements.append(item);
   }
+  element('host-instruction').textContent = readiness.hostMessage;
+}
+function updateRoomExpiry(now: number): void {
+  const expiry = mode === 'online' && connection !== 'closed' && snapshot && snapshot.room.phase !== 'closed' ? roomExpiry(snapshot.room, snapshot.serverTime, snapshotReceivedAt, now) : null;
+  const key = expiry ? `${expiry.text}:${expiry.warning}` : '';
+  if (key === lastExpiry) return; lastExpiry = key;
+  visibility(element('room-expiry'), !!expiry);
+  visibility(element('connection-expiry'), !!expiry);
+  element('room-countdown').textContent = expiry?.text ?? '';
+  element('room-expiry-warning').textContent = expiry?.warning ?? '';
+  element('room-expiry').classList.toggle('urgent', expiry?.urgent ?? false);
+  element('connection-expiry').textContent = expiry ? `${expiry.text}${expiry.warning ? ' · ' + expiry.warning : ''}` : '';
+  element('connection-expiry').classList.toggle('urgent', expiry?.urgent ?? false);
+}
+function openCloseRoom(): void {
+  if (!snapshot || !phaseKnown || pendingControl !== 0 || !canAdministerRoom(snapshot.room, playerId, online.connected)) return;
+  if (!closeRoomDialog.open) closeRoomDialog.showModal();
+  cancelCloseRoomButton.focus({ preventScroll: true });
 }
 function sendControl(action: RoomAction): void {
   const seq = online.action(action);
@@ -335,9 +398,9 @@ function openOnline(entryMode: 'create' | 'join'): void {
   if (started && mode === 'solo') return;
   online.leave(); mode = 'online'; onlineEntryMode = entryMode;
   started = false; ended = false; technicalEnd = false; snapshot = null; own = undefined; playerId = ''; pendingControl = 0;
-  warning = ''; errorText = ''; statusText = entryMode === 'create' ? 'Crea una sala privada y comparte su invitación. Piloto: una sala simultánea y tres reservas por día UTC.' : 'Pega la invitación de esta misma ubicación. Se recuperará sólo tu plaza guardada en esta pestaña.';
+  warning = ''; restorationWarning = ''; errorText = ''; statusText = entryMode === 'create' ? 'Crea una sala privada y comparte su invitación. Piloto: una sala simultánea y tres reservas por día UTC.' : 'Pega la invitación de esta misma ubicación. Se recuperará sólo tu plaza guardada en esta pestaña.';
   lastLobby = ''; lastCountdown = ''; connection = 'idle';
-  onlineLobby.querySelector('[data-invitation-copy]')?.remove();
+  element('lobby-content').querySelector('[data-invitation-copy]')?.remove();
   element('online-title').textContent = entryMode === 'create' ? 'Crear sala privada' : 'Entrar a una sala';
   visibility(menu, false); visibility(resultPanel, false); visibility(pausePanel, false); visibility(phaseNote, false);
   visibility(onlinePanel, true); visibility(onlineEntry, true); visibility(onlineLobby, false);
@@ -355,18 +418,19 @@ function goMenu(): void {
   element<HTMLButtonElement>('play-button').focus({ preventScroll: true });
 }
 function focusActiveGame(): void {
-  if (started && !ended && state.phase !== 'paused' && !helpDialog.open) canvas.focus({ preventScroll: true });
+  if (started && !ended && state.phase !== 'paused' && !helpDialog.open && !closeRoomDialog.open) canvas.focus({ preventScroll: true });
 }
 function syncPresence(): void {
-  if (mode !== 'online' || !online.connected) return;
-  const visible = !document.hidden && document.hasFocus();
+  if (mode !== 'online' || !online.connected || !phaseKnown) return;
+  const visible = roomPresence(snapshot?.room ?? null, document.hidden, document.hasFocus());
+  if (visible === null) return;
   if (visible !== lastPresence) {
     const seq = online.action({ type: 'presence', visible });
     if (seq !== null) lastPresence = visible;
   }
 }
 document.addEventListener('keydown', event => {
-  if (helpDialog.open) return;
+  if (helpDialog.open || closeRoomDialog.open) return;
   const target = event.target as HTMLElement | null;
   if (target?.matches('input, select, textarea')) return;
   if (event.key === 'm' || event.key === 'M') { if (!event.repeat) void toggleSound(); return; }
@@ -403,6 +467,21 @@ element('leave-room').addEventListener('click', goMenu);
 for (const button of characterButtons) button.addEventListener('click', () => sendControl({ type: 'select', character: button.dataset.character as CharacterId }));
 readyButton.addEventListener('click', () => sendControl({ type: 'ready', ready: !(snapshot?.room.players.find(player => player.playerId === playerId)?.ready ?? false) }));
 roomStartButton.addEventListener('click', () => sendControl({ type: 'start' }));
+keepWaitingButton.addEventListener('click', () => {
+  if (!snapshot || !phaseKnown || pendingControl !== 0 || !isWaitingLobby(snapshot.room) || !snapshot.room.players.some(player => player.playerId === playerId && player.connected) || !online.connected) return;
+  sendControl({ type: 'keep_waiting' });
+});
+closeRoomButton.addEventListener('click', openCloseRoom);
+connectionCloseRoomButton.addEventListener('click', openCloseRoom);
+cancelCloseRoomButton.addEventListener('click', () => {
+  closeRoomDialog.close();
+  if (started && !ended) focusActiveGame(); else closeRoomButton.focus({ preventScroll: true });
+});
+confirmCloseRoomButton.addEventListener('click', () => {
+  if (!snapshot || !phaseKnown || pendingControl !== 0 || !canAdministerRoom(snapshot.room, playerId, online.connected)) return;
+  sendControl({ type: 'close_room' }); closeRoomDialog.close();
+  statusText = 'Cierre de sala solicitado. Esperando la confirmación del servidor.'; updateOnlineStatus();
+});
 onlineEntry.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.repeat || (event.target !== nickname && event.target !== inviteLink)) return;
   event.preventDefault();
@@ -417,10 +496,10 @@ element('copy-invite').addEventListener('click', async () => {
     statusText = 'Invitación copiada. No contiene tu credencial de recuperación.'; errorText = ''; updateOnlineStatus();
   } catch {
     // A selectable, read-only fallback stays in the lobby through later snapshots.
-    let field = onlineLobby.querySelector<HTMLInputElement>('[data-invitation-copy]');
+    let field = element('lobby-content').querySelector<HTMLInputElement>('[data-invitation-copy]');
     if (!field) {
       field = document.createElement('input'); field.type = 'text'; field.readOnly = true;
-      field.dataset.invitationCopy = 'true'; field.setAttribute('aria-label', 'Invitación privada para copiar'); onlineLobby.append(field);
+      field.dataset.invitationCopy = 'true'; field.setAttribute('aria-label', 'Invitación privada para copiar'); element('lobby-content').append(field);
     }
     field.value = text;
     statusText = 'No se pudo copiar automáticamente. Selecciona y copia la invitación del campo.'; updateOnlineStatus();

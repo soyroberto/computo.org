@@ -212,7 +212,7 @@ test('hibernación real en vestíbulo conserva sockets y attachments y despierta
   c.ws.send('ping'); assert.equal(await c.wait(m => m === 'pong'), 'pong'); assert.equal(c.closed, false);
   c.send('ready', { ready: true });
   const resumed = await c.wait(snapshotWhere(s => s.epoch !== originalEpoch && s.room.players[0].ready));
-  assert.equal(resumed.snapshot.restored, true); assert.equal(resumed.snapshot.room.roles[0].playerId, c.welcome.playerId);
+  assert.equal(resumed.snapshot.restored, false); assert.equal(resumed.snapshot.room.roles[0].playerId, c.welcome.playerId);
   assert.ok(!JSON.stringify(resumed.snapshot).includes(c.welcome.resumeSecret));
 });
 
@@ -232,13 +232,112 @@ test('plaza vencida en vestíbulo retira autoridad, deja de recibir snapshots y 
   assert.notEqual(accelerated, script, 'El reloj de esta prueba debe haberse acortado explícitamente');
   const f = await fixture(t, accelerated); const ticket = await f.create();
   const clients = []; for (let i = 0; i < 5; i++) clients.push(await joined(f, ticket, `Persona ${i}`));
-  const expired = clients[4]; expired.send('presence', { visible: false });
-  await clients[0].wait(snapshotWhere(s => s.room.players.find(p => p.playerId === expired.welcome.playerId)?.connected === false));
-  await expired.wait(m => m?.type === 'error' && m.code === 'RESUME_EXPIRED' && m.fatal);
-  await delay(100); assert.equal(expired.closed, true);
+  const expired = clients[4];
+  await new Promise(resolve => { expired.ws.once('close', resolve); expired.ws.close(); });
+  const offline = await clients[0].wait(snapshotWhere(s => s.room.players.find(p => p.playerId === expired.welcome.playerId)?.connected === false));
+  await clients[0].wait(snapshotWhere(s => s.revision > offline.snapshot.revision && !s.room.players.some(p => p.playerId === expired.welcome.playerId)));
+  assert.equal(expired.closed, true);
   const count = expired.messages.length;
   const replacement = await joined(f, ticket, 'Reemplazo');
   assert.equal(replacement.welcome.snapshot.room.players.length, 5);
   assert.ok(!replacement.welcome.snapshot.room.players.some(p => p.playerId === expired.welcome.playerId));
   await delay(80); assert.equal(expired.messages.length, count, 'Una plaza vencida no recibe nuevos snapshots');
+});
+
+// Regresiones del 29 de diciembre: sólo workerd local y cuotas aisladas.
+test('perder foco en vestíbulo conserva preparación y anfitrión, incluso al hibernar', async t => {
+  const f = await fixture(t); const ticket = await f.create();
+  const host = await joined(f, ticket, 'Creador'); const guest = await joined(f, ticket, 'Invitado');
+  await prepare([host, guest], ['miga', 'bruma']);
+  const before = host.messages.filter(m => m?.type === 'snapshot').at(-1).snapshot;
+  host.send('presence', { visible: false });
+  const hidden = await guest.wait(snapshotWhere(s => s.revision > before.revision && s.room.players.every(p => p.connected && p.ready)));
+  assert.equal(hidden.snapshot.room.hostPlayerId, host.welcome.playerId);
+  assert.equal(hidden.snapshot.room.lastActivityAt, before.room.lastActivityAt, 'Presencia no renueva actividad');
+  await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+  guest.send('keep_waiting');
+  const awake = await guest.wait(snapshotWhere(s => s.epoch !== before.epoch));
+  assert.equal(awake.snapshot.restored, false, 'Hibernar un vestíbulo no implica retroceso de partida');
+  assert.ok(awake.snapshot.room.players.every(p => p.connected && p.ready));
+  assert.equal(awake.snapshot.room.hostPlayerId, host.welcome.playerId);
+  host.send('presence', { visible: true }); host.send('start');
+  const started = await guest.wait(snapshotWhere(s => s.game !== null));
+  assert.equal(started.snapshot.game.rules.heroSpeed, 5.2);
+  assert.equal(started.snapshot.game.rules.ghostSpeed, 4.5);
+});
+
+test('administración: sólo anfitrión cierra y retira ausentes antes de iniciar; libera cupo sin reembolso', async t => {
+  const f = await fixture(t); const ticket = await f.create();
+  const host = await joined(f, ticket, 'Creador'); const guest = await joined(f, ticket, 'Invitado');
+  guest.send('close_room'); assert.equal((await guest.wait(m => m?.type === 'error' && m.code === 'HOST_ONLY')).code, 'HOST_ONLY');
+  host.send('remove_player', { playerId: guest.welcome.playerId });
+  await host.wait(m => m?.type === 'error' && m.code !== 'HOST_ONLY');
+  assert.equal((await (await f.request('/api/status')).json()).concurrent, 1);
+  await new Promise(resolve => { guest.ws.once('close', resolve); guest.ws.close(); });
+  const offline = await host.wait(snapshotWhere(s => s.room.players.some(p => p.playerId === guest.welcome.playerId && !p.connected)));
+  host.send('remove_player', { playerId: guest.welcome.playerId });
+  const removed = await host.wait(snapshotWhere(s => s.revision > offline.snapshot.revision && s.room.players.length === 1));
+  assert.equal(removed.snapshot.room.players[0].playerId, host.welcome.playerId);
+  const denied = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: guest.welcome.playerId, resumeSecret: guest.welcome.resumeSecret });
+  await denied.wait(m => m?.type === 'error' && m.code === 'PLAYER_NOT_FOUND');
+  await delay(80);
+  host.send('close_room');
+  const closed = await host.wait(m => m?.type === 'closed'); assert.equal(closed.code, 'HOST_CLOSED');
+  assert.match(closed.message, /anfitrión/);
+  const status = await (await f.request('/api/status')).json();
+  assert.equal(status.concurrent, 0); assert.equal(status.dailyRemaining, 2); assert.equal(status.available, true);
+  await f.create();
+});
+
+test('diagnóstico de invitación es de sólo lectura y distingue sala caducada sin reservar otra', async t => {
+  const f = await fixture(t); const ticket = await f.create();
+  const body = { version: VERSION, roomId: ticket.roomId, invitation: ticket.invitation };
+  const check = await f.request('/api/rooms/check', body); assert.equal(check.status, 200);
+  assert.equal((await check.json()).phase, 'lobby');
+  assert.equal((await f.request('/api/rooms/check', { ...body, invitation: 'A'.repeat(43) })).status, 403);
+  assert.equal((await f.request('/api/rooms/check', { ...body, score: 10 })).status, 400);
+  assert.equal((await f.request('/api/rooms/check', body, { headers: { origin: 'https://intruso.invalid' } })).status, 403);
+  assert.equal((await f.request('/api/rooms/check', { ...body, roomId: 'a'.repeat(32) })).status, 404);
+  const host = await joined(f, ticket, 'Creador'); assert.equal(host.welcome.snapshot.room.players.length, 1);
+  host.send('close_room'); await host.wait(m => m?.type === 'closed');
+  assert.equal((await f.request('/api/rooms/check', body)).status, 404);
+  const status = await (await f.request('/api/status')).json(); assert.equal(status.dailyRemaining, 2); assert.equal(status.concurrent, 0);
+});
+
+function shortenLimits(replacements) {
+  let accelerated = script;
+  for (const [name, value] of Object.entries(replacements)) {
+    const pattern = new RegExp(`${name}: [^,\\n]+`);
+    const next = accelerated.replace(pattern, `${name}: ${value}`);
+    assert.notEqual(next, accelerated, `${name} debe acortarse explícitamente sólo en este namespace de prueba`);
+    accelerated = next;
+  }
+  return accelerated;
+}
+
+test('alarma de inactividad avisa y cierra aunque lleguen ping/pong; libera el único cupo', async t => {
+  const f = await fixture(t, shortenLimits({ lobbyIdleMs: 800, warningMs: 300 }));
+  const ticket = await f.create(); const host = await joined(f, ticket, 'Creador');
+  const initial = host.welcome.snapshot;
+  host.ws.send('ping'); assert.equal(await host.wait(m => m === 'pong'), 'pong');
+  const warning = await host.wait(snapshotWhere(s => s.revision > initial.revision && s.serverTime >= s.room.expiresAt - 300));
+  assert.equal(warning.snapshot.room.expiresAt, initial.room.expiresAt);
+  assert.equal(warning.snapshot.room.lastActivityAt, initial.room.lastActivityAt);
+  assert.equal(warning.snapshot.room.expiryReason, 'lobby_inactive');
+  const closed = await host.wait(m => m?.type === 'closed'); assert.equal(closed.code, 'LOBBY_INACTIVE');
+  const status = await (await f.request('/api/status')).json(); assert.equal(status.concurrent, 0); assert.equal(status.dailyRemaining, 2);
+});
+
+test('sala vacía cierra a los dos minutos lógicos sin esperar el techo de vestíbulo', async t => {
+  const f = await fixture(t, shortenLimits({ emptyMs: 600 }));
+  const ticket = await f.create(); const host = await joined(f, ticket, 'Creador');
+  host.send('leave'); await new Promise(resolve => host.ws.once('close', resolve));
+  // La exactitud de 120.000 ms se verifica con el reloj puro. Aquí esperamos
+  // la entrega eventual de la alarma workerd, cuyo despacho puede retrasarse.
+  let status;
+  for (let attempts = 0; attempts < 50; attempts++) {
+    await delay(100); status = await (await f.request('/api/status')).json();
+    if (status.concurrent === 0) break;
+  }
+  assert.equal(status.concurrent, 0); assert.equal(status.dailyRemaining, 2);
 });

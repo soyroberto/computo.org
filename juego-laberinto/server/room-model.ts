@@ -8,6 +8,9 @@ export const ROOM_LIMITS = Object.freeze({
   ghostTakeoverMs: 3_000,
   reservationMs: 60_000,
   lobbyMs: 15 * 60_000,
+  emptyMs: 120_000,
+  lobbyIdleMs: 300_000,
+  warningMs: 60_000,
   roomMs: 60 * 60_000,
   matchMs: 30 * 60_000,
   activeMs: 20 * 60_000,
@@ -18,6 +21,9 @@ export type RoomController = 'human' | 'waiting' | 'ai' | 'none';
 export type RoomPauseReason = 'protagonist_offline' | 'all_offline';
 export type TechnicalCloseReason =
   | 'lobby_expired'
+  | 'lobby_inactive'
+  | 'room_empty'
+  | 'host_closed'
   | 'room_expired'
   | 'match_expired'
   | 'active_expired'
@@ -33,6 +39,7 @@ export type RoomErrorCode =
   | 'PLAYER_EXISTS'
   | 'PLAYER_NOT_FOUND'
   | 'PLAYER_OFFLINE'
+  | 'PLAYER_CONNECTED'
   | 'CHARACTER_INVALID'
   | 'CHARACTER_TAKEN'
   | 'CHARACTER_REQUIRED'
@@ -83,6 +90,10 @@ export interface TechnicalClosure {
 export interface RoomSnapshot {
   phase: RoomPhase;
   createdAt: number;
+  lastActivityAt: number;
+  emptySince: number | null;
+  expiresAt: number;
+  expiryReason: TechnicalCloseReason;
   startedAt: number | null;
   hostPlayerId: string | null;
   players: RoomPlayerSnapshot[];
@@ -111,6 +122,9 @@ export interface PrivateRoomCheckpoint {
   format: 1;
   createdAt: number;
   now: number;
+  /** Opcionales para restaurar checkpoints formato 1 anteriores a estos plazos. */
+  lastActivityAt?: number;
+  emptySince?: number | null;
   phase: RoomPhase;
   startedAt: number | null;
   hostPlayerId: string | null;
@@ -133,6 +147,8 @@ export interface PrivateRoomCheckpoint {
 export class RoomModel {
   private readonly createdAt: number;
   private now: number;
+  private lastActivityAt: number;
+  private emptySince: number | null;
   private phase: RoomPhase = 'lobby';
   private startedAt: number | null = null;
   private hostPlayerId: string | null = null;
@@ -155,10 +171,13 @@ export class RoomModel {
     // La invitación no es un secreto de recuperación y no se conserva en snapshots.
     this.createdAt = options.createdAt;
     this.now = options.createdAt;
+    this.lastActivityAt = options.createdAt;
+    this.emptySince = options.createdAt;
   }
 
   exportPrivate(): PrivateRoomCheckpoint {
     return { format: 1, createdAt: this.createdAt, now: this.now, phase: this.phase,
+      lastActivityAt: this.lastActivityAt, emptySince: this.emptySince,
       startedAt: this.startedAt, hostPlayerId: this.hostPlayerId,
       players: [...this.players.values()].map(p => ({ ...p })), activeMs: this.activeMs,
       closure: this.closure ? { ...this.closure } : null, pauseUsed: this.pauseUsed,
@@ -169,6 +188,10 @@ export class RoomModel {
     if (data.format !== 1 || data.players.length > ROOM_LIMITS.humans) throw new Error('Checkpoint de sala incompatible.');
     const model = new RoomModel({ invitationId: 'storage-private', createdAt: data.createdAt });
     model.now = data.now; model.phase = data.phase; model.startedAt = data.startedAt;
+    // Migración con el reloj guardado: restaurar nunca concede tiempo de pared nuevo.
+    model.lastActivityAt = data.lastActivityAt ?? data.now;
+    model.emptySince = data.emptySince === undefined
+      ? (data.players.some(p => p.connected) ? null : data.now) : data.emptySince;
     model.hostPlayerId = data.hostPlayerId; model.activeMs = data.activeMs;
     model.closure = data.closure ? { ...data.closure } : null;
     model.pauseUsed = data.pauseUsed; model.pauseUntil = data.pauseUntil; model.result = data.result;
@@ -231,6 +254,7 @@ export class RoomModel {
       reservationExpiresAt: null,
       reservationExpired: false,
     });
+    this.lastActivityAt = this.now;
     this.reconcile();
     return this.snapshot();
   }
@@ -253,6 +277,7 @@ export class RoomModel {
     if (player.character !== character) {
       player.character = character;
       player.ready = false;
+      this.lastActivityAt = this.now;
     }
     return this.snapshot();
   }
@@ -267,7 +292,35 @@ export class RoomModel {
     if (ready && player.character === null) {
       throw new RoomError('CHARACTER_REQUIRED', 'Elige un personaje antes de marcarte listo.');
     }
-    player.ready = ready;
+    if (player.ready !== ready) {
+      player.ready = ready;
+      this.lastActivityAt = this.now;
+    }
+    return this.snapshot();
+  }
+
+  closeRoom(actorId: string, now: number): RoomSnapshot {
+    this.update(now); this.requireOpen(); this.requireConnected(actorId);
+    if (actorId !== this.hostPlayerId) throw new RoomError('HOST_ONLY', 'Sólo el anfitrión puede cerrar la sala.');
+    this.finishTechnical('host_closed', now);
+    return this.snapshot();
+  }
+
+  removePlayer(actorId: string, targetId: string, now: number): RoomSnapshot {
+    this.update(now); this.requireLobby(); this.requireConnected(actorId);
+    if (actorId !== this.hostPlayerId) throw new RoomError('HOST_ONLY', 'Sólo el anfitrión puede retirar participantes.');
+    if (actorId === targetId) throw new RoomError('INVALID_ARGUMENT', 'No puedes retirarte con esta acción.');
+    const target = this.requirePlayer(targetId);
+    if (target.connected) throw new RoomError('PLAYER_CONNECTED', 'Sólo se pueden retirar participantes desconectados.');
+    this.players.delete(targetId);
+    this.lastActivityAt = this.now;
+    this.reconcile();
+    return this.snapshot();
+  }
+
+  keepWaiting(actorId: string, now: number): RoomSnapshot {
+    this.update(now); this.requireLobby(); this.requireConnected(actorId);
+    this.lastActivityAt = this.now;
     return this.snapshot();
   }
 
@@ -360,19 +413,7 @@ export class RoomModel {
     }
 
     // Elegir el primer vencimiento real, incluso si el adaptador llega tarde.
-    const deadlines: { at: number; reason: TechnicalCloseReason }[] = [
-      { at: this.createdAt + ROOM_LIMITS.roomMs, reason: 'room_expired' },
-    ];
-    if (this.startedAt === null) {
-      deadlines.push({ at: this.createdAt + ROOM_LIMITS.lobbyMs, reason: 'lobby_expired' });
-    } else {
-      deadlines.push({ at: this.startedAt + ROOM_LIMITS.matchMs, reason: 'match_expired' });
-      const protagonist = [...this.players.values()].find((player) => player.character === 'miga');
-      if (!this.result && protagonist && !protagonist.connected && protagonist.reservationExpiresAt !== null) {
-        deadlines.push({ at: protagonist.reservationExpiresAt, reason: 'protagonist_timeout' });
-      }
-    }
-
+    const deadline = this.nextExpiry();
     for (const [id, player] of this.players) {
       if (player.reservationExpiresAt !== null && now >= player.reservationExpiresAt) {
         player.reservationExpired = true;
@@ -380,9 +421,8 @@ export class RoomModel {
         if (this.startedAt === null && !player.connected) this.players.delete(id);
       }
     }
-    const due = deadlines.filter((deadline) => now >= deadline.at).sort((a, b) => a.at - b.at)[0];
-    if (due) {
-      this.finishTechnical(due.reason, due.at);
+    if (now >= deadline.at) {
+      this.finishTechnical(deadline.reason, deadline.at);
     } else {
       this.reconcile();
     }
@@ -404,7 +444,7 @@ export class RoomModel {
   /** Sólo cierre técnico: no debe usarse para representar victoria ni derrota del motor. */
   closeTechnical(reason: TechnicalCloseReason, now: number): RoomSnapshot {
     this.update(now);
-    if (!['lobby_expired', 'room_expired', 'match_expired', 'active_expired', 'protagonist_timeout', 'message_limit', 'runtime_error'].includes(reason)) {
+    if (!['lobby_expired', 'lobby_inactive', 'room_empty', 'host_closed', 'room_expired', 'match_expired', 'active_expired', 'protagonist_timeout', 'message_limit', 'runtime_error'].includes(reason)) {
       throw new RoomError('INVALID_ARGUMENT', 'El motivo de cierre técnico no existe.');
     }
     if (this.phase !== 'closed') this.finishTechnical(reason, now);
@@ -432,9 +472,14 @@ export class RoomModel {
         controller: occupant ? this.controller(occupant) : (this.startedAt !== null && character !== 'miga' ? 'ai' : 'none'),
       };
     });
+    const expiry = this.closure ?? this.nextExpiry();
     return {
       phase: this.phase,
       createdAt: this.createdAt,
+      lastActivityAt: this.lastActivityAt,
+      emptySince: this.emptySince,
+      expiresAt: expiry.at,
+      expiryReason: expiry.reason,
       startedAt: this.startedAt,
       hostPlayerId: this.hostPlayerId,
       players,
@@ -444,6 +489,24 @@ export class RoomModel {
       closure: this.closure ? { ...this.closure } : null,
       winner: null,
     };
+  }
+
+  private nextExpiry(): { at: number; reason: TechnicalCloseReason } {
+    const deadlines: { at: number; reason: TechnicalCloseReason }[] = [
+      { at: this.createdAt + ROOM_LIMITS.roomMs, reason: 'room_expired' },
+    ];
+    if (this.startedAt === null) {
+      deadlines.push({ at: this.createdAt + ROOM_LIMITS.lobbyMs, reason: 'lobby_expired' });
+      deadlines.push({ at: this.lastActivityAt + ROOM_LIMITS.lobbyIdleMs, reason: 'lobby_inactive' });
+    } else {
+      deadlines.push({ at: this.startedAt + ROOM_LIMITS.matchMs, reason: 'match_expired' });
+      const protagonist = [...this.players.values()].find(player => player.character === 'miga');
+      if (!this.result && protagonist && !protagonist.connected && protagonist.reservationExpiresAt !== null) {
+        deadlines.push({ at: protagonist.reservationExpiresAt, reason: 'protagonist_timeout' });
+      }
+    }
+    if (this.emptySince !== null) deadlines.push({ at: this.emptySince + ROOM_LIMITS.emptyMs, reason: 'room_empty' });
+    return deadlines.sort((a, b) => a.at - b.at)[0];
   }
 
   private controller(player: RoomPlayer): RoomController {
@@ -462,6 +525,9 @@ export class RoomModel {
     }
     for (const id of this.pauseVotes) if (!this.players.get(id)?.connected) this.pauseVotes.delete(id);
     const connected = [...this.players.values()].filter(p => p.connected);
+    // Sólo la transición a cero inicia ausencia; limpiar plazas o alarmas no la aplaza.
+    if (connected.length > 0) this.emptySince = null;
+    else if (this.emptySince === null) this.emptySince = this.now;
     if (!this.result && this.startedAt !== null && this.pauseUntil === null && connected.length > 0 && this.pauseUsed < 2 && connected.every(p => this.pauseVotes.has(p.playerId))) {
       this.pauseUsed++; this.pauseUntil = this.now + 30_000; this.pauseVotes.clear();
     }

@@ -39,7 +39,7 @@
         </div>
         <div id="online-panel" class="overlay hidden" aria-hidden="true">
           <section class="online-dialog" role="dialog" aria-modal="true" aria-labelledby="online-title" aria-describedby="online-status">
-            <div class="online-heading"><div><span class="eyebrow">CONEXIÓN PRIVADA / [c]</span><h2 id="online-title">Tu sala, tu equipo.</h2></div><button id="online-close" class="text-button" type="button" aria-label="Cerrar salas privadas">Cerrar ×</button></div>
+            <div class="online-heading"><div><span class="eyebrow">CONEXIÓN PRIVADA / [c]</span><h2 id="online-title">Tu sala, tu equipo.</h2></div><button id="online-close" class="text-button" type="button" aria-label="Volver al menú">Volver al menú ×</button></div>
             <p id="online-status" class="connection-banner" role="status" aria-live="polite">Copia la invitación. El resto se une aquí.</p>
             <div id="online-entry" class="online-entry">
               <p class="online-intro">De dos a cinco personas: una guía a Miga y las demás juegan como fantasmas. Las plazas libres de fantasma las lleva la IA.</p>
@@ -51,19 +51,25 @@
               <p class="pilot-note">Piloto acotado: 1 sala simultánea y hasta 3 salas nuevas al día UTC. La admisión depende de disponibilidad; el individual sigue accesible.</p>
             </div>
             <div id="online-lobby" class="online-lobby hidden" aria-hidden="true">
-              <div class="room-meta"><p id="room-info" class="room-info"></p><button id="copy-invite" class="button secondary" type="button">Copiar invitación <span aria-hidden="true">↗</span></button></div>
-              <div class="lobby-section-heading"><h3>Elige tu personaje</h3><span>Una persona por plaza</span></div>
-              <div id="character-choices" class="character-choices" role="group" aria-label="Personaje para esta sala">
-                <button class="character-choice" data-character="miga" type="button" aria-pressed="false"><span class="cast-symbol miga" aria-hidden="true"></span><strong>Miga</strong><span>Recoge y escapa</span></button>
-                <button class="character-choice" data-character="bruma" type="button" aria-pressed="false"><span class="cast-symbol bruma" aria-hidden="true"></span><strong>Bruma</strong><span>Fantasma</span></button>
-                <button class="character-choice" data-character="eco" type="button" aria-pressed="false"><span class="cast-symbol eco" aria-hidden="true"></span><strong>Eco</strong><span>Fantasma</span></button>
-                <button class="character-choice" data-character="nimbo" type="button" aria-pressed="false"><span class="cast-symbol nimbo" aria-hidden="true"></span><strong>Nimbo</strong><span>Fantasma</span></button>
-                <button class="character-choice" data-character="lumbre" type="button" aria-pressed="false"><span class="cast-symbol lumbre" aria-hidden="true"></span><strong>Lumbre</strong><span>Fantasma</span></button>
+              <div id="lobby-content" class="lobby-content" tabindex="0" aria-label="Participantes, personajes y condiciones de inicio">
+                <div class="room-meta"><p id="room-info" class="room-info"></p><button id="copy-invite" class="button secondary" type="button">Copiar invitación <span aria-hidden="true">↗</span></button></div>
+                <div id="room-expiry" class="room-expiry"><p id="room-countdown" role="timer" aria-live="off"></p><p id="room-expiry-warning" class="expiry-warning" role="status" aria-live="polite"></p></div>
+                <div class="lobby-section-heading"><h3>Personas en la sala</h3><span>Conexión y preparación</span></div>
+                <ul id="room-players" class="room-players" aria-label="Participantes de la sala"></ul>
+                <p id="own-lobby-state" class="own-lobby-state"></p>
+                <div class="lobby-section-heading"><h3>Elige tu personaje</h3><span>Una persona por plaza</span></div>
+                <div id="character-choices" class="character-choices" role="group" aria-label="Personaje para esta sala">
+                  <button class="character-choice" data-character="miga" type="button" aria-pressed="false"><span class="cast-symbol miga" aria-hidden="true"></span><strong>Miga</strong><span>Recoge y escapa</span></button>
+                  <button class="character-choice" data-character="bruma" type="button" aria-pressed="false"><span class="cast-symbol bruma" aria-hidden="true"></span><strong>Bruma</strong><span>Fantasma</span></button>
+                  <button class="character-choice" data-character="eco" type="button" aria-pressed="false"><span class="cast-symbol eco" aria-hidden="true"></span><strong>Eco</strong><span>Fantasma</span></button>
+                  <button class="character-choice" data-character="nimbo" type="button" aria-pressed="false"><span class="cast-symbol nimbo" aria-hidden="true"></span><strong>Nimbo</strong><span>Fantasma</span></button>
+                  <button class="character-choice" data-character="lumbre" type="button" aria-pressed="false"><span class="cast-symbol lumbre" aria-hidden="true"></span><strong>Lumbre</strong><span>Fantasma</span></button>
+                </div>
+                <p id="room-role-summary" class="lobby-hint"></p>
+                <section class="start-conditions" aria-labelledby="start-conditions-title"><h3 id="start-conditions-title">Para iniciar</h3><ul id="start-requirements"></ul><p id="host-instruction"></p></section>
+                <p class="lobby-hint">Cambiar de pestaña no retira tu preparación en el vestíbulo. «Seguir esperando» renueva sólo la inactividad; el máximo del vestíbulo es de 15 minutos.</p>
               </div>
-              <div class="lobby-section-heading"><h3>En esta sala</h3><span>Personajes y preparación</span></div>
-              <div id="room-players" class="room-players" aria-label="Participantes de la sala"></div>
-              <p class="lobby-hint">Hace falta Miga, al menos un fantasma humano y todas las personas preparadas. Tu personaje se conserva en la revancha.</p>
-              <div class="lobby-actions"><button id="ready-button" class="button primary" type="button" aria-pressed="false">Estoy preparado</button><button id="start-room" class="button room-create" type="button" disabled>Iniciar partida</button><button id="leave-room" class="text-button" type="button">Salir de la sala</button></div>
+              <div class="lobby-actions"><div class="lobby-main-actions"><button id="ready-button" class="button primary" type="button" aria-pressed="false">Estoy preparado</button><button id="start-room" class="button room-create" type="button" disabled>Iniciar partida</button></div><div class="lobby-room-actions"><button id="keep-waiting" class="text-button" type="button">Seguir esperando</button><button id="leave-room" class="text-button" type="button">Salir sólo yo</button><button id="close-room-button" class="text-button danger hidden" type="button" aria-hidden="true">Cerrar para todos</button></div></div>
             </div>
           </section>
         </div>
@@ -83,10 +89,13 @@
       <div class="progress-card"><div class="progress-title"><span class="label">PUNTOS POR RECOGER</span><strong id="remaining">—</strong></div><div class="progress-track"><div id="progress-fill"></div></div><div id="power-status" class="power-status">Busca los cuatro poderes del mapa.</div></div>
       <section class="cast-card"><h2>Los habitantes <span>/ cinco siluetas</span></h2><div class="cast"><span class="cast-symbol miga" aria-hidden="true"></span><div><strong>Miga</strong><span>Recoge y escapa</span></div></div><div class="cast"><span class="cast-symbol bruma" aria-hidden="true"></span><div><strong>Bruma</strong><span>Te sigue de cerca</span></div></div><div class="cast"><span class="cast-symbol eco" aria-hidden="true"></span><div><strong>Eco</strong><span>Busca tu próximo giro</span></div></div><div class="cast"><span class="cast-symbol nimbo" aria-hidden="true"></span><div><strong>Nimbo</strong><span>Corta tu camino</span></div></div><div class="cast"><span class="cast-symbol lumbre" aria-hidden="true"></span><div><strong>Lumbre</strong><span>Patrulla y caza</span></div></div></section>
       <section class="audio-controls" aria-label="Pausa y sonido"><div class="utility-row"><button id="pause-button" class="button secondary" type="button" disabled>Pausar</button><button id="sound-button" class="button secondary" type="button" aria-pressed="false">Sonido: no</button></div><label class="volume-label" for="volume"><span>Volumen</span><input id="volume" type="range" min="0" max="100" value="45" aria-label="Volumen del sonido"></label></section>
-      <section class="connection-card" aria-label="Conexión y personaje"><span class="label">TU CONEXIÓN</span><p id="connection-status" class="connection-state" role="status" aria-live="polite">Individual · sin conexión</p><p class="own-character-line">Tu personaje <strong id="own-character">Miga</strong></p><p class="connection-limits">Salas privadas · 2–5 personas<br>Piloto: 1 simultánea · 3 nuevas/día UTC</p></section>
+      <section class="connection-card" aria-label="Conexión y personaje"><span class="label">TU CONEXIÓN</span><p id="connection-status" class="connection-state" role="status" aria-live="polite">Individual · sin conexión</p><p class="own-character-line">Tu personaje <strong id="own-character">Miga</strong></p><p id="connection-expiry" class="connection-expiry hidden" role="timer" aria-live="off" aria-hidden="true"></p><button id="connection-close-room" class="text-button danger hidden" type="button" aria-hidden="true">Cerrar sala para todos</button><p class="connection-limits">Salas privadas · 2–5 personas<br>Piloto: 1 simultánea · 3 nuevas/día UTC</p></section>
     </aside>
   </main>
   <footer class="footer"><span>Hecho por <strong>Roberto + Manus</strong></span><span>Personajes y laberintos originales · inspirado en los clásicos arcade</span><a href="https://computo.org/juegos/">Volver a Juegos →</a></footer>
+  <dialog id="close-room-dialog" class="help-dialog close-room-dialog" aria-labelledby="close-room-title" aria-describedby="close-room-description">
+    <span class="eyebrow">ADMINISTRAR SALA</span><h2 id="close-room-title">¿Cerrar la sala para todos?</h2><p id="close-room-description">Se desconectará a todas las personas y no podrán volver con esta invitación. La partida termina sin vencedor. Se libera el cupo simultáneo, pero no se devuelve la reserva diaria.</p><div class="close-room-actions"><button id="cancel-close-room" class="button secondary" type="button" autofocus>Seguir en la sala</button><button id="confirm-close-room" class="button danger" type="button">Sí, cerrar para todos</button></div>
+  </dialog>
   <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><span class="eyebrow">ANTES DEL PRIMER GIRO</span><button id="close-help" class="text-button" type="button" aria-label="Cerrar ayuda">Cerrar ×</button></div>
     <h2 id="help-title">Cómo recorrer el laberinto</h2>

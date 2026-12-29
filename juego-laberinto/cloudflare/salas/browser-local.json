@@ -1,0 +1,58 @@
+{
+  "base": "http://127.0.0.1:3000/prototipos/laberinto/",
+  "steps": [
+    "2: participante sin personaje aparece por su apodo",
+    "2: anfitrión retira una plaza realmente desconectada",
+    "2: otra ventana pierde foco real",
+    "2: blur no borra listo ni transfiere anfitrión",
+    "2: cambiar de página conserva roles y preparación",
+    "2: seguir esperando renueva por gesto",
+    "2: acciones esenciales dentro de 1280×720",
+    "2: cierre confirmado avisa a todos; cancelar no cierra",
+    "5: participante sin personaje aparece por su apodo",
+    "5: otra ventana pierde foco real",
+    "5: blur no borra listo ni transfiere anfitrión",
+    "5: cambiar de página conserva roles y preparación",
+    "5: seguir esperando renueva por gesto",
+    "5: acciones esenciales dentro de 1280×720",
+    "5: partida inicia con cinco personajes sin alterar velocidades",
+    "5: administración disponible durante partida y transferencia por ausencia real de juego",
+    "invitación inexistente explica vencimiento sin crear otra sala ni repetir alta",
+    "sin excepciones JavaScript"
+  ],
+  "javascript_errors": [],
+  "focus_events": {
+    "2": [
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus"
+    ],
+    "5": [
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus"
+    ]
+  },
+  "visibility_limitations": [
+    "2: Chromium automatizado mantiene document.hidden=false; condición hidden cubierta por pruebas puras del cliente/modelo, no por este navegador",
+    "5: Chromium automatizado mantiene document.hidden=false; condición hidden cubierta por pruebas puras del cliente/modelo, no por este navegador"
+  ],
+  "headful_chromium_processes": 2,
+  "local_rooms_created": 2,
+  "public_rooms_created": 0,
+  "physical_computers_tested": false
+}

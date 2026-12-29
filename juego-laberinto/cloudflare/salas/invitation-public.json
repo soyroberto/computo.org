@@ -1,0 +1,13 @@
+{
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "synthetic_invitation_only": true,
+  "diagnostic_requests": [
+    {
+      "method": "POST",
+      "path": "/api/rooms/check"
+    }
+  ],
+  "javascript_errors": [],
+  "public_rooms_created": 0,
+  "private_user_invitations_used": false
+}

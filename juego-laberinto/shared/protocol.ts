@@ -32,6 +32,9 @@ export type ClientMessage =
   | { type: 'pause_request'; seq: number }
   | { type: 'rematch'; seq: number }
   | { type: 'leave'; seq: number }
+  | { type: 'close_room'; seq: number }
+  | { type: 'remove_player'; seq: number; playerId: string }
+  | { type: 'keep_waiting'; seq: number }
   | { type: 'presence'; seq: number; visible: boolean };
 export type ServerMessage =
   | { type: 'welcome'; playerId: string; resumeSecret?: string; snapshot: OnlineSnapshot }
