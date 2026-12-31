@@ -158,14 +158,17 @@ test('invitación y versión inválidas; recuperación no usa invitación ni con
   assert.equal((await resumed.wait(m => m?.type === 'error' && m.code === 'STALE_SEQUENCE')).code, 'STALE_SEQUENCE');
 });
 
-test('presencia fantasma no pausa sola; ausencia Miga pausa y transfiere administración', async t => {
+test('presencia fantasma no pausa sola; Miga oculta pausa sin desconectar ni transferir administración', async t => {
   const f = await fixture(t); const ticket = await f.create(); const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Fantasma');
   await prepare([hero, ghost], ['miga', 'bruma']); hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
-  ghost.send('presence', { visible: false }); const waiting = await hero.wait(snapshotWhere(s => s.room.players.find(p => p.playerId === ghost.welcome.playerId)?.connected === false));
+  ghost.send('presence', { visible: false }); const waiting = await hero.wait(snapshotWhere(s => s.room.players.find(p => p.playerId === ghost.welcome.playerId)?.present === false));
   assert.equal(waiting.snapshot.room.phase, 'playing'); assert.equal(waiting.snapshot.room.roles[1].controller, 'waiting');
-  ghost.send('presence', { visible: true }); await hero.wait(snapshotWhere(s => s.room.players.every(p => p.connected) && s.revision > waiting.snapshot.revision));
+  assert.ok(waiting.snapshot.room.players.every(p => p.connected && p.reservationExpiresAt === null));
+  ghost.send('presence', { visible: true }); await hero.wait(snapshotWhere(s => s.room.players.every(p => p.connected && p.present) && s.revision > waiting.snapshot.revision));
   hero.send('presence', { visible: false }); const paused = await ghost.wait(snapshotWhere(s => s.room.pauseReasons.includes('protagonist_offline')));
-  assert.equal(paused.snapshot.game.phase, 'paused'); assert.equal(paused.snapshot.room.hostPlayerId, ghost.welcome.playerId);
+  assert.equal(paused.snapshot.game.phase, 'paused'); assert.equal(paused.snapshot.room.hostPlayerId, hero.welcome.playerId);
+  assert.equal(paused.snapshot.room.emptySince, null);
+  assert.ok(paused.snapshot.room.players.every(p => p.connected && p.reservationExpiresAt === null));
   hero.send('presence', { visible: true }); await ghost.wait(snapshotWhere(s => s.room.phase === 'playing' && s.revision > paused.snapshot.revision));
 });
 
@@ -340,4 +343,280 @@ test('sala vacía cierra a los dos minutos lógicos sin esperar el techo de vest
     if (status.concurrent === 0) break;
   }
   assert.equal(status.concurrent, 0); assert.equal(status.dailyRemaining, 2);
+});
+
+// Fiabilidad del 31 de diciembre: todos los tickets y namespaces siguen siendo locales.
+for (const count of [2, 5]) {
+  test(`${count} sockets: hibernar partida con todos ocultos conserva transporte, atención, secreto y host`, async t => {
+    const f = await fixture(t); const ticket = await f.create();
+    const clients = [];
+    for (let i = 0; i < count; i++) clients.push(await joined(f, ticket, `Persona ${i}`));
+    await prepare(clients, ['miga', 'bruma', 'eco', 'nimbo', 'lumbre']);
+    clients[0].send('start'); await clients[0].wait(snapshotWhere(s => s.game !== null));
+    for (const c of clients) c.send('presence', { visible: false });
+    const hidden = await clients[0].wait(snapshotWhere(s => s.room.players.every(p => p.connected && p.present === false)));
+    const absentSince = hidden.snapshot.room.players.map(p => p.absentSince);
+    assert.deepEqual(hidden.snapshot.room.pauseReasons, ['protagonist_offline', 'all_offline']);
+    assert.equal(hidden.snapshot.room.emptySince, null);
+    assert.equal(hidden.snapshot.room.hostPlayerId, clients[0].welcome.playerId);
+    await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+    clients[1].send('presence', { visible: false });
+    const awake = await clients[0].wait(snapshotWhere(s => s.epoch !== hidden.snapshot.epoch));
+    assert.equal(awake.snapshot.restored, true);
+    assert.equal(awake.snapshot.room.phase, 'paused');
+    assert.equal(awake.snapshot.game.phase, 'paused');
+    assert.equal(awake.snapshot.room.emptySince, null);
+    assert.equal(awake.snapshot.room.hostPlayerId, clients[0].welcome.playerId);
+    assert.deepEqual(awake.snapshot.room.players.map(p => p.absentSince), absentSince);
+    assert.ok(awake.snapshot.room.players.every(p => p.connected && p.present === false && p.reservationExpiresAt === null && !p.reservationExpired));
+    assert.ok(clients.every(c => !c.closed));
+    assert.equal((await (await f.request('/api/status')).json()).concurrent, 1);
+    if (count === 5) assert.equal((await f.request(`/ws?room=${ticket.roomId}`, undefined, { headers: { upgrade: 'websocket' } })).status, 429);
+    clients[1].send('input', { direction: 'left' });
+    await clients[1].wait(m => m?.type === 'error' && m.code === 'PLAYER_OFFLINE');
+    clients[0].send('presence', { visible: true });
+    const visible = await clients[0].wait(snapshotWhere(s => s.revision > awake.snapshot.revision && s.room.phase === 'playing'));
+    assert.equal(visible.snapshot.room.hostPlayerId, clients[0].welcome.playerId);
+    assert.equal(visible.snapshot.room.roles[0].controller, 'human');
+    clients[1].send('presence', { visible: true });
+    await clients[0].wait(snapshotWhere(s => s.revision > visible.snapshot.revision && s.room.players[1].present));
+    const output = JSON.stringify(visible.snapshot);
+    for (const c of clients) assert.ok(!output.includes(c.welcome.resumeSecret));
+  });
+}
+
+test('reinicio real estando hidden conserva personaje y abre recuperación sólo por el transporte perdido', async t => {
+  const f = await fixture(t); const ticket = await f.create();
+  const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Bruma');
+  await prepare([hero, ghost], ['miga', 'bruma']);
+  hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
+  hero.send('presence', { visible: false }); ghost.send('presence', { visible: false });
+  const hidden = await hero.wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+  assert.ok(hidden.snapshot.room.players.every(p => p.connected && p.reservationExpiresAt === null));
+  await f.restart();
+  const resumedHero = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: hero.welcome.playerId, resumeSecret: hero.welcome.resumeSecret });
+  const own = await resumedHero.wait(m => m?.type === 'welcome');
+  assert.notEqual(own.snapshot.epoch, hidden.snapshot.epoch);
+  const self = own.snapshot.room.players.find(p => p.playerId === hero.welcome.playerId);
+  const peer = own.snapshot.room.players.find(p => p.playerId === ghost.welcome.playerId);
+  assert.equal(self.connected, true); assert.equal(self.present, true);
+  assert.equal(self.character, 'miga'); assert.equal(self.reservationExpiresAt, null);
+  assert.equal(peer.connected, false); assert.equal(peer.present, false);
+  assert.equal(peer.reservationExpiresAt - peer.disconnectedAt, 60000);
+  const resumedGhost = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: ghost.welcome.resumeSecret });
+  const both = await resumedGhost.wait(m => m?.type === 'welcome');
+  assert.ok(both.snapshot.room.players.every(p => p.connected && p.present && p.reservationExpiresAt === null && !p.reservationExpired));
+  assert.equal(both.snapshot.room.players.length, 2);
+});
+
+test('cortes reales repetidos y credenciales falsas no arrastran ni renuevan deadlines en workerd', async t => {
+  const f = await fixture(t, shortenLimits({ reservationMs: 1300, ghostTakeoverMs: 100 }));
+  const ticket = await f.create(); const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Bruma');
+  await prepare([hero, ghost], ['miga', 'bruma']);
+  hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
+  hero.send('presence', { visible: false }); await hero.wait(snapshotWhere(s => s.room.phase === 'paused'));
+  ghost.ws.terminate();
+  const first = await hero.wait(snapshotWhere(s => s.room.players[1]?.connected === false));
+  const firstDeadline = first.snapshot.room.players[1].reservationExpiresAt;
+  const bad = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: 'A'.repeat(43) });
+  await bad.wait(m => m?.type === 'error' && m.code === 'INVALID_RESUME_SECRET'); bad.ws.terminate();
+  await delay(150);
+  const resumed = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: ghost.welcome.resumeSecret });
+  const welcome = await resumed.wait(m => m?.type === 'welcome'); resumed.seq = ghost.seq;
+  assert.equal(welcome.snapshot.room.players[1].reservationExpiresAt, null);
+  assert.equal(welcome.snapshot.room.players[1].disconnectedAt, null);
+  assert.equal(welcome.snapshot.room.players[1].reservationExpired, false);
+  await delay(Math.max(0, firstDeadline - Date.now() + 100));
+  resumed.send('presence', { visible: false });
+  const hidden = await hero.wait(snapshotWhere(s => s.revision > welcome.snapshot.revision && s.room.players[1].present === false));
+  assert.equal(hidden.snapshot.room.players[1].connected, true);
+  assert.equal(hidden.snapshot.room.players[1].reservationExpiresAt, null);
+  resumed.ws.terminate();
+  const second = await hero.wait(snapshotWhere(s => s.revision > hidden.snapshot.revision && s.room.players[1].connected === false));
+  const absent = second.snapshot.room.players[1];
+  assert.equal(absent.reservationExpiresAt - absent.disconnectedAt, 1300);
+  assert.ok(absent.reservationExpiresAt > firstDeadline);
+  const invalid = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: 'B'.repeat(43) });
+  await invalid.wait(m => m?.type === 'error' && m.code === 'INVALID_RESUME_SECRET'); invalid.ws.terminate();
+  hero.send('presence', { visible: false });
+  const unchanged = await hero.wait(snapshotWhere(s => s.revision > second.snapshot.revision));
+  assert.equal(unchanged.snapshot.room.players[1].reservationExpiresAt, absent.reservationExpiresAt);
+  await hero.wait(snapshotWhere(s => s.room.players[1]?.reservationExpired));
+  const expired = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: ghost.welcome.resumeSecret });
+  await expired.wait(m => m?.type === 'error' && m.code === 'RESUME_EXPIRED');
+  assert.ok(!hero.messages.some(m => m?.type === 'closed'));
+});
+
+test('dos y cinco sockets reales permanecen ocultos más de sesenta segundos y admiten otra alternancia', { timeout: 80000 }, async t => {
+  const fixtures = [];
+  for (const count of [2, 5]) {
+    const f = await fixture(t); const ticket = await f.create(); const clients = [];
+    for (let i = 0; i < count; i++) clients.push(await joined(f, ticket, `Persona ${i}`));
+    await prepare(clients, ['miga', 'bruma', 'eco', 'nimbo', 'lumbre']);
+    clients[0].send('start'); await clients[0].wait(snapshotWhere(s => s.game !== null));
+    for (const c of clients) c.send('presence', { visible: false });
+    const hidden = await clients[0].wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+    fixtures.push({ f, ticket, clients, hidden: hidden.snapshot });
+  }
+  // Tiempo real completo, sin acortar ROOM_LIMITS ni depender de reloj de pared del cliente.
+  await delay(61050);
+  for (const { f, clients, hidden } of fixtures) {
+    clients[0].send('presence', { visible: true });
+    const visible = await clients[0].wait(snapshotWhere(s => s.revision > hidden.revision && s.room.players[0].present));
+    assert.ok(visible.snapshot.serverTime - hidden.serverTime > 60000);
+    assert.ok(visible.snapshot.room.players.every(p => p.connected && p.reservationExpiresAt === null && !p.reservationExpired));
+    assert.equal(visible.snapshot.room.emptySince, null);
+    assert.equal(visible.snapshot.room.hostPlayerId, clients[0].welcome.playerId);
+    clients[0].send('presence', { visible: false });
+    const again = await clients[0].wait(snapshotWhere(s => s.revision > visible.snapshot.revision && s.room.players[0].present === false));
+    assert.equal(again.snapshot.room.phase, 'paused');
+    assert.equal(again.snapshot.room.closure, null);
+    assert.ok(again.snapshot.room.players.every(p => p.connected && p.reservationExpiresAt === null));
+    assert.ok(clients.every(c => !c.closed));
+    const status = await (await f.request('/api/status')).json();
+    assert.equal(status.concurrent, 1); assert.equal(status.dailyRemaining, 2);
+  }
+});
+
+for (const count of [2, 5]) {
+  test(`${count} sockets: resultado autoritativo seguido de ocultación y plaza vencida sólo cierra por techo global`, async t => {
+    // Fixture local: partir de un resultado del motor permite ensayar el transporte
+    // sin jugar tres niveles ni modificar el motor o los archivos de producción.
+    const limited = shortenLimits({ reservationMs: 250, matchMs: 1500 });
+    const completed = limited.replace(/this\.matchId\+\+;\s*this\.events = \[\];/, '$& this.game.phase = "won"; this.game.score = 3210; this.game.lives = 2; this.model.finishMatch(now);');
+    assert.notEqual(completed, limited, 'El resultado sólo se prepara en este Worker de prueba');
+    const f = await fixture(t, completed); const ticket = await f.create(); const clients = [];
+    for (let i = 0; i < count; i++) clients.push(await joined(f, ticket, `Persona ${i}`));
+    await prepare(clients, ['miga', 'bruma', 'eco', 'nimbo', 'lumbre']);
+    clients[0].send('start');
+    const won = await clients[1].wait(snapshotWhere(s => s.game?.phase === 'won'));
+    for (const c of clients) c.send('presence', { visible: false });
+    const hidden = await clients[1].wait(snapshotWhere(s => s.revision > won.snapshot.revision));
+    assert.equal(hidden.snapshot.game.phase, 'won');
+    assert.ok(hidden.snapshot.room.players.every(p => p.connected && p.present && p.absentSince === null));
+    clients[0].ws.terminate();
+    const absent = await clients[1].wait(snapshotWhere(s => s.room.players[0].connected === false));
+    assert.equal(absent.snapshot.room.closure, null);
+    const expired = await clients[1].wait(snapshotWhere(s => s.room.players[0].reservationExpired));
+    assert.equal(expired.snapshot.game.phase, 'won');
+    assert.equal(expired.snapshot.game.score, 3210);
+    assert.equal(expired.snapshot.game.lives, 2);
+    assert.equal(expired.snapshot.room.closure, null);
+    assert.deepEqual(expired.snapshot.room.pauseReasons, []);
+    assert.equal(expired.snapshot.room.emptySince, null);
+    assert.equal(expired.snapshot.room.expiryReason, 'match_expired');
+    const closed = await clients[1].wait(m => m?.type === 'closed');
+    assert.equal(closed.code, 'MATCH_EXPIRED');
+    const final = clients[1].messages.filter(m => m?.type === 'snapshot').at(-1).snapshot;
+    assert.equal(final.game.phase, 'won'); assert.equal(final.game.score, 3210); assert.equal(final.game.lives, 2);
+    assert.equal(final.room.closure.reason, 'match_expired');
+    assert.ok(!clients[1].messages.some(m => m?.type === 'closed' && m.code === 'PROTAGONIST_TIMEOUT'));
+  });
+}
+
+test('hibernación de checkpoint legado conectado descarta deadline antiguo sin recrear credenciales invalidadas', async t => {
+  const legacy = script.replace('this.model = restoreRoomModel(saved.model);', `
+    for (const p of saved.model.players) {
+      p.connected = true; p.disconnectedAt = Date.now() - 70000;
+      p.reservationExpiresAt = Date.now() - 10000;
+      delete p.present; delete p.absentSince;
+    }
+    saved.model.players[1].reservationExpired = true;
+    saved.model.players[1].resumeSecretHash = null;
+    this.model = restoreRoomModel(saved.model);`);
+  assert.notEqual(legacy, script, 'La compatibilidad antigua sólo se inyecta en el fixture');
+  const f = await fixture(t, legacy); const ticket = await f.create();
+  const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Bruma');
+  await prepare([hero, ghost], ['miga', 'bruma']);
+  hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
+  hero.send('presence', { visible: false }); ghost.send('presence', { visible: false });
+  const hidden = await hero.wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+  await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+  hero.send('presence', { visible: false });
+  const awake = await hero.wait(snapshotWhere(s => s.epoch !== hidden.snapshot.epoch));
+  assert.equal(awake.snapshot.room.players[0].connected, true);
+  assert.equal(awake.snapshot.room.players[0].present, false);
+  assert.equal(awake.snapshot.room.players[0].reservationExpiresAt, null);
+  assert.equal(awake.snapshot.room.players[1].connected, false);
+  assert.equal(awake.snapshot.room.players[1].reservationExpired, true);
+  assert.equal(awake.snapshot.room.hostPlayerId, hero.welcome.playerId);
+  assert.equal(awake.snapshot.room.emptySince, null);
+  await ghost.wait(m => m?.type === 'error' && m.code === 'RESUME_EXPIRED');
+  const denied = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: ghost.welcome.playerId, resumeSecret: ghost.welcome.resumeSecret });
+  await denied.wait(m => m?.type === 'error' && m.code === 'RESUME_EXPIRED');
+  assert.ok(!hero.messages.some(m => m?.type === 'closed'));
+});
+
+test('alarma al despertar partida hibernada y oculta completa cierre global vencido sin abortar constructor', async t => {
+  const f = await fixture(t, shortenLimits({ matchMs: 600 })); const ticket = await f.create();
+  const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Bruma');
+  await prepare([hero, ghost], ['miga', 'bruma']);
+  hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
+  hero.send('presence', { visible: false }); ghost.send('presence', { visible: false });
+  await hero.wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+  await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+  const closed = await hero.wait(m => m?.type === 'closed');
+  assert.equal(closed.code, 'MATCH_EXPIRED');
+  assert.equal((await (await f.request('/api/status')).json()).concurrent, 0);
+});
+
+// Compatibilidad detectada por la revisión independiente del 31dic.
+// Sólo la representación privada del fixture se convierte al formato antiguo;
+// sockets, hibernación, mensajes y límites publicados son los reales.
+function hiddenLegacyScript(age = 70000) {
+  const marker = 'saved.model = normalizeLegacyPresence(saved.model,';
+  const converted = script.replace(marker, `
+    saved.model.createdAt -= ${age};
+    saved.model.startedAt -= ${age};
+    const legacyAbsentAt = Date.now() - 70000;
+    saved.model.now = legacyAbsentAt;
+    saved.model.lastActivityAt = legacyAbsentAt;
+    saved.model.emptySince = legacyAbsentAt;
+    saved.model.hostPlayerId = null;
+    for (const p of saved.model.players) {
+      p.connected = false; p.disconnectedAt = legacyAbsentAt;
+      p.reservationExpiresAt = legacyAbsentAt + 60000;
+      delete p.present; delete p.absentSince;
+    }
+    ${marker}`);
+  assert.notEqual(converted, script, 'Convertir únicamente el checkpoint privado antes de normalizarlo');
+  return converted;
+}
+for (const count of [2, 5]) {
+  test(`${count} sockets legados ocultos sobreviven hibernación más allá del falso deadline sin recrear plazas`, async t => {
+    const f = await fixture(t, hiddenLegacyScript()); const ticket = await f.create(); const clients = [];
+    for (let i = 0; i < count; i++) clients.push(await joined(f, ticket, `Legado ${i}`));
+    await prepare(clients, ['miga', 'bruma', 'eco', 'nimbo', 'lumbre']);
+    clients[0].send('start'); await clients[0].wait(snapshotWhere(s => s.game !== null));
+    for (const c of clients) c.send('presence', { visible: false });
+    const hidden = await clients[0].wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+    await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+    clients[1].send('presence', { visible: false });
+    const awake = await clients[0].wait(snapshotWhere(s => s.epoch !== hidden.snapshot.epoch));
+    assert.equal(awake.snapshot.room.players.length, count);
+    assert.equal(awake.snapshot.room.phase, 'paused'); assert.equal(awake.snapshot.room.closure, null);
+    assert.equal(awake.snapshot.room.emptySince, null); assert.equal(awake.snapshot.room.hostPlayerId, clients[0].welcome.playerId);
+    assert.ok(awake.snapshot.room.players.every(p => p.connected && p.present === false && p.reservationExpiresAt === null && !p.reservationExpired));
+    assert.ok(clients.every(c => !c.closed));
+    clients[0].send('presence', { visible: true });
+    const visible = await clients[1].wait(snapshotWhere(s => s.revision > awake.snapshot.revision && s.room.phase === 'playing'));
+    assert.equal(visible.snapshot.room.players[0].controller, 'human');
+    const original = clients[count - 1]; original.ws.close();
+    await clients[0].wait(snapshotWhere(s => s.revision > visible.snapshot.revision && s.room.players[count - 1].connected === false));
+    const resumed = await f.connect(ticket, { type: 'resume', version: VERSION, playerId: original.welcome.playerId, resumeSecret: original.welcome.resumeSecret });
+    const welcome = await resumed.wait(m => m?.type === 'welcome');
+    assert.equal(welcome.playerId, original.welcome.playerId); assert.equal(welcome.snapshot.room.players.length, count);
+    assert.equal(welcome.snapshot.room.players[count - 1].reservationExpiresAt, null);
+  });
+}
+test('normalizar el falso corte legado no evita el techo global de partida al despertar', async t => {
+  const f = await fixture(t, hiddenLegacyScript(1800100)); const ticket = await f.create();
+  const hero = await joined(f, ticket, 'Miga'); const ghost = await joined(f, ticket, 'Bruma');
+  await prepare([hero, ghost], ['miga', 'bruma']); hero.send('start'); await hero.wait(snapshotWhere(s => s.game !== null));
+  hero.send('presence', { visible: false }); ghost.send('presence', { visible: false });
+  await hero.wait(snapshotWhere(s => s.room.players.every(p => p.present === false)));
+  await f.mf.unsafeEvictDurableObject('laberinto-network', 'LaberintoRoom', { name: ticket.roomId, webSockets: 'hibernate' });
+  ghost.send('presence', { visible: false });
+  const closed = await hero.wait(m => m?.type === 'closed'); assert.equal(closed.code, 'MATCH_EXPIRED');
+  assert.equal((await (await f.request('/api/status')).json()).concurrent, 0);
 });

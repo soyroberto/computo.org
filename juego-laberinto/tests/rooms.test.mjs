@@ -205,7 +205,9 @@ test('recuperación con hash correcto devuelve exactamente el mismo rol de la IA
   assert.equal(player(model, 'host').character, 'bruma');
   assert.equal(role(model, 'bruma').controller, 'human');
   assert.equal(role(model, 'eco').playerId, null);
-  assert.equal(player(model, 'host').reservationExpiresAt, 61_000);
+  assert.equal(player(model, 'host').disconnectedAt, null);
+  assert.equal(player(model, 'host').reservationExpiresAt, null);
+  assert.equal(player(model, 'host').reservationExpired, false);
 });
 
 test('hash incorrecto, vacío o identificador de invitación rechazan recuperación', () => {
@@ -255,32 +257,41 @@ test('al cumplirse 60 s el fantasma conserva rol como IA y su secreto ya no func
   assert.equal(model.snapshot().phase, 'playing');
 });
 
-test('reconexiones sucesivas no reinician ni el plazo de IA ni la reserva de 60 s', () => {
+test('cada recuperación válida cancela su corte; repetir una misma caída no renueva IA ni reserva', () => {
   const model = prepared(true);
   model.disconnect('host', 1_000);
   model.resume('host', secret('host'), 2_000);
+  assert.equal(player(model, 'host').reservationExpiresAt, null);
   model.disconnect('host', 2_500);
-  model.update(4_000);
+  model.update(5_499);
+  assert.equal(player(model, 'host').controller, 'waiting');
+  model.update(5_500);
   assert.equal(player(model, 'host').controller, 'ai');
   model.resume('host', secret('host'), 30_000);
   model.disconnect('host', 50_000);
   model.disconnect('host', 59_000);
-  assert.equal(player(model, 'host').disconnectedAt, 1_000);
-  assert.equal(player(model, 'host').reservationExpiresAt, 61_000);
-  model.update(61_000);
-  fails('RESUME_EXPIRED', () => model.resume('host', secret('host'), 61_000));
+  assert.equal(player(model, 'host').disconnectedAt, 50_000);
+  assert.equal(player(model, 'host').reservationExpiresAt, 110_000);
+  model.update(109_999);
+  assert.equal(player(model, 'host').reservationExpired, false);
+  model.update(110_000);
+  fails('RESUME_EXPIRED', () => model.resume('host', secret('host'), 110_000));
 });
 
-test('la reserva no renace si el fantasma estaba conectado al vencer el plazo original', () => {
+test('el fantasma conectado no caduca por un corte resuelto y el siguiente tiene sesenta segundos nuevos', () => {
   const model = prepared(true);
   model.disconnect('host', 1_000);
   model.resume('host', secret('host'), 2_000);
   model.update(61_000);
   assert.equal(player(model, 'host').controller, 'human');
-  assert.equal(player(model, 'host').reservationExpired, true);
+  assert.equal(player(model, 'host').reservationExpired, false);
+  assert.equal(player(model, 'host').reservationExpiresAt, null);
   model.disconnect('host', 62_000);
-  assert.equal(player(model, 'host').controller, 'ai');
-  fails('RESUME_EXPIRED', () => model.resume('host', secret('host'), 62_000));
+  assert.equal(player(model, 'host').controller, 'waiting');
+  assert.equal(player(model, 'host').reservationExpiresAt, 122_000);
+  model.resume('host', secret('host'), 121_999);
+  assert.equal(player(model, 'host').controller, 'human');
+  assert.equal(player(model, 'host').reservationExpiresAt, null);
 });
 
 test('al desconectar el anfitrión se transfiere a una persona conectada sin reclamarlo al volver', () => {
@@ -344,25 +355,33 @@ test('todos offline sin recuperar cierran en el plazo original de Miga, no en ot
   technical(model, 'protagonist_timeout', 61_000);
 });
 
-test('recuperar varias veces Miga no extiende su pausa máxima original', () => {
+test('Miga recuperada recibe una nueva pausa de sesenta segundos al siguiente corte real', () => {
   const model = prepared(true);
   model.disconnect('hero', 1_000);
   model.resume('hero', secret('hero'), 10_000);
+  assert.equal(player(model, 'hero').reservationExpiresAt, null);
   model.disconnect('hero', 40_000);
-  assert.equal(player(model, 'hero').reservationExpiresAt, 61_000);
+  assert.equal(player(model, 'hero').reservationExpiresAt, 100_000);
   model.update(61_000);
-  technical(model, 'protagonist_timeout', 61_000);
+  assert.equal(model.snapshot().phase, 'paused');
+  model.update(99_999);
+  assert.equal(model.snapshot().closure, null);
+  model.update(100_000);
+  technical(model, 'protagonist_timeout', 100_000);
 });
 
-test('otra ausencia de Miga después del plazo original cierra inmediatamente', () => {
+test('otra ausencia de Miga después de un minuto conectada no cierra inmediatamente', () => {
   const model = prepared(true);
   model.disconnect('hero', 1_000);
   model.resume('hero', secret('hero'), 60_000);
-  model.update(61_000);
+  model.update(121_000);
   assert.equal(model.snapshot().phase, 'playing');
-  model.disconnect('hero', 62_000);
-  technical(model, 'protagonist_timeout', 62_000);
-  assert.equal(player(model, 'hero').reservationExpiresAt, 61_000);
+  model.disconnect('hero', 122_000);
+  assert.equal(model.snapshot().phase, 'paused');
+  assert.equal(player(model, 'hero').reservationExpiresAt, 182_000);
+  model.resume('hero', secret('hero'), 181_999);
+  assert.equal(model.snapshot().phase, 'playing');
+  assert.equal(player(model, 'hero').reservationExpiresAt, null);
 });
 
 test('leave en vestíbulo libera rol, invalida plaza y transfiere anfitrión', () => {

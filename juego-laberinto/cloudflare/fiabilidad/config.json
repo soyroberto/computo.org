@@ -1,0 +1,33 @@
+{
+  "worker_name": "laberinto-c",
+  "workers_dev_subdomain": "roberto-9c5",
+  "expected_previous_version": "cc95b202-cec1-4389-a874-78ae086bdd15",
+  "expected_previous_etag": "5b2b2f6942559bf89161a6c42e7fd9561eb3ad222cf37d8ed6f7f5438d107937",
+  "expected_migration_tag": "laberinto-online-v1",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": [],
+  "bindings": [
+    { "name": "ALLOWED_ORIGINS", "text": "https://laberinto-c.roberto-9c5.workers.dev", "type": "plain_text" },
+    { "name": "ASSETS", "type": "assets" },
+    { "class_name": "LaberintoQuota", "name": "QUOTA", "namespace_id": "340447b75f0d45e9bc4a734124d6a4b8", "type": "durable_object_namespace" },
+    { "class_name": "LaberintoRoom", "name": "ROOMS", "namespace_id": "34235fa3f0e94733bb4826a256b8a093", "type": "durable_object_namespace" }
+  ],
+  "assets_config": {
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [ "/api/*", "/ws" ]
+  },
+  "files": [
+    { "path": "/index.html", "mime": "text/html; charset=utf-8" },
+    { "path": "/assets/game.js", "mime": "text/javascript; charset=utf-8" },
+    { "path": "/assets/style.css", "mime": "text/css; charset=utf-8" }
+  ],
+  "main_module": "worker.js",
+  "module_file": ".worker/worker.js",
+  "workers_preserved": [
+    { "id": "computo-laboratorio", "etag": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531", "modified_on": "2026-12-11T07:42:24.079606Z" },
+    { "id": "pong-invite-multiplayer", "etag": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864", "modified_on": "2026-12-18T04:13:38.720727Z", "migration_tag": "v1" }
+  ],
+  "previous_worker_sha256": "796ccb207d773c93a8ad538a456176a333d6c019dd48fb3046136818c0361434",
+  "preservation_base_commit": "2b7d673c8f62c1bdca9bbc40e9b555bc2e0c8eb4"
+}

@@ -1,0 +1,33 @@
+{
+  "reviewed_scope": "Corrección autorizada de presencia, recuperación por corte real y resultados de Laberinto [c]",
+  "client": {
+    "baseline_passed": 46,
+    "material_finding": "Un welcome de época nueva con matchId inferior se trataba como partida nueva y podía borrar un resultado confirmado.",
+    "reproduction": "Resultado game_over en match2 con 2120 puntos y 0 vidas; corte y welcome restaurado de epoch2/match1 playing con 120 puntos y 2 vidas. El panel desaparecía o se sustituía por cierre sin vencedor.",
+    "resolution": "Máximo matchId durante la sesión, no adoptar juego/eventos de partida anterior, conservar ganador/puntos/vidas y bloquear revancha hasta estado correspondiente; tres regresiones persistentes nuevas.",
+    "verified_after_fix": true
+  },
+  "backend": {
+    "deterministic_passed": 102,
+    "workerd_passed": 25,
+    "material_finding": "Al restaurar un checkpoint antiguo con connected=false por pestaña oculta y WS autenticado aún OPEN, update podía vencer el falso corte antes de reconstruir transporte.",
+    "reproduction": "Checkpoint formato1 sin campos de presencia; hidden en t1000 y deadline61000; hash válido, reservationExpired=false y attachment visible=false, replaced=false. En t61000 caducaba Miga o el fantasma aunque el socket seguía vivo.",
+    "required_resolution": "Normalizar sólo esa representación legada antes de restaurar/update; nunca normalizar sin socket autenticado OPEN, ni hash nulo/vencido, registros nuevos, salas ya cerradas o cortes genuinos. Evaluar después techos globales normalmente.",
+    "verified_after_fix": true,
+    "resolution": "normalizeLegacyPresence antes de restore/update, con frontera estricta y sin mutar checkpoint original; techos evaluados normalmente después.",
+    "final_independent_review": {
+      "status": "passed",
+      "strict_compilation": "passed",
+      "pure_cases": 24,
+      "workerd_cases": 3,
+      "independent_worker_scenarios": 6,
+      "material_findings_remaining": 0
+    }
+  },
+  "limits": {
+    "read_only_reviews": true,
+    "private_user_invitations_used": false,
+    "production_modified_by_reviewers": false,
+    "mac_firefox_brave_manual_test": false
+  }
+}

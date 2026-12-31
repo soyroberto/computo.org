@@ -4,6 +4,7 @@ import type { AdmissionStatus, OnlineSnapshot, ServerMessage } from '../shared/p
 import type { CharacterId, Difficulty, Direction, GameEvent, GameState, Inputs } from '../shared/types.js';
 import { exportRoomModel, restoreRoomModel, RoomError, RoomModel, ROOM_LIMITS } from './room-model.js';
 import type { PrivateRoomCheckpoint } from './room-model.js';
+import { normalizeLegacyPresence } from './restore-presence.js';
 import { equalHash, exact, fail, parseCreate, parseMessage, ProtocolError, randomHex, randomSecret, secretHash } from './validation.js';
 
 export interface Env {
@@ -200,18 +201,45 @@ export class LaberintoRoom {
       if (!saved) return;
       if (saved.format !== 1) throw new Error('Checkpoint incompatible.');
       this.roomId = saved.roomId; this.invitationHash = saved.invitationHash; this.difficulty = saved.difficulty;
+      // Una ausencia visual antigua no era una caída real. Sólo el attachment
+      // autenticado todavía OPEN permite normalizarla, antes de vencer reservas.
+      saved.model = normalizeLegacyPresence(saved.model, state.getWebSockets().flatMap(ws => {
+        const a = this.attachment(ws);
+        return a ? [{ playerId: a.playerId, open: ws.readyState === WebSocket.OPEN, visible: a.visible, replaced: a.replaced }] : [];
+      }));
       this.model = restoreRoomModel(saved.model); this.game = saved.game; this.matchId = saved.matchId;
       this.revision = saved.revision; this.restored = saved.game !== null; this.messages = saved.messages;
       const usage = await state.storage.get<number>('messages'); this.messages = Math.max(this.messages, usage ?? 0);
       this.wires = saved.wires; this.recoverAtCenter = new Set(saved.recoverAtCenter); this.events = saved.events;
-      const now = Date.now(); this.model.update(now);
+      const now = Date.now();
+      // restoreRoomModel ya limpió sólo los deadlines conectados aún válidos.
+      // Resolver primero los techos globales evita que setPresence sobre una
+      // sala vencida aborte el constructor en lugar de completar su cierre.
+      this.model.update(now);
+      // El attachment pertenece a un socket ya autenticado: conserva transporte
+      // y restaura atención, nunca una reserva vencida o un hash invalidado.
       for (const ws of state.getWebSockets()) {
         const a = this.attachment(ws);
-        if (a?.playerId && !a.replaced) this.authorities.set(a.playerId, ws);
+        if (!a?.playerId || a.replaced) continue;
+        const player = exportRoomModel(this.model).players.find(p => p.playerId === a.playerId);
+        if (ws.readyState === WebSocket.OPEN && player?.resumeSecretHash && !player.reservationExpired &&
+          (player.connected || (player.reservationExpiresAt !== null && now < player.reservationExpiresAt))) {
+          this.authorities.set(a.playerId, ws);
+        } else {
+          a.replaced = true; a.playerId = null; ws.serializeAttachment(a);
+          this.send(ws, { type: 'error', code: 'RESUME_EXPIRED', message: 'La plaza venció y ya no puede recuperarse.', fatal: true });
+          try { ws.close(1008, 'La plaza venció.'); } catch {}
+        }
+      }
+      for (const [playerId, ws] of this.authorities) {
+        if (this.model.snapshot().phase === 'closed') break;
+        const player = exportRoomModel(this.model).players.find(p => p.playerId === playerId)!;
+        if (!player.connected) this.model.resume(playerId, player.resumeSecretHash!, now);
+        if (this.model.snapshot().phase !== 'closed') this.setPresence(playerId, this.attachment(ws)?.visible !== false, now);
       }
       for (const player of this.model.snapshot().players) {
         const socket = this.authorities.get(player.playerId);
-        if (this.model.snapshot().phase !== 'closed' && player.connected && (!socket || (this.model.snapshot().startedAt !== null && !this.attachment(socket)?.visible))) this.model.disconnect(player.playerId, now);
+        if (this.model.snapshot().phase !== 'closed' && player.connected && !socket) this.model.disconnect(player.playerId, now);
       }
       this.checkpointAt = now;
       this.syncGamePause(); await this.checkpoint(); await this.schedule(); this.manageTimer();
@@ -239,6 +267,16 @@ export class LaberintoRoom {
     if (!this.game || !this.model || ['won', 'game_over'].includes(this.game.phase)) return;
     if (this.model.snapshot().phase === 'paused') pauseGame(this.game);
     else if (this.model.snapshot().phase === 'playing') resumeGame(this.game);
+  }
+  private setPresence(playerId: string, visible: boolean, now: number): void {
+    const before = this.model!.snapshot().players.find(p => p.playerId === playerId)!;
+    const after = this.model!.setPresence(playerId, visible, now).players.find(p => p.playerId === playerId)!;
+    if (after.present === false) {
+      const wire = this.wires[playerId]; wire.direction = 'none'; wire.pendingSeq = 0;
+      if (after.character) this.recoverAtCenter.delete(after.character);
+    } else if (before.present === false && after.character && after.character !== 'miga') {
+      this.recoverAtCenter.add(after.character);
+    }
   }
   private closesAt(): number {
     return this.model!.snapshot().expiresAt;
@@ -302,8 +340,9 @@ export class LaberintoRoom {
     if (warningAt > now) deadlines.push(warningAt);
     const pause = this.model.pauseState(); if (pause.until !== null) deadlines.push(pause.until);
     for (const p of room.players) {
-      if (p.reservationExpiresAt !== null && p.reservationExpiresAt > now) deadlines.push(p.reservationExpiresAt);
-      if (!p.connected && p.character !== 'miga' && p.disconnectedAt !== null && p.disconnectedAt + ROOM_LIMITS.ghostTakeoverMs > now) deadlines.push(p.disconnectedAt + ROOM_LIMITS.ghostTakeoverMs);
+      if (!p.connected && p.reservationExpiresAt !== null && p.reservationExpiresAt > now) deadlines.push(p.reservationExpiresAt);
+      const absentSince = p.absentSince ?? p.disconnectedAt;
+      if ((!p.connected || p.present === false) && p.character !== 'miga' && absentSince !== null && absentSince + ROOM_LIMITS.ghostTakeoverMs > now) deadlines.push(absentSince + ROOM_LIMITS.ghostTakeoverMs);
     }
     for (const ws of this.state.getWebSockets()) { const a = this.attachment(ws); if (a && a.playerId === null && !a.replaced) deadlines.push(a.handshakeBy); }
     await this.state.storage.setAlarm(Math.max(now + 1, Math.min(...deadlines)));
@@ -384,6 +423,7 @@ export class LaberintoRoom {
             // Una recuperación correcta también consume el bucket persistente del jugador;
             // abrir sockets nuevos no renueva la ráfaga. Credenciales falsas no gastan su bucket.
             if (privatePlayer?.resumeSecretHash && equalHash(privatePlayer.resumeSecretHash, hash)) this.rate(ws, { ...a, playerId }, now);
+            const wasAbsent = !!privatePlayer && (!privatePlayer.connected || privatePlayer.present === false);
             this.model.resume(playerId, hash, now);
             const previous = this.authorities.get(playerId);
             if (previous && previous !== ws) {
@@ -391,7 +431,7 @@ export class LaberintoRoom {
               this.authorities.delete(playerId); previous.close(1000, 'Conexión sustituida.');
             }
             const p = this.model.snapshot().players.find(p => p.playerId === playerId)!;
-            if (p.character && p.character !== 'miga' && p.disconnectedAt !== null) this.recoverAtCenter.add(p.character);
+            if (p.character && p.character !== 'miga' && wasAbsent) this.recoverAtCenter.add(p.character);
           }
           a.playerId = playerId; a.visible = true; ws.serializeAttachment(a); this.authorities.set(playerId, ws);
           this.syncGamePause(); this.revision++;
@@ -406,17 +446,10 @@ export class LaberintoRoom {
         // Incluso las acciones rechazadas consumen secuencia, sin alterar el estado autoritativo.
         if (message.type === 'presence') {
           a.visible = message.visible; ws.serializeAttachment(a);
-          if (message.visible || this.model.snapshot().startedAt === null) {
-            const p = this.model.snapshot().players.find(p => p.playerId === a.playerId);
-            if (!p?.connected) {
-              const privatePlayer = exportRoomModel(this.model).players.find(p => p.playerId === a.playerId);
-              this.model.resume(a.playerId, privatePlayer?.resumeSecretHash ?? '', now);
-              if (p?.character && p.character !== 'miga') this.recoverAtCenter.add(p.character);
-            }
-          } else { this.model.disconnect(a.playerId, now); wire.direction = 'none'; wire.pendingSeq = 0; }
+          this.setPresence(a.playerId, message.visible, now);
         } else {
           const p = this.model.snapshot().players.find(p => p.playerId === a.playerId);
-          if (!p?.connected || (this.model.snapshot().startedAt !== null && !a.visible)) fail('PLAYER_OFFLINE', 'La pestaña ausente no puede controlar el juego.');
+          if (!p?.connected) fail('PLAYER_OFFLINE', 'La conexión ya no puede controlar el juego.');
           switch (message.type) {
             case 'select': this.model.select(a.playerId, message.character, now); break;
             case 'ready': this.model.setReady(a.playerId, message.ready); break;
@@ -443,6 +476,7 @@ export class LaberintoRoom {
               break;
             }
             case 'input':
+              if (p.present === false) fail('PLAYER_OFFLINE', 'La pestaña ausente no puede controlar el personaje.');
               if (!this.game || ['won', 'game_over'].includes(this.game.phase)) fail('NOT_PLAYING', 'No hay una partida en curso.');
               if (!p.character) fail('CHARACTER_REQUIRED', 'La plaza no tiene personaje.');
               wire.direction = message.direction; wire.pendingSeq = message.seq; return;
@@ -473,6 +507,9 @@ export class LaberintoRoom {
     });
   }
   private async disconnected(ws: WebSocket): Promise<void> {
+    // Completar también el cierre WebSocket: workerd puede dejar el otro extremo
+    // esperando si el handler sólo retira la autoridad sin responder al close.
+    try { ws.close(1000, 'Transporte desconectado.'); } catch {}
     if (!this.model || this.closed) return;
     this.model.update(Date.now());
     if (this.model.snapshot().phase === 'closed') { await this.finishClosed(); return; }
@@ -500,7 +537,7 @@ export class LaberintoRoom {
     stepGame(this.game!, inputs, STEP_MS, humans, { stopAtCenter: waiting, humanAtCenter: [...this.recoverAtCenter], onHumanControl: id => this.recoverAtCenter.delete(id) });
     for (const p of room.players) {
       const wire = this.wires[p.playerId];
-      if (p.connected && p.character && wire.pendingSeq > 0 && !this.recoverAtCenter.has(p.character) && this.game!.actors.find(a => a.id === p.character)?.state !== 'returning') { wire.ack = wire.pendingSeq; wire.pendingSeq = 0; }
+      if (p.connected && p.present !== false && p.character && wire.pendingSeq > 0 && !this.recoverAtCenter.has(p.character) && this.game!.actors.find(a => a.id === p.character)?.state !== 'returning') { wire.ack = wire.pendingSeq; wire.pendingSeq = 0; }
     }
     this.model.accumulateActive(STEP_MS);
     const fresh = this.game!.events;

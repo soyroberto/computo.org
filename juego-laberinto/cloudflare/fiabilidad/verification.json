@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-12-31T01:16:31.409Z",
+  "url": "https://laberinto-c.roberto-9c5.workers.dev/",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "size": 17887,
+      "sha256": "2164f48401a408e094317534f85ecc71bed64a69057c189288dd85777a286c1a",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/game.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "size": 64135,
+      "sha256": "69235c9b7b96080932c738fbffefcfc204c98eeccf9f301cabf524b2a6998bf8",
+      "matches_build": true
+    },
+    {
+      "path": "/assets/style.css",
+      "status": 200,
+      "mime": "text/css",
+      "size": 25014,
+      "sha256": "3c20324cb17997f781fc8ddc9a65cee25c02a89bbfc46eceed28ac39a46e2825",
+      "matches_build": true
+    },
+    {
+      "path": "/manus-routes.json",
+      "status": 404
+    },
+    {
+      "path": "/server/worker.ts",
+      "status": 404
+    },
+    {
+      "path": "/archivo-inexistente",
+      "status": 404
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "protocol_compatible": true
+    },
+    {
+      "path": "/api/status",
+      "status": 200,
+      "pilot_unchanged": true
+    },
+    {
+      "path": "/api/rooms/check",
+      "status": 404,
+      "synthetic_nonexistent_invitation": true,
+      "no_reservation": true
+    },
+    {
+      "path": "/ws?room=synthetic-nonexistent",
+      "transport": "wss",
+      "status": 404,
+      "no_reservation": true,
+      "authenticated_gameplay_tested": false
+    }
+  ],
+  "admission": {
+    "version": "laberinto-online-v1",
+    "available": true,
+    "dailyRemaining": 2,
+    "concurrent": 0,
+    "dailyLimit": 3,
+    "concurrentLimit": 1,
+    "resetsAt": 1798761600000
+  },
+  "worker_sha256": "637aebbc22fab3bde495a54dc682492f8de6a1b0c22ac89ce68999843a4d3649",
+  "backend_updated_reliability": true,
+  "bindings_preserved": true,
+  "migrations_sent": false,
+  "public_rooms_created": 0,
+  "public_multiplayer_gameplay_performed": false,
+  "manual_physical_gameplay_performed": false
+}

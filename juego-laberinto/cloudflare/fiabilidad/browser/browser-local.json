@@ -1,0 +1,2181 @@
+{
+  "base": "http://127.0.0.1:3000/prototipos/laberinto/",
+  "steps": [
+    "2: participante sin personaje aparece por su apodo",
+    "2: anfitrión retira una plaza realmente desconectada",
+    "2: otra ventana pierde foco real",
+    "2: blur no borra listo ni transfiere anfitrión",
+    "2: cambiar de página conserva roles y preparación",
+    "2: seguir esperando renueva por gesto",
+    "2: acciones esenciales dentro de 1280×720",
+    "2: partida inicia sin alterar velocidades",
+    "2: alternancia X11 real durante 73.5 s no desconecta ni caduca plazas",
+    "2: corte real 1 por navegación y regreso recupera la misma plaza y limpia su deadline",
+    "2: corte real 2 por navegación y regreso recupera la misma plaza y limpia su deadline",
+    "2: sólo el anfitrión real conserva administración; cierre confirmado avisa a todos",
+    "2: cierre posterior conserva resultado natural y una sola salida",
+    "5: participante sin personaje aparece por su apodo",
+    "5: otra ventana pierde foco real",
+    "5: blur no borra listo ni transfiere anfitrión",
+    "5: cambiar de página conserva roles y preparación",
+    "5: seguir esperando renueva por gesto",
+    "5: acciones esenciales dentro de 1280×720",
+    "5: partida inicia sin alterar velocidades",
+    "5: alternancia X11 real durante 73.7 s no desconecta ni caduca plazas",
+    "5: corte real 1 por navegación y regreso recupera la misma plaza y limpia su deadline",
+    "5: corte real 2 por navegación y regreso recupera la misma plaza y limpia su deadline",
+    "5: sólo el anfitrión real conserva administración; cierre confirmado avisa a todos",
+    "invitación inexistente explica vencimiento sin crear otra sala ni repetir alta",
+    "sin excepciones JavaScript"
+  ],
+  "javascript_errors": [],
+  "focus_events": {
+    "2": [
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur"
+    ],
+    "5": [
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur",
+      "focus",
+      "blur"
+    ]
+  },
+  "visibility_limitations": [
+    "2: Chromium automatizado mantiene document.hidden=false; lógica hidden cubierta por pruebas cliente/modelo/workerd, no por esta observación real",
+    "5: Chromium automatizado mantiene document.hidden=false; lógica hidden cubierta por pruebas cliente/modelo/workerd, no por esta observación real"
+  ],
+  "timeline": [
+    {
+      "players": 2,
+      "cycle": 0,
+      "elapsed_seconds": 5.24,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 2,
+      "cycle": 1,
+      "elapsed_seconds": 10.49,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "respawn"
+    },
+    {
+      "players": 2,
+      "cycle": 2,
+      "elapsed_seconds": 15.74,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "respawn"
+    },
+    {
+      "players": 2,
+      "cycle": 3,
+      "elapsed_seconds": 21.0,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 4,
+      "elapsed_seconds": 26.24,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 5,
+      "elapsed_seconds": 31.49,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 6,
+      "elapsed_seconds": 36.73,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 7,
+      "elapsed_seconds": 41.98,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 8,
+      "elapsed_seconds": 47.23,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 9,
+      "elapsed_seconds": 52.48,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 10,
+      "elapsed_seconds": 57.74,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 11,
+      "elapsed_seconds": 62.99,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 12,
+      "elapsed_seconds": 68.26,
+      "focused": "RoomsTest2Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 2,
+      "cycle": 13,
+      "elapsed_seconds": 73.5,
+      "focused": "RoomsTest2Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "game_over"
+    },
+    {
+      "players": 5,
+      "cycle": 0,
+      "elapsed_seconds": 5.24,
+      "focused": "RoomsTest5Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 1,
+      "elapsed_seconds": 10.5,
+      "focused": "RoomsTest5Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 2,
+      "elapsed_seconds": 15.74,
+      "focused": "RoomsTest5Person2",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 3,
+      "elapsed_seconds": 21.02,
+      "focused": "RoomsTest5Person3",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 4,
+      "elapsed_seconds": 26.29,
+      "focused": "RoomsTest5Person4",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 5,
+      "elapsed_seconds": 31.56,
+      "focused": "RoomsTest5Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 6,
+      "elapsed_seconds": 36.86,
+      "focused": "RoomsTest5Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 7,
+      "elapsed_seconds": 42.11,
+      "focused": "RoomsTest5Person2",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 8,
+      "elapsed_seconds": 47.38,
+      "focused": "RoomsTest5Person3",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 9,
+      "elapsed_seconds": 52.64,
+      "focused": "RoomsTest5Person4",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 10,
+      "elapsed_seconds": 57.9,
+      "focused": "RoomsTest5Person0",
+      "host_has_focus": true,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 11,
+      "elapsed_seconds": 63.17,
+      "focused": "RoomsTest5Person1",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 12,
+      "elapsed_seconds": 68.44,
+      "focused": "RoomsTest5Person2",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    },
+    {
+      "players": 5,
+      "cycle": 13,
+      "elapsed_seconds": 73.69,
+      "focused": "RoomsTest5Person3",
+      "host_has_focus": false,
+      "host_hidden": false,
+      "all_transport_connected": true,
+      "all_reservations_clear": true,
+      "phase": "playing"
+    }
+  ],
+  "transport_changes": [
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679193240,
+      "players": [
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679193350,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person1",
+      "server_time": 1798679193686,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679193687,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679193821,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person1",
+      "server_time": 1798679193821,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679194344,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person1",
+      "server_time": 1798679194344,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "extra",
+      "server_time": 1798679194344,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person1",
+      "server_time": 1798679194448,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679194448,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person1",
+      "server_time": 1798679194886,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679194886,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679271658,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679272822,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679274173,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest2Person0",
+      "server_time": 1798679275388,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679278419,
+      "players": [
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679278517,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679278780,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679278780,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679278902,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679278902,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679279209,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679279209,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679279208,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679279308,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679279308,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679279308,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679279682,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679279682,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679279682,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679279682,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679279897,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679279897,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679279897,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679279897,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679280313,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679280313,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679280313,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679280313,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679280313,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          null,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person1",
+      "server_time": 1798679280473,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679280473,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679280473,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679280473,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679280473,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679359088,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679359088,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679359088,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679359088,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679359110,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679359110,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679359110,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679359110,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679360468,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679360468,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679360468,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679360468,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679361868,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679361868,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679361868,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679361868,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679361885,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679361885,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679361885,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679361885,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          false,
+          false
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person3",
+      "server_time": 1798679363185,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person4",
+      "server_time": 1798679363185,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person0",
+      "server_time": 1798679363185,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "observer": "RoomsTest5Person2",
+      "server_time": 1798679363185,
+      "players": [
+        [
+          "bruma",
+          true,
+          true
+        ],
+        [
+          "miga",
+          true,
+          true
+        ],
+        [
+          "eco",
+          true,
+          true
+        ],
+        [
+          "nimbo",
+          true,
+          true
+        ],
+        [
+          "lumbre",
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "welcomes": {
+    "RoomsTest2Person0": 1,
+    "RoomsTest2Person1": 3,
+    "extra": 1,
+    "RoomsTest5Person0": 1,
+    "RoomsTest5Person1": 3,
+    "RoomsTest5Person2": 1,
+    "RoomsTest5Person3": 1,
+    "RoomsTest5Person4": 1
+  },
+  "websocket_closes": {
+    "RoomsTest2Person0": 1,
+    "RoomsTest2Person1": 1,
+    "RoomsTest5Person0": 1,
+    "RoomsTest5Person2": 1,
+    "RoomsTest5Person3": 1,
+    "RoomsTest5Person4": 1,
+    "RoomsTest5Person1": 1,
+    "expired": 1
+  },
+  "headful_chromium_processes": 2,
+  "local_rooms_created": 2,
+  "public_rooms_created": 0,
+  "physical_computers_tested": false,
+  "browsers_tested": [
+    "Chromium Linux X11"
+  ],
+  "mac_firefox_brave_manually_tested": false
+}

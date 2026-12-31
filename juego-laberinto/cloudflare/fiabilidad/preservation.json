@@ -1,0 +1,49 @@
+{
+  "base_commit": "2b7d673c8f62c1bdca9bbc40e9b555bc2e0c8eb4",
+  "protected_paths": [
+    "sitio",
+    "contenidos",
+    "referencias",
+    "herramientas",
+    "plantillas",
+    "prototipos",
+    "diseno",
+    "juego-laberinto/shared/engine.ts",
+    "juego-laberinto/shared/maps.ts",
+    "juego-laberinto/shared/types.ts",
+    "juego-laberinto/src/render.ts",
+    "juego-laberinto/src/prediction.ts",
+    "juego-laberinto/src/sound.ts",
+    "juego-laberinto/cloudflare/salas",
+    "juego-laberinto/cloudflare/clasico",
+    "juego-laberinto/cloudflare/multiplayer"
+  ],
+  "tracked_files_compared": 572,
+  "byte_identical": true,
+  "unexpected_untracked": [],
+  "portal_generated_or_published": false,
+  "preserved_game_files_sha256": {
+    "juego-laberinto/shared/engine.ts": "bfb834ac57859767a811419311fec2a9383e7f0c05b6f31a2709233681e63de2",
+    "juego-laberinto/shared/maps.ts": "adb1b1e9f7860b719c9c1ff068f086091863cde0c554dd6fd0c3a1ce3b51cfaa",
+    "juego-laberinto/shared/types.ts": "b0d43048e161d4a11685d60e835d7acf86c01c03e24a7ba314c8cc4fd7956e03",
+    "juego-laberinto/src/render.ts": "5c4e4bd2224f4d30f844c772ff3e2787e9b6c100ce8081f0201b431f555c1ca7",
+    "juego-laberinto/src/prediction.ts": "2dd9ad91264a47f1d5d6502fe74fe7b8cd02af9bb643a4948b74d9721a23c611",
+    "juego-laberinto/src/sound.ts": "b4f1518a80897bfdf7fed5800fb45867b7a526d4bb3d02f193886fd68cb40869"
+  },
+  "historical_evidence_preserved": true,
+  "public_rooms_created": 0,
+  "dns_domains_subscriptions_modified": false,
+  "manus_configuration": {
+    "checked_at_local": "2026-12-31T12:16:33+11:00",
+    "revision": 16,
+    "build": {
+      "command": "true",
+      "outputDirectory": "sitio"
+    },
+    "features": {
+      "server": false,
+      "database": false
+    },
+    "auto_publish": false
+  }
+}

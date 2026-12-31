@@ -95,12 +95,13 @@ type Sequenced = Exclude<ClientMessage, { type: 'join' | 'resume' }>;
 type WithoutSeq<T> = T extends unknown ? Omit<T, 'seq'> : never;
 export type RoomAction = WithoutSeq<Sequenced>;
 export type ConnectionStatus = 'idle' | 'checking' | 'connecting' | 'connected' | 'reconnecting' | 'closed';
+export interface OnlineFailure { scope: 'player' | 'room' | 'connection'; code: string; }
 export interface OnlineCallbacks {
   status(status: ConnectionStatus, message: string): void;
   snapshot(snapshot: OnlineSnapshot, events: GameEvent[]): void;
   identity(playerId: string): void;
   warning(message: string): void;
-  error(message: string, terminal: boolean): void;
+  error(message: string, terminal: boolean, failure?: OnlineFailure): void;
   reset(): void;
 }
 interface Socket {
@@ -259,7 +260,7 @@ export class OnlineClient {
       this.deadline = this.now() + 60_000;
       this.recovery.deadline = this.deadline; this.store.save(this.recovery);
     }
-    if (this.deadline !== null && this.now() >= this.deadline) { this.terminal('Terminó el plazo original de recuperación de esta plaza.'); return; }
+    if (this.deadline !== null && this.now() >= this.deadline) { this.recoveryTimedOut(); return; }
     this.open(generation, this.recovery !== null);
   }
   private validNickname(nickname: string): boolean {
@@ -278,7 +279,7 @@ export class OnlineClient {
     this.socket = socket;
     this.handshakeTimer = this.timer(() => this.lost(generation), 10_000);
     if (recovering && this.deadline !== null) {
-      this.timer(() => { if (this.live(generation) && !this.online) this.terminal('Terminó el plazo original de recuperación.'); }, this.deadline - this.now());
+      this.timer(() => { if (this.live(generation) && !this.online) this.recoveryTimedOut(); }, this.deadline - this.now());
     }
     socket.onopen = () => {
       if (!this.live(generation) || this.socket !== socket) return;
@@ -295,10 +296,12 @@ export class OnlineClient {
       if (!data || typeof data !== 'object' || Array.isArray(data)) { this.terminal('El servicio envió un mensaje no válido.'); return; }
       if (data.type === 'error') {
         const terminalCode = ['RESUME_EXPIRED', 'INVALID_RESUME_SECRET', 'ROOM_CLOSED', 'SOCKET_REPLACED', 'VERSION_MISMATCH', 'QUOTA_EXPIRED', 'PLAYER_REMOVED'].includes(data.code);
-        if (data.fatal || !this.online || terminalCode) this.terminal(data.message); else this.callbacks.error(data.message, false);
+        const failure: OnlineFailure = { code: data.code, scope: data.code === 'ROOM_CLOSED' ? 'room'
+          : ['RESUME_EXPIRED', 'INVALID_RESUME_SECRET', 'SOCKET_REPLACED', 'PLAYER_REMOVED'].includes(data.code) ? 'player' : 'connection' };
+        if (data.fatal || !this.online || terminalCode) this.terminal(data.message, failure); else this.callbacks.error(data.message, false, failure);
         return;
       }
-      if (data.type === 'closed') { this.terminal(data.message); return; }
+      if (data.type === 'closed') { this.terminal(data.message, { scope: 'room', code: data.code }); return; }
       if (data.type !== 'snapshot' && data.type !== 'welcome') { this.terminal('La versión del transporte no coincide.'); return; }
       const snapshot = data.snapshot;
       if (!snapshot || snapshot.version !== PROTOCOL_VERSION || !snapshot.room || !Array.isArray(snapshot.room.players) || !Array.isArray(snapshot.events) || !snapshot.ack) { this.terminal('La versión o el estado del servicio no es válido. Recarga el juego.'); return; }
@@ -311,6 +314,8 @@ export class OnlineClient {
           this.recovery = { version: PROTOCOL_VERSION, roomId: this.ticket.roomId, playerId: data.playerId, resumeSecret: data.resumeSecret, seq: this.sequence, deadline: this.deadline };
           this.store.save(this.recovery);
         }
+        const own = snapshot.room.players.find(entry => entry.playerId === data.playerId);
+        if (!own || !own.connected || own.reservationExpired) { this.terminal('No se confirmó una conexión válida para tu plaza.', { scope: 'player', code: 'INVALID_WELCOME' }); return; }
         this.online = true; this.retry = 0; this.tokens = 6; this.tokenTime = this.now();
         this.untimer(this.handshakeTimer); this.handshakeTimer = null;
         this.callbacks.identity(data.playerId);
@@ -322,14 +327,21 @@ export class OnlineClient {
       if (this.recovery) {
         this.sequence = Math.max(this.sequence, snapshot.ack[this.recovery.playerId] ?? 0);
         const player = snapshot.room.players.find(entry => entry.playerId === this.recovery!.playerId);
-        if (!player) { this.terminal('Tu plaza ya no está disponible.'); return; }
-        if (player.reservationExpiresAt !== null) this.deadline = this.deadline === null ? player.reservationExpiresAt : Math.min(this.deadline, player.reservationExpiresAt);
+        if (!player) { this.terminal('Tu plaza ya no está disponible.', { scope: 'player', code: 'PLAYER_REMOVED' }); return; }
+        // A validated connection ends this outage. A later real loss gets its
+        // own window; visibility and obsolete deadlines never spend that time.
+        if (player.connected && !player.reservationExpired) this.deadline = null;
+        else if (player.reservationExpiresAt !== null && Number.isFinite(snapshot.serverTime)) {
+          // Store local time, not the server's wall clock (Mac/server may differ).
+          const localDeadline = this.now() + Math.max(0, Math.min(60_000, player.reservationExpiresAt - snapshot.serverTime));
+          this.deadline = this.deadline === null ? localDeadline : Math.min(this.deadline, localDeadline);
+        }
         this.store.check(this.recovery);
         this.recovery.seq = this.sequence; this.recovery.deadline = this.deadline;
         this.store.save(this.recovery);
       }
       this.callbacks.snapshot(snapshot, fresh);
-      if (snapshot.room.phase === 'closed') this.terminal(roomClosureMessage(snapshot.room.closure?.reason));
+      if (snapshot.room.phase === 'closed') this.terminal(roomClosureMessage(snapshot.room.closure?.reason), { scope: 'room', code: snapshot.room.closure?.reason ?? 'ROOM_CLOSED' });
     };
     socket.onclose = () => { if (this.live(generation) && this.socket === socket) this.lost(generation); };
     socket.onerror = () => { if (this.live(generation) && this.socket === socket) this.lost(generation); };
@@ -349,16 +361,19 @@ export class OnlineClient {
     if (this.deadline === null) this.deadline = this.now() + 60_000;
     this.recovery.deadline = this.deadline; this.recovery.seq = this.sequence; this.store.save(this.recovery);
     const remaining = this.deadline - this.now();
-    if (remaining <= 0) { this.terminal('Terminó el plazo original de recuperación. El individual sigue disponible.'); return; }
+    if (remaining <= 0) { this.recoveryTimedOut(); return; }
     const delay = Math.min(remaining, Math.min(8_000, 500 * 2 ** Math.min(5, this.retry++)) * (.75 + this.random() * .5));
     this.callbacks.status('reconnecting', `Sin conexión. Recuperando la misma plaza; quedan como máximo ${Math.ceil(remaining / 1000)} s.`);
     this.timer(() => {
       if (!this.live(generation)) return;
-      if (this.now() >= this.deadline!) { this.terminal('Terminó el plazo original de recuperación.'); return; }
+      if (this.now() >= this.deadline!) { this.recoveryTimedOut(); return; }
       this.open(generation, true);
     }, delay);
     // A connecting socket cannot extend the deadline by its handshake timeout.
-    this.timer(() => { if (this.live(generation) && !this.online) this.terminal('Terminó el plazo original de recuperación.'); }, remaining);
+    this.timer(() => { if (this.live(generation) && !this.online) this.recoveryTimedOut(); }, remaining);
+  }
+  private recoveryTimedOut(): void {
+    this.terminal('No se pudo recuperar la conexión dentro de los 60 segundos de este corte. El modo individual sigue disponible.', { scope: 'connection', code: 'RECOVERY_TIMEOUT' });
   }
   private async diagnoseEntry(generation: number): Promise<void> {
     // Browsers hide the HTTP error that rejected a WebSocket upgrade. Check the
@@ -400,12 +415,12 @@ export class OnlineClient {
     }
     if (this.queue.length) this.queueTimer = this.timer(() => this.flush(generation), (1 - this.tokens) / .0038 + 1);
   }
-  private terminal(message: string): void {
+  private terminal(message: string, failure: OnlineFailure = { scope: 'connection', code: 'CONNECTION_FAILED' }): void {
     const room = this.ticket?.roomId;
     this.stopped = true; this.generation++; this.cleanConnection(); this.gate.reset(); this.callbacks.reset();
     if (room) this.store.remove(room);
     this.callbacks.status('closed', 'Desconectado. El modo individual sigue disponible.');
-    this.callbacks.error(message, true);
+    this.callbacks.error(message, true, failure);
   }
   leave(): void {
     if (this.connected && this.socket) {

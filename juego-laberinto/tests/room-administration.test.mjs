@@ -112,7 +112,7 @@ test('recuperar cancela vacío, no renueva actividad, y la siguiente última aus
   deadline(model, 300_000, 'lobby_inactive');
   model.disconnect('host', 3_000);
   assert.equal(model.snapshot().emptySince, 3_000);
-  assert.equal(player(model, 'host').reservationExpiresAt, 61_000);
+  assert.equal(player(model, 'host').reservationExpiresAt, 63_000);
   model.update(123_000);
   closed(model, 'room_empty', 123_000);
 });

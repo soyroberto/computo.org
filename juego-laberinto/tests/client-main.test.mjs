@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame } from '../.build/shared/engine.js';
 import { PROTOCOL_VERSION } from '../.build/shared/protocol.js';
-import { canAdministerRoom, canRemovePlayer, lobbyReadiness, ownLobbyState, roomExpiry, roomPresence } from '../.build/src/lobby.js';
+import { canAdministerRoom, canRemovePlayer, lobbyReadiness, ownLobbyState, playerConnection, roomExpiry, roomPresence } from '../.build/src/lobby.js';
 
 class Events {
   handlers = new Map();
@@ -58,13 +58,16 @@ async function eventually(check) {
   assert.ok(check(), 'La acción debe atravesar la cola real del cliente');
 }
 
-test('vestíbulo: presencia desconocida no envía ausencia; foco sólo cuenta durante partida', () => {
-  assert.equal(roomPresence(null, true, false), null);
-  for (const hidden of [false, true]) for (const focused of [false, true]) {
-    assert.equal(roomPresence(snap(1).room, hidden, focused), true);
-    assert.equal(roomPresence(snap(1, createGame()).room, hidden, focused), !hidden && focused);
+test('vestíbulo siempre presente; en partida sólo cuenta la visibilidad, nunca el foco', () => {
+  assert.equal(roomPresence(null, true), null);
+  for (const hidden of [false, true]) {
+    assert.equal(roomPresence(snap(1).room, hidden), true);
+    assert.equal(roomPresence(snap(1, createGame()).room, hidden), !hidden);
   }
-  assert.equal(roomPresence({ phase: 'closed', startedAt: null }, false, true), null);
+  assert.equal(roomPresence({ phase: 'closed', startedAt: null }, false), null);
+  assert.equal(playerConnection({ connected: true }), 'conectado');
+  assert.equal(playerConnection({ connected: true, present: false }), 'conectado · ausente de control');
+  assert.equal(playerConnection({ connected: false, present: true }), 'ausente · sin conexión');
 });
 
 test('vestíbulo: causas independientes e indicadores propios, con o sin personaje', () => {
@@ -223,9 +226,12 @@ test('main: individual sin red y UI real de presencia, personas, espera explíci
     clock += 100; frames.shift()(clock); assert.equal(el('score').textContent, '000000'); assert.equal(game.score, 0);
     el('pause-button').click(); await eventually(() => socket.sent.at(-1).type === 'pause_request'); assert.ok(el('pause-panel').classList.contains('hidden')); assert.equal(game.phase, 'playing');
     el('help-button').click(); assert.equal(el('help-dialog').open, true); assert.ok(el('pause-panel').classList.contains('hidden')); el('help-done').click();
-    document.focused = false; window.fire('blur'); await eventually(() => socket.sent.at(-1).type === 'presence' && socket.sent.at(-1).visible === false);
+    const beforeBlur = socket.sent.length;
+    document.focused = false; window.fire('blur'); assert.equal(socket.sent.length, beforeBlur);
     assert.ok(el('pause-panel').classList.contains('hidden'));
-    document.hidden = true; document.fire('visibilitychange'); const absence = socket.sent.filter(message => message.type === 'presence' && message.visible === false).length; assert.equal(absence, 1);
+    document.hidden = true; document.fire('visibilitychange');
+    await eventually(() => socket.sent.at(-1).type === 'presence' && socket.sent.at(-1).visible === false);
+    const absence = socket.sent.filter(message => message.type === 'presence' && message.visible === false).length; assert.equal(absence, 1);
     document.hidden = false; document.focused = true; window.fire('focus');
     await eventually(() => socket.sent.at(-1).type === 'presence' && socket.sent.at(-1).visible === true);
     publish({ game, restored: true, epoch: 'e3' });
@@ -238,6 +244,8 @@ test('main: individual sin red y UI real de presencia, personas, espera explíci
     socket.server({ type: 'closed', code: 'HOST_CLOSED', message: 'El anfitrión cerró la sala para todos.' });
     assert.equal(el('result-title').textContent, 'Sala cerrada · sin vencedor'); assert.equal(el('again-button').disabled, false);
     assert.match(el('result-copy').textContent, /El anfitrión cerró/);
+    assert.equal(el('menu-button').classList.contains('hidden'), true);
+    assert.match(el('result-notice').textContent, /revancha ya no está disponible/);
     el('again-button').click(); assert.ok(!el('menu').classList.contains('hidden')); assert.equal(location.hash, '');
     assert.equal(Socket.instances.length, 1); assert.equal(storage.size, 0); assert.equal(fetches, 0);
   } finally {

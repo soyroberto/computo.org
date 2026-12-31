@@ -1,0 +1,4 @@
+$ pnpm check && pnpm check:worker && node tools/build.mjs
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.worker.json
+Cliente en dist/ y Worker privado en .worker/; sin escribir en sitio/.

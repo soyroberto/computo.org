@@ -67,8 +67,11 @@ export interface RoomPlayerSnapshot {
   character: CharacterId | null;
   ready: boolean;
   connected: boolean;
+  /** Ausencia de control; omitir equivale a presencia para clientes anteriores. */
+  present?: boolean;
+  absentSince?: number | null;
   controller: RoomController;
-  /** Primera ausencia de esta plaza; nunca se renueva al reconectar. */
+  /** Corte de transporte actual; se limpia al recuperar con autenticación válida. */
   disconnectedAt: number | null;
   reservationExpiresAt: number | null;
   reservationExpired: boolean;
@@ -112,6 +115,8 @@ interface RoomPlayer {
   character: CharacterId | null;
   ready: boolean;
   connected: boolean;
+  present?: boolean;
+  absentSince?: number | null;
   disconnectedAt: number | null;
   reservationExpiresAt: number | null;
   reservationExpired: boolean;
@@ -142,7 +147,7 @@ export interface PrivateRoomCheckpoint {
  * El adaptador debe generar y hashear secretos reales, validar la invitación,
  * autorizar playerId y llamar update con tiempo monótono antes de cada tick.
  * resume compara únicamente el hash opaco recibido: no genera credenciales.
- * Los plazos de ausencia son por plaza: reconectar no abre otra ventana de 60 s.
+ * Cada corte real tiene su plazo; una recuperación válida cancela ese corte.
  */
 export class RoomModel {
   private readonly createdAt: number;
@@ -195,7 +200,20 @@ export class RoomModel {
     model.hostPlayerId = data.hostPlayerId; model.activeMs = data.activeMs;
     model.closure = data.closure ? { ...data.closure } : null;
     model.pauseUsed = data.pauseUsed; model.pauseUntil = data.pauseUntil; model.result = data.result;
-    for (const p of data.players) model.players.set(p.playerId, { ...p });
+    for (const saved of data.players) {
+      const p = { ...saved };
+      // Un checkpoint antiguo puede arrastrar el plazo de una caída ya resuelta.
+      // Sólo el transporte conectado con credencial aún válida lo cancela:
+      // jamás reconstruir secretos invalidados por la política anterior.
+      if (p.reservationExpired || !nonempty(p.resumeSecretHash)) {
+        p.connected = false; p.reservationExpired = true; p.resumeSecretHash = null;
+      } else if (p.connected) {
+        p.disconnectedAt = null; p.reservationExpiresAt = null;
+      }
+      p.present = p.connected && (data.startedAt === null || data.result || p.present !== false);
+      p.absentSince = p.present ? null : (p.absentSince ?? p.disconnectedAt ?? data.now);
+      model.players.set(p.playerId, p);
+    }
     for (const id of data.pauseVotes) model.pauseVotes.add(id);
     model.reconcile();
     return model;
@@ -217,6 +235,9 @@ export class RoomModel {
 
   finishMatch(now: number): void {
     this.update(now); this.requireOpen(); this.result = true;
+    for (const player of this.players.values()) {
+      if (player.connected) { player.present = true; player.absentSince = null; }
+    }
     this.pauseUntil = null; this.pauseVotes.clear(); this.reconcile();
   }
 
@@ -250,6 +271,8 @@ export class RoomModel {
       character: null,
       ready: false,
       connected: true,
+      present: true,
+      absentSince: null,
       disconnectedAt: null,
       reservationExpiresAt: null,
       reservationExpired: false,
@@ -353,25 +376,33 @@ export class RoomModel {
     return this.snapshot();
   }
 
+  /** Atención no es transporte: no altera reservas, preparación, actividad ni host. */
+  setPresence(playerId: string, present: boolean, now: number): RoomSnapshot {
+    this.update(now); this.requireOpen();
+    const player = this.requireConnected(playerId);
+    if (typeof present !== 'boolean') throw new RoomError('INVALID_ARGUMENT', 'La presencia debe ser booleana.');
+    const effective = this.startedAt === null || this.result || present;
+    if (effective) { player.present = true; player.absentSince = null; }
+    else if (player.present !== false) { player.present = false; player.absentSince = now; }
+    this.reconcile();
+    return this.snapshot();
+  }
+
   disconnect(playerId: string, now: number): RoomSnapshot {
     this.update(now);
     this.requireOpen();
     const player = this.requirePlayer(playerId);
     if (player.connected) {
       player.connected = false;
+      player.present = false;
+      player.absentSince ??= now;
       if (this.startedAt === null) player.ready = false;
-      if (player.disconnectedAt === null) {
+      if (!player.reservationExpired) {
         player.disconnectedAt = now;
         player.reservationExpiresAt = now + ROOM_LIMITS.reservationMs;
       }
     }
     this.reconcile();
-    // Si estaba conectada al vencer su reserva, el cierre ocurre en la nueva ausencia,
-    // no retroactivamente durante el intervalo que sí estuvo jugando.
-    if (this.startedAt !== null && !this.result && player.character === 'miga' && player.reservationExpired) {
-      this.finishTechnical('protagonist_timeout', now);
-      return this.snapshot();
-    }
     return this.update(now);
   }
 
@@ -380,13 +411,14 @@ export class RoomModel {
     this.requireOpen();
     const player = this.requirePlayer(playerId);
     if (player.reservationExpired) {
-      throw new RoomError('RESUME_EXPIRED', 'El plazo original de recuperación terminó.');
+      throw new RoomError('RESUME_EXPIRED', 'El plazo de recuperación de esta desconexión terminó.');
     }
     if (!nonempty(secretHash) || player.resumeSecretHash !== secretHash) {
       throw new RoomError('INVALID_RESUME_SECRET', 'El secreto de recuperación no coincide.');
     }
     player.connected = true;
-    // No se cambia personaje ni se renueva disconnectedAt/reservationExpiresAt.
+    player.present = true; player.absentSince = null;
+    player.disconnectedAt = null; player.reservationExpiresAt = null; player.reservationExpired = false;
     this.reconcile();
     return this.snapshot();
   }
@@ -415,7 +447,7 @@ export class RoomModel {
     // Elegir el primer vencimiento real, incluso si el adaptador llega tarde.
     const deadline = this.nextExpiry();
     for (const [id, player] of this.players) {
-      if (player.reservationExpiresAt !== null && now >= player.reservationExpiresAt) {
+      if (!player.connected && player.reservationExpiresAt !== null && now >= player.reservationExpiresAt) {
         player.reservationExpired = true;
         player.resumeSecretHash = null;
         if (this.startedAt === null && !player.connected) this.players.delete(id);
@@ -459,6 +491,8 @@ export class RoomModel {
       character: player.character,
       ready: player.ready,
       connected: player.connected,
+      present: player.present !== false,
+      absentSince: player.absentSince ?? null,
       controller: this.controller(player),
       disconnectedAt: player.disconnectedAt,
       reservationExpiresAt: player.reservationExpiresAt,
@@ -511,9 +545,10 @@ export class RoomModel {
 
   private controller(player: RoomPlayer): RoomController {
     if (player.character === null) return 'none';
-    if (player.connected) return 'human';
+    if (player.connected && player.present !== false) return 'human';
     if (this.startedAt === null || player.character === 'miga') return 'waiting';
-    return player.reservationExpired || (player.disconnectedAt !== null && this.now >= player.disconnectedAt + ROOM_LIMITS.ghostTakeoverMs)
+    const absentSince = player.absentSince ?? player.disconnectedAt;
+    return player.reservationExpired || (absentSince !== null && this.now >= absentSince + ROOM_LIMITS.ghostTakeoverMs)
       ? 'ai' : 'waiting';
   }
 
@@ -534,10 +569,12 @@ export class RoomModel {
     this.pauseReasons = [];
     if (this.startedAt !== null) {
       const people = [...this.players.values()];
-      if (!this.result && people.some((player) => player.character === 'miga' && !player.connected)) {
-        this.pauseReasons.push('protagonist_offline');
+      if (!this.result) {
+        if (people.some((player) => player.character === 'miga' && (!player.connected || player.present === false))) {
+          this.pauseReasons.push('protagonist_offline');
+        }
+        if (!people.some((player) => player.connected && player.present !== false)) this.pauseReasons.push('all_offline');
       }
-      if (!people.some((player) => player.connected)) this.pauseReasons.push('all_offline');
       this.phase = this.pauseReasons.length > 0 || this.pauseUntil !== null ? 'paused' : 'playing';
     }
   }

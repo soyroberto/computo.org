@@ -1,5 +1,5 @@
-"""Aceptación local de salas: dos Chromium con foco X11 real; jamás usa producción."""
-import json, os, subprocess
+"""Aceptación local: foco X11 real >60 s, transporte y recuperación; jamás producción."""
+import atexit, json, os, subprocess, time
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
@@ -10,30 +10,52 @@ if urlparse(BASE).hostname not in ('127.0.0.1', 'localhost'):
 FOLDER = Path(os.environ.get('ROOMS_REPORT_DIR', '/tmp/laberinto-rooms-browser'))
 FOLDER.mkdir(parents=True, exist_ok=True)
 steps, errors, snapshots, visibility_events = [], [], {}, {}
-visibility_limitations = []
+identities, welcomes, socket_closes = {}, {}, {}
+visibility_limitations, timeline, transport_changes = [], [], []
+last_transport = {}
+
+
+def save_report():
+    report = {'base': BASE, 'steps': steps, 'javascript_errors': errors, 'focus_events': visibility_events, 'visibility_limitations': visibility_limitations, 'timeline': timeline, 'transport_changes': transport_changes, 'welcomes': welcomes, 'websocket_closes': socket_closes, 'headful_chromium_processes': 2, 'local_rooms_created': 2, 'public_rooms_created': 0, 'physical_computers_tested': False, 'browsers_tested': ['Chromium Linux X11'], 'mac_firefox_brave_manually_tested': False}
+    (FOLDER / 'browser-local.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+
+
+atexit.register(save_report)
+
 
 def check(name, value):
     assert value, name
     steps.append(name)
+    print(name, flush=True)
+
 
 def attach(page, label):
-    # Playwright emulates focused pages by default, which hid this regression
-    # in earlier tests. Opt out before testing actual X11 focus/visibility.
+    # Playwright emulates focused pages by default. Opt out for true X11 focus.
     cdp = page.context.new_cdp_session(page)
     cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
     page.on('domcontentloaded', lambda: cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False}))
     page.on('pageerror', lambda error: errors.append(str(error)))
     def socket(ws):
+        ws.on('close', lambda: socket_closes.__setitem__(label, socket_closes.get(label, 0) + 1))
         def receive(raw):
             try:
                 message = json.loads(raw)
+                if message.get('type') == 'welcome':
+                    identities[label] = message['playerId']
+                    welcomes[label] = welcomes.get(label, 0) + 1
                 if message.get('type') in ('welcome', 'snapshot'):
-                    snapshots[label] = message['snapshot']
+                    state = message['snapshot']
+                    snapshots[label] = state
+                    compact = [(p['character'], p['connected'], p.get('present', p['connected'])) for p in state['room']['players']]
+                    if compact != last_transport.get(label):
+                        transport_changes.append({'observer': label, 'server_time': state['serverTime'], 'players': compact})
+                        last_transport[label] = compact
             except (ValueError, TypeError):
                 pass
         ws.on('framereceived', receive)
     page.on('websocket', socket)
     page.add_init_script("window.__focusEvents=[]; for(const name of ['focus','blur']) window.addEventListener(name,()=>window.__focusEvents.push(name)); document.addEventListener('visibilitychange',()=>window.__focusEvents.push(document.visibilityState));")
+
 
 def focus(page, label):
     page.bring_to_front()
@@ -50,11 +72,13 @@ def focus(page, label):
     page.wait_for_timeout(120)
     assert page.evaluate('document.hasFocus()'), 'El foco X11 debe pertenecer a la ventana de prueba.'
 
+
 def join(page, invitation, nickname):
     page.goto(invitation)
     page.locator('#nickname').fill(nickname)
     page.locator('#online-join').click()
     expect(page.locator('#online-lobby')).to_be_visible(timeout=15000)
+
 
 def close_room(page, button):
     page.locator(button).click()
@@ -65,14 +89,46 @@ def close_room(page, button):
     page.locator('#confirm-close-room').click()
     expect(page.locator('#online-status')).to_contain_text('anfitrión', timeout=10000)
 
+
+def healthy(labels, host_id):
+    for label in labels:
+        state = snapshots[label]
+        assert state['room']['phase'] != 'closed', (label, state['room']['closure'])
+        assert state['room']['hostPlayerId'] == host_id, 'Foco no debe transferir administración.'
+        assert all(p['connected'] and not p['reservationExpired'] and p['reservationExpiresAt'] is None and p['disconnectedAt'] is None for p in state['room']['players']), label
+
+
+def resume_after_navigation(page, label, nickname):
+    before = welcomes[label]
+    observations_before = len(transport_changes)
+    previous_identity = identities[label]
+    previous_url = page.url
+    # Navigating away really destroys the old document/socket. The one-second
+    # gap lets another participant observe disconnection before authenticated
+    # resume. Playwright need not deliver close for a detached document's socket.
+    page.goto('about:blank')
+    page.wait_for_timeout(1000)
+    assert any(entry['observer'] != label and any(p[0] == 'miga' and not p[1] for p in entry['players']) for entry in transport_changes[observations_before:]), 'Otro cliente debe observar el corte real antes de recuperar.'
+    page.goto(previous_url)
+    page.locator('#nickname').fill(nickname)
+    page.locator('#online-join').click()
+    expect(page.locator('#connection-status')).to_have_attribute('data-state', 'connected', timeout=15000)
+    page.wait_for_timeout(300)
+    assert welcomes[label] == before + 1, 'Recargar debe autenticar resume, no crear otra plaza.'
+    assert identities[label] == previous_identity, 'Los dos cortes deben recuperar la misma identidad.'
+    # Inspect only deadline, never export the private recovery credential.
+    deadline = page.evaluate("""() => { const key=Object.keys(sessionStorage).find(k=>k.startsWith('laberinto-c:recovery:v1:')); return key ? JSON.parse(sessionStorage.getItem(key)).deadline : 'missing'; }""")
+    assert deadline is None, 'Recuperar debe cancelar el plazo del corte resuelto.'
+
+
 with sync_playwright() as p:
-    # xvfb-run supplies DISPLAY. Separate browser processes have real X11 windows.
     browsers = [p.chromium.launch(headless=False, args=['--no-sandbox']) for _ in range(2)]
     for count in (2, 5):
-        contexts = [browsers[i % 2].new_context(viewport={'width':1280, 'height':720}) for i in range(count)]
+        contexts = [browsers[i % 2].new_context(viewport={'width': 1280, 'height': 720}) for i in range(count)]
         pages = [context.new_page() for context in contexts]
         labels = [f'RoomsTest{count}Person{i}' for i in range(count)]
-        for page, label in zip(pages, labels): attach(page, label)
+        for page, label in zip(pages, labels):
+            attach(page, label)
         host, guest = pages[:2]
         host.goto(BASE)
         host.locator('#create-room-button').click()
@@ -80,19 +136,21 @@ with sync_playwright() as p:
         host.locator('#online-create').click()
         expect(host.locator('#online-lobby')).to_be_visible(timeout=15000)
         invitation = host.url
-        check(f'{count}: participante sin personaje aparece por su apodo', host.locator('#room-players').inner_text().find('Creador') >= 0)
+        check(f'{count}: participante sin personaje aparece por su apodo', 'Creador' in host.locator('#room-players').inner_text())
         expect(host.locator('#start-requirements')).to_contain_text('Falta Miga')
         expect(host.locator('#ready-button')).to_be_disabled()
         host.locator('[data-character="bruma"]').click()
         join(guest, invitation, 'Explorador')
         guest.locator('[data-character="miga"]').click()
-        for index, character in enumerate(('eco','nimbo','lumbre'), start=2):
-            if index >= count: break
+        for index, character in enumerate(('eco', 'nimbo', 'lumbre'), start=2):
+            if index >= count:
+                break
             join(pages[index], invitation, f'Persona {index}')
             pages[index].locator(f'[data-character="{character}"]').click()
         if count == 2:
-            extra_context = browsers[0].new_context(viewport={'width':1280,'height':720})
-            extra = extra_context.new_page(); attach(extra, 'extra')
+            extra_context = browsers[0].new_context(viewport={'width': 1280, 'height': 720})
+            extra = extra_context.new_page()
+            attach(extra, 'extra')
             join(extra, invitation, 'Ausente')
             extra.close()
             focus(host, labels[0])
@@ -106,62 +164,78 @@ with sync_playwright() as p:
         for page, label in zip(pages, labels):
             focus(page, label)
             page.locator('#ready-button').click()
-            expect(page.locator('#ready-button')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#ready-button')).to_have_attribute('aria-pressed', 'true')
         focus(guest, labels[1])
         check(f'{count}: otra ventana pierde foco real', host.evaluate('!document.hasFocus()'))
         focus(host, labels[0]); focus(guest, labels[1]); focus(host, labels[0])
         for page in pages:
-            expect(page.locator('#ready-button')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#ready-button')).to_have_attribute('aria-pressed', 'true')
             expect(page.locator('#room-info')).to_contain_text('Anfitrión: Creador')
-        check(f'{count}: blur no borra listo ni transfiere anfitrión', snapshots[labels[0]]['room']['hostPlayerId'] == host_id and all(person['connected'] and person['ready'] for person in snapshots[labels[0]]['room']['players']))
-        # Switch away without disconnecting the WebSocket. Some automated
-        # Chromium builds keep document.hidden=false even for native Ctrl+T;
-        # record that limitation rather than overriding the DOM or faking events.
+        healthy(labels, host_id)
+        check(f'{count}: blur no borra listo ni transfiere anfitrión', all(person['ready'] for person in snapshots[labels[0]]['room']['players']))
+        # Do not override hidden or dispatch fake DOM events to claim real hiding.
         covered = contexts[0].new_page(); covered.goto('about:blank')
         covered.bring_to_front(); covered.wait_for_timeout(250)
         if host.evaluate('document.hidden'):
             steps.append(f'{count}: pestaña oculta de verdad')
         else:
-            visibility_limitations.append(f'{count}: Chromium automatizado mantiene document.hidden=false; condición hidden cubierta por pruebas puras del cliente/modelo, no por este navegador')
+            visibility_limitations.append(f'{count}: Chromium automatizado mantiene document.hidden=false; lógica hidden cubierta por pruebas cliente/modelo/workerd, no por esta observación real')
         covered.close(); focus(host, labels[0])
-        expect(host.locator('#ready-button')).to_have_attribute('aria-pressed','true')
+        expect(host.locator('#ready-button')).to_have_attribute('aria-pressed', 'true')
         expect(host.locator('#start-room')).to_be_enabled(timeout=10000)
         check(f'{count}: cambiar de página conserva roles y preparación', all(person['connected'] and person['ready'] for person in snapshots[labels[0]]['room']['players']))
         before = snapshots[labels[0]]['room']['lastActivityAt']
-        host.wait_for_timeout(150); host.locator('#keep-waiting').click()
-        host.wait_for_timeout(200)
+        host.wait_for_timeout(150); host.locator('#keep-waiting').click(); host.wait_for_timeout(200)
         check(f'{count}: seguir esperando renueva por gesto', snapshots[labels[0]]['room']['lastActivityAt'] > before)
         expect(host.locator('#online-status')).not_to_contain_text('retroceso')
         host.locator('#lobby-content').evaluate('(el)=>el.scrollTop=0')
         bounds = host.locator('.lobby-actions').bounding_box()
-        check(f'{count}: acciones esenciales dentro de 1280×720', bool(bounds) and bounds['y'] >= 0 and bounds['y']+bounds['height'] <= 720)
+        check(f'{count}: acciones esenciales dentro de 1280×720', bool(bounds) and bounds['y'] >= 0 and bounds['y'] + bounds['height'] <= 720)
         host.screenshot(path=str(FOLDER / f'vestibulo-{count}.png'))
+        host.locator('#start-room').click()
+        for page in pages:
+            expect(page.locator('#online-panel')).to_be_hidden(timeout=15000)
+        check(f'{count}: partida inicia sin alterar velocidades', snapshots[labels[0]]['game']['rules']['heroSpeed'] == 5.2 and snapshots[labels[0]]['game']['rules']['ghostSpeed'] == 4.5)
+        started = time.monotonic()
+        for cycle in range(14):
+            target = cycle % count
+            focus(pages[target], labels[target])
+            pages[target].wait_for_timeout(5000)
+            healthy(labels, host_id)
+            timeline.append({'players': count, 'cycle': cycle, 'elapsed_seconds': round(time.monotonic() - started, 2), 'focused': labels[target], 'host_has_focus': host.evaluate('document.hasFocus()'), 'host_hidden': host.evaluate('document.hidden'), 'all_transport_connected': True, 'all_reservations_clear': True, 'phase': snapshots[labels[0]]['game']['phase']})
+        elapsed = time.monotonic() - started
+        check(f'{count}: alternancia X11 real durante {elapsed:.1f} s no desconecta ni caduca plazas', elapsed > 60)
         visibility_events[str(count)] = host.evaluate('window.__focusEvents')
-        if count == 2:
-            close_room(host, '#close-room-button')
-            expect(guest.locator('#online-status')).to_contain_text('anfitrión', timeout=10000)
-            steps.append('2: cierre confirmado avisa a todos; cancelar no cierra')
-        else:
-            host.locator('#start-room').click()
-            for page in pages: expect(page.locator('#online-panel')).to_be_hidden(timeout=15000)
-            check('5: partida inicia con cinco personajes sin alterar velocidades', snapshots[labels[0]]['game']['rules']['heroSpeed'] == 5.2 and snapshots[labels[0]]['game']['rules']['ghostSpeed'] == 4.5)
-            focus(guest, labels[1])
-            expect(guest.locator('#connection-close-room')).to_be_visible(timeout=10000)
-            guest.screenshot(path=str(FOLDER / 'partida-5.png'))
-            close_room(guest, '#connection-close-room')
-            steps.append('5: administración disponible durante partida y transferencia por ausencia real de juego')
-        for context in contexts: context.close()
-    # Synthetic, nonexistent invitation: exercises the actual browser upgrade failure.
-    context = browsers[0].new_context(viewport={'width':1280,'height':720})
+        for cut in range(2):
+            resume_after_navigation(guest, labels[1], 'Explorador')
+            healthy(labels, host_id)
+            check(f'{count}: corte real {cut + 1} por navegación y regreso recupera la misma plaza y limpia su deadline', True)
+            guest.wait_for_timeout(1000)
+        host.screenshot(path=str(FOLDER / f'partida-{count}.png'))
+        focus(host, labels[0])
+        expect(host.locator('#connection-close-room')).to_be_visible(timeout=10000)
+        close_room(host, '#connection-close-room')
+        expect(guest.locator('#online-status')).to_contain_text('anfitrión', timeout=10000)
+        check(f'{count}: sólo el anfitrión real conserva administración; cierre confirmado avisa a todos', True)
+        if snapshots[labels[0]]['game']['phase'] in ('won', 'game_over'):
+            expect(host.locator('#result-title')).not_to_contain_text('sin vencedor')
+            expect(host.locator('#again-button')).to_be_visible()
+            expect(host.locator('#again-button')).to_have_text('Volver al menú')
+            expect(host.locator('#menu-button')).to_be_hidden()
+            check(f'{count}: cierre posterior conserva resultado natural y una sola salida', True)
+        for context in contexts:
+            context.close()
+    context = browsers[0].new_context(viewport={'width': 1280, 'height': 720})
     page = context.new_page(); attach(page, 'expired')
-    page.goto(BASE + '#sala=' + 'f'*32 + '.' + 'A'*43)
+    page.goto(BASE + '#sala=' + 'f' * 32 + '.' + 'A' * 43)
     page.locator('#nickname').fill('Sin reserva')
     page.locator('#online-join').click()
     expect(page.locator('#online-status')).to_contain_text('no existe o ya venció', timeout=20000)
     page.screenshot(path=str(FOLDER / 'invitacion-vencida.png'))
-    steps.append('invitación inexistente explica vencimiento sin crear otra sala ni repetir alta')
+    check('invitación inexistente explica vencimiento sin crear otra sala ni repetir alta', True)
     context.close()
-    for browser in browsers: browser.close()
+    for browser in browsers:
+        browser.close()
 check('sin excepciones JavaScript', not errors)
-(FOLDER/'browser-local.json').write_text(json.dumps({'base':BASE,'steps':steps,'javascript_errors':errors,'focus_events':visibility_events,'visibility_limitations':visibility_limitations,'headful_chromium_processes':2,'local_rooms_created':2,'public_rooms_created':0,'physical_computers_tested':False},ensure_ascii=False,indent=2)+'\n')
-print(json.dumps({'passed':len(steps),'report':str(FOLDER/'browser-local.json')},ensure_ascii=False))
+save_report()
+print(json.dumps({'passed': len(steps), 'report': str(FOLDER / 'browser-local.json')}, ensure_ascii=False))

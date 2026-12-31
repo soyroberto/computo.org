@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-31T01:15:02.963Z",
+  "deployment_id": "9979af01-12a9-42c7-ac0b-9751d9e19824",
+  "created_on": "2026-12-31T01:14:36.524028Z",
+  "version_id": "fc591d7e-ff0d-4736-bb6a-26bfaea0c868",
+  "percentage": 100,
+  "worker_etag": "0af42096fe5aec542fbdd477f7fcb2b8fafc2cc08e105436ba7311f3ebd0a7e2",
+  "migration_tag": "laberinto-online-v1",
+  "workers_dev": { "enabled": true, "previews_enabled": false },
+  "settings_preserved": {
+    "compatibility_date": "2026-12-27",
+    "compatibility_flags": [],
+    "usage_model": "standard",
+    "placement": {},
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "cache_options": { "enabled": false, "cross_version_cache": false },
+    "bindings_and_namespaces": true
+  },
+  "other_workers_unchanged": true,
+  "other_workers": [
+    { "id": "computo-laboratorio", "etag": "af2a0a4efc70920027c2db55d047fc5fcbd36c9a1f8679faa33ee07e24a96531", "modified_on": "2026-12-11T07:42:24.079606Z" },
+    { "id": "pong-invite-multiplayer", "etag": "cac4fb937dd53dde7d33e0c1fbf340367901954d8d67e95ef25f179591e4f864", "modified_on": "2026-12-18T04:13:38.720727Z", "migration_tag": "v1" }
+  ]
+}

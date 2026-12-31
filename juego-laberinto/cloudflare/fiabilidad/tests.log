@@ -1,0 +1,596 @@
+# Subtest: vestíbulo siempre presente; en partida sólo cuenta la visibilidad, nunca el foco
+ok 1 - vestíbulo siempre presente; en partida sólo cuenta la visibilidad, nunca el foco
+# Subtest: vestíbulo: causas independientes e indicadores propios, con o sin personaje
+ok 2 - vestíbulo: causas independientes e indicadores propios, con o sin personaje
+# Subtest: vestíbulo: administración sólo por anfitrión conectado; retiro sólo de otra persona ausente antes de iniciar
+ok 3 - vestíbulo: administración sólo por anfitrión conectado; retiro sólo de otra persona ausente antes de iniciar
+# Subtest: vestíbulo: reloj de servidor más tiempo monótono, aviso final, razones y cero sin cierre local
+ok 4 - vestíbulo: reloj de servidor más tiempo monótono, aviso final, razones y cero sin cierre local
+# Subtest: main: individual sin red y UI real de presencia, personas, espera explícita, administración y cierre confirmado
+ok 5 - main: individual sin red y UI real de presencia, personas, espera explícita, administración y cierre confirmado
+# Subtest: endpoints de raíz del juego e invitación en https://preview.example/prototipos/laberinto/
+ok 6 - endpoints de raíz del juego e invitación en https://preview.example/prototipos/laberinto/
+# Subtest: endpoints de raíz del juego e invitación en https://laberinto.example/
+ok 7 - endpoints de raíz del juego e invitación en https://laberinto.example/
+# Subtest: invitaciones no adoptan otro endpoint, ubicación, esquema, usuario, query o campo de recuperación
+ok 8 - invitaciones no adoptan otro endpoint, ubicación, esquema, usuario, query o campo de recuperación
+# Subtest: sessionStorage recupera sólo la sala solicitada, conserva secuencia y plazo sin exponer secreto en invitación
+ok 9 - sessionStorage recupera sólo la sala solicitada, conserva secuencia y plazo sin exponer secreto en invitación
+# Subtest: pérdida, bloqueo o corrupción del storage se muestra, no sustituye por otro almacén
+ok 10 - pérdida, bloqueo o corrupción del storage se muestra, no sustituye por otro almacén
+# Subtest: construir cliente o volver a individual no hace fetch ni WebSocket
+ok 11 - construir cliente o volver a individual no hace fetch ni WebSocket
+# Subtest: crear verifica admisión y envía contrato exacto a rutas relativas
+ok 12 - crear verifica admisión y envía contrato exacto a rutas relativas
+# Subtest: cancelar HTTP pendiente aborta y una respuesta tardía no abre ningún socket
+ok 13 - cancelar HTTP pendiente aborta y una respuesta tardía no abre ningún socket
+# Subtest: todas las acciones comparten secuencia creciente; leave cancela callbacks y autoreintentos
+ok 14 - todas las acciones comparten secuencia creciente; leave cancela callbacks y autoreintentos
+# Subtest: resume usa sólo credencial propia en primer mensaje y rechaza otra plaza
+ok 15 - resume usa sólo credencial propia en primer mensaje y rechaza otra plaza
+# Subtest: heartbeat cada 10 s requiere pong y ausencia del pong provoca recuperación, no otra plaza
+ok 16 - heartbeat cada 10 s requiere pong y ausencia del pong provoca recuperación, no otra plaza
+# Subtest: cada corte real tiene 60 s nuevos sólo tras recuperación exitosa; la misma caída no se renueva
+ok 17 - cada corte real tiene 60 s nuevos sólo tras recuperación exitosa; la misma caída no se renueva
+# Subtest: fatal y closed son terminales y no intentan rejoin
+ok 18 - fatal y closed son terminales y no intentan rejoin
+# Subtest: sin welcome no repite join ambiguo para evitar crear otra plaza
+ok 19 - sin welcome no repite join ambiguo para evitar crear otra plaza
+# Subtest: dedup epoch:match:id, revisiones antiguas y épocas retiradas
+ok 20 - dedup epoch:match:id, revisiones antiguas y épocas retiradas
+# Subtest: reconexión resetea gate pero no reproduce eventos históricos del welcome
+ok 21 - reconexión resetea gate pero no reproduce eventos históricos del welcome
+# Subtest: resume no extiende un plazo guardado mientras espera welcome y rechazos de acceso son terminales
+ok 22 - resume no extiende un plazo guardado mientras espera welcome y rechazos de acceso son terminales
+# Subtest: coalescencia de direcciones no rompe secuencia ni supera el ritmo de acciones
+ok 23 - coalescencia de direcciones no rompe secuencia ni supera el ritmo de acciones
+# Subtest: GET de disponibilidad rechazado por Origin no sustituye la admisión del POST explícito
+ok 24 - GET de disponibilidad rechazado por Origin no sustituye la admisión del POST explícito
+# Subtest: upgrade rechazado consulta sólo la invitación y muestra sala caducada sin repetir acceso
+ok 25 - upgrade rechazado consulta sólo la invitación y muestra sala caducada sin repetir acceso
+# Subtest: cancelar un diagnóstico pendiente impide mensajes tardíos y no crea otra plaza
+ok 26 - cancelar un diagnóstico pendiente impide mensajes tardíos y no crea otra plaza
+# Subtest: snapshot de cierre conserva motivo del anfitrión o de inactividad, no lo sustituye por error genérico
+ok 27 - snapshot de cierre conserva motivo del anfitrión o de inactividad, no lo sustituye por error genérico
+# Subtest: pasar más de un minuto conectado tras recuperar permite volver a recuperar otro corte
+ok 28 - pasar más de un minuto conectado tras recuperar permite volver a recuperar otro corte
+# Subtest: resume que abre socket o recibe una bienvenida inválida no confirma recuperación
+ok 29 - resume que abre socket o recibe una bienvenida inválida no confirma recuperación
+# Subtest: deadline autoritativo se convierte a tiempo restante local sin exigir relojes sincronizados
+ok 30 - deadline autoritativo se convierte a tiempo restante local sin exigir relojes sincronizados
+# Subtest: recargar durante una caída conserva su deadline y no obtiene otra ventana por reintento
+ok 31 - recargar durante una caída conserva su deadline y no obtiene otra ventana por reintento
+# Subtest: código y ámbito distinguen pérdida individual, cierre global y fallo de conexión
+ok 32 - código y ámbito distinguen pérdida individual, cierre global y fallo de conexión
+# Subtest: input inmediato con 100 ms de latencia; el motor remoto conserva autoridad
+ok 33 - input inmediato con 100 ms de latencia; el motor remoto conserva autoridad
+# Subtest: input inmediato con 200 ms de latencia; el motor remoto conserva autoridad
+ok 34 - input inmediato con 200 ms de latencia; el motor remoto conserva autoridad
+# Subtest: extrapolación propia y ajena detenida a 150 ms, incluso tras un segundo sin snapshots
+ok 35 - extrapolación propia y ajena detenida a 150 ms, incluso tras un segundo sin snapshots
+# Subtest: muros: ni el input propio ni la proyección ajena atraviesan una pared
+ok 36 - muros: ni el input propio ni la proyección ajena atraviesan una pared
+# Subtest: giro almacenado al centro de la misma intersección del mapa
+ok 37 - giro almacenado al centro de la misma intersección del mapa
+# Subtest: túnel recorre su arista corta en ambos sentidos, no atraviesa el ancho del mapa
+ok 38 - túnel recorre su arista corta en ambos sentidos, no atraviesa el ancho del mapa
+# Subtest: inputs con tiempo respetan inversión inmediata entre centros y orden secuencial
+ok 39 - inputs con tiempo respetan inversión inmediata entre centros y orden secuencial
+# Subtest: salta al teletransporte, mapa, fase, captura y época; nunca predice resultados
+ok 40 - salta al teletransporte, mapa, fase, captura y época; nunca predice resultados
+# Subtest: corrección pequeña es acotada y decae sólo por el pasillo; no cruza esquinas
+ok 41 - corrección pequeña es acotada y decae sólo por el pasillo; no cruza esquinas
+# Subtest: restauración y fase nueva descartan inputs sin ack de la época o spawn anterior
+ok 42 - restauración y fase nueva descartan inputs sin ack de la época o spawn anterior
+# Subtest: Miga: círculo amarillo y cuña triangular orientada right
+ok 43 - Miga: círculo amarillo y cuña triangular orientada right
+# Subtest: Miga: círculo amarillo y cuña triangular orientada down
+ok 44 - Miga: círculo amarillo y cuña triangular orientada down
+# Subtest: Miga: círculo amarillo y cuña triangular orientada left
+ok 45 - Miga: círculo amarillo y cuña triangular orientada left
+# Subtest: Miga: círculo amarillo y cuña triangular orientada up
+ok 46 - Miga: círculo amarillo y cuña triangular orientada up
+# Subtest: Miga usa elapsedMs, no reloj del render; sin desplazamiento ni balanceo
+ok 47 - Miga usa elapsedMs, no reloj del render; sin desplazamiento ni balanceo
+# Subtest: Miga quieta: orientación nextDir y right de reserva, boca estable sin mutar actor
+ok 48 - Miga quieta: orientación nextDir y right de reserva, boca estable sin mutar actor
+# Subtest: pausa con elapsedMs congelado mantiene boca y faldones, aunque avance performance.now
+ok 49 - pausa con elapsedMs congelado mantiene boca y faldones, aunque avance performance.now
+# Subtest: movimiento reducido mantiene cuerpos y ojos estables con elapsedMs distinto; cambio de preferencia efectivo
+ok 50 - movimiento reducido mantiene cuerpos y ojos estables con elapsedMs distinto; cambio de preferencia efectivo
+# Subtest: cuatro fantasmas conservan colores y comparten cúpula redondeada/faldón dentado sin letras ni adornos
+ok 51 - cuatro fantasmas conservan colores y comparten cúpula redondeada/faldón dentado sin letras ni adornos
+# Subtest: fantasmas: ojos blancos grandes y pupilas azules left, incluido retorno
+ok 52 - fantasmas: ojos blancos grandes y pupilas azules left, incluido retorno
+# Subtest: fantasmas: ojos blancos grandes y pupilas azules right, incluido retorno
+ok 53 - fantasmas: ojos blancos grandes y pupilas azules right, incluido retorno
+# Subtest: fantasmas: ojos blancos grandes y pupilas azules up, incluido retorno
+ok 54 - fantasmas: ojos blancos grandes y pupilas azules up, incluido retorno
+# Subtest: fantasmas: ojos blancos grandes y pupilas azules down, incluido retorno
+ok 55 - fantasmas: ojos blancos grandes y pupilas azules down, incluido retorno
+# Subtest: faldón sutil derivado del tiempo: sólo cambian muescas, no cabeza, posición ni ojos
+ok 56 - faldón sutil derivado del tiempo: sólo cambian muescas, no cabeza, posición ni ojos
+# Subtest: vulnerabilidad: cuerpo azul constante y rostro preocupado distinguible, sin flashes de expiración
+ok 57 - vulnerabilidad: cuerpo azul constante y rostro preocupado distinguible, sin flashes de expiración
+# Subtest: Renderer no muta estado, actores, eventos ni RNG, incluso con estado profundamente congelado
+ok 58 - Renderer no muta estado, actores, eventos ni RNG, incluso con estado profundamente congelado
+# Subtest: eventos deduplicados por ID y eventScope; IDs consumidos no reaparecen tras expirar
+ok 59 - eventos deduplicados por ID y eventScope; IDs consumidos no reaparecen tras expirar
+# Subtest: movimiento reducido consume IDs y borra efectos; no los reproduce al desactivarse
+ok 60 - movimiento reducido consume IDs y borra efectos; no los reproduce al desactivarse
+# Subtest: caché de muros por contenido: mismo mapa reutiliza; cambio con mismo ID invalida y limpia partículas
+ok 61 - caché de muros por contenido: mismo mapa reutiliza; cambio con mismo ID invalida y limpia partículas
+# Subtest: render(state) compatible; ownCharacter y una sola opción conservan halo, poder/protección y fruta
+ok 62 - render(state) compatible; ownCharacter y una sola opción conservan halo, poder/protección y fruta
+# Subtest: resolución Canvas y caché respetan ratio limitado a dos sin cambiar geometría lógica
+ok 63 - resolución Canvas y caché respetan ratio limitado a dos sin cambiar geometría lógica
+# Subtest: resultado won conservado tras error; aviso aparte y una sola salida
+ok 64 - resultado won conservado tras error; aviso aparte y una sola salida
+# Subtest: resultado won conservado tras closed; aviso aparte y una sola salida
+ok 65 - resultado won conservado tras closed; aviso aparte y una sola salida
+# Subtest: resultado won conservado tras snapshotclosed; aviso aparte y una sola salida
+ok 66 - resultado won conservado tras snapshotclosed; aviso aparte y una sola salida
+# Subtest: resultado game_over conservado tras error; aviso aparte y una sola salida
+ok 67 - resultado game_over conservado tras error; aviso aparte y una sola salida
+# Subtest: resultado game_over conservado tras closed; aviso aparte y una sola salida
+ok 68 - resultado game_over conservado tras closed; aviso aparte y una sola salida
+# Subtest: resultado game_over conservado tras snapshotclosed; aviso aparte y una sola salida
+ok 69 - resultado game_over conservado tras snapshotclosed; aviso aparte y una sola salida
+# Subtest: error de plaza en sala que sigue jugando no anuncia cierre global ni inventa resultado
+ok 70 - error de plaza en sala que sigue jugando no anuncia cierre global ni inventa resultado
+# Subtest: error terminal local muestra conexión interrumpida, no cierre ni victoria
+ok 71 - error terminal local muestra conexión interrumpida, no cierre ni victoria
+# Subtest: reconexión temporal durante playing no inventa cierre y conserva el estado confirmado
+ok 72 - reconexión temporal durante playing no inventa cierre y conserva el estado confirmado
+# Subtest: reconexión temporal durante game_over no inventa cierre y conserva el estado confirmado
+ok 73 - reconexión temporal durante game_over no inventa cierre y conserva el estado confirmado
+# Subtest: sólo una partida nueva autoritativa reinicia el resultado; épocas y revisiones viejas no lo sustituyen
+ok 74 - sólo una partida nueva autoritativa reinicia el resultado; épocas y revisiones viejas no lo sustituyen
+# Subtest: blur visible conserva presencia más de un minuto; hidden cambia control, no transporte
+ok 75 - blur visible conserva presencia más de un minuto; hidden cambia control, no transporte
+# Subtest: después de resultado natural ocultar no inicia ausencia; terminar ya oculto recupera presencia
+ok 76 - después de resultado natural ocultar no inicia ausencia; terminar ya oculto recupera presencia
+# Subtest: el propio snapshot cerrado puede confirmar un resultado natural antes de cerrar el transporte
+ok 77 - el propio snapshot cerrado puede confirmar un resultado natural antes de cerrar el transporte
+# Subtest: reconexión con época nueva y match anterior jugando conserva el resultado de la partida actual
+ok 78 - reconexión con época nueva y match anterior jugando conserva el resultado de la partida actual
+# Subtest: reconexión con época nueva y match anterior cerrado conserva el resultado de la partida actual
+ok 79 - reconexión con época nueva y match anterior cerrado conserva el resultado de la partida actual
+# Subtest: una partida anterior restaurada con resultado no adjudica victoria a la partida actual todavía en curso
+ok 80 - una partida anterior restaurada con resultado no adjudica victoria a la partida actual todavía en curso
+# Subtest: apagado inicial, volumen y cues no crean AudioContext fuera de gesto
+ok 81 - apagado inicial, volumen y cues no crean AudioContext fuera de gesto
+# Subtest: gesto activa audio; silencio corta nodos actuales y futuros, no sólo cues siguientes
+ok 82 - gesto activa audio; silencio corta nodos actuales y futuros, no sólo cues siguientes
+# Subtest: motivos diferenciados y originales; nodos terminados se desconectan
+ok 83 - motivos diferenciados y originales; nodos terminados se desconectan
+# Subtest: polifonía incluye sonidos programados, volumen cero silencia realmente todos
+ok 84 - polifonía incluye sonidos programados, volumen cero silencia realmente todos
+# Subtest: mute mientras resume está pendiente no reactiva sonido al resolver la promesa
+ok 85 - mute mientras resume está pendiente no reactiva sonido al resolver la promesa
+# Subtest: símbolos: los tres contextos contienen los mismos cinco cuerpos decorativos, sin letras ni adornos HTML
+ok 86 - símbolos: los tres contextos contienen los mismos cinco cuerpos decorativos, sin letras ni adornos HTML
+# Subtest: símbolos: las cinco plazas conservan data-character, nombre externo y estado seleccionable
+ok 87 - símbolos: las cinco plazas conservan data-character, nombre externo y estado seleccionable
+# Subtest: símbolos: el panel lateral conserva los nombres y las descripciones fuera de los cuerpos
+ok 88 - símbolos: el panel lateral conserva los nombres y las descripciones fuera de los cuerpos
+# Subtest: símbolos: se preservan todos los IDs y los enlaces accesibles de controles y recuperación
+ok 89 - símbolos: se preservan todos los IDs y los enlaces accesibles de controles y recuperación
+# Subtest: 2 plazas: ocultar fantasma, volver, pasar un minuto y ocultar otra vez no gasta recuperación
+ok 90 - 2 plazas: ocultar fantasma, volver, pasar un minuto y ocultar otra vez no gasta recuperación
+# Subtest: 2 plazas: Miga oculta y todos sin atención pausan sin vacío, caducidad ni transferencia
+ok 91 - 2 plazas: Miga oculta y todos sin atención pausan sin vacío, caducidad ni transferencia
+# Subtest: 2 plazas: vestíbulo oculto conserva preparación, anfitrión, límite de cinco minutos y cupo
+ok 92 - 2 plazas: vestíbulo oculto conserva preparación, anfitrión, límite de cinco minutos y cupo
+# Subtest: 5 plazas: ocultar fantasma, volver, pasar un minuto y ocultar otra vez no gasta recuperación
+ok 93 - 5 plazas: ocultar fantasma, volver, pasar un minuto y ocultar otra vez no gasta recuperación
+# Subtest: 5 plazas: Miga oculta y todos sin atención pausan sin vacío, caducidad ni transferencia
+ok 94 - 5 plazas: Miga oculta y todos sin atención pausan sin vacío, caducidad ni transferencia
+# Subtest: 5 plazas: vestíbulo oculto conserva preparación, anfitrión, límite de cinco minutos y cupo
+ok 95 - 5 plazas: vestíbulo oculto conserva preparación, anfitrión, límite de cinco minutos y cupo
+# Subtest: p0: ocultación seguida de corte real inicia sesenta segundos desde el corte, no desde atención
+ok 96 - p0: ocultación seguida de corte real inicia sesenta segundos desde el corte, no desde atención
+# Subtest: p1: ocultación seguida de corte real inicia sesenta segundos desde el corte, no desde atención
+ok 97 - p1: ocultación seguida de corte real inicia sesenta segundos desde el corte, no desde atención
+# Subtest: frontera de recuperación deadline -1 ms tras dos cortes
+ok 98 - frontera de recuperación deadline -1 ms tras dos cortes
+# Subtest: frontera de recuperación deadline +0 ms tras dos cortes
+ok 99 - frontera de recuperación deadline +0 ms tras dos cortes
+# Subtest: frontera de recuperación deadline +1 ms tras dos cortes
+ok 100 - frontera de recuperación deadline +1 ms tras dos cortes
+# Subtest: credenciales falsas, IDs ajenos y desconexiones repetidas no renuevan deadline ni secreto
+ok 101 - credenciales falsas, IDs ajenos y desconexiones repetidas no renuevan deadline ni secreto
+# Subtest: presencia no puede sustituir autenticación ni transferir administración de un anfitrión oculto
+ok 102 - presencia no puede sustituir autenticación ni transferir administración de un anfitrión oculto
+# Subtest: checkpoint formato 1 conserva ausencia de p0 y credenciales más allá de sesenta segundos
+ok 103 - checkpoint formato 1 conserva ausencia de p0 y credenciales más allá de sesenta segundos
+# Subtest: checkpoint formato 1 conserva ausencia de p1 y credenciales más allá de sesenta segundos
+ok 104 - checkpoint formato 1 conserva ausencia de p1 y credenciales más allá de sesenta segundos
+# Subtest: checkpoint anterior sin campos de presencia conserva transporte y cancela sólo deadlines resueltos
+ok 105 - checkpoint anterior sin campos de presencia conserva transporte y cancela sólo deadlines resueltos
+# Subtest: checkpoint conectado antiguo expired no recrea un secreto ya invalidado
+ok 106 - checkpoint conectado antiguo expired no recrea un secreto ya invalidado
+# Subtest: checkpoint conectado antiguo missing_hash no recrea un secreto ya invalidado
+ok 107 - checkpoint conectado antiguo missing_hash no recrea un secreto ya invalidado
+# Subtest: checkpoint desconectado conserva deadline y caduca sin ofrecer otra ventana al restaurar
+ok 108 - checkpoint desconectado conserva deadline y caduca sin ofrecer otra ventana al restaurar
+# Subtest: 2 plazas: resultado natural ignora ocultación y timeout de Miga; conserva techos y presupuesto
+ok 109 - 2 plazas: resultado natural ignora ocultación y timeout de Miga; conserva techos y presupuesto
+# Subtest: 5 plazas: resultado natural ignora ocultación y timeout de Miga; conserva techos y presupuesto
+ok 110 - 5 plazas: resultado natural ignora ocultación y timeout de Miga; conserva techos y presupuesto
+# Subtest: resultado con transporte vivo y pestañas ocultas sólo cierra por el techo de partida
+ok 111 - resultado con transporte vivo y pestañas ocultas sólo cierra por el techo de partida
+# Subtest: tres mapas originales distintos de 27 × 23, caracteres válidos y cuatro poderes
+ok 112 - tres mapas originales distintos de 27 × 23, caracteres válidos y cuatro poderes
+# Subtest: todas las casillas, puntos y poderes de cada mapa son alcanzables
+ok 113 - todas las casillas, puntos y poderes de cada mapa son alcanzables
+# Subtest: spawns enteros, transitables, individuales; casa, fruta y túnel coherentes
+ok 114 - spawns enteros, transitables, individuales; casa, fruta y túnel coherentes
+# Subtest: BFS ofrece regreso finito a casa desde cualquier pasillo, incluido el túnel
+ok 115 - BFS ofrece regreso finito a casa desde cualquier pasillo, incluido el túnel
+# Subtest: estado inicial: tres vidas, countdown de tres segundos y objetos exactos
+ok 116 - estado inicial: tres vidas, countdown de tres segundos y objetos exactos
+# Subtest: countdown congela protección y movimiento; al finalizar comienza playing
+ok 117 - countdown congela protección y movimiento; al finalizar comienza playing
+# Subtest: misma semilla e inputs reproducen toda la simulación IA
+ok 118 - misma semilla e inputs reproducen toda la simulación IA
+# Subtest: semillas distintas influyen en las decisiones frightened sin reloj externo
+ok 119 - semillas distintas influyen en las decisiones frightened sin reloj externo
+# Subtest: movimiento continuo en coordenadas enteras y freno contra muros
+ok 120 - movimiento continuo en coordenadas enteras y freno contra muros
+# Subtest: giro anticipado espera al centro y toma la conexión solicitada
+ok 121 - giro anticipado espera al centro y toma la conexión solicitada
+# Subtest: un giro bloqueado permanece almacenado mientras continúa por el pasillo
+ok 122 - un giro bloqueado permanece almacenado mientras continúa por el pasillo
+# Subtest: inversión inmediata entre centros sin saltar ni esperar
+ok 123 - inversión inmediata entre centros sin saltar ni esperar
+# Subtest: túnel continuo en ambos sentidos con longitud de una casilla
+ok 124 - túnel continuo en ambos sentidos con longitud de una casilla
+# Subtest: punto otorga diez, incrementa conteo una sola vez y emite evento
+ok 125 - punto otorga diez, incrementa conteo una sola vez y emite evento
+# Subtest: poder se recoge antes del contacto y evita una muerte simultánea
+ok 126 - poder se recoge antes del contacto y evita una muerte simultánea
+# Subtest: recogida posterior al avance también precede a contacto mortal
+ok 127 - recogida posterior al avance también precede a contacto mortal
+# Subtest: poder dura seis segundos solo y ocho online
+ok 128 - poder dura seis segundos solo y ocho online
+# Subtest: cadena 200, 400, 800, 1600 y cuatro capturas máximas por poder
+ok 129 - cadena 200, 400, 800, 1600 y cuatro capturas máximas por poder
+# Subtest: un nuevo poder reinicia cadena y permite capturar de nuevo
+ok 130 - un nuevo poder reinicia cadena y permite capturar de nuevo
+# Subtest: protección de dos segundos impide morir y también capturar fantasmas
+ok 131 - protección de dos segundos impide morir y también capturar fantasmas
+# Subtest: vida extra única a 10.000 solo en modo solo
+ok 132 - vida extra única a 10.000 solo en modo solo
+# Subtest: fantasma comido vuelve automáticamente por BFS incluso si lo controla humano
+ok 133 - fantasma comido vuelve automáticamente por BFS incluso si lo controla humano
+# Subtest: una captura entre centros no deja al fantasma inmóvil durante el regreso
+ok 134 - una captura entre centros no deja al fantasma inmóvil durante el regreso
+# Subtest: returning es inmune al contacto mientras no llega a casa
+ok 135 - returning es inmune al contacto mientras no llega a casa
+# Subtest: al llegar a casa queda frightened mientras dure el poder sin recaptura
+ok 136 - al llegar a casa queda frightened mientras dure el poder sin recaptura
+# Subtest: contactos de actores cruzándose entre centros no se pierden
+ok 137 - contactos de actores cruzándose entre centros no se pierden
+# Subtest: contactos a través de la costura del túnel también se detectan
+ok 138 - contactos a través de la costura del túnel también se detectan
+# Subtest: fantasma humano acepta input, mientras el resto conserva IA cuando corresponde
+ok 139 - fantasma humano acepta input, mientras el resto conserva IA cuando corresponde
+# Subtest: fruta aparece al tercio y a los dos tercios, dura diez segundos
+ok 140 - fruta aparece al tercio y a los dos tercios, dura diez segundos
+# Subtest: fruta caducada no se recoge ni otorga puntos
+ok 141 - fruta caducada no se recoge ni otorga puntos
+# Subtest: recoger fruta otorga su valor una única vez
+ok 142 - recoger fruta otorga su valor una única vez
+# Subtest: pausa congela absolutamente todos los timers, RNG, actores y contadores
+ok 143 - pausa congela absolutamente todos los timers, RNG, actores y contadores
+# Subtest: pausa y reanudación son idempotentes y sobreviven serialización en countdown/respawn
+ok 144 - pausa y reanudación son idempotentes y sobreviven serialización en countdown/respawn
+# Subtest: perder vida conserva puntos y objetos recogidos, cancela fruta y reposiciona a todos
+ok 145 - perder vida conserva puntos y objetos recogidos, cancela fruta y reposiciona a todos
+# Subtest: último punto y contacto mortal con vida cero: ganan los fantasmas, no avanza nivel
+ok 146 - último punto y contacto mortal con vida cero: ganan los fantasmas, no avanza nivel
+# Subtest: último punto y muerte con vidas restantes: siguiente nivel solo después del respawn
+ok 147 - último punto y muerte con vidas restantes: siguiente nivel solo después del respawn
+# Subtest: online gana tras completar tres mapas y conserva puntuación y vidas entre niveles
+ok 148 - online gana tras completar tres mapas y conserva puntuación y vidas entre niveles
+# Subtest: solo recorre infinitos niveles ciclando los tres mapas, sin perder puntuación
+ok 149 - solo recorre infinitos niveles ciclando los tres mapas, sin perder puntuación
+# Subtest: dt se acota a cien ms, valores negativos/no finitos no avanzan
+ok 150 - dt se acota a cien ms, valores negativos/no finitos no avanzan
+# Subtest: events se reinicia en cada step y nextEventId crece sin reutilizar IDs
+ok 151 - events se reinicia en cada step y nextEventId crece sin reutilizar IDs
+# Subtest: cada partida tiene mapas y arrays independientes; modificar una no afecta otra
+ok 152 - cada partida tiene mapas y arrays independientes; modificar una no afecta otra
+# Subtest: El proxy reenvía sólo la red del juego, conserva método y origen, y no captura APIs del portal
+ok 153 - El proxy reenvía sólo la red del juego, conserva método y origen, y no captura APIs del portal
+# Subtest: Sin backend el fallo de salas es explícito y el individual continúa accesible
+ok 154 - Sin backend el fallo de salas es explícito y el individual continúa accesible
+# Subtest: El proxy no acepta servidores externos o credenciales de acceso
+ok 155 - El proxy no acepta servidores externos o credenciales de acceso
+# Subtest: Preview conserva los bytes de la portada del portal
+ok 156 - Preview conserva los bytes de la portada del portal
+# Subtest: El prototipo entrega HTML y recursos JavaScript/CSS reales
+ok 157 - El prototipo entrega HTML y recursos JavaScript/CSS reales
+# Subtest: El manifiesto de Preview añade una ruta sin reescribir el original
+ok 158 - El manifiesto de Preview añade una ruta sin reescribir el original
+# Subtest: Preview no expone fuentes o credenciales ni captura APIs ajenas al juego
+ok 159 - Preview no expone fuentes o credenciales ni captura APIs ajenas al juego
+# Subtest: La ruta corta redirige a la URL con barra y HEAD no devuelve el cuerpo
+ok 160 - La ruta corta redirige a la URL con barra y HEAD no devuelve el cuerpo
+# Subtest: legado p0 con socket vivo en t=60999: reconstruir transporte antes de evaluar el falso deadline
+ok 161 - legado p0 con socket vivo en t=60999: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p0 con socket vivo en t=61000: reconstruir transporte antes de evaluar el falso deadline
+ok 162 - legado p0 con socket vivo en t=61000: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p0 con socket vivo en t=61001: reconstruir transporte antes de evaluar el falso deadline
+ok 163 - legado p0 con socket vivo en t=61001: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p0 con socket vivo en t=130000: reconstruir transporte antes de evaluar el falso deadline
+ok 164 - legado p0 con socket vivo en t=130000: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p1 con socket vivo en t=60999: reconstruir transporte antes de evaluar el falso deadline
+ok 165 - legado p1 con socket vivo en t=60999: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p1 con socket vivo en t=61000: reconstruir transporte antes de evaluar el falso deadline
+ok 166 - legado p1 con socket vivo en t=61000: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p1 con socket vivo en t=61001: reconstruir transporte antes de evaluar el falso deadline
+ok 167 - legado p1 con socket vivo en t=61001: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: legado p1 con socket vivo en t=130000: reconstruir transporte antes de evaluar el falso deadline
+ok 168 - legado p1 con socket vivo en t=130000: reconstruir transporte antes de evaluar el falso deadline
+# Subtest: normalización legada no concede transporte bajo control negativo no_socket
+ok 169 - normalización legada no concede transporte bajo control negativo no_socket
+# Subtest: normalización legada no concede transporte bajo control negativo closed_socket
+ok 170 - normalización legada no concede transporte bajo control negativo closed_socket
+# Subtest: normalización legada no concede transporte bajo control negativo replaced_socket
+ok 171 - normalización legada no concede transporte bajo control negativo replaced_socket
+# Subtest: normalización legada no concede transporte bajo control negativo visible_socket
+ok 172 - normalización legada no concede transporte bajo control negativo visible_socket
+# Subtest: normalización legada no concede transporte bajo control negativo no_identity
+ok 173 - normalización legada no concede transporte bajo control negativo no_identity
+# Subtest: normalización legada no concede transporte bajo control negativo other_identity
+ok 174 - normalización legada no concede transporte bajo control negativo other_identity
+# Subtest: normalización legada no concede transporte bajo control negativo expired
+ok 175 - normalización legada no concede transporte bajo control negativo expired
+# Subtest: normalización legada no concede transporte bajo control negativo missing_hash
+ok 176 - normalización legada no concede transporte bajo control negativo missing_hash
+# Subtest: normalización legada no concede transporte bajo control negativo empty_hash
+ok 177 - normalización legada no concede transporte bajo control negativo empty_hash
+# Subtest: normalización legada no concede transporte bajo control negativo new_present
+ok 178 - normalización legada no concede transporte bajo control negativo new_present
+# Subtest: normalización legada no concede transporte bajo control negativo new_absentSince
+ok 179 - normalización legada no concede transporte bajo control negativo new_absentSince
+# Subtest: normalización legada no concede transporte bajo control negativo already_connected
+ok 180 - normalización legada no concede transporte bajo control negativo already_connected
+# Subtest: normalización legada no concede transporte bajo control negativo lobby
+ok 181 - normalización legada no concede transporte bajo control negativo lobby
+# Subtest: normalización legada no concede transporte bajo control negativo already_closed
+ok 182 - normalización legada no concede transporte bajo control negativo already_closed
+# Subtest: 2 sockets legados ocultos no producen sala vacía ni renuevan el techo de partida
+ok 183 - 2 sockets legados ocultos no producen sala vacía ni renuevan el techo de partida
+# Subtest: 5 sockets legados ocultos no producen sala vacía ni renuevan el techo de partida
+ok 184 - 5 sockets legados ocultos no producen sala vacía ni renuevan el techo de partida
+# Subtest: plazos y cuotas publicados conservan versión y límites de admisión
+ok 185 - plazos y cuotas publicados conservan versión y límites de admisión
+# Subtest: una sala recién creada vence exactamente a los dos minutos vacía
+ok 186 - una sala recién creada vence exactamente a los dos minutos vacía
+# Subtest: vestíbulo conectado vence exactamente a cinco minutos sin acciones humanas
+ok 187 - vestíbulo conectado vence exactamente a cinco minutos sin acciones humanas
+# Subtest: vacío cuenta desde la última desconexión, no desde limpieza a 60 s ni alarmas
+ok 188 - vacío cuenta desde la última desconexión, no desde limpieza a 60 s ni alarmas
+# Subtest: salir y borrar una plaza ya ausente no reinicia emptySince
+ok 189 - salir y borrar una plaza ya ausente no reinicia emptySince
+# Subtest: recuperar cancela vacío, no renueva actividad, y la siguiente última ausencia tiene reloj propio
+ok 190 - recuperar cancela vacío, no renueva actividad, y la siguiente última ausencia tiene reloj propio
+# Subtest: join nuevo termina vacío y renueva sólo con incorporación válida
+ok 191 - join nuevo termina vacío y renueva sólo con incorporación válida
+# Subtest: el primer deadline gana aunque update llegue después de todos los plazos
+ok 192 - el primer deadline gana aunque update llegue después de todos los plazos
+# Subtest: seguir esperando renueva inactividad pero nunca el techo absoluto de quince minutos
+ok 193 - seguir esperando renueva inactividad pero nunca el techo absoluto de quince minutos
+# Subtest: sólo join, select con cambio, ready con cambio, retirada válida y gesto explícito renuevan
+ok 194 - sólo join, select con cambio, ready con cambio, retirada válida y gesto explícito renuevan
+# Subtest: acciones rechazadas, select/ready repetidos, snapshots y recuperación no renuevan inactividad
+ok 195 - acciones rechazadas, select/ready repetidos, snapshots y recuperación no renuevan inactividad
+# Subtest: join rechazado por cupo y ready rechazado no renuevan
+ok 196 - join rechazado por cupo y ready rechazado no renuevan
+# Subtest: iniciar desactiva límites de lobby sin renovar la actividad; el resultado conserva límites restantes
+ok 197 - iniciar desactiva límites de lobby sin renovar la actividad; el resultado conserva límites restantes
+# Subtest: protagonista y plazo de partida conservan prioridad frente al vacío durante partida
+ok 198 - protagonista y plazo de partida conservan prioridad frente al vacío durante partida
+# Subtest: closeRoom requiere anfitrión conectado y cierra sin resultado en lobby, partida, pausa y resultado
+ok 199 - closeRoom requiere anfitrión conectado y cierra sin resultado en lobby, partida, pausa y resultado
+# Subtest: anfitrión ausente pierde administración; al recuperar no puede cerrar ni retirar
+ok 200 - anfitrión ausente pierde administración; al recuperar no puede cerrar ni retirar
+# Subtest: retirada sólo host en lobby y objetivo ausente distinto de sí mismo, sin liberar otro rol
+ok 201 - retirada sólo host en lobby y objetivo ausente distinto de sí mismo, sin liberar otro rol
+# Subtest: retirar una plaza sin personaje no libera personajes ajenos
+ok 202 - retirar una plaza sin personaje no libera personajes ajenos
+# Subtest: retirada está prohibida desde inicio, incluso con resultado y objetivo ausente
+ok 203 - retirada está prohibida desde inicio, incluso con resultado y objetivo ausente
+# Subtest: keepWaiting sólo exige participante conectado en lobby, no ser anfitrión
+ok 204 - keepWaiting sólo exige participante conectado en lobby, no ser anfitrión
+# Subtest: checkpoints nuevos formato 1 conservan relojes y deadlines tras restauraciones repetidas
+ok 205 - checkpoints nuevos formato 1 conservan relojes y deadlines tras restauraciones repetidas
+# Subtest: checkpoint nuevo conectado conserva lastActivityAt cero en vez de sustituir por now
+ok 206 - checkpoint nuevo conectado conserva lastActivityAt cero en vez de sustituir por now
+# Subtest: checkpoint antiguo conectado migra con data.now, jamás con reloj de pared
+ok 207 - checkpoint antiguo conectado migra con data.now, jamás con reloj de pared
+# Subtest: checkpoint antiguo vacío migra con data.now y no aplaza reloj al restaurar o limpiar
+ok 208 - checkpoint antiguo vacío migra con data.now y no aplaza reloj al restaurar o limpiar
+# Subtest: migración antigua no renueva techo absoluto y conserva límite global existente
+ok 209 - migración antigua no renueva techo absoluto y conserva límite global existente
+# Subtest: motivos técnicos nuevos se aceptan y persisten sin adjudicar ganador
+ok 210 - motivos técnicos nuevos se aceptan y persisten sin adjudicar ganador
+# Subtest: parser admite exactamente las tres acciones nuevas con secuencia existente
+ok 211 - parser admite exactamente las tres acciones nuevas con secuencia existente
+# Subtest: parser rechaza campos extra, ausentes, objetivos inválidos y secuencias inválidas
+ok 212 - parser rechaza campos extra, ausentes, objetivos inválidos y secuencias inválidas
+# Subtest: acciones anteriores y límite de tamaño siguen intactos
+ok 213 - acciones anteriores y límite de tamaño siguen intactos
+# Subtest: una sala vacía tiene cinco roles y no inventa humanos, anfitrión ni IA en vestíbulo
+ok 214 - una sala vacía tiene cinco roles y no inventa humanos, anfitrión ni IA en vestíbulo
+# Subtest: cinco plazas humanas como máximo y sexta incorporación sin efectos parciales
+ok 215 - cinco plazas humanas como máximo y sexta incorporación sin efectos parciales
+# Subtest: selección exclusiva y atómica: un rechazo conserva rol anterior y listo
+ok 216 - selección exclusiva y atómica: un rechazo conserva rol anterior y listo
+# Subtest: sólo existen los cinco CharacterId compartidos
+ok 217 - sólo existen los cinco CharacterId compartidos
+# Subtest: join duplicado no reemplaza credenciales ni permite apropiarse de una plaza
+ok 218 - join duplicado no reemplaza credenciales ni permite apropiarse de una plaza
+# Subtest: cambiar de personaje antes de inicio reinicia listo, repetir el mismo no
+ok 219 - cambiar de personaje antes de inicio reinicia listo, repetir el mismo no
+# Subtest: listo requiere rol y el indicador debe ser booleano
+ok 220 - listo requiere rol y el indicador debe ser booleano
+# Subtest: el anfitrión puede ser fantasma y la partida reserva IA para fantasmas no elegidos
+ok 221 - el anfitrión puede ser fantasma y la partida reserva IA para fantasmas no elegidos
+# Subtest: sólo el anfitrión inicia, aunque otra persona controle Miga
+ok 222 - sólo el anfitrión inicia, aunque otra persona controle Miga
+# Subtest: una sola persona lista con Miga no puede iniciar
+ok 223 - una sola persona lista con Miga no puede iniciar
+# Subtest: dos humanos fantasma listos sin protagonista no pueden iniciar
+ok 224 - dos humanos fantasma listos sin protagonista no pueden iniciar
+# Subtest: el inicio requiere que todos los humanos estén listos
+ok 225 - el inicio requiere que todos los humanos estén listos
+# Subtest: no se inicia dejando una plaza humana desconectada ni se marca lista estando offline
+ok 226 - no se inicia dejando una plaza humana desconectada ni se marca lista estando offline
+# Subtest: al iniciar se bloquean personajes, listo y nuevas plazas humanas
+ok 227 - al iniciar se bloquean personajes, listo y nuevas plazas humanas
+# Subtest: fantasma desconectado espera exactamente 3 s y luego pasa a IA sin pausar Miga
+ok 228 - fantasma desconectado espera exactamente 3 s y luego pasa a IA sin pausar Miga
+# Subtest: recuperación con hash correcto devuelve exactamente el mismo rol de la IA al humano
+ok 229 - recuperación con hash correcto devuelve exactamente el mismo rol de la IA al humano
+# Subtest: hash incorrecto, vacío o identificador de invitación rechazan recuperación
+ok 230 - hash incorrecto, vacío o identificador de invitación rechazan recuperación
+# Subtest: ningún snapshot expone invitationId, secretos ni hashes en toda la transición
+ok 231 - ningún snapshot expone invitationId, secretos ni hashes en toda la transición
+# Subtest: al cumplirse 60 s el fantasma conserva rol como IA y su secreto ya no funciona
+ok 232 - al cumplirse 60 s el fantasma conserva rol como IA y su secreto ya no funciona
+# Subtest: cada recuperación válida cancela su corte; repetir una misma caída no renueva IA ni reserva
+ok 233 - cada recuperación válida cancela su corte; repetir una misma caída no renueva IA ni reserva
+# Subtest: el fantasma conectado no caduca por un corte resuelto y el siguiente tiene sesenta segundos nuevos
+ok 234 - el fantasma conectado no caduca por un corte resuelto y el siguiente tiene sesenta segundos nuevos
+# Subtest: al desconectar el anfitrión se transfiere a una persona conectada sin reclamarlo al volver
+ok 235 - al desconectar el anfitrión se transfiere a una persona conectada sin reclamarlo al volver
+# Subtest: Miga desconectada pausa inmediatamente y recuperar antes de 60 s reanuda
+ok 236 - Miga desconectada pausa inmediatamente y recuperar antes de 60 s reanuda
+# Subtest: timeout de protagonista a 60 s cierra técnicamente sin victoria ni IA para Miga
+ok 237 - timeout de protagonista a 60 s cierra técnicamente sin victoria ni IA para Miga
+# Subtest: todos offline pausa inmediatamente, no renueva plazos y transfiere host al recuperar
+ok 238 - todos offline pausa inmediatamente, no renueva plazos y transfiere host al recuperar
+# Subtest: todos offline sin recuperar cierran en el plazo original de Miga, no en otro nuevo
+ok 239 - todos offline sin recuperar cierran en el plazo original de Miga, no en otro nuevo
+# Subtest: Miga recuperada recibe una nueva pausa de sesenta segundos al siguiente corte real
+ok 240 - Miga recuperada recibe una nueva pausa de sesenta segundos al siguiente corte real
+# Subtest: otra ausencia de Miga después de un minuto conectada no cierra inmediatamente
+ok 241 - otra ausencia de Miga después de un minuto conectada no cierra inmediatamente
+# Subtest: leave en vestíbulo libera rol, invalida plaza y transfiere anfitrión
+ok 242 - leave en vestíbulo libera rol, invalida plaza y transfiere anfitrión
+# Subtest: leave en partida equivale a ausencia, nunca expulsa ni permite cambiar reglas o roles
+ok 243 - leave en partida equivale a ausencia, nunca expulsa ni permite cambiar reglas o roles
+# Subtest: una plaza offline en vestíbulo reserva su personaje 60 s y luego se libera
+ok 244 - una plaza offline en vestíbulo reserva su personaje 60 s y luego se libera
+# Subtest: el vestíbulo vence a los 15 min desde createdAt sin renovación por actividad
+ok 245 - el vestíbulo vence a los 15 min desde createdAt sin renovación por actividad
+# Subtest: límite de partida es startedAt + 30 min aunque el tiempo activo sea cero
+ok 246 - límite de partida es startedAt + 30 min aunque el tiempo activo sea cero
+# Subtest: salto hasta createdAt + 60 min cierra en el primer plazo, no renueva la sala ni la partida
+ok 247 - salto hasta createdAt + 60 min cierra en el primer plazo, no renueva la sala ni la partida
+# Subtest: update tardío respeta el primer vencimiento entre protagonista y límite de partida
+ok 248 - update tardío respeta el primer vencimiento entre protagonista y límite de partida
+# Subtest: 20 min activos acumulados cierran técnicamente, sin bucle ni victoria
+ok 249 - 20 min activos acumulados cierran técnicamente, sin bucle ni victoria
+# Subtest: no se acumula tiempo activo en vestíbulo ni pausa y no se deduce del reloj real
+ok 250 - no se acumula tiempo activo en vestíbulo ni pausa y no se deduce del reloj real
+# Subtest: tiempos no finitos o retrocesos son errores explícitos sin corromper estado
+ok 251 - tiempos no finitos o retrocesos son errores explícitos sin corromper estado
+# Subtest: snapshot es una copia profunda de datos públicos, no una referencia mutable al modelo
+ok 252 - snapshot es una copia profunda de datos públicos, no una referencia mutable al modelo
+# Subtest: cierre técnico explícito es idempotente y nunca acepta una victoria como motivo
+ok 253 - cierre técnico explícito es idempotente y nunca acepta una victoria como motivo
+# Subtest: validación de creación y entradas no inventa criptografía ni acepta plazas vacías
+ok 254 - validación de creación y entradas no inventa criptografía ni acepta plazas vacías
+# Subtest: pausa pura: unanimidad, dos veces 30 s exactos y sin extender plazo acumulado
+ok 255 - pausa pura: unanimidad, dos veces 30 s exactos y sin extender plazo acumulado
+# Subtest: votos de ausentes se retiran y sólo las personas conectadas deciden
+ok 256 - votos de ausentes se retiran y sólo las personas conectadas deciden
+# Subtest: pausa acordada no retrasa el cierre técnico original ni atribuye victoria
+ok 257 - pausa acordada no retrasa el cierre técnico original ni atribuye victoria
+# Subtest: revancha pura exige resultado y anfitrión, conserva personajes y presupuestos acumulados
+ok 258 - revancha pura exige resultado y anfitrión, conserva personajes y presupuestos acumulados
+# Subtest: restauración privada conserva corte resuelto, nuevo plazo, pausas y presupuesto sin publicar hashes
+ok 259 - restauración privada conserva corte resuelto, nuevo plazo, pausas y presupuesto sin publicar hashes
+# Subtest: resultado natural no se convierte en timeout de Miga; límites originales continúan
+ok 260 - resultado natural no se convierte en timeout de Miga; límites originales continúan
+# Subtest: fantasma ausente termina su tramo sin invertir y espera exactamente en centro
+ok 261 - fantasma ausente termina su tramo sin invertir y espera exactamente en centro
+# Subtest: recuperación de fantasma no invierte a mitad de tramo; entrega al humano en centro
+ok 262 - recuperación de fantasma no invierte a mitad de tramo; entrega al humano en centro
+# Subtest: balance online fijo para todas las dificultades y niveles, sin vida extra
+ok 263 - balance online fijo para todas las dificultades y niveles, sin vida extra
+# Subtest: validación cerrada y hash de recuperación separado de invitación
+ok 264 - validación cerrada y hash de recuperación separado de invitación
+# tests 264
+# pass 264
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 1367.289039
+# Subtest: rutas, origen, versión y tamaños se validan antes de reservar; salud no consume admisión
+ok 1 - rutas, origen, versión y tamaños se validan antes de reservar; salud no consume admisión
+# Subtest: dos clientes: roles exclusivos, ready/start, autoridad y mismos snapshots con dirección retrasada
+ok 2 - dos clientes: roles exclusivos, ready/start, autoridad y mismos snapshots con dirección retrasada
+# Subtest: cinco clientes ocupan los cinco personajes; sexta conexión rechazada y pausa exige unanimidad
+ok 3 - cinco clientes ocupan los cinco personajes; sexta conexión rechazada y pausa exige unanimidad
+# Subtest: invitación y versión inválidas; recuperación no usa invitación ni conserva autoridad del socket viejo
+ok 4 - invitación y versión inválidas; recuperación no usa invitación ni conserva autoridad del socket viejo
+# Subtest: presencia fantasma no pausa sola; Miga oculta pausa sin desconectar ni transferir administración
+ok 5 - presencia fantasma no pausa sola; Miga oculta pausa sin desconectar ni transferir administración
+# Subtest: cuota persistente 3 UTC, una simultánea, sin reembolso y namespaces aislados
+ok 6 - cuota persistente 3 UTC, una simultánea, sin reembolso y namespaces aislados
+# Subtest: reinicio real restaura checkpoint privado con nueva época y aviso, conservando personaje y credencial
+ok 7 - reinicio real restaura checkpoint privado con nueva época y aviso, conservando personaje y credencial
+# Subtest: ping/pong textual automático y límites cerrados de mensajes y ráfaga
+ok 8 - ping/pong textual automático y límites cerrados de mensajes y ráfaga
+# Subtest: hibernación real en vestíbulo conserva sockets y attachments y despierta con nueva época
+ok 9 - hibernación real en vestíbulo conserva sockets y attachments y despierta con nueva época
+# Subtest: lease vencido libera concurrencia pero no devuelve reserva diaria
+ok 10 - lease vencido libera concurrencia pero no devuelve reserva diaria
+# Subtest: plaza vencida en vestíbulo retira autoridad, deja de recibir snapshots y libera socket (ventana de prueba acelerada)
+ok 11 - plaza vencida en vestíbulo retira autoridad, deja de recibir snapshots y libera socket (ventana de prueba acelerada)
+# Subtest: perder foco en vestíbulo conserva preparación y anfitrión, incluso al hibernar
+ok 12 - perder foco en vestíbulo conserva preparación y anfitrión, incluso al hibernar
+# Subtest: administración: sólo anfitrión cierra y retira ausentes antes de iniciar; libera cupo sin reembolso
+ok 13 - administración: sólo anfitrión cierra y retira ausentes antes de iniciar; libera cupo sin reembolso
+# Subtest: diagnóstico de invitación es de sólo lectura y distingue sala caducada sin reservar otra
+ok 14 - diagnóstico de invitación es de sólo lectura y distingue sala caducada sin reservar otra
+# Subtest: alarma de inactividad avisa y cierra aunque lleguen ping/pong; libera el único cupo
+ok 15 - alarma de inactividad avisa y cierra aunque lleguen ping/pong; libera el único cupo
+# Subtest: sala vacía cierra a los dos minutos lógicos sin esperar el techo de vestíbulo
+ok 16 - sala vacía cierra a los dos minutos lógicos sin esperar el techo de vestíbulo
+# Subtest: 2 sockets: hibernar partida con todos ocultos conserva transporte, atención, secreto y host
+ok 17 - 2 sockets: hibernar partida con todos ocultos conserva transporte, atención, secreto y host
+# Subtest: 5 sockets: hibernar partida con todos ocultos conserva transporte, atención, secreto y host
+ok 18 - 5 sockets: hibernar partida con todos ocultos conserva transporte, atención, secreto y host
+# Subtest: reinicio real estando hidden conserva personaje y abre recuperación sólo por el transporte perdido
+ok 19 - reinicio real estando hidden conserva personaje y abre recuperación sólo por el transporte perdido
+# Subtest: cortes reales repetidos y credenciales falsas no arrastran ni renuevan deadlines en workerd
+ok 20 - cortes reales repetidos y credenciales falsas no arrastran ni renuevan deadlines en workerd
+# Subtest: dos y cinco sockets reales permanecen ocultos más de sesenta segundos y admiten otra alternancia
+ok 21 - dos y cinco sockets reales permanecen ocultos más de sesenta segundos y admiten otra alternancia
+# Subtest: 2 sockets: resultado autoritativo seguido de ocultación y plaza vencida sólo cierra por techo global
+ok 22 - 2 sockets: resultado autoritativo seguido de ocultación y plaza vencida sólo cierra por techo global
+# Subtest: 5 sockets: resultado autoritativo seguido de ocultación y plaza vencida sólo cierra por techo global
+ok 23 - 5 sockets: resultado autoritativo seguido de ocultación y plaza vencida sólo cierra por techo global
+# Subtest: hibernación de checkpoint legado conectado descarta deadline antiguo sin recrear credenciales invalidadas
+ok 24 - hibernación de checkpoint legado conectado descarta deadline antiguo sin recrear credenciales invalidadas
+# Subtest: alarma al despertar partida hibernada y oculta completa cierre global vencido sin abortar constructor
+ok 25 - alarma al despertar partida hibernada y oculta completa cierre global vencido sin abortar constructor
+# Subtest: 2 sockets legados ocultos sobreviven hibernación más allá del falso deadline sin recrear plazas
+ok 26 - 2 sockets legados ocultos sobreviven hibernación más allá del falso deadline sin recrear plazas
+# Subtest: 5 sockets legados ocultos sobreviven hibernación más allá del falso deadline sin recrear plazas
+ok 27 - 5 sockets legados ocultos sobreviven hibernación más allá del falso deadline sin recrear plazas
+# Subtest: normalizar el falso corte legado no evita el techo global de partida al despertar
+ok 28 - normalizar el falso corte legado no evita el techo global de partida al despertar
+# tests 28
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 83474.113169

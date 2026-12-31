@@ -40,16 +40,16 @@ class FakeSocket {
   drop() { this.close(); }
 }
 function snapshot(options = {}) {
-  const { revision = 1, epoch = 'epoch-a', matchId = 0, events = [], ack = 0, expires = null, playerId = 'p1' } = options;
-  return { version: PROTOCOL_VERSION, revision, epoch, matchId, serverTime: 0, game: null, ack: { [playerId]: ack }, events, restored: false,
-    room: { phase: 'lobby', createdAt: 0, startedAt: null, hostPlayerId: playerId, players: [{ playerId, nickname: 'Persona', character: 'bruma', ready: false, connected: true, controller: 'human', disconnectedAt: expires === null ? null : expires - 60000, reservationExpiresAt: expires, reservationExpired: false }], roles: [], pauseReasons: [], activeMs: 0, closure: null, winner: null },
+  const { revision = 1, epoch = 'epoch-a', matchId = 0, events = [], ack = 0, expires = null, playerId = 'p1', serverTime = 0, connected = true } = options;
+  return { version: PROTOCOL_VERSION, revision, epoch, matchId, serverTime, game: null, ack: { [playerId]: ack }, events, restored: false,
+    room: { phase: 'lobby', createdAt: 0, startedAt: null, hostPlayerId: playerId, players: [{ playerId, nickname: 'Persona', character: 'bruma', ready: false, connected, controller: 'human', disconnectedAt: expires === null ? null : expires - 60000, reservationExpiresAt: expires, reservationExpired: false }], roles: [], pauseReasons: [], activeMs: 0, closure: null, winner: null },
     pause: { votes: [], used: 0, until: null }, usage: { messages: 1, messageLimit: 27000, activeMs: 0, activeLimitMs: 1200000, closesAt: 3600000 } };
 }
 function harness(options = {}) {
   const clock = new Clock(); const sockets = []; const statuses = []; const received = []; const errors = []; const warnings = [];
   const storage = options.storage ?? new MemoryStorage(); let resets = 0; let requests = 0;
   const fetcher = options.fetcher ?? (async () => { requests++; throw new Error('Unexpected fetch'); });
-  const client = new OnlineClient({ status: (s, text) => statuses.push([s, text]), snapshot: (s, e) => received.push([s, e]), identity: () => {}, warning: m => warnings.push(m), error: (m, fatal) => errors.push([m, fatal]), reset: () => resets++ },
+  const client = new OnlineClient({ status: (s, text) => statuses.push([s, text]), snapshot: (s, e) => received.push([s, e]), identity: () => {}, warning: m => warnings.push(m), error: (m, fatal, failure) => errors.push([m, fatal, failure]), reset: () => resets++ },
     { locationHref: BASE, storage, fetcher, now: clock.now, setTimer: clock.set, clearTimer: clock.clear, random: () => .5, socketFactory: url => { const socket = new FakeSocket(url); sockets.push(socket); return socket; } });
   return { client, clock, sockets, storage, statuses, received, errors, warnings, get resets() { return resets; }, get requests() { return requests; } };
 }
@@ -147,15 +147,20 @@ test('heartbeat cada 10 s requiere pong y ausencia del pong provoca recuperació
   const resumed = h.sockets[1]; resumed.open(); assert.equal(resumed.sent[0].type, 'resume'); assert.equal(resumed.sent[0].playerId, 'p1');
   h.client.leave();
 });
-test('reintentos con backoff mantienen los 60 s originales aun tras una recuperación exitosa', () => {
+test('cada corte real tiene 60 s nuevos sólo tras recuperación exitosa; la misma caída no se renueva', () => {
   const h = harness(); h.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(h);
   h.clock.advance(1000); socket.drop(); h.clock.advance(500);
   const resumed = welcome(h, { recovery: true, expires: 61000, revision: 2, ack: 12 });
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, null, 'la bienvenida válida cancela el plazo de la caída resuelta, incluso frente a metadatos antiguos');
   assert.equal(h.client.action({ type: 'ready', ready: true }), 13);
   h.clock.advance(1000); resumed.drop();
-  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 61000);
-  h.clock.advance(60000);
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 62500);
+  h.clock.advance(59999);
+  assert.equal(h.errors.length, 0, 'el plazo del primer corte no afecta al segundo');
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 62500, 'backoff/handshake no extiende la misma caída');
+  h.clock.advance(1);
   assert.equal(h.client.connected, false); assert.equal(h.errors.at(-1)[1], true); assert.ok(h.sockets.length < 20);
+  assert.deepEqual(h.errors.at(-1)[2], { scope: 'connection', code: 'RECOVERY_TIMEOUT' });
   const count = h.sockets.length; h.clock.advance(120000); assert.equal(h.sockets.length, count);
 });
 test('fatal y closed son terminales y no intentan rejoin', () => {
@@ -258,6 +263,78 @@ test('snapshot de cierre conserva motivo del anfitrión o de inactividad, no lo 
     const closed = snapshot({ revision: 2 }); closed.room.phase = 'closed'; closed.room.closure = { kind: 'technical', reason, at: 10, winner: null };
     socket.server({ type: 'snapshot', snapshot: closed });
     assert.doesNotMatch(h.errors.at(-1)[0], /problema técnico/); assert.equal(h.client.connected, false);
+    assert.deepEqual(h.errors.at(-1)[2], { scope: 'room', code: reason });
     h.clock.advance(120000); assert.equal(h.sockets.length, 1);
+  }
+});
+
+test('pasar más de un minuto conectado tras recuperar permite volver a recuperar otro corte', () => {
+  const h = harness(); h.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(h);
+  h.clock.advance(1000); socket.drop(); h.clock.advance(500);
+  const resumed = welcome(h, { recovery: true, ack: 20 });
+  for (let i = 0; i < 16; i++) { h.clock.advance(5000); resumed.server('pong'); assert.equal(h.client.connected, true); }
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, null);
+  h.client.action({ type: 'presence', visible: false }); h.client.action({ type: 'presence', visible: true });
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, null, 'la atención no inicia recuperación');
+  resumed.drop(); const secondDeadline = h.clock.time + 60000;
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, secondDeadline);
+  h.clock.advance(500); const again = welcome(h, { recovery: true, ack: 25 });
+  assert.equal(again.sent[0].type, 'resume'); assert.equal(again.sent[0].playerId, 'p1');
+  assert.equal(h.client.connected, true); assert.equal(h.errors.length, 0);
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, null);
+  assert.equal(h.client.action({ type: 'input', direction: 'left' }), 26); h.client.leave();
+});
+
+test('resume que abre socket o recibe una bienvenida inválida no confirma recuperación', () => {
+  const h = harness(); h.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(h);
+  h.clock.advance(1000); socket.drop(); h.clock.advance(500); const retry = h.sockets.at(-1); retry.open();
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 61000, 'open no es autenticación');
+  retry.server({ type: 'snapshot', snapshot: snapshot({ revision: 2 }) });
+  assert.equal(h.client.connected, false); assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 61000, 'snapshot sin welcome no limpia la caída');
+  const invalid = snapshot({ revision: 3, connected: false, expires: 61000 });
+  retry.server({ type: 'welcome', playerId: 'p1', snapshot: invalid });
+  assert.equal(h.client.connected, false); assert.equal(h.statuses.filter(([status]) => status === 'connected').length, 1);
+  assert.deepEqual(h.errors.at(-1)[2], { scope: 'player', code: 'INVALID_WELCOME' });
+});
+
+test('deadline autoritativo se convierte a tiempo restante local sin exigir relojes sincronizados', () => {
+  for (const serverTime of [1000000, -1000000]) {
+    const h = harness(); h.clock.time = 5000; h.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(h);
+    socket.server({ type: 'snapshot', snapshot: snapshot({ revision: 2, connected: false, serverTime, expires: serverTime + 30000 }) });
+    assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 35000);
+    h.clock.advance(1000);
+    socket.server({ type: 'snapshot', snapshot: snapshot({ revision: 3, connected: false, serverTime: serverTime + 1000, expires: serverTime + 30000 }) });
+    assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 35000, 'snapshots de la misma caída no renuevan');
+    socket.server({ type: 'snapshot', snapshot: snapshot({ revision: 4, connected: true, serverTime: serverTime + 1000 }) });
+    assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, null); h.client.leave();
+  }
+});
+
+test('recargar durante una caída conserva su deadline y no obtiene otra ventana por reintento', () => {
+  const first = harness(); first.client.join(invitationText(INVITE, BASE), 'Persona'); const socket = welcome(first);
+  first.clock.advance(1000); socket.drop(); first.clock.advance(5000);
+  const saved = first.storage.getItem(recoveryKey(INVITE.roomId)); first.client.leave();
+  const h = harness(); h.clock.time = 6000; h.storage.setItem(recoveryKey(INVITE.roomId), saved);
+  h.client.join(invitationText(INVITE, BASE), 'Persona'); h.sockets[0].open();
+  assert.equal(h.sockets[0].sent[0].type, 'resume');
+  assert.equal(JSON.parse(h.storage.getItem(recoveryKey(INVITE.roomId))).deadline, 61000);
+  h.clock.advance(54999); assert.equal(h.errors.length, 0); h.clock.advance(1);
+  assert.deepEqual(h.errors.at(-1)[2], { scope: 'connection', code: 'RECOVERY_TIMEOUT' });
+  assert.equal(h.storage.getItem(recoveryKey(INVITE.roomId)), null);
+});
+
+test('código y ámbito distinguen pérdida individual, cierre global y fallo de conexión', () => {
+  for (const [message, scope] of [
+    [{ type: 'error', code: 'RESUME_EXPIRED', message: 'Plaza vencida', fatal: true }, 'player'],
+    [{ type: 'error', code: 'INVALID_RESUME_SECRET', message: 'Credencial inválida', fatal: true }, 'player'],
+    [{ type: 'error', code: 'SOCKET_REPLACED', message: 'Otra conexión', fatal: true }, 'player'],
+    [{ type: 'error', code: 'PLAYER_REMOVED', message: 'Plaza retirada', fatal: true }, 'player'],
+    [{ type: 'error', code: 'ROOM_CLOSED', message: 'Sala cerrada', fatal: true }, 'room'],
+    [{ type: 'closed', code: 'LIMIT', message: 'Cierre global' }, 'room'],
+    [{ type: 'error', code: 'VERSION_MISMATCH', message: 'Recarga', fatal: true }, 'connection'],
+  ]) {
+    const h = harness(); h.client.join(invitationText(INVITE, BASE), 'Persona'); welcome(h).server(message);
+    assert.deepEqual(h.errors.at(-1), [message.message, true, { scope, code: message.code }]);
+    assert.equal(h.client.connected, false); h.clock.advance(120000); assert.equal(h.sockets.length, 1);
   }
 });

@@ -51,15 +51,19 @@ test('revancha pura exige resultado y anfitrión, conserva personajes y presupue
   room.accumulateActive(ROOM_LIMITS.activeMs - 1000); assert.equal(room.snapshot().closure.reason, 'active_expired');
 });
 
-test('restauración privada conserva ventana original de 60 s, pausas y presupuesto; snapshot no incluye hashes', () => {
+test('restauración privada conserva corte resuelto, nuevo plazo, pausas y presupuesto sin publicar hashes', () => {
   const room = ready(); room.accumulateActive(100);
   room.disconnect('ghost', 1000); room.resume('ghost', 'private-hash-ghost', 2000);
   room.requestPause('hero', 3000); room.requestPause('ghost', 3000);
   const exported = exportRoomModel(room); assert.equal(exported.format, 1); assert.ok(JSON.stringify(exported).includes('private-hash-ghost'));
   const restored = restoreRoomModel(structuredClone(exported)); assert.deepEqual(restored.snapshot(), room.snapshot()); assert.deepEqual(restored.pauseState(), room.pauseState());
+  assert.equal(restored.snapshot().players.find(p => p.playerId === 'ghost').reservationExpiresAt, null);
   restored.update(33000); restored.disconnect('ghost', 50000); restored.update(61000);
-  assert.equal(restored.snapshot().players.find(p => p.playerId === 'ghost').reservationExpiresAt, 61000);
-  error('RESUME_EXPIRED', () => restored.resume('ghost', 'private-hash-ghost', 61000));
+  assert.equal(restored.snapshot().players.find(p => p.playerId === 'ghost').reservationExpiresAt, 110000);
+  restored.update(109999);
+  assert.equal(restored.snapshot().players.find(p => p.playerId === 'ghost').reservationExpired, false);
+  restored.update(110000);
+  error('RESUME_EXPIRED', () => restored.resume('ghost', 'private-hash-ghost', 110000));
   assert.equal(restored.snapshot().roles[1].controller, 'ai');
   assert.ok(!JSON.stringify(restored.snapshot()).includes('private-hash')); assert.ok(!JSON.stringify(restored.snapshot()).includes('resumeSecretHash'));
   exported.players[0].nickname = 'Mutado'; assert.notEqual(restored.snapshot().players[0].nickname, 'Mutado');

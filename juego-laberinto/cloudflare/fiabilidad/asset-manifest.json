@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "path": "/index.html",
+      "mime": "text/html; charset=utf-8",
+      "size": 17887,
+      "upload_hash": "f1033f54a66394631abccc674beef150",
+      "sha256": "2164f48401a408e094317534f85ecc71bed64a69057c189288dd85777a286c1a"
+    },
+    {
+      "path": "/assets/game.js",
+      "mime": "text/javascript; charset=utf-8",
+      "size": 64135,
+      "upload_hash": "f48307f9a352ac1ef2d896d1479ea474",
+      "sha256": "69235c9b7b96080932c738fbffefcfc204c98eeccf9f301cabf524b2a6998bf8"
+    },
+    {
+      "path": "/assets/style.css",
+      "mime": "text/css; charset=utf-8",
+      "size": 25014,
+      "upload_hash": "40a068152a080609e0b3ae24d2b7919a",
+      "sha256": "3c20324cb17997f781fc8ddc9a65cee25c02a89bbfc46eceed28ac39a46e2825"
+    }
+  ],
+  "worker": {
+    "file": ".worker/worker.js",
+    "size": 53132,
+    "sha256": "637aebbc22fab3bde495a54dc682492f8de6a1b0c22ac89ce68999843a4d3649",
+    "identical_to_previous": false
+  },
+  "excluded": [
+    "manus-routes.json",
+    "server/",
+    "src/"
+  ],
+  "protocol": "laberinto-online-v1",
+  "migrations_sent": false,
+  "preservation_base_commit": "2b7d673c8f62c1bdca9bbc40e9b555bc2e0c8eb4"
+}

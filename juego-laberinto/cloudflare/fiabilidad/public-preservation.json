@@ -1,0 +1,11 @@
+{
+  "checked_at_local": "2026-12-31T12:18:43+11:00",
+  "method": "Chromium real, navegación DOMContentLoaded de sólo lectura",
+  "checks": [
+    { "url": "https://computo.org/", "status": 200, "title": "Historia del cómputo en español · computo.org" },
+    { "url": "https://lab.computo.org/", "status": 200, "title": "Laboratorio espacial — computo.org" },
+    { "url": "https://lab.computo.org/linux/", "status": 200, "title": "Terminal Linux — laboratorio de computo.org" }
+  ],
+  "note": "Una comprobación previa urllib de computo.org recibió403; la navegación Chromium posterior confirmó200. No se cambió configuración para obtenerlo.",
+  "sites_modified_or_republished": false
+}

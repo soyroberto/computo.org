@@ -82,7 +82,7 @@ test('símbolos: se preservan todos los IDs y los enlaces accesibles de controle
     'online-status', 'online-entry', 'nickname', 'invite-link', 'online-create', 'online-join',
     'online-lobby', 'room-info', 'copy-invite', 'character-choices', 'room-players',
     'ready-button', 'start-room', 'leave-room', 'pause-panel', 'pause-reason', 'resume-button',
-    'pause-restart', 'result-panel', 'result-title', 'result-copy', 'result-score', 'again-button',
+    'pause-restart', 'result-panel', 'result-title', 'result-copy', 'result-score', 'result-notice', 'again-button',
     'menu-button', 'phase-note', 'fullscreen-button', 'score', 'level', 'lives', 'remaining',
     'progress-fill', 'power-status', 'pause-button', 'sound-button', 'volume',
     'connection-status', 'own-character', 'help-dialog', 'close-help', 'help-title', 'help-done',

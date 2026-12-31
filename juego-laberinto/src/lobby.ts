@@ -9,9 +9,9 @@ export function isWaitingLobby(room: Pick<Room, 'phase' | 'startedAt'>): boolean
 }
 
 /** Until the authoritative phase is known, never send a hidden-tab absence. */
-export function roomPresence(room: Pick<Room, 'phase' | 'startedAt'> | null, hidden: boolean, focused: boolean): boolean | null {
+export function roomPresence(room: Pick<Room, 'phase' | 'startedAt'> | null, hidden: boolean): boolean | null {
   if (!room || room.phase === 'closed') return null;
-  return isWaitingLobby(room) || (!hidden && focused);
+  return isWaitingLobby(room) || !hidden;
 }
 
 export function canAdministerRoom(room: Room, playerId: string, connected: boolean): boolean {
@@ -26,10 +26,15 @@ function personName(person: Player, playerId: string): string {
   return `${person.nickname}${person.playerId === playerId ? ' (tú)' : ''}`;
 }
 
+/** Older snapshots omit present; connected always describes the real socket. */
+export function playerConnection(person: Pick<Player, 'connected'> & { present?: boolean }): string {
+  return !person.connected ? 'ausente · sin conexión' : person.present === false ? 'conectado · ausente de control' : 'conectado';
+}
+
 export function ownLobbyState(room: Room, playerId: string): string {
   const me = room.players.find(person => person.playerId === playerId);
   if (!me) return 'Tu plaza aún no está confirmada.';
-  return `Tú: ${me.character ? CHARACTER_NAMES[me.character] : 'sin personaje'} · ${me.connected ? 'conectado' : 'ausente'} · ${me.ready ? 'preparado' : 'sin preparar'}${room.hostPlayerId === playerId ? ' · anfitrión' : ''}.`;
+  return `Tú: ${me.character ? CHARACTER_NAMES[me.character] : 'sin personaje'} · ${playerConnection(me)} · ${me.ready ? 'preparado' : 'sin preparar'}${room.hostPlayerId === playerId ? ' · anfitrión' : ''}.`;
 }
 
 /** Explain every independent condition, not just the first server rejection. */

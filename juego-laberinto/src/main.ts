@@ -4,10 +4,10 @@ import type { CharacterId, Difficulty, Direction, GameState, Inputs } from '../s
 import type { OnlineSnapshot } from '../shared/protocol.js';
 import { Renderer } from './render.js';
 import { OnlineClient, parseInvitation } from './online.js';
-import type { ConnectionStatus, RoomAction } from './online.js';
+import type { ConnectionStatus, OnlineFailure, RoomAction } from './online.js';
 import { MovementPrediction } from './prediction.js';
 import { LocalSound } from './sound.js';
-import { canAdministerRoom, canRemovePlayer, isWaitingLobby, lobbyReadiness, ownLobbyState, roomExpiry, roomPresence } from './lobby.js';
+import { canAdministerRoom, canRemovePlayer, isWaitingLobby, lobbyReadiness, ownLobbyState, playerConnection, roomExpiry, roomPresence } from './lobby.js';
 
 function element<T extends HTMLElement>(id: string): T {
   const found = document.getElementById(id);
@@ -18,6 +18,8 @@ const canvas = element<HTMLCanvasElement>('game');
 const menu = element('menu');
 const pausePanel = element('pause-panel');
 const resultPanel = element('result-panel');
+const resultNotice = element('result-notice');
+const menuButton = element<HTMLButtonElement>('menu-button');
 const phaseNote = element('phase-note');
 const helpDialog = element<HTMLDialogElement>('help-dialog');
 const pauseButton = element<HTMLButtonElement>('pause-button');
@@ -65,6 +67,10 @@ let playerId = '';
 let started = false;
 let ended = false;
 let technicalEnd = false;
+// Transport resets and room closure never revoke an authoritative natural result.
+let confirmedResult: { matchId: number; game: GameState; own: CharacterId | undefined } | null = null;
+let authoritativeMatchId: number | null = null;
+let resultUnavailable = '';
 let inputs: Inputs = {};
 let previousTime = 0;
 let accumulator = 0;
@@ -108,44 +114,44 @@ const online = new OnlineClient({
   identity(id) { playerId = id; lastPresence = null; syncPresence(); },
   reset() { prediction.reset(); lastPresence = null; phaseKnown = false; pendingControl = 0; },
   warning(message) { warning = message; updateOnlineStatus(); },
-  error(message, terminal) {
+  error(message, terminal, failure) {
     errorText = message; pendingControl = 0; rematchRequested = false; updateOnlineStatus(); updateOnlineControls();
-    if (ended && !technicalEnd && mode === 'online') againButton.textContent = snapshot?.room.hostPlayerId === playerId ? 'Solicitar revancha' : 'Esperando al anfitrión';
+    connectionStatus.dataset.failureScope = onlineStatus.dataset.failureScope = failure?.scope ?? 'connection';
+    connectionStatus.dataset.failureCode = onlineStatus.dataset.failureCode = failure?.code ?? 'UNKNOWN';
     if (!terminal) { if (mode === 'online') connectionStatus.textContent = message; return; }
-    if (started || snapshot?.game) {
-      technicalEnd = true; started = false; ended = true; inputs = {}; accumulator = 0;
-      visibility(onlinePanel, false); visibility(pausePanel, false); visibility(phaseNote, false); visibility(resultPanel, true);
-      element('result-title').textContent = 'Sala cerrada · sin vencedor';
-      element('result-copy').textContent = message;
-      element('result-score').textContent = state.score.toLocaleString('es');
-      againButton.textContent = 'Volver al menú'; againButton.disabled = false; pauseButton.disabled = true;
-      againButton.focus({ preventScroll: true });
-    } else {
-      visibility(onlinePanel, true); visibility(onlineEntry, true); visibility(onlineLobby, false);
-    }
+    finishOnlineFailure(message, failure);
   },
   snapshot(next, events) {
     if (mode !== 'online') return;
     const previous = snapshot;
-    const newMatch = snapshot?.matchId !== next.matchId;
+    const olderMatch = authoritativeMatchId !== null && next.matchId < authoritativeMatchId;
+    const newMatch = !!next.game && (authoritativeMatchId === null || next.matchId > authoritativeMatchId);
     snapshot = next; phaseKnown = true; snapshotReceivedAt = performance.now();
     if (!next.game || newMatch) restorationWarning = '';
     if (next.game && next.restored && (!previous || previous.epoch !== next.epoch)) restorationWarning = 'El servidor recuperó un punto de control; puede haber un pequeño retroceso de la partida.';
     updateOnlineStatus();
     const me = next.room.players.find(player => player.playerId === playerId);
-    own = me?.character ?? undefined;
+    if (newMatch) {
+      authoritativeMatchId = next.matchId; confirmedResult = null; resultUnavailable = '';
+      ended = false; technicalEnd = false; rematchRequested = false; lastCountdown = ''; lastHud = '';
+      visibility(resultPanel, false); visibility(resultNotice, false); visibility(menuButton, true);
+    }
+    own = olderMatch ? own ?? confirmedResult?.own : me?.character ?? confirmedResult?.own;
     ownCharacter.textContent = own ? CHARACTER_NAMES[own] : 'Elige en el vestíbulo';
     if (pendingControl <= (next.ack[playerId] ?? 0) || next.revision > pendingRevision) pendingControl = 0;
     const invitation = online.invite;
     if (invitation && location.hash !== new URL(invitation).hash) history.replaceState(null, '', invitation);
-    if (newMatch) { ended = false; technicalEnd = false; rematchRequested = false; lastCountdown = ''; lastHud = ''; }
-    const authoritative = next.game ? { ...next.game, events } : null;
+    const authoritative = next.game && !olderMatch ? { ...next.game, events } : null;
     prediction.accept({ ...next, game: authoritative, events }, own, playerId, performance.now());
-    if (authoritative) {
-      state = authoritative; started = true;
+    const hadResult = !!confirmedResult;
+    if (!confirmedResult && authoritative && (authoritative.phase === 'won' || authoritative.phase === 'game_over')) {
+      confirmedResult = { matchId: next.matchId, game: authoritative, own };
+    }
+    if (authoritative || confirmedResult || (olderMatch && started)) {
+      state = confirmedResult?.game ?? authoritative ?? state; started = true;
       visibility(menu, false); visibility(onlinePanel, false);
       if (newMatch && !helpDialog.open) canvas.focus({ preventScroll: true });
-      for (const event of events) {
+      for (const event of hadResult || olderMatch ? [] : events) {
         if (event.type === 'won' || event.type === 'game_over') {
           const migaWins = event.type === 'won';
           sound.play((own === 'miga') === migaWins ? 'victory' : 'defeat');
@@ -159,13 +165,50 @@ const online = new OnlineClient({
       element('online-title').textContent = 'Tu sala privada';
     }
     if (!errorText) {
-      const present = next.room.players.filter(player => player.connected).length;
+      const connected = next.room.players.filter(player => player.connected).length;
+      const absent = next.room.players.filter(player => player.connected && player.present === false).length;
       const ai = next.room.roles.filter(role => role.controller === 'ai').length;
-      connectionStatus.textContent = `En línea · ${present}/${next.room.players.length} personas conectadas · ${ai} fantasmas IA.${warning ? ' ' + warning : ''}${restorationWarning ? ' ' + restorationWarning : ''}`;
+      connectionStatus.textContent = `En línea · ${connected}/${next.room.players.length} personas conectadas${absent ? ` · ${absent} ausentes de control` : ''} · ${ai} fantasmas IA.${warning ? ' ' + warning : ''}${restorationWarning ? ' ' + restorationWarning : ''}`;
     }
     updateLobby(); updateOnlineControls(); updateRoomExpiry(performance.now()); syncPresence();
   },
 }, { locationHref: location.href });
+
+function updateResultAvailability(): void {
+  if (mode !== 'online' || !ended) return;
+  const terminal = technicalEnd || !!resultUnavailable;
+  const matchingResult = !confirmedResult || snapshot?.matchId === confirmedResult.matchId;
+  visibility(menuButton, !terminal);
+  againButton.disabled = !terminal && (!online.connected || !phaseKnown || !matchingResult || rematchRequested || snapshot?.room.phase === 'closed' || snapshot?.room.hostPlayerId !== playerId);
+  againButton.textContent = terminal ? 'Volver al menú' : rematchRequested ? 'Revancha solicitada' : snapshot?.room.hostPlayerId === playerId ? 'Solicitar revancha' : 'Esperando al anfitrión';
+  const notice = resultUnavailable || (!online.connected ? `${statusText} La revancha no está disponible mientras no haya conexión.` : !phaseKnown ? 'Esperando el estado confirmado de la sala para habilitar la revancha.' : !matchingResult ? 'El servidor está recuperando un estado anterior. Se conserva el resultado confirmado; la revancha espera la partida correspondiente.' : '');
+  resultNotice.textContent = notice;
+  visibility(resultNotice, !!notice);
+}
+
+function finishOnlineFailure(message: string, failure?: OnlineFailure): void {
+  const title = failure?.scope === 'room' ? 'Sala cerrada · sin vencedor' : failure?.scope === 'player' ? failure.code === 'SOCKET_REPLACED' ? 'Sesión sustituida' : 'Tu plaza ya no está disponible' : 'Conexión interrumpida';
+  resultUnavailable = `${failure?.scope === 'room' ? 'La sala está cerrada.' : failure?.scope === 'player' ? 'Tu sesión en la sala ha terminado.' : 'La conexión se ha interrumpido.'} ${message} La revancha ya no está disponible.`;
+  connectionStatus.textContent = resultUnavailable;
+  if (started || snapshot?.game || confirmedResult) {
+    inputs = {}; accumulator = 0;
+    if (confirmedResult) {
+      state = confirmedResult.game; updateHud();
+      if (!ended) showResult();
+    } else {
+      technicalEnd = true; ended = true;
+      element('result-title').textContent = title;
+      element('result-copy').textContent = `${message} No hay un resultado confirmado para esta partida.`;
+      element('result-score').textContent = state.score.toLocaleString('es');
+    }
+    started = false; pauseButton.disabled = true;
+    visibility(onlinePanel, false); visibility(pausePanel, false); visibility(phaseNote, false); visibility(resultPanel, true);
+    if (closeRoomDialog.open) closeRoomDialog.close();
+    updateResultAvailability(); againButton.focus({ preventScroll: true });
+  } else {
+    visibility(onlinePanel, true); visibility(onlineEntry, true); visibility(onlineLobby, false);
+  }
+}
 
 function updateSound(): void {
   soundButton.textContent = `Sonido: ${sound.on ? 'sí' : 'no'}`;
@@ -178,6 +221,7 @@ async function toggleSound(): Promise<void> {
 }
 function startGame(): void {
   online.leave(); mode = 'solo'; snapshot = null; own = undefined; playerId = '';
+  confirmedResult = null; authoritativeMatchId = null; resultUnavailable = '';
   const difficulty = difficultySelect.value as Difficulty;
   const random = new Uint32Array(1); crypto.getRandomValues(random);
   state = createGame({ difficulty, seed: random[0] });
@@ -186,6 +230,7 @@ function startGame(): void {
   pauseButton.disabled = false; pauseButton.textContent = 'Pausar';
   resumeButton.disabled = false; resumeButton.textContent = 'Continuar'; restartButton.disabled = false;
   againButton.textContent = 'Otra partida'; againButton.disabled = false;
+  visibility(menuButton, true); visibility(resultNotice, false);
   connectionStatus.textContent = 'Individual · sin red'; ownCharacter.textContent = 'Miga';
   sound.play('click'); canvas.focus({ preventScroll: true }); updateHud();
 }
@@ -225,6 +270,7 @@ function showResult(): void {
   if (ended) return;
   ended = true; inputs = {}; pauseButton.disabled = true;
   visibility(phaseNote, false); visibility(pausePanel, false); visibility(resultPanel, true);
+  visibility(menuButton, true); visibility(resultNotice, false);
   if (mode === 'online') {
     const migaWins = state.phase === 'won';
     const ownWins = (own === 'miga') === migaWins;
@@ -238,6 +284,7 @@ function showResult(): void {
     againButton.textContent = 'Otra partida'; againButton.disabled = false;
   }
   element('result-score').textContent = state.score.toLocaleString('es');
+  updateResultAvailability();
   againButton.focus({ preventScroll: true });
 }
 function updateHud(): void {
@@ -288,7 +335,7 @@ function frame(time: number): void {
       if (state.phase === 'game_over' || state.phase === 'won') { accumulator = 0; break; }
     }
   } else accumulator = 0;
-  const view = mode === 'online' ? prediction.project(time) ?? state : state;
+  const view = mode === 'online' && !ended ? prediction.project(time) ?? state : state;
   renderer.render(view, { ownCharacter: mode === 'online' ? own : 'miga', eventScope: mode === 'online' ? `${snapshot?.epoch ?? 'disconnected'}:${snapshot?.matchId ?? 0}` : `solo:${state.seed}` });
   updateHud(); updatePhase(); updateRoomExpiry(time); requestAnimationFrame(frame);
 }
@@ -327,10 +374,7 @@ function updateOnlineControls(): void {
   if (mode === 'online') {
     pauseButton.disabled = !started || ended || !online.connected || state.phase === 'paused' || snapshot?.room.phase === 'paused' || !!snapshot?.pause.votes.includes(playerId) || (snapshot?.pause.used ?? 0) >= 2;
     resumeButton.disabled = true; restartButton.disabled = true;
-    if (ended && !technicalEnd) {
-      againButton.disabled = !online.connected || rematchRequested || snapshot?.room.hostPlayerId !== playerId;
-      if (!rematchRequested) againButton.textContent = snapshot?.room.hostPlayerId === playerId ? 'Solicitar revancha' : 'Esperando al anfitrión';
-    }
+    updateResultAvailability();
   }
 }
 function updateLobby(): void {
@@ -345,9 +389,10 @@ function updateLobby(): void {
     const row = document.createElement('li');
     row.classList.toggle('room-player', true);
     row.classList.toggle('disconnected', !person.connected);
+    row.classList.toggle('control-absent', person.connected && person.present === false);
     row.classList.toggle('own-player', person.playerId === playerId);
     const detail = document.createElement('span');
-    detail.textContent = `${person.nickname}${person.playerId === playerId ? ' (tú)' : ''}${person.playerId === snapshot.room.hostPlayerId ? ' · anfitrión' : ''} · ${person.character ? CHARACTER_NAMES[person.character] : 'sin personaje'} · ${person.connected ? 'conectado' : 'ausente'} · ${person.ready ? 'preparado' : 'sin preparar'}`;
+    detail.textContent = `${person.nickname}${person.playerId === playerId ? ' (tú)' : ''}${person.playerId === snapshot.room.hostPlayerId ? ' · anfitrión' : ''} · ${person.character ? CHARACTER_NAMES[person.character] : 'sin personaje'} · ${playerConnection(person)} · ${person.ready ? 'preparado' : 'sin preparar'}`;
     row.append(detail);
     if (phaseKnown && canRemovePlayer(snapshot.room, playerId, person, online.connected)) {
       const remove = document.createElement('button'); remove.type = 'button';
@@ -398,6 +443,7 @@ function openOnline(entryMode: 'create' | 'join'): void {
   if (started && mode === 'solo') return;
   online.leave(); mode = 'online'; onlineEntryMode = entryMode;
   started = false; ended = false; technicalEnd = false; snapshot = null; own = undefined; playerId = ''; pendingControl = 0;
+  confirmedResult = null; authoritativeMatchId = null; resultUnavailable = '';
   warning = ''; restorationWarning = ''; errorText = ''; statusText = entryMode === 'create' ? 'Crea una sala privada y comparte su invitación. Piloto: una sala simultánea y tres reservas por día UTC.' : 'Pega la invitación de esta misma ubicación. Se recuperará sólo tu plaza guardada en esta pestaña.';
   lastLobby = ''; lastCountdown = ''; connection = 'idle';
   element('lobby-content').querySelector('[data-invitation-copy]')?.remove();
@@ -411,6 +457,7 @@ function openOnline(entryMode: 'create' | 'join'): void {
 }
 function goMenu(): void {
   online.leave(); mode = 'solo'; snapshot = null; own = undefined; playerId = '';
+  confirmedResult = null; authoritativeMatchId = null; resultUnavailable = '';
   if (location.hash.startsWith('#sala=')) { const url = new URL(location.href); url.hash = ''; history.replaceState(null, '', url.href); }
   started = false; ended = false; technicalEnd = false; inputs = {}; accumulator = 0; previousTime = 0;
   visibility(resultPanel, false); visibility(pausePanel, false); visibility(onlinePanel, false); visibility(menu, true); visibility(phaseNote, false);
@@ -422,7 +469,7 @@ function focusActiveGame(): void {
 }
 function syncPresence(): void {
   if (mode !== 'online' || !online.connected || !phaseKnown) return;
-  const visible = roomPresence(snapshot?.room ?? null, document.hidden, document.hasFocus());
+  const visible = roomPresence(snapshot?.room ?? null, document.hidden && !confirmedResult && !ended);
   if (visible === null) return;
   if (visible !== lastPresence) {
     const seq = online.action({ type: 'presence', visible });
@@ -508,8 +555,8 @@ element('copy-invite').addEventListener('click', async () => {
 });
 againButton.addEventListener('click', () => {
   if (mode === 'solo') startGame();
-  else if (technicalEnd) goMenu();
-  else if (snapshot?.room.hostPlayerId === playerId) { const seq = online.action({ type: 'rematch' }); if (seq !== null) { rematchRequested = true; againButton.disabled = true; againButton.textContent = 'Revancha solicitada'; connectionStatus.textContent = 'El servidor comprobará las plazas conectadas y conservará los personajes.'; sound.play('ready'); } }
+  else if (technicalEnd || resultUnavailable) goMenu();
+  else if (online.connected && phaseKnown && !rematchRequested && snapshot?.room.phase !== 'closed' && snapshot?.room.hostPlayerId === playerId) { const seq = online.action({ type: 'rematch' }); if (seq !== null) { rematchRequested = true; againButton.disabled = true; againButton.textContent = 'Revancha solicitada'; connectionStatus.textContent = 'El servidor comprobará las plazas conectadas y conservará los personajes.'; sound.play('ready'); } }
 });
 restartButton.addEventListener('click', () => { if (mode === 'solo') startGame(); });
 resumeButton.addEventListener('click', resume);
